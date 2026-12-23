@@ -1,0 +1,6 @@
+digraph { rankdir=LR; nodesep=0.35; ranksep=0.22; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+ c [label="controler\nsecrets,\nanalyse, tests"]; b [label="construire\nune image"]; i [label="integrer\nvraie base"]; s [label="signer\ninventaire"]; d [label="deployer\n10, 50,\n100 %"];
+ x [label="Arrêt : rien\nn'est livré", fillcolor="#FBF1EE", color="#C8553D"]; r [label="Retour\narrière", fillcolor="#FBF1EE", color="#C8553D"];
+ c -> b -> i -> s -> d; {rank=same; i; x;} {rank=same; d; r;}
+ c -> x [style=dashed]; i -> x [style=dashed]; d -> r [style=dashed];
+}

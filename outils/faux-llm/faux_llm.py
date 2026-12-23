@@ -4,7 +4,7 @@
 Il sert aux tests des exemples dans les sept langages : ni GPU, ni clé, ni réseau.
 La même requête produit toujours la même réponse. Bibliothèque standard uniquement.
 
-    python3 faux_llm.py --port 8099 [--scenario scenario.json]
+    python3 faux_llm.py --port 8099 [--scenario scenario.json] [--latence 300]
 
 Points d'entrée
     GET  /sante                  état du serveur
@@ -120,6 +120,8 @@ def repondre(requete, regles):
 
 
 class Serveur(ThreadingHTTPServer):
+    latence = 0
+    request_queue_size = 128  # 5 par défaut : trop peu pour des tests en parallèle.
     daemon_threads = True
 
     def __init__(self, adresse, regles=()):
@@ -188,6 +190,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
         panne = self.headers.get("X-Panne", "")
         if self.panne_http(panne):
             return None
+        time.sleep(self.server.latence)
         try:
             if self.path == "/v1/embeddings":
                 return self.embeddings(requete)
@@ -298,12 +301,14 @@ def main():
     analyseur.add_argument("--hote", default="127.0.0.1")
     analyseur.add_argument("--port", type=int, default=8099)
     analyseur.add_argument("--scenario", help="fichier JSON : liste de règles {contient, texte, outils}")
+    analyseur.add_argument("--latence", type=int, default=0, help="attente avant chaque réponse, en millisecondes")
     options = analyseur.parse_args()
     regles = []
     if options.scenario:
         with open(options.scenario, encoding="utf-8") as fichier:
             regles = json.load(fichier)
     serveur = Serveur((options.hote, options.port), regles)
+    serveur.latence = options.latence / 1000
     print(f"Faux LLM sur http://{options.hote}:{serveur.server_port}/v1", flush=True)
     try:
         serveur.serve_forever()

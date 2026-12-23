@@ -1,0 +1,100 @@
+# Du commit à la production. Chaque tâche ne démarre que si la précédente a réussi.
+name: livraison
+on:
+  push:
+    branches: [main]
+
+# Une seule livraison à la fois. Sans « false », une nouvelle publication annulerait un déploiement en cours.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  REGISTRE: 10.214.3.2:3000
+  IMAGE: 10.214.3.2:3000/${{ forgejo.repository }}
+
+jobs:
+  controler:
+    runs-on: atelier
+    timeout-minutes: 5
+    steps:
+      - &recuperer
+        name: Récupérer le code du commit
+        run: |
+          git init -q . && git remote add origin "http://jeton:${FORGEJO_TOKEN}@${REGISTRE}/${FORGEJO_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${FORGEJO_SHA}" && git checkout -q FETCH_HEAD
+      - name: Chercher des secrets
+        run: gitleaks dir --no-banner --redact .
+      - name: Analyser le code sans l'exécuter
+        run: ruff check .
+      - name: Lancer les tests unitaires
+        run: python3 -m unittest
+
+  construire:
+    needs: controler
+    runs-on: atelier
+    timeout-minutes: 10
+    outputs:
+      empreinte: ${{ steps.publier.outputs.empreinte }}
+    steps:
+      - *recuperer
+      - &connecter
+        name: Se connecter au registre
+        env: {JETON: "${{ secrets.REGISTRE_JETON }}"}
+        run: echo "${JETON}" | docker login -u "${FORGEJO_REPOSITORY_OWNER}" --password-stdin "${REGISTRE}"
+      - name: Construire et publier une seule image
+        id: publier
+        run: |
+          docker build -q -t "${IMAGE}:${FORGEJO_SHA}" .
+          docker push -q "${IMAGE}:${FORGEJO_SHA}"
+          reference=$(docker inspect --format '{{index .RepoDigests 0}}' "${IMAGE}:${FORGEJO_SHA}")
+          echo "empreinte=${reference#*@}" >> "${FORGEJO_OUTPUT}"
+
+  integrer:
+    needs: construire
+    runs-on: atelier
+    timeout-minutes: 5
+    env:
+      EMPREINTE: ${{ needs.construire.outputs.empreinte }}
+    steps:
+      - *recuperer
+      - *connecter
+      - name: Tester l'image publiée avec une vraie base
+        run: python3 deployer.py essayer "${IMAGE}@${EMPREINTE}"
+
+  signer:
+    needs: [construire, integrer]
+    runs-on: atelier
+    timeout-minutes: 5
+    env:
+      EMPREINTE: ${{ needs.construire.outputs.empreinte }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_MOT_DE_PASSE }}
+      COSIGN_CLE: ${{ secrets.COSIGN_CLE }}
+    steps:
+      - *connecter
+      - name: Établir l'inventaire des composants
+        run: SYFT_REGISTRY_INSECURE_USE_HTTP=true syft scan -q "registry:${IMAGE}@${EMPREINTE}" -o spdx-json=composants.spdx.json
+      - name: Signer l'image et son inventaire
+        run: |
+          # Aucun service en ligne : ni autorité de certification, ni journal public.
+          cosign signing-config create --no-default-fulcio --no-default-oidc --no-default-rekor --no-default-tsa --out local.json
+          cosign sign --yes --key env://COSIGN_CLE --signing-config local.json --allow-http-registry "${IMAGE}@${EMPREINTE}"
+          cosign attest --yes --key env://COSIGN_CLE --signing-config local.json --allow-http-registry \
+            --type spdxjson --predicate composants.spdx.json "${IMAGE}@${EMPREINTE}"
+
+  deployer:
+    needs: [construire, signer]
+    runs-on: atelier
+    timeout-minutes: 10
+    env:
+      EMPREINTE: ${{ needs.construire.outputs.empreinte }}
+      BASE_MOT_DE_PASSE: ${{ secrets.BASE_MOT_DE_PASSE }}
+    steps:
+      - *recuperer
+      - *connecter
+      - name: Refuser une image non signée
+        env: {COSIGN_PUBLIQUE: "${{ vars.COSIGN_PUBLIQUE }}"}
+        run: |
+          cosign verify --key env://COSIGN_PUBLIQUE --allow-http-registry --rekor-threshold=0 "${IMAGE}@${EMPREINTE}" > /dev/null
+      - name: Déployer par paliers, avec retour arrière automatique
+        run: python3 deployer.py deployer "${IMAGE}@${EMPREINTE}"

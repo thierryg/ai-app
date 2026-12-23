@@ -1,0 +1,16 @@
+name: tests
+on: [push]
+
+jobs:
+  tester:
+    runs-on: atelier
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code du commit
+        run: |
+          git init -q . && git remote add origin "${FORGEJO_SERVER_URL}/${FORGEJO_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${FORGEJO_SHA}" && git checkout -q FETCH_HEAD
+      - name: Analyser le code
+        run: ruff check .
+      - name: Lancer les tests
+        run: python3 -m unittest

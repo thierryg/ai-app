@@ -7,7 +7,7 @@
 | 0 | Socle : syllabus, inventaire, gabarits, chaîne PDF, faux serveur LLM | Validée le 23 décembre 2026 |
 | 1 | Chapitre 01, pilote | Terminé, relu en image |
 | 2 | Chapitre 02 | Terminé, relu en image |
-| 3 | Chapitre 03 | Non commencé : versions des outils relevées, décision attendue sur l'exécuteur Forgejo |
+| 3 | Chapitre 03 | Terminé, relu et exécuté dans l'usine locale |
 | 4 à 32 | Chapitres 04 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
@@ -44,7 +44,7 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - `make -j4 check` réussit dans le dépôt et depuis une copie neuve.
 - Sept défauts injectés, tous détectés : pied de page de slide incomplet, durée fausse, renvoi et citation inconnus, crédit d'image absent, secret, chapitre incomplet, solution C++ erronée.
 - PDF de démonstration relus en image. Les sept chaînes de langage répondent dans l'image ; seuls Python 3 et C++23 ont une solution testée, les cinq autres viennent avec le chapitre 01.
-- Ollama de mesure : conteneur `cursus-ia-ollama` supprimé lors du nettoyage de Docker du 23 décembre 2026, avec ses modèles. À recréer avant le prochain essai sur modèle réel.
+- Ollama : conteneur recréé depuis `docker/ollama/compose.yaml` (`make modele`), avec `qwen3.5:2b`. Arrêté entre deux usages. `granite4:micro` n'a pas été retéléchargé.
 
 ## Chapitre 01
 
@@ -64,10 +64,17 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Sous-réseaux** : `10.214.1.64/27`.
 - **Méthode** : les plages `lignes="…"` se vérifient à la relecture ; `scripts/tester_exemples.py` teste désormais les exemples, l'incident, les mini-labs et le fil rouge, six à la fois.
 
-## Chapitre 03, à décider avant de commencer
+## Chapitre 03, terminé le 23 décembre 2026
 
-L'exécuteur de Forgejo doit lancer des conteneurs. Deux possibilités : monter le socket Docker de l'hôte (équivaut à root sur le poste), ou un Docker imbriqué dans un conteneur privilégié. Aucune n'a été mise en place.
-Versions relevées le 23 décembre 2026 : Syft 1.58.0, Grype 0.124.0, Trivy 0.77.0, Gitleaks 8.30.1, Cosign 3.1.7. Version de Forgejo à relever.
+- **Décision** : Docker séparé dans un conteneur privilégié, accepté par le commanditaire. Il ne tourne que pendant l'atelier. Le socket Docker du poste n'est jamais monté.
+- **Exécuté** : 19 exécutions dans l'usine (`examples/03/donnees/executions.json`), dont tests rouges, secret, retour arrière, mini-labs 1 et 2. Refus d'une image non signée et retour manuel vérifiés à la main.
+- **Défauts trouvés et corrigés** dans l'API du chapitre 02 (file de 5 connexions) et dans le faux modèle (même défaut, option `--latence` ajoutée).
+- **Non expliqué** : à l'exécution 18, le conteneur d'une tâche a été créé sans jamais démarrer. Le poste était alors très sollicité par un autre travail. Non reproduit ensuite.
+- **Non exécuté** : le pipeline de départ de l'atelier (syntaxe validée seulement), le remplacement de `verdict` par le juge, GitHub Actions et GitLab CI (comparés d'après leur documentation).
+- **Versions** : Forgejo 15.0.14 (branche à support long), exécuteur 13.3.0, Docker 29.10.2, Cosign 3.1.7, Syft 1.58.0, Gitleaks 8.30.1, Ruff 0.17.8.
+- **Classement** : 50 technologies pratiquées, le plafond du cahier des charges. Syft, Gitleaks et Ruff, appelés par le pipeline fourni, sont « comparés ». Open WebUI aussi : aucun TP ne l'utilise.
+- **Outillage** : `make complet` sortait en erreur même quand le PDF était bon, corrigé.
+- **Longueur** : 23 pages de cours, sous les 40 à 70 indicatives.
 
 ## Chapitre 34, ajouté le 23 décembre 2026
 

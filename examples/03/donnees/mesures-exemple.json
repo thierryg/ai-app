@@ -1,0 +1,5 @@
+{
+  "regles": {"requetes_min": 100, "erreurs_max_pour_mille": 10, "lenteur_max_pour_cent": 150},
+  "en_place": {"requetes": 900, "echecs": 2, "p95_ms": 325},
+  "candidate": {"requetes": 100, "echecs": 1, "p95_ms": 340}
+}

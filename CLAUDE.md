@@ -41,6 +41,7 @@ make images            # une fois, ou après modification de docker/
 make syllabus          # après modification d'un fichier YAML
 make chapitre N=01     # PDF d'un chapitre
 make complet           # un seul PDF avec tous les documents des chapitres rédigés
+make modele            # serveur Ollama et modèle des TP, `make modele-arret` ensuite
 make -j4 check         # tous les contrôles, en parallèle
 python3 scripts/tester_exemples.py --chapitre 01 --langage rust
 ```

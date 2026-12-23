@@ -61,6 +61,7 @@ def principal():
                             if f.parent.name != "tests"})
         if options.chapitre == "*":  # Le fil rouge n'appartient à aucun chapitre en particulier.
             dossiers += sorted({f.parent for f in RACINE.glob("fil-rouge/**/test_*.py")})
+        dossiers = [d for d in dossiers if not (d / ".echec-volontaire").exists()]
     if not dossiers:
         sys.exit("Aucune solution trouvée.")
     echecs = 0

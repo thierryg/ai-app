@@ -1,0 +1,13 @@
+diff --git a/assistant/web.py b/assistant/web.py
+index 5a8c9a4..bbce45e 100644
+--- a/assistant/web.py
++++ b/assistant/web.py
+@@ -79,7 +79,7 @@ def creer(assistant, hote="127.0.0.1", port=0):
+ def principal():
+     env = os.environ
+     modele = adaptateurs.ModeleHttp(env["LLM_BASE_URL"], env.get("LLM_MODEL", "faux-llm-1"),
+-                                    env.get("LLM_API_KEY"), env.get("LLM_REASONING_EFFORT"))
++                                    env.get("LLM_API_KEY"), env.get("LLM_REASONING_EFFORT"), delai=0.25)
+     adresse = env.get("DATABASE_URL")
+     depot = adaptateurs.DepotPostgres(adresse) if adresse else adaptateurs.DepotMemoire()
+     serveur = creer(domaine.Assistant(modele, depot), "0.0.0.0", int(env.get("PORT", "8000")))

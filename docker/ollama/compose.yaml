@@ -1,0 +1,27 @@
+# Serveur de modèle réel pour les TP. Tout est décrit ici : on peut le supprimer et le refaire.
+#   make modele          démarre le serveur et télécharge le modèle des TP
+#   make modele-arret    l'arrête en gardant le modèle
+name: cursus-ia-ollama
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.25
+    container_name: cursus-ia-ollama
+    ports: ["127.0.0.1:${PORT_OLLAMA:-11500}:11434"]
+    volumes: ["modeles:/root/.ollama"]
+    networks: [modele]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  modeles: {}
+
+networks:
+  modele:
+    ipam: {config: [{subnet: "${RESEAU_OLLAMA:-10.214.2.16/28}"}]}

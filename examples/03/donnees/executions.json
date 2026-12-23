@@ -1,0 +1,154 @@
+[
+ {
+  "execution": 1,
+  "titre": "Première version",
+  "commit": "d1f0040a",
+  "etat": "failure",
+  "debut": "2026-12-23T18:07:35Z",
+  "fin": "2026-12-23T18:07:37Z"
+ },
+ {
+  "execution": 2,
+  "titre": "Corrige l'analyse statique",
+  "commit": "45320da5",
+  "etat": "success",
+  "debut": "2026-12-23T18:08:03Z",
+  "fin": "2026-12-23T18:11:16Z"
+ },
+ {
+  "execution": 3,
+  "titre": "Modèle lent en production",
+  "commit": "e7b3307d",
+  "etat": "success",
+  "debut": "2026-12-23T18:12:56Z",
+  "fin": "2026-12-23T18:13:54Z"
+ },
+ {
+  "execution": 4,
+  "titre": "Changement sain",
+  "commit": "db7f8ca4",
+  "etat": "cancelled",
+  "debut": "1970-01-01T00:00:00Z",
+  "fin": "2026-12-23T18:14:06Z"
+ },
+ {
+  "execution": 5,
+  "titre": "Test rouge",
+  "commit": "70705fee",
+  "etat": "cancelled",
+  "debut": "2026-12-23T18:14:06Z",
+  "fin": "2026-12-23T18:14:07Z"
+ },
+ {
+  "execution": 6,
+  "titre": "Secret oublié",
+  "commit": "c892a598",
+  "etat": "failure",
+  "debut": "2026-12-23T18:14:08Z",
+  "fin": "2026-12-23T18:14:11Z"
+ },
+ {
+  "execution": 7,
+  "titre": "Délai court",
+  "commit": "52a10bd0",
+  "etat": "failure",
+  "debut": "2026-12-23T18:14:16Z",
+  "fin": "2026-12-23T18:15:12Z"
+ },
+ {
+  "execution": 8,
+  "titre": "File d'attente de 128",
+  "commit": "60700000",
+  "etat": "success",
+  "debut": "2026-12-23T18:16:40Z",
+  "fin": "2026-12-23T18:17:49Z"
+ },
+ {
+  "execution": 9,
+  "titre": "Changement sain",
+  "commit": "ce418c82",
+  "etat": "success",
+  "debut": "2026-12-23T18:17:50Z",
+  "fin": "2026-12-23T18:18:54Z"
+ },
+ {
+  "execution": 10,
+  "titre": "Test rouge",
+  "commit": "9751f3a5",
+  "etat": "failure",
+  "debut": "2026-12-23T18:18:54Z",
+  "fin": "2026-12-23T18:18:58Z"
+ },
+ {
+  "execution": 11,
+  "titre": "Pipeline avec tests du déployeur",
+  "commit": "b047f164",
+  "etat": "failure",
+  "debut": "2026-12-23T18:23:39Z",
+  "fin": "2026-12-23T18:24:18Z"
+ },
+ {
+  "execution": 12,
+  "titre": "Mini-lab 1",
+  "commit": "da616ff8",
+  "etat": "success",
+  "debut": "2026-12-23T18:24:21Z",
+  "fin": "2026-12-23T18:24:22Z"
+ },
+ {
+  "execution": 13,
+  "titre": "Mini-lab 2",
+  "commit": "e81aa718",
+  "etat": "success",
+  "debut": "2026-12-23T18:24:27Z",
+  "fin": "2026-12-23T18:24:38Z"
+ },
+ {
+  "execution": 14,
+  "titre": "Déployeur honnête",
+  "commit": "c754b3bd",
+  "etat": "failure",
+  "debut": "2026-12-23T18:25:13Z",
+  "fin": "2026-12-23T18:25:15Z"
+ },
+ {
+  "execution": 15,
+  "titre": "Réinstallation",
+  "commit": "2626ceb1",
+  "etat": "failure",
+  "debut": "2026-12-23T18:25:21Z",
+  "fin": "2026-12-23T18:25:23Z"
+ },
+ {
+  "execution": 16,
+  "titre": "Réinstallation",
+  "commit": "7eedc6fa",
+  "etat": "success",
+  "debut": "2026-12-23T18:25:45Z",
+  "fin": "2026-12-23T18:26:30Z"
+ },
+ {
+  "execution": 17,
+  "titre": "Modèle arrêté",
+  "commit": "cda20e19",
+  "etat": "failure",
+  "debut": "2026-12-23T18:26:37Z",
+  "fin": "2026-12-23T18:27:03Z"
+ },
+ {
+  "execution": 18,
+  "titre": "Délai court",
+  "commit": "dcab34ee",
+  "etat": "failure",
+  "debut": "2026-12-23T18:28:03Z",
+  "fin": "2026-12-23T18:33:28Z"
+ },
+ {
+  "execution": 19,
+  "titre": "Délai court",
+  "commit": "873fe7ee",
+  "etat": "failure",
+  "debut": "2026-12-23T18:34:26Z",
+  "fin": "2026-12-23T18:35:16Z"
+ }
+]

@@ -98,7 +98,7 @@ def assembler(cursus, chapitres, public, forcer):
     cible = RACINE / "output" / ("cursus-complet.pdf" if public == "formateur" else "cursus-complet-etudiant.pdf")
     cible.parent.mkdir(parents=True, exist_ok=True)
     sortie.write(str(cible))
-    erreurs = controler(cible, total)
+    erreurs = list(controler(cible, total))
     for erreur in erreurs:
         print(f"ÉCHEC    {erreur}", file=sys.stderr)
     print(f"produit  {cible.relative_to(RACINE)}  ({total} pages, {len(documents)} documents)")

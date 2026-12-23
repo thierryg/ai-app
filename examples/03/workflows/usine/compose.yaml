@@ -1,0 +1,67 @@
+# Usine logicielle locale : forge, exécuteur, et un Docker SÉPARÉ de celui du poste.
+#
+# ATTENTION : « moteur » est un conteneur privilégié. Il a des droits étendus sur le noyau du poste.
+# Son démon tourne sans root (rootless), mais l'isolation reste imparfaite.
+# Ne le démarrez que pendant l'atelier : ./usine.sh demarrer, puis ./usine.sh arreter
+name: usine
+
+services:
+  forge:
+    image: codeberg.org/forgejo/forgejo:15.0.14-rootless
+    environment:
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__server__ROOT_URL: http://10.214.3.2:3000/
+      FORGEJO__server__DISABLE_SSH: "true"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__database__DB_TYPE: sqlite3
+      FORGEJO__log__LEVEL: Warn
+      # Une tâche dont l'exécuteur ne donne plus de nouvelles est abandonnée après 1 minute, au lieu de 10.
+      # Sans cela, une exécution orpheline garde la file « production » et bloque les suivantes.
+      FORGEJO__actions__ZOMBIE_TASK_TIMEOUT: 1m
+      FORGEJO__cron_0X2E_stop_zombie_tasks__SCHEDULE: "@every 30s"
+    volumes: ["forge:/var/lib/gitea"]
+    ports: ["127.0.0.1:${PORT_FORGE:-3003}:3000"]
+    networks:
+      usine: {ipv4_address: 10.214.3.2}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/healthz"]
+      interval: 2s
+      retries: 30
+
+  moteur:
+    image: docker:29.10.2-dind-rootless
+    privileged: true
+    environment: {DOCKER_TLS_CERTDIR: ""}
+    # Le registre de la forge parle HTTP : acceptable sur ce réseau local, jamais en production.
+    # Options seules : le script d'entrée de l'image ajoute « dockerd », ses adresses d'écoute et la publication du port.
+    command: ["--insecure-registry=10.214.3.2:3000"]
+    volumes: ["moteur:/home/rootless/.local/share/docker"]
+    # La « production » de l'atelier tourne dans ce moteur et publie son port 8080.
+    ports: ["127.0.0.1:${PORT_PRODUCTION:-8003}:8080"]
+    networks:
+      usine: {ipv4_address: 10.214.3.3}
+    healthcheck:
+      test: ["CMD", "docker", "-H", "tcp://127.0.0.1:2375", "info"]
+      interval: 3s
+      retries: 40
+
+  executeur:
+    image: data.forgejo.org/forgejo/runner:13.3.0
+    environment: {DOCKER_HOST: "tcp://10.214.3.3:2375"}
+    command: ["forgejo-runner", "daemon", "--config", "/data/config.yaml"]
+    volumes: ["executeur:/data"]
+    networks:
+      usine: {ipv4_address: 10.214.3.4}
+    depends_on:
+      forge: {condition: service_healthy}
+      moteur: {condition: service_healthy}
+    profiles: [executeur]  # Démarré par usine.sh, une fois l'exécuteur enregistré.
+
+volumes:
+  forge: {}
+  moteur: {}
+  executeur: {}
+
+networks:
+  usine:
+    ipam: {config: [{subnet: 10.214.3.0/28}]}

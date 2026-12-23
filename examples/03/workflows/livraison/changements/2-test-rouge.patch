@@ -1,0 +1,13 @@
+diff --git a/assistant/domaine.py b/assistant/domaine.py
+index d19abf6..73e552f 100644
+--- a/assistant/domaine.py
++++ b/assistant/domaine.py
+@@ -53,7 +53,7 @@ class Assistant:
+ 
+     def demander(self, cle: str, question: str) -> tuple[Echange, bool]:
+         """Renvoie l'échange et un booléen : vrai s'il vient d'être créé, faux s'il existait déjà."""
+-        question = question.strip()
++        question = question
+         if not question or len(question) > LONGUEUR_MAXIMALE:
+             raise QuestionInvalide(f"la question doit contenir de 1 à {LONGUEUR_MAXIMALE} caractères")
+         existant = self.depot.reserver(cle, question)

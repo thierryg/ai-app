@@ -1,0 +1,57 @@
+name: signer
+on: [push]
+
+env:
+  REGISTRE: 10.214.3.2:3000
+  IMAGE: 10.214.3.2:3000/${{ forgejo.repository_owner }}/mini-lab
+
+jobs:
+  construire:
+    runs-on: atelier
+    timeout-minutes: 5
+    outputs:
+      empreinte: ${{ steps.publier.outputs.empreinte }}
+    steps:
+      - name: Récupérer le code du commit
+        run: |
+          git init -q . && git remote add origin "${FORGEJO_SERVER_URL}/${FORGEJO_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${FORGEJO_SHA}" && git checkout -q FETCH_HEAD
+      - name: Construire et publier
+        id: publier
+        env: {JETON: "${{ secrets.REGISTRE_JETON }}"}
+        run: |
+          echo "${JETON}" | docker login -u "${FORGEJO_REPOSITORY_OWNER}" --password-stdin "${REGISTRE}"
+          docker build -q -t "${IMAGE}:${FORGEJO_SHA}" .
+          docker push -q "${IMAGE}:${FORGEJO_SHA}"
+          reference=$(docker inspect --format '{{index .RepoDigests 0}}' "${IMAGE}:${FORGEJO_SHA}")
+          echo "empreinte=${reference#*@}" >> "${FORGEJO_OUTPUT}"
+
+  signer:
+    needs: construire
+    runs-on: atelier
+    timeout-minutes: 5
+    env:
+      EMPREINTE: ${{ needs.construire.outputs.empreinte }}
+    steps:
+      - name: Signer l'empreinte
+        env:
+          JETON: ${{ secrets.REGISTRE_JETON }}
+          COSIGN_CLE: ${{ secrets.COSIGN_CLE }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_MOT_DE_PASSE }}
+        run: |
+          echo "${JETON}" | docker login -u "${FORGEJO_REPOSITORY_OWNER}" --password-stdin "${REGISTRE}"
+          cosign signing-config create --no-default-fulcio --no-default-oidc --no-default-rekor --no-default-tsa --out local.json
+          cosign sign --yes --key env://COSIGN_CLE --signing-config local.json --allow-http-registry "${IMAGE}@${EMPREINTE}"
+
+  executer:
+    needs: [construire, signer]
+    runs-on: atelier
+    timeout-minutes: 5
+    env:
+      EMPREINTE: ${{ needs.construire.outputs.empreinte }}
+      COSIGN_PUBLIQUE: ${{ vars.COSIGN_PUBLIQUE }}
+    steps:
+      - name: Vérifier la signature, puis exécuter
+        run: |
+          cosign verify --key env://COSIGN_PUBLIQUE --allow-http-registry --rekor-threshold=0 "${IMAGE}@${EMPREINTE}" > /dev/null
+          docker run --rm "${IMAGE}@${EMPREINTE}"

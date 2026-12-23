@@ -25,3 +25,13 @@ Dossier `api` : une API hexagonale devant le modèle, avec un contrat OpenAPI, d
 - `openapi.yaml` : le contrat.
 
 Les tests se lancent avec `python3 scripts/tester_exemples.py`. Le lancement complet, avec PostgreSQL, est décrit dans `docs/chapters/02/cours.md`, section « Workflow complet ».
+
+## Incrément 03 : la livraison
+
+Dossier `livraison` : le pipeline qui contrôle, construit, teste, signe et déploie l'API.
+
+- `.forgejo/workflows/livraison.yaml` : les cinq tâches ;
+- `deployer.py` : essai de l'image, déploiement par paliers, retour arrière ;
+- `ruff.toml` : règles d'analyse statique.
+
+Il s'exécute dans l'usine locale de `examples/03/workflows/usine`, qui démarre un conteneur privilégié : lisez son `README.md` d'abord.

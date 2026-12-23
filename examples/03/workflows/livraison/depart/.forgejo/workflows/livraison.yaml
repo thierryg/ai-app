@@ -1,0 +1,23 @@
+# Pipeline de départ de l'atelier : il teste, et ne livre rien.
+name: livraison
+on:
+  push:
+    branches: [main]
+
+env:
+  REGISTRE: 10.214.3.2:3000
+  IMAGE: 10.214.3.2:3000/${{ forgejo.repository }}
+
+jobs:
+  controler:
+    runs-on: atelier
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code du commit
+        run: |
+          git init -q . && git remote add origin "http://jeton:${FORGEJO_TOKEN}@${REGISTRE}/${FORGEJO_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${FORGEJO_SHA}" && git checkout -q FETCH_HEAD
+      - name: Lancer les tests unitaires
+        run: python3 -m unittest
+  # Étape 2 : analyse statique, recherche de secrets, construction, tests d'intégration.
+  # Étape 3 : signature, puis déploiement.

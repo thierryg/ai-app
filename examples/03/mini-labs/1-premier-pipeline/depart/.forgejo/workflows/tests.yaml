@@ -1,0 +1,14 @@
+# À compléter. Quatre éléments manquent, repérés par « À FAIRE ».
+name: tests
+on: {}                     # À FAIRE : déclencher à chaque publication.
+
+jobs:
+  tester:
+    runs-on: atelier
+    # À FAIRE : borner la durée à cinq minutes.
+    steps:
+      - name: Récupérer le code du commit
+        run: |
+          git init -q . && git remote add origin "${FORGEJO_SERVER_URL}/${FORGEJO_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${FORGEJO_SHA}" && git checkout -q FETCH_HEAD
+      # À FAIRE : une étape d'analyse statique, puis une étape de tests.

@@ -1,10 +1,12 @@
 PYTHON ?= python3
 N ?=
+MODELE ?= qwen3.5:2b
 
-.PHONY: aide images syllabus complet pdf etudiant chapitre check check-local liens tests test-outils propre
+.PHONY: aide modele modele-arret images syllabus complet pdf etudiant chapitre check check-local liens tests test-outils propre
 
 aide:
 	@echo "make images            construit les images Docker"
+	@echo "make modele            démarre Ollama et télécharge le modèle des TP"
 	@echo "make syllabus          régénère les documents du syllabus"
 	@echo "make pdf               construit tous les PDF modifiés"
 	@echo "make complet           construit un seul PDF avec tous les chapitres"
@@ -16,6 +18,13 @@ aide:
 images:
 	docker build -t cursus-ia/documentation:1 docker/documentation
 	docker build -t cursus-ia/langages:1 docker/langages
+
+modele:
+	docker compose -f docker/ollama/compose.yaml up -d --wait
+	docker exec cursus-ia-ollama ollama pull $(MODELE)
+
+modele-arret:
+	docker compose -f docker/ollama/compose.yaml stop
 
 syllabus:
 	$(PYTHON) scripts/generer_syllabus.py

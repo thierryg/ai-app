@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 489 technologies recensées.** Chapitres rédigés : 3 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 4 sur 34.
 
 ## Sommaire
 
@@ -40,7 +40,7 @@ make -j4 check                 # lance tous les contrôles
 |---|---|---|---|---|---|
 | 01 | [Environnement de travail et installation des dépendances](#chapitre-01) | Fondamental | 11 h | 6 h | rédigé |
 | 02 | [Architecture logicielle, API et concurrence](#chapitre-02) | Fondamental | 13 h | 6 h | rédigé |
-| 03 | [DevOps et panorama des cinq cycles Ops](#chapitre-03) | Fondamental | 11 h | 6 h | à venir |
+| 03 | [DevOps et panorama des cinq cycles Ops](#chapitre-03) | Fondamental | 11 h | 6 h | rédigé |
 | 04 | [Évolution et fonctionnement interne des LLM](#chapitre-04) | Fondamental | 13 h | 6 h | à venir |
 | 05 | [Inférence locale, quantification et serving](#chapitre-05) | Ingénierie | 11 h | 6 h | à venir |
 | 06 | [API de modèles, streaming et sorties structurées](#chapitre-06) | Ingénierie | 11 h | 6 h | à venir |
@@ -171,6 +171,7 @@ Prérequis : Git, Docker, tests unitaires.
   - 03.4.2 Questions ouvertes (15 min)
   - 03.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Le parcours DevOps d'une organisation et ses mesures
+- **Documents** : [cours](docs/chapters/03/cours.md), [slides](docs/chapters/03/slides.md), [atelier](examples/03/enonce.md), [solution](examples/03/solution/README.md), [vérification](docs/chapters/03/verification.md), [démonstration](docs/chapters/03/demo.md)
 
 <a id="chapitre-04"></a>
 

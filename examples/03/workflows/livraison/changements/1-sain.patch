@@ -1,0 +1,13 @@
+diff --git a/assistant/web.py b/assistant/web.py
+index 5a8c9a4..7602cb9 100644
+--- a/assistant/web.py
++++ b/assistant/web.py
+@@ -34,7 +34,7 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
+ 
+     def do_GET(self):
+         if self.path == "/sante":
+-            return self.repondre(200, {"etat": "ok"})
++            return self.repondre(200, {"etat": "ok", "service": "assistant"})
+         trouve = re.fullmatch(r"/v1/questions/([A-Za-z0-9_-]{8,64})", self.path)
+         echange = trouve and self.assistant.depot.lire(trouve[1])
+         if not echange:

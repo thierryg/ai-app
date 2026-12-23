@@ -1,0 +1,39 @@
+- terme: Artefact
+  anglais: artifact
+  definition: Résultat produit par une étape et consommé par la suivante, par exemple une image ou un compte rendu.
+- terme: Budget d'erreur
+  anglais: error budget
+  definition: Nombre d'échecs que l'objectif de service autorise sur une période.
+- terme: Canari
+  anglais: canary release
+  definition: Mise en production qui expose d'abord une petite part du trafic, puis mesure avant de continuer.
+- terme: Déploiement bleu-vert
+  anglais: blue-green deployment
+  definition: Deux environnements complets, dont un seul reçoit le trafic. On livre dans l'autre, puis on bascule.
+- terme: Déploiement continu
+  anglais: continuous deployment
+  definition: Tout changement qui passe les contrôles part en production sans action humaine.
+- terme: Empreinte
+  anglais: digest
+  definition: Suite de caractères calculée à partir d'un contenu. Un autre contenu donne une autre empreinte.
+- terme: Exécuteur
+  anglais: runner
+  definition: Programme qui demande du travail à la forge et lance les tâches d'un pipeline.
+- terme: Forge
+  definition: Service qui héberge des dépôts Git et les outils associés, comme les tickets, le registre et les pipelines.
+- terme: GitOps
+  definition: Pratique où un agent aligne en permanence la production sur l'état décrit dans Git.
+- terme: Infrastructure as code
+  definition: Description des serveurs, réseaux et services dans des fichiers versionnés.
+- terme: Intégration continue
+  anglais: continuous integration
+  definition: Fusion fréquente des changements, avec construction et tests automatiques à chaque fois.
+- terme: Pipeline
+  definition: Suite automatisée de tâches qui mène d'un changement de code à sa livraison.
+- terme: Retour arrière
+  anglais: rollback
+  definition: Remise en service de la version précédente.
+- terme: SBOM
+  definition: Inventaire des composants logiciels contenus dans un produit.
+- terme: SLO
+  definition: Objectif chiffré de qualité de service sur une période, par exemple 99,5 % de demandes réussies sur 30 jours.

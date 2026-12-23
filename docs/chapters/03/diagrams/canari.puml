@@ -1,0 +1,19 @@
+@startuml
+participant "Déployeur" as D
+participant "Aiguillage" as A
+participant "Bleu\n(en place)" as B
+participant "Vert\n(candidate)" as V
+D -> B : mesurer la référence
+D -> V : démarrer, attendre la santé
+D -> A : 10 % vers vert
+D -> A : 200 requêtes
+A -> B : 90 %
+A -> V : 10 %
+alt mesures saines
+  D -> A : 50 %, puis 100 %
+  D -> D : bleu reste démarrée
+else trop d'erreurs ou trop lente
+  D -> A : 100 % vers bleu
+  D -> D : code 1, pipeline rouge
+end
+@enduml

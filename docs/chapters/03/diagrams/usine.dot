@@ -1,0 +1,6 @@
+digraph { rankdir=LR; nodesep=0.45; ranksep=0.95; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+ v [label="Vous\nusine.sh pousser"]; e [label="executeur\nForgejo Runner"]; f [label="forge\nForgejo, registre"];
+ subgraph cluster_m { label="moteur : Docker séparé\n(conteneur privilégié)"; labelloc=b; color="#C8553D"; style="rounded"; fontname="Inter"; fontsize=12; margin=14;
+   t [label="tâches du\npipeline"]; a [label="production\naiguillage, bleu, vert"]; }
+ v -> f [label="git push"]; e -> f [label="demande du travail"]; e -> t [label="démarre"]; t -> a [label="déploie"]; t -> f [label="image signée", constraint=false];
+}

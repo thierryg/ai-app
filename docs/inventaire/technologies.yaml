@@ -2255,9 +2255,9 @@
   langages: [Go]
   chapitre: 3
   traitement: pratiqué
-  licence: à vérifier
-  type_licence: à vérifier
-  depot: null
+  licence: GPL-3.0-or-later
+  type_licence: libre
+  depot: https://codeberg.org/forgejo/forgejo
   documentation: https://forgejo.org/docs/latest/
   maintenance: {etat: service ou source hors GitHub}
   alternatives: [GitHub, GitLab, Gitea]
@@ -4828,7 +4828,7 @@
   description: Interface web pour modèles locaux et distants
   langages: [Python, Svelte]
   chapitre: 18
-  traitement: pratiqué
+  traitement: comparé
   licence: Open WebUI License, clause de marque
   type_licence: source disponible
   depot: https://github.com/open-webui/open-webui
@@ -7668,3 +7668,105 @@
   alternatives: []
   verifie_le: '2026-12-23'
   source: https://developers.cloudflare.com/workers-ai/
+- nom: Cosign
+  categorie: Infrastructure et exploitation
+  famille: chaine-livraison
+  description: Signature et vérification d'images de conteneurs
+  langages: [Go]
+  chapitre: 3
+  traitement: pratiqué
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/sigstore/cosign
+  documentation: https://docs.sigstore.dev/cosign/
+  maintenance: {etat: actif, dernier_commit: '2026-12-21'}
+  alternatives: [Notation]
+  architecture: Outil en ligne de commande, signatures rangées dans le registre
+  cas_usage: Refuser en production une image non signée
+  verifie_le: '2026-12-23'
+  source: https://github.com/sigstore/cosign
+- nom: Syft
+  categorie: Infrastructure et exploitation
+  famille: chaine-livraison
+  description: Inventaire des composants d'une image (SBOM)
+  langages: [Go]
+  chapitre: 3
+  traitement: comparé
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/anchore/syft
+  documentation: https://github.com/anchore/syft#readme
+  maintenance: {etat: actif, dernier_commit: '2026-12-20'}
+  alternatives: [Trivy]
+  architecture: Outil en ligne de commande, sorties SPDX et CycloneDX
+  cas_usage: Savoir quels produits contiennent une bibliothèque vulnérable
+  verifie_le: '2026-12-23'
+  source: https://github.com/anchore/syft
+- nom: Grype
+  categorie: Infrastructure et exploitation
+  famille: chaine-livraison
+  description: Recherche de vulnérabilités dans une image ou un inventaire
+  langages: [Go]
+  chapitre: 3
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/anchore/grype
+  documentation: https://github.com/anchore/grype#readme
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: [Trivy]
+  architecture: Outil en ligne de commande, base de vulnérabilités téléchargée
+  cas_usage: Contrôle des images dans le pipeline
+  verifie_le: '2026-12-23'
+  source: https://github.com/anchore/grype
+- nom: Trivy
+  categorie: Infrastructure et exploitation
+  famille: chaine-livraison
+  description: Recherche de vulnérabilités, de secrets et d'erreurs de configuration
+  langages: [Go]
+  chapitre: 3
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/aquasecurity/trivy
+  documentation: https://trivy.dev/
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: [Grype]
+  architecture: Outil en ligne de commande, base de vulnérabilités téléchargée
+  cas_usage: Contrôle des images et des fichiers d'infrastructure
+  verifie_le: '2026-12-23'
+  source: https://github.com/aquasecurity/trivy
+- nom: Gitleaks
+  categorie: Infrastructure et exploitation
+  famille: chaine-livraison
+  description: Recherche de secrets oubliés dans le code
+  langages: [Go]
+  chapitre: 3
+  traitement: comparé
+  licence: MIT
+  type_licence: libre
+  depot: https://github.com/gitleaks/gitleaks
+  documentation: https://github.com/gitleaks/gitleaks#readme
+  maintenance: {etat: actif, dernier_commit: '2026-12-09'}
+  alternatives: [TruffleHog]
+  architecture: Outil en ligne de commande, règles par expressions régulières
+  cas_usage: Bloquer un commit qui contient une clé
+  verifie_le: '2026-12-23'
+  source: https://github.com/gitleaks/gitleaks
+- nom: Ruff
+  categorie: Infrastructure et exploitation
+  famille: chaine-livraison
+  description: Analyse statique et mise en forme de Python
+  langages: [Rust]
+  chapitre: 3
+  traitement: comparé
+  licence: MIT
+  type_licence: libre
+  depot: https://github.com/astral-sh/ruff
+  documentation: https://docs.astral.sh/ruff/
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: [Pylint, Flake8]
+  architecture: Programme unique, règles regroupées par familles
+  cas_usage: Analyse de code Python dans un pipeline
+  verifie_le: '2026-12-23'
+  source: https://github.com/astral-sh/ruff

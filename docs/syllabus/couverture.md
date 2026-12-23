@@ -1,6 +1,6 @@
 <!-- Fichier généré par scripts/generer_syllabus.py : ne pas modifier à la main. -->
 
-489 technologies : 50 pratiquées en TP, 132 comparées dans le cours, 307 citées dans l'inventaire.
+495 technologies : 50 pratiquées en TP, 136 comparées dans le cours, 309 citées dans l'inventaire.
 
 Un état autre que « actif » est signalé entre parenthèses.
 
@@ -17,9 +17,9 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 ## Chapitre 03. DevOps et panorama des cinq cycles Ops
 
-- **Pratiqué** : Forgejo.
-- **Comparé** : GitHub, GitLab, GitLab CI, GitHub Actions.
-- **Cité** : Gitea, SonarQube, Jenkins, Woodpecker CI.
+- **Pratiqué** : Forgejo, Cosign.
+- **Comparé** : GitHub, GitLab, GitLab CI, GitHub Actions, Syft, Gitleaks, Ruff.
+- **Cité** : Gitea, SonarQube, Jenkins, Woodpecker CI, Grype, Trivy.
 
 ## Chapitre 04. Évolution et fonctionnement interne des LLM
 
@@ -92,8 +92,8 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 ## Chapitre 18. Interfaces agentiques et validation humaine
 
-- **Pratiqué** : AG-UI, Open WebUI.
-- **Comparé** : LibreChat, Gradio, Streamlit, Vercel AI SDK, CopilotKit.
+- **Pratiqué** : AG-UI.
+- **Comparé** : Open WebUI, LibreChat, Gradio, Streamlit, Vercel AI SDK, CopilotKit.
 - **Cité** : Mattermost, Rocket.Chat, Matrix, AnythingLLM, LobeChat, Big-AGI, Chatbot UI (peu actif), Chainlit (archivé), Shiny, Reflex, NiceGUI, Flet.
 
 ## Chapitre 19. Workflows No-Code et Low-Code

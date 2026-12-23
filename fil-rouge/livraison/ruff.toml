@@ -1,0 +1,9 @@
+line-length = 130
+extend-exclude = ["faux_llm.py"]  # Outil de test, contrôlé dans son propre dépôt.
+[lint]
+# E, F : erreurs courantes. B : pièges de Python. S : sécurité. Chaque exception est justifiée.
+select = ["E", "F", "B", "S"]
+[lint.per-file-ignores]
+"test_*.py" = ["S"]          # Les tests utilisent des valeurs factices.
+"deployer.py" = ["S603", "S607", "S310", "S104"]  # Appelle docker et des URL fixées ici.
+"assistant/*.py" = ["S310", "S104"]       # L'URL du modèle vient de la configuration ; le service écoute dans un conteneur.

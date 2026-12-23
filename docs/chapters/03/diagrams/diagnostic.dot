@@ -1,0 +1,5 @@
+digraph { nodesep=0.3; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+ q1 [label="Rejouer le même commit :\nmême résultat ?", fillcolor="#FBF1EE", color="#C8553D"]; q2 [label="Même échec dans l'image\ndu pipeline, sur le poste ?", fillcolor="#FBF1EE", color="#C8553D"]; q3 [label="Le comportement attendu\npar le test est-il juste ?", fillcolor="#FBF1EE", color="#C8553D"];
+ a [label="Test instable ou\nmachine surchargée"]; b [label="Environnement :\nvariable, réseau, droits"]; c [label="Défaut du code"]; d [label="Défaut du test"];
+ q1 -> a [label="non"]; q1 -> q2 [label="oui"]; q2 -> b [label="non"]; q2 -> q3 [label="oui"]; q3 -> c [label="oui"]; q3 -> d [label="non"];
+}

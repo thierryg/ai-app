@@ -71,9 +71,13 @@ def vue(echange):
             "etat": "en_cours" if echange.reponse is None else "terminee"}
 
 
+class Serveur(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # 5 par défaut : au-delà, une connexion est rejetée et retentée une seconde plus tard.
+
+
 def creer(assistant, hote="127.0.0.1", port=0):
     classe = type("GestionnaireLie", (Gestionnaire,), {"assistant": assistant})
-    return http.server.ThreadingHTTPServer((hote, port), classe)
+    return Serveur((hote, port), classe)
 
 
 def principal():

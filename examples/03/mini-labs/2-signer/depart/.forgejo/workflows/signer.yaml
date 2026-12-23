@@ -1,0 +1,52 @@
+# Ce pipeline fonctionne, mais il contient cinq défauts de sécurité ou de fiabilité. Trouvez-les et corrigez-les.
+name: signer
+on: [push]
+
+env:
+  REGISTRE: 10.214.3.2:3000
+  IMAGE: 10.214.3.2:3000/${{ forgejo.repository_owner }}/mini-lab
+
+jobs:
+  construire:
+    runs-on: atelier
+    timeout-minutes: 5
+    outputs:
+      empreinte: ${{ steps.publier.outputs.empreinte }}
+    steps:
+      - name: Récupérer le code du commit
+        run: |
+          git init -q . && git remote add origin "${FORGEJO_SERVER_URL}/${FORGEJO_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${FORGEJO_SHA}" && git checkout -q FETCH_HEAD
+      - name: Construire et publier
+        id: publier
+        run: |
+          docker login -u "${FORGEJO_REPOSITORY_OWNER}" -p "${{ secrets.REGISTRE_JETON }}" "${REGISTRE}"
+          docker build -q -t "${IMAGE}:latest" .
+          docker push -q "${IMAGE}:latest"
+          reference=$(docker inspect --format '{{index .RepoDigests 0}}' "${IMAGE}:latest")
+          echo "empreinte=${reference#*@}" >> "${FORGEJO_OUTPUT}"
+
+  signer:
+    needs: construire
+    runs-on: atelier
+    timeout-minutes: 5
+    env:
+      EMPREINTE: ${{ needs.construire.outputs.empreinte }}
+    steps:
+      - name: Signer l'empreinte
+        env:
+          JETON: ${{ secrets.REGISTRE_JETON }}
+          COSIGN_CLE: ${{ secrets.COSIGN_CLE }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_MOT_DE_PASSE }}
+        run: |
+          echo "${JETON}" | docker login -u "${FORGEJO_REPOSITORY_OWNER}" --password-stdin "${REGISTRE}"
+          cosign sign --yes --key env://COSIGN_CLE --allow-http-registry "${IMAGE}:latest"
+
+  executer:
+    needs: construire
+    runs-on: atelier
+    timeout-minutes: 5
+    steps:
+      - name: Exécuter
+        run: |
+          docker run --rm "${IMAGE}:latest"
