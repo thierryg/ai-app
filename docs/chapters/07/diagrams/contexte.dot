@@ -1,0 +1,10 @@
+digraph { rankdir=TB; nodesep=0.3; ranksep=0.3; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+t [shape=plain, style="", label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#1D4E89">
+<TR><TD BGCOLOR="#E8EEF5">consigne</TD><TD ALIGN="LEFT">écrite par vous, stable</TD></TR>
+<TR><TD BGCOLOR="#E8EEF5">outils</TD><TD ALIGN="LEFT">décrits par vous, stables</TD></TR>
+<TR><TD BGCOLOR="#E8EEF5">exemples</TD><TD ALIGN="LEFT">choisis par vous, stables</TD></TR>
+<TR><TD BGCOLOR="#FBF1EE">documents</TD><TD ALIGN="LEFT">trouvés par un programme, non fiables</TD></TR>
+<TR><TD BGCOLOR="#FBF1EE">historique</TD><TD ALIGN="LEFT">grandit à chaque tour</TD></TR>
+<TR><TD BGCOLOR="#FBF1EE">question</TD><TD ALIGN="LEFT">écrite par une personne, non fiable</TD></TR>
+</TABLE>>];
+m [label="modèle"]; r [label="réponse\nplace à réserver"]; t->m->r }

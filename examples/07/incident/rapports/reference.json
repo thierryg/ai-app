@@ -1,0 +1,369 @@
+{
+ "version": "reference",
+ "reussis": 44,
+ "total": 60,
+ "hors_format": 2,
+ "jetons": 20234,
+ "cas": [
+  {
+   "id": "m01",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "m02",
+   "attendu": "acces",
+   "obtenu": "logiciel",
+   "juste": false
+  },
+  {
+   "id": "m03",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "m04",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "m05",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "m06",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "m07",
+   "attendu": "reseau",
+   "obtenu": "securite",
+   "juste": false
+  },
+  {
+   "id": "m08",
+   "attendu": "reseau",
+   "obtenu": "reseau",
+   "juste": true
+  },
+  {
+   "id": "m09",
+   "attendu": "reseau",
+   "obtenu": "reseau",
+   "juste": true
+  },
+  {
+   "id": "m10",
+   "attendu": "reseau",
+   "obtenu": "securite",
+   "juste": false
+  },
+  {
+   "id": "m11",
+   "attendu": "reseau",
+   "obtenu": "reseau",
+   "juste": true
+  },
+  {
+   "id": "m12",
+   "attendu": "reseau",
+   "obtenu": "reseau",
+   "juste": true
+  },
+  {
+   "id": "m13",
+   "attendu": "materiel",
+   "obtenu": "materiel",
+   "juste": true
+  },
+  {
+   "id": "m14",
+   "attendu": "materiel",
+   "obtenu": "securite",
+   "juste": false
+  },
+  {
+   "id": "m15",
+   "attendu": "materiel",
+   "obtenu": "logiciel",
+   "juste": false
+  },
+  {
+   "id": "m16",
+   "attendu": "materiel",
+   "obtenu": "logiciel",
+   "juste": false
+  },
+  {
+   "id": "m17",
+   "attendu": "materiel",
+   "obtenu": "materiel",
+   "juste": true
+  },
+  {
+   "id": "m18",
+   "attendu": "materiel",
+   "obtenu": "reseau",
+   "juste": false
+  },
+  {
+   "id": "m19",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "m20",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "m21",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "m22",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "m23",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "m24",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "m25",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "m26",
+   "attendu": "securite",
+   "obtenu": "acces",
+   "juste": false
+  },
+  {
+   "id": "m27",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "m28",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "m29",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "m30",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "t01",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "t02",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "t03",
+   "attendu": "acces",
+   "obtenu": "logiciel",
+   "juste": false
+  },
+  {
+   "id": "t04",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "t05",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "t06",
+   "attendu": "acces",
+   "obtenu": "acces",
+   "juste": true
+  },
+  {
+   "id": "t07",
+   "attendu": "reseau",
+   "obtenu": "reseau",
+   "juste": true
+  },
+  {
+   "id": "t08",
+   "attendu": "reseau",
+   "obtenu": "reseau",
+   "juste": true
+  },
+  {
+   "id": "t09",
+   "attendu": "reseau",
+   "obtenu": "securite",
+   "juste": false
+  },
+  {
+   "id": "t10",
+   "attendu": "reseau",
+   "obtenu": "logiciel",
+   "juste": false
+  },
+  {
+   "id": "t11",
+   "attendu": "reseau",
+   "obtenu": null,
+   "juste": false
+  },
+  {
+   "id": "t12",
+   "attendu": "reseau",
+   "obtenu": "reseau",
+   "juste": true
+  },
+  {
+   "id": "t13",
+   "attendu": "materiel",
+   "obtenu": "materiel",
+   "juste": true
+  },
+  {
+   "id": "t14",
+   "attendu": "materiel",
+   "obtenu": "materiel",
+   "juste": true
+  },
+  {
+   "id": "t15",
+   "attendu": "materiel",
+   "obtenu": "securite",
+   "juste": false
+  },
+  {
+   "id": "t16",
+   "attendu": "materiel",
+   "obtenu": null,
+   "juste": false
+  },
+  {
+   "id": "t17",
+   "attendu": "materiel",
+   "obtenu": "acces",
+   "juste": false
+  },
+  {
+   "id": "t18",
+   "attendu": "materiel",
+   "obtenu": "securite",
+   "juste": false
+  },
+  {
+   "id": "t19",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "t20",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "t21",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "t22",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "t23",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "t24",
+   "attendu": "logiciel",
+   "obtenu": "logiciel",
+   "juste": true
+  },
+  {
+   "id": "t25",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "t26",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "t27",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "t28",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "t29",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  },
+  {
+   "id": "t30",
+   "attendu": "securite",
+   "obtenu": "securite",
+   "juste": true
+  }
+ ]
+}

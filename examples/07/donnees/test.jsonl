@@ -1,0 +1,30 @@
+{"id": "t01", "entree": "Mon compte s'est verrouillé après trois essais ratés.", "attendu": "acces"}
+{"id": "t02", "entree": "Je n'ai pas le droit de modifier le planning partagé, seulement de le lire.", "attendu": "acces"}
+{"id": "t03", "entree": "Le logiciel de statistiques dit que ma licence a expiré.", "attendu": "acces"}
+{"id": "t04", "entree": "Il faudrait supprimer le compte d'une collègue partie en retraite.", "attendu": "acces"}
+{"id": "t05", "entree": "J'ai changé de téléphone et je ne reçois plus le code de connexion à la messagerie.", "attendu": "acces"}
+{"id": "t06", "entree": "Pouvez-vous me donner accès en écriture au dépôt de code du projet Atlas ?", "attendu": "acces"}
+{"id": "t07", "entree": "Impossible d'ouvrir une session VPN : « authentification échouée ».", "attendu": "reseau"}
+{"id": "t08", "entree": "Le Wi-Fi des visiteurs ne propose plus de page d'accueil.", "attendu": "reseau"}
+{"id": "t09", "entree": "Tous les sites mettent une éternité à s'ouvrir depuis hier, sur mes deux ordinateurs.", "attendu": "reseau"}
+{"id": "t10", "entree": "Le logiciel VPN a disparu de mon poste après la mise à jour.", "attendu": "reseau"}
+{"id": "t11", "entree": "Au siège tout va bien, mais dans l'agence de Lyon plus rien ne passe.", "attendu": "reseau"}
+{"id": "t12", "entree": "Le partage de fichiers, le téléphone et l'intranet coupent ensemble vers midi.", "attendu": "reseau"}
+{"id": "t13", "entree": "L'imprimante sort des pages blanches alors que le toner est neuf.", "attendu": "materiel"}
+{"id": "t14", "entree": "Le pilote de l'imprimante refuse de s'installer.", "attendu": "materiel"}
+{"id": "t15", "entree": "Mon casque grésille, même branché sur un autre poste.", "attendu": "materiel"}
+{"id": "t16", "entree": "Le portable ne s'allume plus depuis que j'ai renversé du café.", "attendu": "materiel"}
+{"id": "t17", "entree": "La touche Entrée reste enfoncée.", "attendu": "materiel"}
+{"id": "t18", "entree": "L'écran externe reste noir, le câble a pourtant été changé.", "attendu": "materiel"}
+{"id": "t19", "entree": "Le tableur affiche des dièses à la place des montants.", "attendu": "logiciel"}
+{"id": "t20", "entree": "La messagerie envoie chaque courriel en double.", "attendu": "logiciel"}
+{"id": "t21", "entree": "L'application des notes de frais refuse mes photos de tickets.", "attendu": "logiciel"}
+{"id": "t22", "entree": "Le navigateur se ferme tout seul quand j'ouvre plus de dix onglets.", "attendu": "logiciel"}
+{"id": "t23", "entree": "La recherche ne trouve plus rien dans l'outil de documentation.", "attendu": "logiciel"}
+{"id": "t24", "entree": "Seul le logiciel de paie est lent, surtout en fin de mois.", "attendu": "logiciel"}
+{"id": "t25", "entree": "Mon téléphone professionnel a disparu de mon bureau pendant midi.", "attendu": "securite"}
+{"id": "t26", "entree": "Un inconnu au téléphone s'est présenté comme le support et m'a demandé un code.", "attendu": "securite"}
+{"id": "t27", "entree": "Tous mes fichiers portent une extension bizarre et un message réclame de l'argent.", "attendu": "securite"}
+{"id": "t28", "entree": "J'ai envoyé par erreur le fichier des salaires à un client.", "attendu": "securite"}
+{"id": "t29", "entree": "Un courriel de la banque contient une pièce jointe que personne n'attendait.", "attendu": "securite"}
+{"id": "t30", "entree": "Des messages partent de ma boîte sans que je les écrive.", "attendu": "securite"}

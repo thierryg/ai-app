@@ -1,0 +1,30 @@
+{"id": "m01", "entree": "J'ai oublié mon mot de passe Windows et mon compte est maintenant bloqué.", "attendu": "acces"}
+{"id": "m02", "entree": "Il me faut une licence supplémentaire pour le logiciel de dessin.", "attendu": "acces"}
+{"id": "m03", "entree": "Peux-tu m'ouvrir le dossier partagé de la comptabilité ? Il est refusé pour moi.", "attendu": "acces"}
+{"id": "m04", "entree": "Notre stagiaire arrive lundi, il faudra lui créer une adresse de messagerie.", "attendu": "acces"}
+{"id": "m05", "entree": "Le site des congés me dit « identifiants incorrects » depuis que j'ai changé de nom.", "attendu": "acces"}
+{"id": "m06", "entree": "Je change d'équipe : je dois voir les projets du service achats dans l'outil de tickets.", "attendu": "acces"}
+{"id": "m07", "entree": "Le VPN refuse mon mot de passe depuis ce matin, alors que ma messagerie l'accepte.", "attendu": "reseau"}
+{"id": "m08", "entree": "Plus de Wi-Fi au troisième étage, tout le monde est touché.", "attendu": "reseau"}
+{"id": "m09", "entree": "Toutes mes applications sont lentes quand je travaille depuis la salle B.", "attendu": "reseau"}
+{"id": "m10", "entree": "Le client VPN plante au démarrage avec une erreur de certificat.", "attendu": "reseau"}
+{"id": "m11", "entree": "La visioconférence, la messagerie et l'intranet se figent en même temps, plusieurs fois par heure.", "attendu": "reseau"}
+{"id": "m12", "entree": "La prise murale du bureau 214 ne donne aucune connexion, mais celle d'à côté marche.", "attendu": "reseau"}
+{"id": "m13", "entree": "L'imprimante du couloir demande un pilote que je ne trouve pas.", "attendu": "materiel"}
+{"id": "m14", "entree": "Mon écran clignote dès que je le branche sur la station d'accueil.", "attendu": "materiel"}
+{"id": "m15", "entree": "La batterie de mon portable tient vingt minutes.", "attendu": "materiel"}
+{"id": "m16", "entree": "Impossible d'imprimer depuis Word, la file d'attente reste bloquée.", "attendu": "materiel"}
+{"id": "m17", "entree": "Le ventilateur tourne en permanence et le clavier devient brûlant.", "attendu": "materiel"}
+{"id": "m18", "entree": "Ma souris sans fil perd la connexion toutes les cinq minutes.", "attendu": "materiel"}
+{"id": "m19", "entree": "Excel se ferme dès que j'ouvre le fichier des budgets.", "attendu": "logiciel"}
+{"id": "m20", "entree": "L'outil de tickets met une minute à afficher une fiche, le reste fonctionne normalement.", "attendu": "logiciel"}
+{"id": "m21", "entree": "Depuis la mise à jour, le bouton d'export a disparu du logiciel de paie.", "attendu": "logiciel"}
+{"id": "m22", "entree": "Le calendrier affiche mes réunions avec une heure de décalage.", "attendu": "logiciel"}
+{"id": "m23", "entree": "Le logiciel de dessin enregistre des fichiers vides.", "attendu": "logiciel"}
+{"id": "m24", "entree": "Une fenêtre d'erreur « bibliothèque manquante » apparaît quand je lance l'agenda.", "attendu": "logiciel"}
+{"id": "m25", "entree": "On m'a volé mon ordinateur portable dans le train.", "attendu": "securite"}
+{"id": "m26", "entree": "J'ai reçu un message du directeur qui me demande d'acheter des cartes cadeaux.", "attendu": "securite"}
+{"id": "m27", "entree": "J'ai cliqué sur un lien étrange et saisi mon mot de passe.", "attendu": "securite"}
+{"id": "m28", "entree": "J'ai perdu mon badge et la clé USB des sauvegardes.", "attendu": "securite"}
+{"id": "m29", "entree": "Une page affiche que mon poste est infecté et me demande d'appeler un numéro.", "attendu": "securite"}
+{"id": "m30", "entree": "Je vois dans mon compte des connexions depuis un pays où je ne suis jamais allé.", "attendu": "securite"}

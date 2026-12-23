@@ -1,0 +1,45 @@
+- terme: Ablation
+  anglais: ablation
+  definition: Expérience qui retire un seul élément, puis mesure ce qui change.
+- terme: Budget de contexte
+  anglais: context budget
+  definition: Répartition chiffrée de la fenêtre entre consigne, outils, exemples, documents, historique et réponse.
+- terme: Chaîne de pensée
+  anglais: chain of thought
+  definition: Étapes intermédiaires écrites par le modèle avant sa réponse.
+- terme: Compaction
+  anglais: compaction
+  definition: Remplacement d'un long historique par un résumé plus court.
+- terme: Context engineering
+  anglais: context engineering
+  definition: Choix et entretien de l'ensemble des jetons présentés au modèle à chaque appel.
+- terme: Distracteur
+  anglais: distractor
+  definition: Texte qui ressemble à la bonne information sans l'être, par exemple une valeur périmée.
+- terme: Empreinte
+  anglais: digest
+  definition: Valeur courte calculée sur un contenu. Elle change dès qu'un octet change.
+- terme: Few-shot
+  anglais: few-shot
+  definition: Prompt qui contient quelques exemples de la tâche.
+- terme: Fuite de données
+  anglais: data leakage
+  definition: Présence, dans le prompt, d'un cas qui sert aussi à le noter.
+- terme: Injection de prompt
+  anglais: prompt injection
+  definition: Donnée rédigée pour être suivie par le modèle comme une instruction.
+- terme: Jeu de mise au point
+  anglais: development set
+  definition: Cas étiquetés que l'on consulte librement pour améliorer un prompt.
+- terme: Jeu de test
+  anglais: test set
+  definition: Cas étiquetés gardés à l'écart, ouverts seulement pour annoncer un score.
+- terme: Malédiction du vainqueur
+  anglais: winner's curse
+  definition: Score trop flatteur du meilleur candidat, dû au hasard des nombreux essais.
+- terme: Test des signes
+  anglais: sign test
+  definition: Calcul de la chance d'obtenir au hasard un tel écart entre cas gagnés et cas perdus.
+- terme: Zero-shot
+  anglais: zero-shot
+  definition: Prompt sans aucun exemple.

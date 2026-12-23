@@ -1,0 +1,17 @@
+@startuml
+participant "Journal" as J
+participant "Programme" as P
+participant "Modèle" as M
+J -> P : jour 1, srv-7 : 4410
+J -> P : jour 11, srv-7 : 8125
+J -> P : jour 21, srv-7 : 3067
+group tout envoyer
+  P -> M : trois valeurs, une question
+  M --> P : 8125, périmé
+end
+group envoyer l'état actuel
+  P -> P : garde la dernière valeur
+  P -> M : srv-7 : 3067
+  M --> P : 3067
+end
+@enduml

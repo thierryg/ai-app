@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+component "Dossier du prompt\nconsigne, exemples, étiquettes" as D
+component "Jeux de cas\nmise au point, test" as C
+component "Banc d'essai" as B
+component "Modèle" as M
+component "Registre\nversions, pointeur, journal" as R
+component "Application" as A
+D --> B
+C --> B
+B --> M : appels
+B --> R : rapport
+R --> A : version active
+@enduml

@@ -13,3 +13,5 @@ examples/*/solution/*/observatoire
 examples/03/solution/golang/juge
 examples/04/solution/cpp23/mini
 examples/05/solution/golang/banc
+examples/*/solution/*/banc
+examples/07/workflows/publication/registre/

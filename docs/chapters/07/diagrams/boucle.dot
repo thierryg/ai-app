@@ -1,0 +1,3 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.35; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="mesurer\nmise au point"]; b [label="lire les erreurs\nune par une"]; c [label="regrouper\npar famille"]; d [label="changer\nune seule chose", fillcolor="#FBF1EE", color="#C8553D"]; e [label="jeu de test\nune seule fois"];
+a->b->c->d; d->a [constraint=false, label="recommencer", color="#C8553D"]; d->e [label="satisfait"] }

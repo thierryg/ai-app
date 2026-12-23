@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 7 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 8 sur 34.
 
 ## Sommaire
 
@@ -44,7 +44,7 @@ make -j4 check                 # lance tous les contrôles
 | 04 | [Évolution et fonctionnement interne des LLM](#chapitre-04) | Fondamental | 13 h | 6 h | rédigé |
 | 05 | [Inférence locale, quantification et serving](#chapitre-05) | Ingénierie | 11 h | 6 h | rédigé |
 | 06 | [API de modèles, streaming et sorties structurées](#chapitre-06) | Ingénierie | 11 h | 6 h | rédigé |
-| 07 | [Prompt engineering et context engineering](#chapitre-07) | Ingénierie | 11 h | 6 h | à venir |
+| 07 | [Prompt engineering et context engineering](#chapitre-07) | Ingénierie | 11 h | 6 h | rédigé |
 | 08 | [Tool calling et exécution d'outils](#chapitre-08) | Ingénierie | 11 h | 6 h | à venir |
 | 09 | [Gateway LLM, routage et FinOps](#chapitre-09) | Ingénierie | 10 h | 5 h | à venir |
 | 10 | [Pipelines de données et ingestion documentaire](#chapitre-10) | Ingénierie | 11 h | 6 h | à venir |
@@ -300,6 +300,7 @@ Prérequis : Chapitre 06.
   - 07.4.2 Questions ouvertes (15 min)
   - 07.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : La gestion de prompts dans un produit en production
+- **Documents** : [cours](docs/chapters/07/cours.md), [slides](docs/chapters/07/slides.md), [atelier](examples/07/enonce.md), [solution](examples/07/solution/README.md), [vérification](docs/chapters/07/verification.md), [démonstration](docs/chapters/07/demo.md)
 
 <a id="chapitre-08"></a>
 

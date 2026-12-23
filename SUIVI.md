@@ -11,7 +11,8 @@
 | 4 | Chapitre 04 | Terminé, relu en image |
 | 5 | Chapitre 05 | Terminé, relu en image |
 | 6 | Chapitre 06 | Terminé, relu en image |
-| 7 à 32 | Chapitres 07 à 32 | En attente |
+| 7 | Chapitre 07 | Terminé, relu en image |
+| 8 à 32 | Chapitres 08 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -105,6 +106,14 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Non exécuté** : tout appel à un fournisseur payant ; `schema_enforcement_failed` ; Outlines et Instructor, comparés d'après leur documentation.
 - **Limite** : 24 messages seulement. Un écart de un à trois cas peut venir du hasard. Longueur sous les 40 à 70 pages indicatives.
 - **Outil ajouté** : `scripts/capturer.py` photographie une page servie sur le poste.
+
+## Chapitre 07, terminé le 23 décembre 2026
+
+- **Fait** : cours (24 pages), 39 slides avec notes, 6 exemples, 3 mini-labs, workflow de publication d'un prompt en huit nœuds, incident sur rapports enregistrés, atelier en Python, Go et Java (19 tests communs), vérification, démonstration, une capture d'interface.
+- **Exécuté** : Qwen3.5-2B en Q8_0 sur llama.cpp 1.2.0. Quatre versions de prompt sur 60 cas, neuf retouches anodines, huit combinaisons de l'incident, 80 messages piégés, contexte jusqu'à 6 351 jetons, recherche de 20 candidats, raisonnement sur 20 problèmes, publication et retour arrière.
+- **Résultats inattendus, gardés dans le cours** : la position de l'information et le texte inutile n'ont aucun effet sur ce modèle. Les valeurs périmées, si : 5 réponses justes sur 30 à 2 579 jetons.
+- **Non exécuté** : DSPy, GEPA, Agenta et PromptLayer, comparés d'après leur documentation ou leur dépôt ; tout appel payant.
+- **Limite** : 60 cas étiquetés par l'auteur du cours, un seul petit modèle. Les scores varient de un à trois cas d'une exécution à l'autre. Longueur sous les 40 à 70 pages indicatives.
 
 ## Vérifications complétées le 23 décembre 2026
 
