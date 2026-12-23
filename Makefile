@@ -1,0 +1,49 @@
+PYTHON ?= python3
+N ?=
+
+.PHONY: aide images syllabus pdf etudiant chapitre check check-local liens tests test-outils propre
+
+aide:
+	@echo "make images            construit les images Docker"
+	@echo "make syllabus          régénère les documents du syllabus"
+	@echo "make pdf               construit tous les PDF modifiés"
+	@echo "make etudiant          construit les PDF sans corrigés ni notes"
+	@echo "make chapitre N=01     construit un chapitre"
+	@echo "make -j4 check         lance tous les contrôles et les tests"
+	@echo "make propre            supprime build/ et output/"
+
+images:
+	docker build -t cursus-ia/documentation:1 docker/documentation
+	docker build -t cursus-ia/langages:1 docker/langages
+
+syllabus:
+	$(PYTHON) scripts/generer_syllabus.py
+
+pdf: syllabus
+	$(PYTHON) scripts/build_pdf.py --tout
+
+etudiant: syllabus
+	$(PYTHON) scripts/build_pdf.py --tout --public etudiant
+
+chapitre:
+	$(PYTHON) scripts/build_pdf.py --chapitre $(N)
+
+# Contrôles indépendants, à lancer en parallèle avec -j4.
+check: check-local liens tests test-outils
+	@echo "Tous les contrôles ont réussi."
+
+check-local:
+	$(PYTHON) scripts/generer_syllabus.py --verifier
+	$(PYTHON) scripts/verifier.py
+
+liens:
+	$(PYTHON) scripts/verifier.py liens
+
+tests:
+	$(PYTHON) scripts/tester_exemples.py
+
+test-outils:
+	$(PYTHON) -m unittest discover -s outils/faux-llm
+
+propre:
+	rm -rf build output

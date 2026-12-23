@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-23",
+  "contexte": 4096,
+  "mesures": [
+    {
+      "modele": "qwen3.5:0.8b",
+      "ttft_ms": 64,
+      "jetons_par_s": 72.4,
+      "memoire_mio": 517,
+      "part_gpu": 1.0,
+      "appel_outil": "1/3",
+      "outil_non_abusif": true,
+      "json": "0/3",
+      "reponse_ancree": true,
+      "refus_hors_contexte": true
+    },
+    {
+      "modele": "qwen3.5:2b",
+      "ttft_ms": 101,
+      "jetons_par_s": 38.3,
+      "memoire_mio": 2323,
+      "part_gpu": 0.94,
+      "appel_outil": "3/3",
+      "outil_non_abusif": true,
+      "json": "3/3",
+      "reponse_ancree": true,
+      "refus_hors_contexte": true
+    },
+    {
+      "modele": "qwen3:1.7b",
+      "ttft_ms": 116,
+      "jetons_par_s": 33.7,
+      "memoire_mio": 1623,
+      "part_gpu": 1.0,
+      "appel_outil": "3/3",
+      "outil_non_abusif": true,
+      "json": "1/3",
+      "reponse_ancree": true,
+      "refus_hors_contexte": true
+    },
+    {
+      "modele": "qwen3:4b",
+      "ttft_ms": 212,
+      "jetons_par_s": 25.4,
+      "memoire_mio": 3031,
+      "part_gpu": 0.86,
+      "appel_outil": "1/3",
+      "outil_non_abusif": true,
+      "json": "0/3",
+      "reponse_ancree": true,
+      "refus_hors_contexte": true
+    },
+    {
+      "modele": "llama3.2:3b",
+      "ttft_ms": 48,
+      "jetons_par_s": 41.7,
+      "memoire_mio": 2436,
+      "part_gpu": 1.0,
+      "appel_outil": "3/3",
+      "outil_non_abusif": false,
+      "json": "3/3",
+      "reponse_ancree": true,
+      "refus_hors_contexte": false
+    },
+    {
+      "modele": "granite4:micro",
+      "ttft_ms": 50,
+      "jetons_par_s": 36.6,
+      "memoire_mio": 2385,
+      "part_gpu": 1.0,
+      "appel_outil": "3/3",
+      "outil_non_abusif": true,
+      "json": "2/3",
+      "reponse_ancree": true,
+      "refus_hors_contexte": true
+    },
+    {
+      "modele": "ministral-3:3b",
+      "ttft_ms": 303,
+      "jetons_par_s": 22.2,
+      "memoire_mio": 2577,
+      "part_gpu": 0.8,
+      "appel_outil": "3/3",
+      "outil_non_abusif": true,
+      "json": "3/3",
+      "reponse_ancree": true,
+      "refus_hors_contexte": true
+    }
+  ]
+}

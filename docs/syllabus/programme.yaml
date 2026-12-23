@@ -1,0 +1,1579 @@
+# Source unique du syllabus. Les fichiers .md voisins sont générés par scripts/generer_syllabus.py.
+# Durées des séances en minutes.
+titre: Développement de workflows d'applications intégrant des IA
+chapitres:
+- numero: 1
+  titre: Environnement de travail et installation des dépendances
+  partie: Partie I. Fondations
+  niveau: Fondamental
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: []
+  prerequis: Terminal Linux, Git, un langage de programmation
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les composants du poste et leur rôle
+    critere: Schéma du poste complété sans erreur
+  - niveau: expliquer
+    enonce: Expliquer la différence entre image, conteneur et volume
+    critere: Prédire ce qui survit à la suppression d'un conteneur
+  - niveau: développer
+    enonce: Écrire un diagnostic qui vérifie outils, versions et accès
+    critere: Le script signale les trois défauts injectés
+  - niveau: diagnostiquer
+    enonce: Retrouver la cause d'un environnement qui ne démarre pas
+    critere: Cause identifiée à partir des journaux en 20 minutes
+  - niveau: concevoir
+    enonce: Concevoir un environnement reproductible pour une équipe
+    critere: Un clone neuf fonctionne sur un autre poste
+  seances:
+    cours:
+    - {duree: 45, titre: 'Carte de l''écosystème : à quelle question répond chaque famille d''outils'}
+    - {duree: 45, titre: 'Linux, processus, réseau et conteneurs : ce qu''il faut maîtriser'}
+    - {duree: 30, titre: 'Dépendances figées, secrets et reproductibilité'}
+    demonstration:
+    - {duree: 30, titre: 'Du clone au premier appel d''un modèle, en direct'}
+    - {duree: 30, titre: Débogage pas à pas d'un même programme dans deux langages}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Construire et inspecter une image Docker}
+    - {type: mini-lab, duree: 30, titre: Composer deux services et leur réseau}
+    - {type: mini-lab, duree: 30, titre: Appeler un modèle avec curl et lire la réponse JSON}
+    - {type: atelier, duree: 45, titre: 'Découverte : lancer le poste et compiler les sept programmes minimaux'}
+    - {type: atelier, duree: 45, titre: 'Application : écrire l''appel au modèle dans un premier langage'}
+    - {type: atelier, duree: 45, titre: 'Application : écrire l''outil de diagnostic et ses tests'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : porter l''appel dans un second langage et comparer'}
+    - {type: incident, duree: 30, titre: 'Un conteneur redémarre en boucle : port occupé et secret absent'}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un incident dû à une dépendance non figée
+- numero: 2
+  titre: Architecture logicielle, API et concurrence
+  partie: Partie I. Fondations
+  niveau: Fondamental
+  option: false
+  heures: {cours: 3, demonstration: 1, pratique: 5, personnel: 3, evaluation: 1}
+  chapitres_requis: [1]
+  prerequis: Chapitre 01, bases de HTTP
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les protocoles d'échange et leur usage
+    critere: Associer six besoins au bon protocole
+  - niveau: expliquer
+    enonce: Expliquer l'inversion de dépendance dans une architecture hexagonale
+    critere: Justifier le sens de chaque flèche d'un schéma
+  - niveau: développer
+    enonce: Développer un client avec délai, reprise et circuit breaker
+    critere: Tous les tests de panne passent
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une tempête de reprises
+    critere: Montrer l'effet du backoff sur une trace
+  - niveau: concevoir
+    enonce: Concevoir le contrat d'une API versionnée
+    critere: Document OpenAPI valide et évolution compatible
+  seances:
+    cours:
+    - {duree: 45, titre: Architecture hexagonale et frontières du domaine}
+    - {duree: 45, titre: 'REST, GraphQL, gRPC, SSE, WebSocket et JSON-RPC : choisir selon l''échange'}
+    - {duree: 45, titre: 'Concurrence : threads, boucle d''événements, annulation et délais'}
+    - {duree: 45, titre: 'Résilience, cohérence des données et sécurité des échanges'}
+    demonstration:
+    - {duree: 30, titre: 'Une API qui diffuse un flux SSE, observée octet par octet'}
+    - {duree: 30, titre: Le circuit breaker s'ouvre puis se referme}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Rendre une opération idempotente}
+    - {type: mini-lab, duree: 30, titre: Lire un flux SSE sans bibliothèque}
+    - {type: mini-lab, duree: 30, titre: Valider un jeton JWT et refuser les jetons falsifiés}
+    - {type: atelier, duree: 45, titre: 'Découverte : appeler un service sain et mesurer sa latence'}
+    - {type: atelier, duree: 45, titre: 'Application : ajouter délai, reprise et attente exponentielle'}
+    - {type: atelier, duree: 45, titre: 'Application : ajouter circuit breaker et limitation de concurrence'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : comparer deux modèles de concurrence sous charge'}
+    - {type: incident, duree: 30, titre: Un service lent épuise les connexions de tous les autres}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une panne en cascade documentée publiquement
+- numero: 3
+  titre: DevOps et panorama des cinq cycles Ops
+  partie: Partie I. Fondations
+  niveau: Fondamental
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [1, 2]
+  prerequis: Git, Docker, tests unitaires
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les étapes et les artefacts des cinq cycles Ops
+    critere: Compléter la matrice comparative
+  - niveau: expliquer
+    enonce: Expliquer pourquoi AIOps diffère des quatre autres cycles
+    critere: Classer huit situations sans erreur
+  - niveau: développer
+    enonce: Développer un pipeline CI/CD complet
+    critere: Une erreur injectée bloque la livraison
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un pipeline en échec
+    critere: Distinguer défaut de code, de test et d'environnement
+  - niveau: concevoir
+    enonce: Concevoir une stratégie de retour arrière
+    critere: Retour à la version précédente démontré
+  seances:
+    cours:
+    - {duree: 45, titre: 'DevOps : du commit à la production, puis retour'}
+    - {duree: 45, titre: 'SLO, budget d''erreur, infrastructure as code et GitOps'}
+    - {duree: 30, titre: 'DevOps, MLOps, LLMOps, AgentOps et AIOps : panorama et empilement'}
+    demonstration:
+    - {duree: 30, titre: Un commit traverse le pipeline jusqu'au déploiement}
+    - {duree: 30, titre: 'Un test échoue, puis retour arrière en production simulée'}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Écrire un premier pipeline de tests}
+    - {type: mini-lab, duree: 30, titre: Construire et signer une image dans le pipeline}
+    - {type: mini-lab, duree: 30, titre: Critiquer trois schémas Ops publiés en ligne}
+    - {type: atelier, duree: 45, titre: 'Découverte : exécuter le pipeline fourni et lire chaque étape'}
+    - {type: atelier, duree: 45, titre: 'Application : ajouter tests d''intégration et analyse statique'}
+    - {type: atelier, duree: 45, titre: 'Application : publier et déployer automatiquement'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : déploiement progressif et retour arrière automatique'}
+    - {type: incident, duree: 30, titre: Le pipeline passe sur un poste et échoue sur le serveur}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Le parcours DevOps d'une organisation et ses mesures
+- numero: 4
+  titre: Évolution et fonctionnement interne des LLM
+  partie: Partie I. Fondations
+  niveau: Fondamental
+  option: false
+  heures: {cours: 3, demonstration: 1, pratique: 5, personnel: 3, evaluation: 1}
+  chapitres_requis: [1]
+  prerequis: Algèbre linéaire, probabilités, Python
+  objectifs:
+  - niveau: connaître
+    enonce: Situer les familles de modèles depuis Word2Vec
+    critere: Placer dix modèles sur l'arbre d'évolution
+  - niveau: expliquer
+    enonce: Expliquer le calcul d'attention
+    critere: Dérouler à la main un exemple à trois jetons
+  - niveau: développer
+    enonce: Développer un tokeniseur BPE et un échantillonneur
+    critere: Résultats identiques au calcul de référence
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer l'effet de la température et du top-p
+    critere: Prévoir la distribution avant l'exécution
+  - niveau: concevoir
+    enonce: Choisir un modèle à partir d'une lecture critique des benchmarks
+    critere: Choix argumenté avec limites
+  seances:
+    cours:
+    - {duree: 45, titre: 'Des vecteurs de mots au Transformer : l''arbre d''évolution, prolongé jusqu''à aujourd''hui'}
+    - {duree: 45, titre: 'Tokenisation, embeddings et positions'}
+    - {duree: 45, titre: 'L''attention calculée à la main, puis le bloc Transformer'}
+    - {duree: 45, titre: 'Entraînement, alignement, génération et hallucinations'}
+    demonstration:
+    - {duree: 30, titre: Visualiser jetons et poids d'attention d'un petit modèle}
+    - {duree: 30, titre: 'Faire varier température, top-k et top-p'}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Tokeniser le même texte dans trois langues}
+    - {type: mini-lab, duree: 30, titre: 'Calculer une attention à trois jetons sur papier, puis vérifier'}
+    - {type: mini-lab, duree: 30, titre: Mesurer l'effet du KV cache}
+    - {type: atelier, duree: 45, titre: 'Découverte : explorer un tokeniseur existant'}
+    - {type: atelier, duree: 45, titre: 'Application : coder BPE et l''entraîner sur un petit corpus'}
+    - {type: atelier, duree: 45, titre: 'Application : coder une tête d''attention masquée'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : assembler un mini-GPT et l''échantillonner'}
+    - {type: incident, duree: 30, titre: Un modèle répète la même phrase sans fin}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un benchmark dont les résultats étaient contaminés
+- numero: 5
+  titre: Inférence locale, quantification et serving
+  partie: Partie I. Fondations
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [1, 4]
+  prerequis: Chapitre 04, notions de GPU
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les formats et précisions courants
+    critere: Associer chaque format à son moteur
+  - niveau: expliquer
+    enonce: Expliquer la mémoire occupée par poids et cache
+    critere: Estimation à 15 % près de la mesure
+  - niveau: développer
+    enonce: Développer un banc de mesure reproductible
+    critere: Trois passages, médiane et dispersion publiées
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un débit faible
+    critere: Identifier un modèle partiellement chargé en RAM
+  - niveau: concevoir
+    enonce: Dimensionner un service d'inférence
+    critere: Note de calcul pour une charge donnée
+  seances:
+    cours:
+    - {duree: 45, titre: 'Anatomie d''une inférence : prefill, decode et KV cache'}
+    - {duree: 45, titre: 'Quantification : ce qu''on gagne et ce qu''on perd'}
+    - {duree: 30, titre: Batching continu et choix d'un moteur}
+    demonstration:
+    - {duree: 30, titre: 'Le même modèle sur CPU, sur GPU, puis réparti'}
+    - {duree: 30, titre: Requêtes simultanées et saturation}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Estimer puis mesurer la VRAM}
+    - {type: mini-lab, duree: 30, titre: Mesurer TTFT et débit}
+    - {type: mini-lab, duree: 30, titre: Convertir et quantifier un modèle en GGUF}
+    - {type: atelier, duree: 45, titre: 'Découverte : lancer deux moteurs avec le même modèle'}
+    - {type: atelier, duree: 45, titre: 'Application : écrire le banc de mesure'}
+    - {type: atelier, duree: 45, titre: 'Application : comparer trois quantifications, vitesse et qualité'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : tracer la courbe de charge et trouver le point de rupture'}
+    - {type: incident, duree: 30, titre: Mémoire GPU insuffisante quand le contexte grandit}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Le dimensionnement d'un service d'inférence en entreprise
+- numero: 6
+  titre: API de modèles, streaming et sorties structurées
+  partie: Partie II. Applications LLM
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [2, 4]
+  prerequis: HTTP, SSE, JSON
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les rôles et champs d'une requête de discussion
+    critere: Annoter une requête réelle
+  - niveau: expliquer
+    enonce: Expliquer comment un schéma contraint la génération
+    critere: Montrer les jetons interdits à une étape
+  - niveau: développer
+    enonce: Développer un client en flux avec sortie validée
+    critere: Tests communs réussis
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un flux interrompu ou un JSON tronqué
+    critere: Reprise propre sans donnée perdue
+  - niveau: concevoir
+    enonce: Concevoir une couche portable entre fournisseurs
+    critere: Changement de fournisseur sans toucher au domaine
+  seances:
+    cours:
+    - {duree: 45, titre: 'Anatomie d''une requête et d''une réponse, jeton par jeton'}
+    - {duree: 45, titre: Sorties structurées et génération contrainte}
+    - {duree: 30, titre: 'Erreurs, quotas et différences entre fournisseurs'}
+    demonstration:
+    - {duree: 30, titre: Observer un flux sur le réseau}
+    - {duree: 30, titre: Un même appel vers un modèle local et un modèle distant}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Tenir une conversation à plusieurs tours}
+    - {type: mini-lab, duree: 30, titre: Valider une sortie avec un schéma JSON}
+    - {type: mini-lab, duree: 30, titre: Gérer un code 429 correctement}
+    - {type: atelier, duree: 45, titre: 'Découverte : appel complet et affichage de la consommation'}
+    - {type: atelier, duree: 45, titre: 'Application : lire le flux et afficher au fil de l''eau'}
+    - {type: atelier, duree: 45, titre: 'Application : extraire des données structurées et les valider'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : annuler, reprendre et changer de fournisseur'}
+    - {type: incident, duree: 30, titre: Des accents corrompus et des fragments JSON coupés dans le flux}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: L'intégration d'une API de modèle dans un produit existant
+- numero: 7
+  titre: Prompt engineering et context engineering
+  partie: Partie II. Applications LLM
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [6]
+  prerequis: Chapitre 06
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les techniques de prompting et leurs domaines
+    critere: Associer technique et tâche
+  - niveau: expliquer
+    enonce: Expliquer pourquoi un contexte plus long peut nuire
+    critere: Démonstration sur un exemple mesuré
+  - niveau: développer
+    enonce: Développer un prompt versionné et testé
+    critere: Gain mesuré sur un jeu de test séparé
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une régression de prompt
+    critere: Isoler l'instruction responsable
+  - niveau: concevoir
+    enonce: Concevoir le budget de contexte d'une application
+    critere: Répartition chiffrée et justifiée
+  seances:
+    cours:
+    - {duree: 45, titre: 'Du prompt au contexte : instructions, exemples, données et outils'}
+    - {duree: 45, titre: 'Techniques éprouvées, limites et idées reçues'}
+    - {duree: 30, titre: 'Versionner, tester et optimiser automatiquement'}
+    demonstration:
+    - {duree: 30, titre: Améliorer un prompt en mesurant à chaque essai}
+    - {duree: 30, titre: 'Le même contenu placé au début, au milieu et à la fin'}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Zero-shot contre few-shot}
+    - {type: mini-lab, duree: 30, titre: Séparer instructions et données non fiables}
+    - {type: mini-lab, duree: 30, titre: Compresser un contexte trop long}
+    - {type: atelier, duree: 45, titre: 'Découverte : mesurer un prompt naïf sur 30 cas'}
+    - {type: atelier, duree: 45, titre: 'Application : corriger par familles d''erreurs'}
+    - {type: atelier, duree: 45, titre: 'Application : versionner et bloquer les régressions'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : optimisation automatique et contrôle du surapprentissage'}
+    - {type: incident, duree: 30, titre: Une modification anodine fait chuter la qualité}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: La gestion de prompts dans un produit en production
+- numero: 8
+  titre: Tool calling et exécution d'outils
+  partie: Partie II. Applications LLM
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [6, 7]
+  prerequis: Chapitres 06 et 07
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les éléments d'un contrat d'outil
+    critere: Contrat complet pour un outil donné
+  - niveau: expliquer
+    enonce: Expliquer pourquoi le modèle n'exécute rien lui-même
+    critere: Séquence annotée correctement
+  - niveau: développer
+    enonce: Développer une boucle d'outils bornée et validée
+    critere: Arguments hostiles refusés par les tests
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un mauvais choix d'outil
+    critere: Corriger la description et mesurer le gain
+  - niveau: concevoir
+    enonce: Concevoir un jeu d'outils à moindre privilège
+    critere: Matrice outil, droit et risque
+  seances:
+    cours:
+    - {duree: 45, titre: Le contrat d'outil et la boucle d'appel}
+    - {duree: 45, titre: 'Validation, erreurs utiles au modèle et idempotence'}
+    - {duree: 30, titre: 'Isolation, droits et validation humaine'}
+    demonstration:
+    - {duree: 30, titre: Suivre un appel d'outil message par message}
+    - {duree: 30, titre: Un argument malveillant bloqué par la validation}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Décrire un outil et observer le choix du modèle}
+    - {type: mini-lab, duree: 30, titre: Renvoyer une erreur que le modèle sait exploiter}
+    - {type: mini-lab, duree: 30, titre: Exécuter un outil dans un conteneur sans réseau}
+    - {type: atelier, duree: 45, titre: 'Découverte : un outil, un aller-retour'}
+    - {type: atelier, duree: 45, titre: 'Application : boucle complète avec limite de tours'}
+    - {type: atelier, duree: 45, titre: 'Application : outils système en lecture seule et validation'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : appels parallèles et délais'}
+    - {type: incident, duree: 30, titre: L'agent appelle le même outil sans s'arrêter}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un outil trop permissif et ses conséquences
+- numero: 9
+  titre: Gateway LLM, routage et FinOps
+  partie: Partie II. Applications LLM
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 4, personnel: 2, evaluation: 1}
+  chapitres_requis: [6]
+  prerequis: Chapitre 06, notions de coût
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les fonctions d'une gateway
+    critere: Schéma complété
+  - niveau: expliquer
+    enonce: Expliquer le coût d'une requête
+    critere: Calcul exact à partir des compteurs de jetons
+  - niveau: développer
+    enonce: Déployer une gateway avec budget et repli
+    critere: Panne du fournisseur invisible pour le client
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une dérive de coût
+    critere: Trouver l'usage responsable dans les journaux
+  - niveau: concevoir
+    enonce: Choisir entre local et distant
+    critere: Seuil de rentabilité calculé avec hypothèses explicites
+  seances:
+    cours:
+    - {duree: 45, titre: 'Pourquoi une gateway : routage, repli, cache et quotas'}
+    - {duree: 45, titre: 'Coût par requête, coût d''un GPU et énergie'}
+    - {duree: 30, titre: Router vers le bon modèle sans dégrader la qualité}
+    demonstration:
+    - {duree: 30, titre: 'Un fournisseur tombe, le service continue'}
+    - {duree: 30, titre: Le tableau des coûts par équipe}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Calculer le coût d'une conversation}
+    - {type: mini-lab, duree: 30, titre: Mesurer le gain d'un cache}
+    - {type: mini-lab, duree: 30, titre: Fixer un budget et observer son dépassement}
+    - {type: atelier, duree: 45, titre: 'Découverte : placer la gateway devant deux modèles'}
+    - {type: atelier, duree: 45, titre: 'Application : repli, quotas et clés par équipe'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : routage par difficulté et calcul de rentabilité'}
+    - {type: incident, duree: 30, titre: La facture double sans hausse du trafic}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une optimisation de coût publiée avec ses chiffres
+- numero: 10
+  titre: Pipelines de données et ingestion documentaire
+  partie: Partie III. Données et connaissances
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [2]
+  prerequis: Python, SQL
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les étapes d'une ingestion documentaire
+    critere: Pipeline ordonné sans oubli
+  - niveau: expliquer
+    enonce: Expliquer l'effet du découpage sur la recherche
+    critere: Comparaison mesurée de deux stratégies
+  - niveau: développer
+    enonce: Développer une ingestion rejouable
+    critere: Deux exécutions donnent le même résultat
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un document mal extrait
+    critere: Cause localisée entre parsing, OCR et nettoyage
+  - niveau: concevoir
+    enonce: Concevoir un pipeline avec qualité et lignage
+    critere: Chaque fragment remonte à sa source
+  seances:
+    cours:
+    - {duree: 45, titre: 'Lots, flux, courtiers et capture de changements'}
+    - {duree: 45, titre: 'Extraire texte, tableaux et images : parsing et OCR'}
+    - {duree: 30, titre: 'Découpage, métadonnées, déduplication, qualité et lignage'}
+    demonstration:
+    - {duree: 30, titre: Un PDF numérisé devient un document structuré}
+    - {duree: 30, titre: Le même corpus découpé de trois façons}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Extraire un tableau complexe}
+    - {type: mini-lab, duree: 30, titre: Détecter les doublons et les quasi-doublons}
+    - {type: mini-lab, duree: 30, titre: Rejouer un message sans créer de doublon}
+    - {type: atelier, duree: 45, titre: 'Découverte : ingérer dix documents propres'}
+    - {type: atelier, duree: 45, titre: 'Application : traiter le corpus imparfait'}
+    - {type: atelier, duree: 45, titre: 'Application : contrôles de qualité et quarantaine'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : ingestion au fil de l''eau par messages'}
+    - {type: incident, duree: 30, titre: Des caractères illisibles apparaissent dans un tiers des fragments}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une chaîne documentaire à grande échelle
+- numero: 11
+  titre: Embeddings, recherche vectorielle et reranking
+  partie: Partie III. Données et connaissances
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 3, demonstration: 1, pratique: 5, personnel: 3, evaluation: 1}
+  chapitres_requis: [4, 10]
+  prerequis: Chapitre 10, algèbre linéaire
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les familles de recherche
+    critere: Tableau forces et limites complété
+  - niveau: expliquer
+    enonce: Expliquer le parcours d'un graphe HNSW
+    critere: Déroulé à la main sur huit points
+  - niveau: développer
+    enonce: Développer une recherche exacte puis hybride
+    critere: Résultats identiques à la référence
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un rappel insuffisant
+    critere: Paramètre d'index fautif identifié
+  - niveau: concevoir
+    enonce: Choisir une base vectorielle
+    critere: Décision fondée sur mesures et contraintes
+  seances:
+    cours:
+    - {duree: 45, titre: 'Représenter le sens : embeddings et similarités'}
+    - {duree: 45, titre: 'BM25 et recherche creuse, calculés à la main'}
+    - {duree: 45, titre: 'Index approchés : HNSW, IVF et leurs réglages'}
+    - {duree: 45, titre: 'Fusion, interaction tardive et reranking'}
+    demonstration:
+    - {duree: 30, titre: Naviguer dans un espace d'embeddings}
+    - {duree: 30, titre: Rappel et latence quand l'index change}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Calculer BM25 sur trois documents}
+    - {type: mini-lab, duree: 30, titre: Comparer cosinus et produit scalaire}
+    - {type: mini-lab, duree: 30, titre: Ajouter un reranker et mesurer son effet}
+    - {type: atelier, duree: 45, titre: 'Découverte : recherche exacte par similarité'}
+    - {type: atelier, duree: 45, titre: 'Application : BM25 et fusion des classements'}
+    - {type: atelier, duree: 45, titre: 'Application : indexer dans Qdrant avec filtres'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : courbe rappel contre latence'}
+    - {type: incident, duree: 30, titre: Les recherches exactes de références produit ne trouvent rien}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Le passage à la recherche hybride d'un site public
+- numero: 12
+  titre: RAG, du naïf à l'agentique, et GraphRAG
+  partie: Partie III. Données et connaissances
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 3, demonstration: 2, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [7, 10, 11]
+  prerequis: Chapitres 07, 10 et 11
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les variantes de RAG et leur objectif
+    critere: Associer variante et problème
+  - niveau: expliquer
+    enonce: Expliquer où une erreur de RAG prend naissance
+    critere: Séparer recherche et génération
+  - niveau: développer
+    enonce: Développer un RAG avec citations vérifiables
+    critere: Chaque affirmation pointe vers un passage
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une réponse fausse
+    critere: Étape fautive prouvée par une mesure
+  - niveau: concevoir
+    enonce: Concevoir l'architecture RAG d'un cas réel
+    critere: Choix justifiés par métriques et coût
+  seances:
+    cours:
+    - {duree: 45, titre: Le RAG naïf et ses modes d'échec}
+    - {duree: 45, titre: Améliorer la question et la récupération}
+    - {duree: 45, titre: 'RAPTOR, GraphRAG et connaissances structurées'}
+    - {duree: 45, titre: 'CRAG, Self-RAG et RAG agentique'}
+    demonstration:
+    - {duree: 45, titre: Une question suivie de bout en bout}
+    - {duree: 45, titre: 'Une réponse fausse, disséquée étape par étape'}
+    - {duree: 30, titre: Vecteurs contre graphe sur une question multi-documents}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Imposer des citations et les vérifier}
+    - {type: mini-lab, duree: 30, titre: Réécrire et décomposer une question}
+    - {type: mini-lab, duree: 30, titre: 'Récupérer l''enfant, transmettre le parent'}
+    - {type: atelier, duree: 45, titre: 'Découverte : RAG naïf et première mesure'}
+    - {type: atelier, duree: 45, titre: 'Application : étape 1, découpage et métadonnées'}
+    - {type: atelier, duree: 45, titre: 'Application : étape 2, recherche hybride'}
+    - {type: atelier, duree: 45, titre: 'Application : étape 3, reranking'}
+    - {type: atelier, duree: 30, titre: 'Application : étape 4, réécriture de requêtes'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : étape 5, contrôle correctif et agentique'}
+    - {type: incident, duree: 30, titre: Le système répond avec assurance hors de son corpus}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un assistant documentaire et ses leçons
+- numero: 13
+  titre: Architectures d'agents, codées sans framework
+  partie: Partie IV. Agents
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 3, demonstration: 2, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [8]
+  prerequis: Chapitre 08
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les architectures d'agents
+    critere: Associer architecture et tâche
+  - niveau: expliquer
+    enonce: Expliquer la boucle raisonner, agir, observer
+    critere: Trace annotée tour par tour
+  - niveau: développer
+    enonce: Développer un agent borné sans framework
+    critere: Tous les critères d'arrêt sont testés
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un agent qui tourne en rond
+    critere: Cause trouvée dans la trace
+  - niveau: concevoir
+    enonce: Décider si un agent est nécessaire
+    critere: Alternative plus simple évaluée
+  seances:
+    cours:
+    - {duree: 45, titre: 'Du script à l''agent : degrés d''autonomie'}
+    - {duree: 45, titre: 'ReAct, planification et réflexion'}
+    - {duree: 45, titre: L'agent comme machine à états}
+    - {duree: 45, titre: 'Budgets, arrêts et reprises'}
+    demonstration:
+    - {duree: 45, titre: 'Un agent résout une tâche, trace commentée'}
+    - {duree: 45, titre: La même tâche avec et sans planification}
+    - {duree: 30, titre: 'Un agent qui échoue, puis sa correction'}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Écrire la boucle minimale}
+    - {type: mini-lab, duree: 30, titre: Ajouter un budget de tours et de jetons}
+    - {type: mini-lab, duree: 30, titre: Router vers le bon spécialiste}
+    - {type: atelier, duree: 45, titre: 'Découverte : agent à un outil'}
+    - {type: atelier, duree: 45, titre: 'Application : boucle ReAct complète'}
+    - {type: atelier, duree: 45, titre: 'Application : états explicites et journal'}
+    - {type: atelier, duree: 45, titre: 'Application : planifier puis exécuter'}
+    - {type: atelier, duree: 30, titre: 'Application : critiquer et corriger'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : comparer les architectures sur dix tâches'}
+    - {type: incident, duree: 30, titre: L'agent annonce un succès alors que l'outil a échoué}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un cas où un workflow fixe a battu l'agent
+- numero: 14
+  titre: 'Frameworks d''agents : comparaison et choix'
+  partie: Partie IV. Agents
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 2, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [13]
+  prerequis: Chapitre 13
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les abstractions de trois frameworks
+    critere: Correspondance établie avec le code du chapitre 13
+  - niveau: expliquer
+    enonce: Expliquer ce qu'un framework cache
+    critere: Requêtes réellement envoyées, relevées et commentées
+  - niveau: développer
+    enonce: Développer le même agent dans trois frameworks
+    critere: Les trois passent les mêmes tests
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un comportement propre à un framework
+    critere: Cause trouvée dans le code ou les traces
+  - niveau: concevoir
+    enonce: Choisir un framework, ou aucun
+    critere: Grille pondérée et argumentée
+  seances:
+    cours:
+    - {duree: 45, titre: 'Graphes d''états, agents typés et équipes de rôles'}
+    - {duree: 45, titre: Ce que le framework fait à votre place}
+    - {duree: 30, titre: 'Critères de choix : contrôle, dépendances, tests et maintenance'}
+    demonstration:
+    - {duree: 45, titre: Le graphe LangGraph s'exécute nœud par nœud}
+    - {duree: 45, titre: Pydantic AI refuse une sortie invalide}
+    - {duree: 30, titre: Une équipe CrewAI et ses échanges réels}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Dessiner puis coder un graphe à trois nœuds}
+    - {type: mini-lab, duree: 30, titre: Injecter une dépendance et tester sans modèle}
+    - {type: mini-lab, duree: 30, titre: Intercepter les requêtes d'un framework}
+    - {type: atelier, duree: 45, titre: 'Découverte : porter l''agent dans LangGraph'}
+    - {type: atelier, duree: 45, titre: 'Application : branches, cycles et reprise'}
+    - {type: atelier, duree: 45, titre: 'Application : même agent avec Pydantic AI'}
+    - {type: atelier, duree: 45, titre: 'Application : même agent avec CrewAI'}
+    - {type: atelier, duree: 30, titre: 'Application : tests communs et mesures'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : grille étendue à deux autres frameworks'}
+    - {type: incident, duree: 30, titre: Une mise à jour mineure du framework change le comportement}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une équipe qui a retiré son framework
+- numero: 15
+  titre: Mémoire, état et contexte des agents
+  partie: Partie IV. Agents
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 4, personnel: 2, evaluation: 1}
+  chapitres_requis: [13, 14]
+  prerequis: Chapitre 13, SQL
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les types de mémoire
+    critere: Classer dix informations
+  - niveau: expliquer
+    enonce: Expliquer la différence entre état, contexte et mémoire
+    critere: Schéma annoté
+  - niveau: développer
+    enonce: Développer une reprise après interruption
+    critere: Reprise sans action répétée
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un souvenir faux ou périmé
+    critere: Origine retrouvée
+  - niveau: concevoir
+    enonce: Concevoir une politique de rétention
+    critere: Effacement prouvé sur demande
+  seances:
+    cours:
+    - {duree: 45, titre: 'État, contexte et mémoire : trois choses distinctes'}
+    - {duree: 45, titre: 'Mémoires épisodique, sémantique, procédurale et graphe temporel'}
+    - {duree: 30, titre: 'Écrire, rappeler, oublier et effacer'}
+    demonstration:
+    - {duree: 30, titre: Un agent tué en plein travail reprend sa tâche}
+    - {duree: 30, titre: Deux faits contradictoires dans la mémoire}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Résumer un historique sans perdre l'essentiel}
+    - {type: mini-lab, duree: 30, titre: Enregistrer et restaurer un point de reprise}
+    - {type: mini-lab, duree: 30, titre: Effacer toutes les traces d'un utilisateur}
+    - {type: atelier, duree: 45, titre: 'Découverte : persister une conversation'}
+    - {type: atelier, duree: 45, titre: 'Application : reprise exacte après arrêt brutal'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : rappel sélectif et oubli mesurés'}
+    - {type: incident, duree: 30, titre: L'agent mélange les souvenirs de deux utilisateurs}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une mémoire d'agent en production
+- numero: 16
+  titre: 'MCP : serveurs, clients et autorisation'
+  partie: Partie IV. Agents
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 3, demonstration: 2, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [2, 8]
+  prerequis: Chapitres 02 et 08
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les rôles et primitives de MCP
+    critere: Schéma hôte, client et serveur complété
+  - niveau: expliquer
+    enonce: Expliquer un échange MCP message par message
+    critere: Trace réelle annotée
+  - niveau: développer
+    enonce: Développer un serveur et un client conformes
+    critere: Interopérables avec une implémentation tierce
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un échec d'autorisation ou de transport
+    critere: Cause trouvée dans les échanges
+  - niveau: concevoir
+    enonce: Concevoir l'exposition sûre d'un service
+    critere: Modèle de menace et droits minimaux
+  seances:
+    cours:
+    - {duree: 45, titre: 'Pourquoi un protocole : le problème des intégrations multiples'}
+    - {duree: 45, titre: 'Messages, transports et cœur sans état de la révision 2026-07-28'}
+    - {duree: 45, titre: 'Outils, ressources, prompts et demandes en cours d''appel'}
+    - {duree: 45, titre: 'Autorisation, passerelle, registre et attaques propres à MCP'}
+    demonstration:
+    - {duree: 45, titre: Un échange MCP capturé sur le réseau}
+    - {duree: 45, titre: Le même serveur utilisé par deux hôtes différents}
+    - {duree: 30, titre: Une description d'outil piégée}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Écrire un message JSON-RPC à la main}
+    - {type: mini-lab, duree: 30, titre: Exposer une ressource en lecture seule}
+    - {type: mini-lab, duree: 30, titre: Exiger un jeton et vérifier ses droits}
+    - {type: atelier, duree: 45, titre: 'Découverte : inspecter un serveur existant'}
+    - {type: atelier, duree: 45, titre: 'Application : serveur minimal en entrée et sortie standard'}
+    - {type: atelier, duree: 45, titre: 'Application : transport HTTP et en-têtes requis'}
+    - {type: atelier, duree: 45, titre: 'Application : client et négociation de version'}
+    - {type: atelier, duree: 30, titre: 'Application : autorisation et journal d''audit'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : passerelle devant plusieurs serveurs'}
+    - {type: incident, duree: 30, titre: Un client ancien échoue face à un serveur récent}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une faille publique touchant un serveur MCP
+- numero: 17
+  titre: Systèmes multi-agents et A2A
+  partie: Partie IV. Agents
+  niveau: Expert
+  option: false
+  heures: {cours: 3, demonstration: 1, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [13, 16]
+  prerequis: Chapitres 13 et 16
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les organisations multi-agents
+    critere: Associer organisation et besoin
+  - niveau: expliquer
+    enonce: Expliquer les rôles distincts de MCP et A2A
+    critere: Cas mixtes correctement répartis
+  - niveau: développer
+    enonce: Développer une délégation de tâche entre agents
+    critere: Suivi, annulation et échec gérés
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une perte d'information entre agents
+    critere: Message fautif identifié
+  - niveau: concevoir
+    enonce: Décider entre un et plusieurs agents
+    critere: Décision fondée sur qualité et coût mesurés
+  seances:
+    cours:
+    - {duree: 45, titre: 'Quand plusieurs agents valent mieux qu''un, et quand non'}
+    - {duree: 45, titre: 'Superviseur, handoff, débat, essaim et tableau noir'}
+    - {duree: 45, titre: 'A2A : découverte, tâches et messages'}
+    - {duree: 45, titre: 'Coûts, conflits et modes de défaillance'}
+    demonstration:
+    - {duree: 30, titre: Un superviseur délègue et rassemble}
+    - {duree: 30, titre: Deux agents de langages différents dialoguent en A2A}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Écrire une Agent Card}
+    - {type: mini-lab, duree: 30, titre: Transmettre un contexte minimal et suffisant}
+    - {type: mini-lab, duree: 30, titre: Résoudre un désaccord entre deux agents}
+    - {type: atelier, duree: 45, titre: 'Découverte : mesurer l''agent unique de référence'}
+    - {type: atelier, duree: 45, titre: 'Application : ajouter superviseur et spécialistes'}
+    - {type: atelier, duree: 45, titre: 'Application : exposer un agent en A2A'}
+    - {type: atelier, duree: 45, titre: 'Application : exécuter en parallèle et fusionner'}
+    - {type: atelier, duree: 30, titre: 'Application : gérer panne et annulation'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : comparer qualité, durée et coût'}
+    - {type: incident, duree: 30, titre: Deux agents se renvoient la même tâche}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un système multi-agents et son coût réel
+- numero: 18
+  titre: Interfaces agentiques et validation humaine
+  partie: Partie IV. Agents
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 4, personnel: 2, evaluation: 1}
+  chapitres_requis: [6, 13]
+  prerequis: HTML et JavaScript de base
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les états qu'une interface d'agent doit montrer
+    critere: Liste complète pour un cas donné
+  - niveau: expliquer
+    enonce: Expliquer le flux d'événements AG-UI
+    critere: Séquence annotée
+  - niveau: développer
+    enonce: Développer une console d'approbation
+    critere: Aucune action sans décision enregistrée
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une interface désynchronisée
+    critere: Événement perdu ou doublé identifié
+  - niveau: concevoir
+    enonce: Concevoir une validation humaine utile
+    critere: Seuils et informations justifiés
+  seances:
+    cours:
+    - {duree: 45, titre: 'Montrer ce que fait l''agent : états, étapes et incertitude'}
+    - {duree: 45, titre: AG-UI et choix d'une interface}
+    - {duree: 30, titre: 'Validation humaine : quoi, quand, par qui'}
+    demonstration:
+    - {duree: 30, titre: Une approbation suivie de l'interface à l'action}
+    - {duree: 30, titre: Une interface prête à l'emploi branchée sur la gateway}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Afficher un flux et l'annuler}
+    - {type: mini-lab, duree: 30, titre: Présenter une action et ses conséquences}
+    - {type: mini-lab, duree: 30, titre: Gérer l'expiration d'une demande}
+    - {type: atelier, duree: 45, titre: 'Découverte : afficher la progression de l''agent'}
+    - {type: atelier, duree: 45, titre: 'Application : approuver, modifier ou refuser'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : reprise après déconnexion et piste d''audit'}
+    - {type: incident, duree: 30, titre: Une action approuvée deux fois s'exécute deux fois}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: La lassitude d'approbation et ses effets
+- numero: 19
+  titre: Workflows No-Code et Low-Code
+  partie: Partie V. Moteurs de workflow
+  niveau: Ingénierie
+  option: false
+  heures: {cours: 2, demonstration: 2, pratique: 8, personnel: 3, evaluation: 1}
+  chapitres_requis: [8, 12]
+  prerequis: Chapitres 08 et 12
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les types de déclencheurs et de nœuds
+    critere: Associer besoin et nœud
+  - niveau: expliquer
+    enonce: Expliquer le modèle d'exécution de chaque plateforme
+    critere: Prévoir le sort d'une donnée en erreur
+  - niveau: développer
+    enonce: Réaliser un même workflow sur six plateformes
+    critere: Le jeu de tests commun passe
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un workflow en échec partiel
+    critere: Donnée fautive retrouvée et rejouée
+  - niveau: concevoir
+    enonce: Choisir entre No-Code, Low-Code et code
+    critere: Grille à onze critères remplie avec preuves
+  seances:
+    cours:
+    - {duree: 45, titre: 'Workflows visuels : déclencheurs, données, branches et erreurs'}
+    - {duree: 45, titre: 'Limites, versionnement et sécurité'}
+    - {duree: 30, titre: Architectures hybrides, dépendance à une plateforme et cas Flowise (déprécié)}
+    demonstration:
+    - {duree: 45, titre: Construire un workflow n8n en direct}
+    - {duree: 45, titre: 'Le même flux dans Node-RED, message par message'}
+    - {duree: 30, titre: Versionner et déployer un workflow visuel}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: 'Déclencher par webhook, horaire et fichier'}
+    - {type: mini-lab, duree: 30, titre: Traiter les erreurs et rejouer un élément}
+    - {type: mini-lab, duree: 30, titre: Insérer une validation humaine}
+    - {type: atelier, duree: 45, titre: 'Découverte : cas métier et version n8n'}
+    - {type: atelier, duree: 45, titre: 'Application : fiabiliser la version n8n'}
+    - {type: atelier, duree: 45, titre: 'Application : version Node-RED'}
+    - {type: atelier, duree: 45, titre: 'Application : version Activepieces'}
+    - {type: atelier, duree: 45, titre: 'Application : version Langflow'}
+    - {type: atelier, duree: 45, titre: 'Application : version Dify'}
+    - {type: atelier, duree: 45, titre: 'Application : version LangGraph'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : comparaison chiffrée sur les onze critères'}
+    - {type: incident, duree: 30, titre: Un webhook reçu deux fois crée deux dossiers}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: 'L''arrêt de Flowise en 2026 : que deviennent les workflows ?'
+- numero: 20
+  titre: Exécution durable et orchestration distribuée
+  partie: Partie V. Moteurs de workflow
+  niveau: Expert
+  option: false
+  heures: {cours: 3, demonstration: 2, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [2, 13]
+  prerequis: Chapitre 02
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les modèles d'orchestration
+    critere: Associer modèle et besoin
+  - niveau: expliquer
+    enonce: Expliquer la reprise par rejeu
+    critere: Prévoir l'état après une panne donnée
+  - niveau: développer
+    enonce: Développer un workflow durable avec compensation
+    critere: Arrêt brutal sans perte ni doublon
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un workflow non déterministe
+    critere: Instruction fautive trouvée
+  - niveau: concevoir
+    enonce: Choisir un moteur d'orchestration
+    critere: Décision argumentée sur un cas réel
+  seances:
+    cours:
+    - {duree: 45, titre: 'DAG, machines à états et BPMN'}
+    - {duree: 45, titre: 'Exécution durable : journal, rejeu et déterminisme'}
+    - {duree: 45, titre: 'Saga, compensation et idempotence'}
+    - {duree: 45, titre: 'Choisir : Temporal et ses alternatives'}
+    demonstration:
+    - {duree: 45, titre: 'On tue le processus, le workflow continue'}
+    - {duree: 45, titre: Une compensation en trois étapes}
+    - {duree: 30, titre: Un workflow qui attend un humain trois jours}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Coder une machine à états persistante}
+    - {type: mini-lab, duree: 30, titre: Régler les reprises d'une activité}
+    - {type: mini-lab, duree: 30, titre: Provoquer puis corriger un non-déterminisme}
+    - {type: atelier, duree: 45, titre: 'Découverte : premier workflow Temporal'}
+    - {type: atelier, duree: 45, titre: 'Application : activités, délais et reprises'}
+    - {type: atelier, duree: 45, titre: 'Application : saga avec compensation'}
+    - {type: atelier, duree: 45, titre: 'Application : agent IA dans une activité durable'}
+    - {type: atelier, duree: 30, titre: 'Application : attente d''approbation humaine'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : versionner un workflow en cours'}
+    - {type: incident, duree: 30, titre: Un paiement simulé est exécuté deux fois}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une migration vers l'exécution durable
+- numero: 21
+  titre: Évaluation et tests des systèmes IA
+  partie: Partie VI. Qualité, sécurité et mise en production
+  niveau: Expert
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [7, 12, 13]
+  prerequis: Statistiques de base
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les niveaux de test d'un système IA
+    critere: Pyramide complétée
+  - niveau: expliquer
+    enonce: Expliquer les biais d'un LLM-juge
+    critere: Biais mesuré sur un exemple
+  - niveau: développer
+    enonce: Développer une évaluation automatisée en CI
+    critere: Régression volontaire bloquée
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un écart non significatif
+    critere: Intervalle de confiance calculé
+  - niveau: concevoir
+    enonce: Concevoir un jeu d'évaluation
+    critere: Représentatif, documenté et séparé
+  seances:
+    cours:
+    - {duree: 45, titre: Tester un système non déterministe}
+    - {duree: 45, titre: 'Jeux d''évaluation, métriques et LLM-juge'}
+    - {duree: 30, titre: 'Significativité, coût et non-régression'}
+    demonstration:
+    - {duree: 30, titre: Une évaluation RAG lue ligne par ligne}
+    - {duree: 30, titre: Un juge trompé par la longueur des réponses}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Écrire dix cas de test utiles}
+    - {type: mini-lab, duree: 30, titre: Calibrer un juge sur des notes humaines}
+    - {type: mini-lab, duree: 30, titre: Calculer un intervalle de confiance}
+    - {type: atelier, duree: 45, titre: 'Découverte : évaluer l''application du fil rouge'}
+    - {type: atelier, duree: 45, titre: 'Application : tests d''agent et d''appels d''outils'}
+    - {type: atelier, duree: 45, titre: 'Application : barrière de qualité en CI'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : réduire coût et bruit de l''évaluation'}
+    - {type: incident, duree: 30, titre: Le score monte alors que les utilisateurs se plaignent}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une évaluation qui a changé une décision
+- numero: 22
+  titre: Observabilité des LLM et des agents
+  partie: Partie VI. Qualité, sécurité et mise en production
+  niveau: Expert
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [3, 13]
+  prerequis: Chapitre 03
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les signaux à collecter
+    critere: Liste priorisée pour un agent
+  - niveau: expliquer
+    enonce: Expliquer une trace distribuée
+    critere: Reconstituer un parcours depuis ses spans
+  - niveau: développer
+    enonce: Instrumenter une application de bout en bout
+    critere: Chaque réponse reliée à sa trace et à son coût
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un incident à partir des signaux
+    critere: Cause prouvée sans lire le code
+  - niveau: concevoir
+    enonce: Concevoir des alertes utiles
+    critere: Chaque alerte appelle une action
+  seances:
+    cours:
+    - {duree: 45, titre: 'Traces, métriques et journaux d''une application LLM'}
+    - {duree: 45, titre: Conventions OpenTelemetry pour la GenAI et leur stabilité}
+    - {duree: 30, titre: 'Alertes, coûts et données sensibles'}
+    demonstration:
+    - {duree: 30, titre: Une requête suivie dans toute la plateforme}
+    - {duree: 30, titre: Du graphique anormal à la ligne fautive}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Créer un span et ses attributs}
+    - {type: mini-lab, duree: 30, titre: Mesurer TTFT et jetons en continu}
+    - {type: mini-lab, duree: 30, titre: Masquer les données personnelles des traces}
+    - {type: atelier, duree: 45, titre: 'Découverte : brancher la télémétrie existante'}
+    - {type: atelier, duree: 45, titre: 'Application : instrumenter l''agent et ses outils'}
+    - {type: atelier, duree: 45, titre: 'Application : tableau de bord et alertes'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : coût par agent et échantillonnage'}
+    - {type: incident, duree: 30, titre: La latence triple sans aucune erreur visible}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une enquête publiée après incident
+- numero: 23
+  titre: Sécurité des applications agentiques
+  partie: Partie VI. Qualité, sécurité et mise en production
+  niveau: Expert
+  option: false
+  heures: {cours: 3, demonstration: 2, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [8, 12, 16]
+  prerequis: Chapitres 08, 12 et 16
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les menaces propres aux agents
+    critere: Associer dix scénarios à leur catégorie
+  - niveau: expliquer
+    enonce: Expliquer pourquoi l'injection n'a pas de correctif unique
+    critere: Défense en profondeur argumentée
+  - niveau: développer
+    enonce: Développer des contrôles indépendants du modèle
+    critere: Les attaques du laboratoire échouent
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une exfiltration
+    critere: Chemin reconstitué depuis les journaux
+  - niveau: concevoir
+    enonce: Concevoir un modèle de menace
+    critere: Risques classés et contrôles attribués
+  seances:
+    cours:
+    - {duree: 45, titre: Modèle de menace d'une application agentique}
+    - {duree: 45, titre: 'Injections, exfiltration et empoisonnement'}
+    - {duree: 45, titre: 'Isolation, identités, politiques et secrets'}
+    - {duree: 45, titre: Tester la sécurité et répondre à un incident}
+    demonstration:
+    - {duree: 45, titre: Une injection indirecte dans un document}
+    - {duree: 45, titre: Une politique bloque l'action malgré le modèle}
+    - {duree: 30, titre: Lecture d'une attaque dans les journaux}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Attaquer puis défendre un prompt système}
+    - {type: mini-lab, duree: 30, titre: Écrire et tester une politique OPA}
+    - {type: mini-lab, duree: 30, titre: Filtrer les sorties réseau d'un conteneur}
+    - {type: atelier, duree: 45, titre: 'Découverte : cartographier le laboratoire et ses actifs'}
+    - {type: atelier, duree: 45, titre: 'Application : mener trois attaques fournies'}
+    - {type: atelier, duree: 45, titre: 'Application : droits minimaux et politiques'}
+    - {type: atelier, duree: 45, titre: 'Application : isolation et filtrage réseau'}
+    - {type: atelier, duree: 30, titre: 'Application : garde-fous et approbation'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : rejouer les attaques et mesurer'}
+    - {type: incident, duree: 30, titre: Un secret apparaît dans une réponse de l'agent}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une injection réelle documentée
+- numero: 24
+  titre: Gouvernance, conformité et gestion des risques
+  partie: Partie VI. Qualité, sécurité et mise en production
+  niveau: Expert
+  option: false
+  heures: {cours: 2, demonstration: 0, pratique: 3, personnel: 2, evaluation: 1}
+  chapitres_requis: [23]
+  prerequis: Chapitre 23
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les textes et normes applicables
+    critere: Associer obligation et texte
+  - niveau: expliquer
+    enonce: Expliquer le classement par niveau de risque
+    critere: Six systèmes classés et justifiés
+  - niveau: développer
+    enonce: Rédiger le dossier de risques d'un système
+    critere: Dossier complet et traçable
+  - niveau: diagnostiquer
+    enonce: Repérer une non-conformité
+    critere: Cinq écarts trouvés dans un dossier fictif
+  - niveau: concevoir
+    enonce: Concevoir une gouvernance proportionnée
+    critere: Rôles, registre et revues définis
+  seances:
+    cours:
+    - {duree: 45, titre: 'AI Act et RGPD : obligations, calendrier et rôles'}
+    - {duree: 45, titre: 'NIST AI RMF, ISO/IEC 42001 et ISO/IEC 27001'}
+    - {duree: 30, titre: 'Registre, analyse d''impact et documentation'}
+    demonstration: []
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Classer six systèmes par niveau de risque}
+    - {type: mini-lab, duree: 30, titre: Rédiger une fiche de modèle}
+    - {type: mini-lab, duree: 30, titre: Traiter une demande d'effacement}
+    - {type: atelier, duree: 30, titre: 'Découverte : inventaire et rôles de la plateforme'}
+    - {type: atelier, duree: 30, titre: 'Application et approfondissement : dossier de risques et plan d''action'}
+    - {type: incident, duree: 30, titre: Un dossier de conformité fictif contient cinq écarts}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une décision publique d'une autorité de contrôle
+- numero: 25
+  titre: Déploiement, CI/CD, Kubernetes et GPU
+  partie: Partie VI. Qualité, sécurité et mise en production
+  niveau: Expert
+  option: false
+  heures: {cours: 3, demonstration: 2, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [3, 5, 22, 23]
+  prerequis: Chapitres 03, 05, 22 et 23
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les objets Kubernetes utiles
+    critere: Rôle de chacun énoncé
+  - niveau: expliquer
+    enonce: Expliquer la réconciliation GitOps
+    critere: Prévoir l'effet d'une modification manuelle
+  - niveau: développer
+    enonce: Déployer la plateforme par GitOps
+    critere: Déploiement complet depuis un dépôt vide
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un déploiement bloqué
+    critere: Cause trouvée avec les événements
+  - niveau: concevoir
+    enonce: Concevoir une reprise après sinistre
+    critere: Objectifs RPO et RTO tenus en exercice
+  seances:
+    cours:
+    - {duree: 45, titre: 'De Compose à Kubernetes : objets et réconciliation'}
+    - {duree: 45, titre: 'Helm, GitOps et infrastructure as code'}
+    - {duree: 45, titre: Ordonnancer des GPU et servir des modèles}
+    - {duree: 45, titre: 'Haute disponibilité, sauvegarde et déploiement progressif'}
+    demonstration:
+    - {duree: 45, titre: Un pod malade est remplacé}
+    - {duree: 45, titre: Une modification manuelle annulée par GitOps}
+    - {duree: 30, titre: Une restauration complète chronométrée}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Écrire sondes et limites de ressources}
+    - {type: mini-lab, duree: 30, titre: Empaqueter un service avec Helm}
+    - {type: mini-lab, duree: 30, titre: Restreindre les échanges entre pods}
+    - {type: atelier, duree: 45, titre: 'Découverte : cluster K3s et premier service'}
+    - {type: atelier, duree: 45, titre: 'Application : déployer la plateforme avec Helm'}
+    - {type: atelier, duree: 45, titre: 'Application : passer à Argo CD'}
+    - {type: atelier, duree: 45, titre: 'Application : identités, secrets et réseau'}
+    - {type: atelier, duree: 30, titre: 'Application : version progressive et retour arrière'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : sinistre simulé et restauration'}
+    - {type: incident, duree: 30, titre: Un pod reste en attente faute de ressources}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une panne Kubernetes documentée
+- numero: 26
+  titre: 'MLOps : du jeu de données au réentraînement'
+  partie: Partie VII. Cycles opérationnels de l'IA
+  niveau: Expert
+  option: false
+  heures: {cours: 3, demonstration: 2, pratique: 7, personnel: 3, evaluation: 1}
+  chapitres_requis: [3, 10, 21]
+  prerequis: Bases d'apprentissage automatique, chapitre 03
+  objectifs:
+  - niveau: connaître
+    enonce: Citer étapes et artefacts du cycle MLOps
+    critere: Cycle redessiné avec ses retours
+  - niveau: expliquer
+    enonce: Expliquer dérive des données et dérive du concept
+    critere: Distinguer les deux sur des courbes
+  - niveau: développer
+    enonce: Développer un pipeline du jeu de données au service
+    critere: Reproductible depuis un commit
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un écart entre entraînement et service
+    critere: Variable fautive trouvée
+  - niveau: concevoir
+    enonce: Concevoir une politique de réentraînement
+    critere: Déclencheurs, contrôles et retour arrière définis
+  seances:
+    cours:
+    - {duree: 45, titre: Le cycle MLOps et ses boucles de retour}
+    - {duree: 45, titre: 'Données versionnées, variables et fuite d''information'}
+    - {duree: 45, titre: 'Entraîner, régler, valider et enregistrer'}
+    - {duree: 45, titre: 'Servir, surveiller la dérive et réentraîner'}
+    demonstration:
+    - {duree: 45, titre: Une expérience retrouvée et rejouée à l'identique}
+    - {duree: 45, titre: Promotion d'un modèle entre trois environnements}
+    - {duree: 30, titre: Une dérive apparaît sur le tableau de bord}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Versionner un jeu de données}
+    - {type: mini-lab, duree: 30, titre: Comparer deux expériences}
+    - {type: mini-lab, duree: 30, titre: Détecter une fuite de données}
+    - {type: atelier, duree: 45, titre: 'Découverte : données de disques et modèle de base'}
+    - {type: atelier, duree: 45, titre: 'Application : pipeline versionné'}
+    - {type: atelier, duree: 45, titre: 'Application : réglage et validation temporelle'}
+    - {type: atelier, duree: 45, titre: 'Application : registre, alias et promotion'}
+    - {type: atelier, duree: 45, titre: 'Application : service et contrat d''entrée'}
+    - {type: atelier, duree: 45, titre: 'Application : dérive injectée et alerte'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : réentraînement automatique sous contrôle'}
+    - {type: incident, duree: 30, titre: 'Excellent en validation, mauvais en production'}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un modèle dégradé par un changement du monde réel
+- numero: 27
+  titre: Fine-tuning et adaptation des modèles
+  partie: Partie VII. Cycles opérationnels de l'IA
+  niveau: Expert
+  option: false
+  heures: {cours: 3, demonstration: 1, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [4, 21, 26]
+  prerequis: Chapitres 04 et 21, PyTorch
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les méthodes d'adaptation
+    critere: Associer méthode et objectif
+  - niveau: expliquer
+    enonce: Expliquer LoRA avec des matrices
+    critere: Nombre de paramètres calculé à la main
+  - niveau: développer
+    enonce: Adapter un petit modèle
+    critere: Gain mesuré sur un jeu séparé
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer surapprentissage et oubli
+    critere: Courbes interprétées correctement
+  - niveau: concevoir
+    enonce: Choisir entre prompt, RAG et fine-tuning
+    critere: Arbre de décision appliqué à cinq cas
+  seances:
+    cours:
+    - {duree: 45, titre: 'Prompt, RAG ou fine-tuning : décider avant d''entraîner'}
+    - {duree: 45, titre: Préparer les données et le SFT}
+    - {duree: 45, titre: 'LoRA et QLoRA, calculés à la main'}
+    - {duree: 45, titre: 'Préférences, renforcement, distillation et fusion'}
+    demonstration:
+    - {duree: 30, titre: Un entraînement LoRA et ses courbes}
+    - {duree: 30, titre: Le même modèle avant et après}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Formater un jeu de conversations}
+    - {type: mini-lab, duree: 30, titre: Calculer le gain de mémoire de LoRA}
+    - {type: mini-lab, duree: 30, titre: Repérer un surapprentissage}
+    - {type: atelier, duree: 45, titre: 'Découverte : mesurer le modèle de départ'}
+    - {type: atelier, duree: 45, titre: 'Application : construire et contrôler les données'}
+    - {type: atelier, duree: 45, titre: 'Application : entraîner avec LoRA'}
+    - {type: atelier, duree: 45, titre: 'Application : comparer à un bon prompt'}
+    - {type: atelier, duree: 30, titre: 'Application : comparer à un RAG'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : optimiser les préférences avec DPO'}
+    - {type: incident, duree: 30, titre: Le modèle adapté a perdu ses compétences générales}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une adaptation dont le bilan coût et gain est publié
+- numero: 28
+  titre: 'LLMOps : exploiter une application LLM'
+  partie: Partie VII. Cycles opérationnels de l'IA
+  niveau: Expert
+  option: false
+  heures: {cours: 2, demonstration: 2, pratique: 7, personnel: 3, evaluation: 1}
+  chapitres_requis: [9, 12, 21, 22, 25]
+  prerequis: Parties II, III et VI
+  objectifs:
+  - niveau: connaître
+    enonce: Citer étapes et artefacts du cycle LLMOps
+    critere: Cycle complété avec ses retours
+  - niveau: expliquer
+    enonce: Expliquer ce qui change par rapport au MLOps
+    critere: Cinq différences illustrées
+  - niveau: développer
+    enonce: Développer la livraison continue d'une application LLM
+    critere: Changement évalué, déployé puis annulé
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une dégradation sans changement de code
+    critere: Levier fautif isolé
+  - niveau: concevoir
+    enonce: Concevoir le versionnement de tous les composants
+    critere: Toute réponse est rejouable
+  seances:
+    cours:
+    - {duree: 45, titre: Le cycle LLMOps et ses artefacts versionnés}
+    - {duree: 45, titre: Ce qui change par rapport au MLOps}
+    - {duree: 30, titre: 'Garde-fous, supervision et boucle d''amélioration'}
+    demonstration:
+    - {duree: 45, titre: Un prompt suit le chemin complet jusqu'à la production}
+    - {duree: 45, titre: 'Le fournisseur change de modèle : détection'}
+    - {duree: 30, titre: Du retour utilisateur au nouveau cas de test}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: 'Versionner prompt, modèle, index et jeu d''évaluation'}
+    - {type: mini-lab, duree: 30, titre: Placer un garde-fou et mesurer son coût}
+    - {type: mini-lab, duree: 30, titre: Rejouer une réponse passée}
+    - {type: atelier, duree: 45, titre: 'Découverte : cartographier l''application et ses versions'}
+    - {type: atelier, duree: 45, titre: 'Application : barrière d''évaluation'}
+    - {type: atelier, duree: 45, titre: 'Application : garde-fous d''entrée et de sortie'}
+    - {type: atelier, duree: 45, titre: 'Application : déploiement canari'}
+    - {type: atelier, duree: 45, titre: 'Application : supervision de la qualité et du coût'}
+    - {type: atelier, duree: 45, titre: 'Application : dégradation provoquée et retour arrière'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : boucle d''amélioration à partir des retours'}
+    - {type: incident, duree: 30, titre: La qualité baisse un lundi matin sans déploiement}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: L'exploitation d'une application LLM à grande échelle
+- numero: 29
+  titre: 'AgentOps : exploiter des agents autonomes'
+  partie: Partie VII. Cycles opérationnels de l'IA
+  niveau: Expert
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 6, personnel: 3, evaluation: 1}
+  chapitres_requis: [13, 18, 20, 28]
+  prerequis: Chapitres 13, 18, 20 et 28
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les niveaux d'autonomie et leurs contrôles
+    critere: Échelle complétée
+  - niveau: expliquer
+    enonce: Expliquer pourquoi évaluer la trajectoire et non la seule réponse
+    critere: Deux trajectoires comparées
+  - niveau: développer
+    enonce: Développer simulation, arrêt et annulation
+    critere: Dérapage arrêté dans le délai fixé
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un échec d'agent par rejeu
+    critere: Décision fautive retrouvée
+  - niveau: concevoir
+    enonce: Concevoir la montée en autonomie d'un agent
+    critere: Critères mesurables à chaque palier
+  seances:
+    cours:
+    - {duree: 45, titre: Le cycle AgentOps et les niveaux d'autonomie}
+    - {duree: 45, titre: 'Trajectoires, simulation et mesures'}
+    - {duree: 30, titre: 'Arrêt d''urgence, annulation, identité et budget'}
+    demonstration:
+    - {duree: 30, titre: Une trajectoire rejouée pas à pas}
+    - {duree: 30, titre: L'arrêt d'urgence en action}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Noter une trajectoire}
+    - {type: mini-lab, duree: 30, titre: Simuler un outil défaillant}
+    - {type: mini-lab, duree: 30, titre: Annuler une action déjà faite}
+    - {type: atelier, duree: 45, titre: 'Découverte : évaluer l''agent en simulation'}
+    - {type: atelier, duree: 45, titre: 'Application : provoquer une boucle infinie et la stopper'}
+    - {type: atelier, duree: 45, titre: 'Application : provoquer un appel dangereux et le bloquer'}
+    - {type: atelier, duree: 45, titre: 'Application : supervision et alertes'}
+    - {type: atelier, duree: 30, titre: 'Application : déployer avec retour arrière'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : dossier de passage au niveau d''autonomie suivant'}
+    - {type: incident, duree: 30, titre: L'agent réussit sa tâche mais arrête un service voisin}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un agent autonome et un incident public
+- numero: 30
+  titre: 'AIOps : l''IA au service de l''exploitation'
+  partie: Partie VII. Cycles opérationnels de l'IA
+  niveau: Expert
+  option: false
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [22, 26, 29]
+  prerequis: Chapitres 22, 26 et 29
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les étapes d'un cycle AIOps
+    critere: Cycle complété
+  - niveau: expliquer
+    enonce: Expliquer quand un seuil statique ne suffit plus
+    critere: Exemple chiffré
+  - niveau: développer
+    enonce: Développer détection et corrélation
+    critere: Incident regroupé en une seule alerte
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une cause racine à partir de preuves
+    critere: Hypothèses écartées avec justification
+  - niveau: concevoir
+    enonce: Choisir les cycles Ops d'un projet
+    critere: Matrice et arbre de décision défendus
+  seances:
+    cours:
+    - {duree: 45, titre: 'De la télémétrie à l''action : le cycle AIOps'}
+    - {duree: 45, titre: Détection d'anomalies et corrélation}
+    - {duree: 30, titre: 'Cause racine, runbooks et comparaison des cinq cycles'}
+    demonstration:
+    - {duree: 30, titre: Mille alertes réduites à un incident}
+    - {duree: 30, titre: Une hypothèse de cause et ses preuves}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Poser un seuil et compter les faux positifs}
+    - {type: mini-lab, duree: 30, titre: Détecter une anomalie saisonnière}
+    - {type: mini-lab, duree: 30, titre: Transformer une procédure en runbook exécutable}
+    - {type: atelier, duree: 45, titre: 'Découverte : explorer la télémétrie de l''incident'}
+    - {type: atelier, duree: 45, titre: 'Application : détecter et corréler'}
+    - {type: atelier, duree: 45, titre: 'Application : cause probable et action proposée à un humain'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : le même incident vu par les cinq cycles'}
+    - {type: incident, duree: 30, titre: La détection réagit à la maintenance hebdomadaire}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un retour d'expérience AIOps, promesses et résultats
+- numero: 31
+  titre: Agents de développement et pilotage de navigateur
+  partie: Partie VIII. Spécialisations (options)
+  niveau: Expert
+  option: true
+  heures: {cours: 2, demonstration: 1, pratique: 4, personnel: 2, evaluation: 1}
+  chapitres_requis: [13, 21, 23]
+  prerequis: Chapitres 13, 21 et 23
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les familles d'agents de développement
+    critere: Classement argumenté
+  - niveau: expliquer
+    enonce: Expliquer comment un agent comprend un dépôt
+    critere: Étapes retrouvées dans une trace
+  - niveau: développer
+    enonce: Développer un agent de revue de code
+    critere: Précision et rappel mesurés
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une correction fausse mais convaincante
+    critere: Test révélateur écrit
+  - niveau: concevoir
+    enonce: Concevoir l'usage encadré de ces agents en équipe
+    critere: Règles et contrôles définis
+  seances:
+    cours:
+    - {duree: 45, titre: 'Agents de code : contexte, outils, boucle et évaluation'}
+    - {duree: 45, titre: 'Pilotage de navigateur : DOM, vision et fragilité'}
+    - {duree: 30, titre: 'Risques, droits et organisation du travail'}
+    demonstration:
+    - {duree: 30, titre: 'Un agent corrige un défaut, trace commentée'}
+    - {duree: 30, titre: Un agent remplit un formulaire de test}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Écrire des consignes de dépôt efficaces}
+    - {type: mini-lab, duree: 30, titre: Automatiser un parcours avec Playwright}
+    - {type: mini-lab, duree: 30, titre: Évaluer un correctif sans se fier à l'agent}
+    - {type: atelier, duree: 45, titre: 'Découverte : revue d''une modification simple'}
+    - {type: atelier, duree: 45, titre: 'Application : détecter dix défauts connus'}
+    - {type: atelier, duree: 30, titre: 'Approfondissement : réduire les fausses alertes'}
+    - {type: incident, duree: 30, titre: L'agent modifie les tests pour les faire réussir}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Une mesure publiée de l'effet sur la productivité
+- numero: 32
+  titre: 'IA multimodale : vision, audio, image, vidéo'
+  partie: Partie VIII. Spécialisations (options)
+  niveau: Expert
+  option: true
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [6, 8]
+  prerequis: Chapitres 06 et 08
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les tâches multimodales et leurs modèles
+    critere: Associer tâche et famille
+  - niveau: expliquer
+    enonce: Expliquer comment une image devient des jetons
+    critere: Calcul du nombre de jetons d'une image
+  - niveau: développer
+    enonce: Développer un assistant voix et image
+    critere: Latence totale mesurée par étape
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer une transcription erronée
+    critere: Cause séparée entre son, langue et modèle
+  - niveau: concevoir
+    enonce: Concevoir un usage responsable
+    critere: Consentement et signalement prévus
+  seances:
+    cours:
+    - {duree: 45, titre: 'Vision, parole et modèles vision-langage'}
+    - {duree: 45, titre: Génération d'images et de vidéos par diffusion}
+    - {duree: 30, titre: 'Agents vocaux, latence et contenus synthétiques'}
+    demonstration:
+    - {duree: 30, titre: Une capture d'écran analysée par un modèle}
+    - {duree: 30, titre: Une chaîne vocale chronométrée}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Transcrire un enregistrement bruité}
+    - {type: mini-lab, duree: 30, titre: Interroger un document image}
+    - {type: mini-lab, duree: 30, titre: Construire un workflow d'image dans ComfyUI}
+    - {type: atelier, duree: 45, titre: 'Découverte : décrire une capture d''écran'}
+    - {type: atelier, duree: 45, titre: 'Application : transcrire la question orale'}
+    - {type: atelier, duree: 45, titre: 'Application : répondre à voix haute'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : réduire la latence et gérer l''interruption'}
+    - {type: incident, duree: 30, titre: Le modèle lit un texte absent de l'image}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: Un assistant vocal en service réel
+- numero: 33
+  titre: Projet d'ingénierie et soutenance
+  partie: Partie IX. Synthèse
+  niveau: Expert
+  option: false
+  heures: {cours: 1, demonstration: 0, pratique: 16, personnel: 16, evaluation: 3}
+  chapitres_requis: [25, 28, 29, 30]
+  prerequis: Tronc commun complet
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les livrables et critères du projet
+    critere: Plan de travail validé
+  - niveau: expliquer
+    enonce: Expliquer ses choix devant un jury
+    critere: Réponses étayées par des mesures
+  - niveau: développer
+    enonce: Développer une plateforme complète et testée
+    critere: Déploiement depuis un clone neuf
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer un incident surprise
+    critere: Service rétabli et retour d'expérience rédigé
+  - niveau: concevoir
+    enonce: Concevoir une architecture justifiée
+    critere: Qualité, coût et risques arbitrés
+  seances:
+    cours:
+    - {duree: 30, titre: 'Cahier des charges, rôles et grille de notation'}
+    - {duree: 30, titre: 'Dossier d''architecture : décisions et preuves'}
+    demonstration: []
+    pratique:
+    - {type: atelier, duree: 45, titre: Cadrage du besoin et des critères de réussite}
+    - {type: atelier, duree: 45, titre: 'Dossier d''architecture, première version'}
+    - {type: atelier, duree: 45, titre: Analyse de menace}
+    - {type: atelier, duree: 45, titre: Analyse de coûts}
+    - {type: atelier, duree: 45, titre: Socle technique et pipeline}
+    - {type: atelier, duree: 45, titre: Chaîne de données}
+    - {type: atelier, duree: 45, titre: Recherche et RAG}
+    - {type: atelier, duree: 45, titre: Agent et outils}
+    - {type: atelier, duree: 45, titre: Serveur MCP}
+    - {type: atelier, duree: 45, titre: Interface et approbation}
+    - {type: atelier, duree: 45, titre: Revue intermédiaire avec le formateur}
+    - {type: atelier, duree: 45, titre: Workflow durable}
+    - {type: atelier, duree: 45, titre: Évaluation automatisée}
+    - {type: atelier, duree: 45, titre: Observabilité}
+    - {type: atelier, duree: 45, titre: Durcissement}
+    - {type: atelier, duree: 45, titre: Politiques et identités}
+    - {type: atelier, duree: 30, titre: Déploiement}
+    - {type: atelier, duree: 30, titre: Tests de charge}
+    - {type: atelier, duree: 30, titre: Correction des défauts}
+    - {type: atelier, duree: 30, titre: Documentation d'exploitation}
+    - {type: atelier, duree: 30, titre: Incident surprise}
+    - {type: atelier, duree: 30, titre: Retour d'expérience}
+    - {type: atelier, duree: 30, titre: Préparation de la démonstration}
+    - {type: atelier, duree: 30, titre: Répétition de la soutenance}
+    evaluation:
+    - {duree: 45, titre: Soutenance}
+    - {duree: 45, titre: Démonstration et incident}
+    - {duree: 45, titre: Questions du jury}
+    - {duree: 45, titre: Bilan et restitution}

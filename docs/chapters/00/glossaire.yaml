@@ -1,0 +1,5 @@
+- terme: Jeton
+  anglais: token
+  definition: Unité de texte traitée par un modèle de langage, souvent un fragment de mot.
+- terme: Déterministe
+  definition: Qui produit toujours la même sortie pour la même entrée.

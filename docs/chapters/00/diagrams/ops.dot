@@ -1,0 +1,7 @@
+digraph ops {
+  rankdir=LR; bgcolor="transparent"; node [shape=box style="rounded,filled" fontcolor=white penwidth=0];
+  edge [color="#5F6C7B" fontcolor="#5F6C7B"];
+  DevOps [fillcolor="#2B6CB0"]; MLOps [fillcolor="#2F855A"]; LLMOps [fillcolor="#7B3FA0"];
+  AgentOps [fillcolor="#B7791F"]; AIOps [fillcolor="#C2410C"];
+  DevOps -> MLOps; DevOps -> LLMOps; LLMOps -> AgentOps; AIOps -> DevOps [style=dashed label="assiste"];
+}

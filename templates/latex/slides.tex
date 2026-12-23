@@ -1,0 +1,32 @@
+% Gabarit des slides. Pied de page : formation, chapitre, numéro de page.
+\newcommand{\codetaille}{\scriptsize}
+\input{templates/latex/commun.tex}
+\setbeamercolor{structure}{fg=primaire}
+\setbeamercolor{normal text}{fg=encre}
+\setbeamercolor{frametitle}{fg=primaire,bg=white}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{accent}\raisebox{1.5pt}{\rule{4pt}{4pt}}}
+\setbeamertemplate{itemize subitem}{\color{discret}–}
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vspace{4mm}\insertframetitle\par\vspace{-1.5mm}{\color{accent}\rule{12mm}{1.2pt}}}
+\newcommand{\piedformation}[1]{%
+  \leavevmode\hbox to \paperwidth{\hskip 9mm\color{discret}%
+    \parbox[b]{118mm}{\raggedright\fontsize{7.5}{9.5}\selectfont
+      {\bfseries\color{primaire}\nomchapitre}\\\nomformation}%
+    \hfil{\fontsize{10}{12}\selectfont\color{primaire}#1}\hskip 9mm}\vskip 2.5mm}
+\setbeamertemplate{footline}{\piedformation{\textbf{\insertframenumber\,/\,\inserttotalframenumber}}}
+\setbeamertemplate{title page}{%
+  \vfill{\color{discret}\small\nomformation\par}\vspace{4mm}
+  {\color{primaire}\bfseries\LARGE\raggedright\nomchapitre\par}\vspace{4mm}
+  {\color{accent}\rule{18mm}{2pt}}\par\vspace{4mm}
+  {\color{discret}\footnotesize\insertauthor\ · \href{mailto:\courrielauteur}{\courrielauteur}\ · version \versioncursus{} · \datecursus\par}\vfill}
+\AtBeginSection{\begin{frame}\vfill{\color{primaire}\bfseries\LARGE\insertsection\par}\vspace{3mm}{\color{accent}\rule{18mm}{2pt}}\vfill\end{frame}}
+% Page de notes du formateur, avec les mêmes repères.
+\setbeamertemplate{note page}{%
+  \vspace{6mm}\begin{minipage}{0.88\paperwidth}\small
+  {\color{accent}\bfseries Notes du formateur · slide \insertframenumber\par}\medskip
+  \insertnote\end{minipage}\vfill
+  \hbox to 0pt{\hskip -9mm\vbox{\hsize=\paperwidth\piedformation{Notes \insertframenumber\,/\,\inserttotalframenumber}}\hss}}

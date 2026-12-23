@@ -1,0 +1,9 @@
+@startuml
+actor "Étudiant" as E
+participant "Programme" as P
+participant "Faux LLM" as L
+E -> P : question
+P -> L : POST /v1/chat/completions
+L --> P : réponse JSON
+P --> E : texte affiché
+@enduml

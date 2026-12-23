@@ -1,0 +1,32 @@
+# Les sept langages du cursus dans une seule image, aux versions figées.
+FROM golang:1.27.3-trixie AS go
+FROM rust:1.100.1-trixie AS rust
+FROM node:lts-trixie-slim AS node
+FROM eclipse-temurin:25-jdk-noble AS java
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
+
+FROM debian:trixie-20261218-slim
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl git make cmake ninja-build pkg-config \
+      gcc g++ gdb valgrind libc6-dev libcurl4-openssl-dev libssl-dev \
+      libcjson-dev nlohmann-json3-dev \
+      python3 python3-venv python3-yaml python3-pytest \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY --from=go   /usr/local/go /usr/local/go
+COPY --from=rust /usr/local/rustup /usr/local/rustup
+COPY --from=rust /usr/local/cargo /usr/local/cargo
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY --from=java /opt/java/openjdk /opt/java/openjdk
+COPY --from=uv   /uv /uvx /usr/local/bin/
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+
+ENV JAVA_HOME=/opt/java/openjdk \
+    RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/tmp/cargo GOPATH=/tmp/go GOCACHE=/tmp/go-build \
+    GOTOOLCHAIN=local HOME=/tmp \
+    PATH=/usr/local/go/bin:/usr/local/cargo/bin:/opt/java/openjdk/bin:/usr/local/bin:/usr/bin:/bin \
+    CURSUS_CONTENEUR=langages
+WORKDIR /work

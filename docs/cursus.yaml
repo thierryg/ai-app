@@ -1,0 +1,9 @@
+# Informations communes à tous les documents du cursus.
+formation: "Développement de workflows d'applications intégrant des IA"
+auteur: "Thierry GAYET"
+courriel: "Thierry.gayet@labworks.fr"
+version: "0.1"
+date: "2026-12-23"
+# Documents de démonstration, hors programme.
+annexes:
+  0: "Démonstration de la chaîne documentaire"

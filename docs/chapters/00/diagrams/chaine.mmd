@@ -1,0 +1,6 @@
+flowchart LR
+  A[Markdown] --> B[Pandoc]
+  B --> C[LuaLaTeX]
+  C --> D{Contrôles}
+  D -->|échec| A
+  D -->|réussite| E[PDF]

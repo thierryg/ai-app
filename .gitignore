@@ -1,0 +1,9 @@
+build/
+output/
+.env
+__pycache__/
+*.pyc
+.venv/
+target/
+node_modules/
+examples/*/solution/cpp23/client

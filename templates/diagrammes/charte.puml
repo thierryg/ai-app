@@ -1,0 +1,26 @@
+hide footbox
+skinparam defaultFontName Inter
+skinparam defaultFontColor #1F2933
+skinparam shadowing false
+skinparam backgroundColor transparent
+skinparam ArrowColor #5F6C7B
+skinparam roundCorner 6
+skinparam sequence {
+  ParticipantBackgroundColor #E8EEF5
+  ParticipantBorderColor #1D4E89
+  LifeLineBorderColor #9AA5B1
+  ActorBorderColor #1D4E89
+  ActorBackgroundColor #E8EEF5
+}
+skinparam class {
+  BackgroundColor #E8EEF5
+  BorderColor #1D4E89
+}
+skinparam component {
+  BackgroundColor #E8EEF5
+  BorderColor #1D4E89
+}
+skinparam note {
+  BackgroundColor #FBF1EE
+  BorderColor #C8553D
+}

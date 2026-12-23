@@ -1,0 +1,39 @@
+% Gabarit des documents : cours, ateliers, vérifications, solutions.
+\newcommand{\codetaille}{\small}
+\input{templates/latex/commun.tex}
+\usepackage{lastpage}
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\footnotesize\color{discret}}
+\ihead{\nomformation}
+\ohead{\nomchapitre}
+\ifoot{\typedocument{} · version \versioncursus{} · \datecursus}
+\ofoot*{\thepage\,/\,\pageref*{LastPage}}
+\ihead*{\nomformation}
+\ohead*{\nomchapitre}
+\ifoot*{\typedocument{} · version \versioncursus{} · \datecursus}
+\KOMAoptions{headsepline=0.4pt}
+\setkomafont{disposition}{\bfseries\color{primaire}}
+\RedeclareSectionCommand[tocnumwidth=3.2em]{section}
+\RedeclareSectionCommand[tocindent=3.2em,tocnumwidth=3.8em]{subsection}
+% Pas de titre isolé en bas de page, et des figures qui restent à leur place.
+\usepackage{needspace}
+\AddToHook{cmd/section/before}{\needspace{7\baselineskip}}
+\AddToHook{cmd/subsection/before}{\needspace{6\baselineskip}}
+\usepackage{float}
+\floatplacement{figure}{H}
+\AtBeginDocument{\renewcommand{\tablename}{Tableau}}
+\setkomafont{caption}{\small\color{discret}}
+\setkomafont{captionlabel}{\small\bfseries\color{discret}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{3em}
+% Titre sobre, sur la première page, avec en-tête et numéro comme les autres.
+\makeatletter
+\renewcommand{\maketitle}{%
+  {\color{discret}\large\typedocument\par}\vspace{4pt}
+  {\color{primaire}\bfseries\huge\raggedright\nomchapitre\par}\vspace{8pt}
+  {\color{discret}\nomformation\par\@author\ · \href{mailto:\courrielauteur}{\courrielauteur}\ · \datecursus\par}\vspace{6pt}
+  {\color{accent}\rule{3cm}{2pt}}\par\vspace{12pt}}
+\makeatother

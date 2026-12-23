@@ -1,0 +1,38 @@
+% Charte commune aux documents et aux slides.
+\usepackage{fontspec}
+\usepackage{fvextra}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{etoolbox}
+
+\directlua{luaotfload.add_fallback("secours", {"DejaVuSans:mode=node;", "DejaVuSansMono:mode=node;"})}
+\setsansfont{Inter}[RawFeature={fallback=secours}]
+\setmonofont{JetBrains Mono}[Scale=0.86,RawFeature={fallback=secours}]
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{encre}{HTML}{1F2933}
+\definecolor{primaire}{HTML}{1D4E89}
+\definecolor{accent}{HTML}{C8553D}
+\definecolor{discret}{HTML}{5F6C7B}
+\definecolor{fondcode}{HTML}{F4F6F8}
+% Une couleur constante par cycle Ops dans tout le cursus.
+\definecolor{devops}{HTML}{2B6CB0}
+\definecolor{mlops}{HTML}{2F855A}
+\definecolor{llmops}{HTML}{7B3FA0}
+\definecolor{agentops}{HTML}{B7791F}
+\definecolor{aiops}{HTML}{C2410C}
+\color{encre}
+
+% Code : retour à la ligne automatique, fond clair.
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\codetaille}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\codetaille}
+\ifdefined\Shaded
+  \renewenvironment{Shaded}{\begin{tcolorbox}[breakable,enhanced,frame hidden,boxrule=0pt,
+    colback=fondcode,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt]}{\end{tcolorbox}}
+\fi
+
+% Encadrés pédagogiques : \begin{encadre}{couleur}{titre}
+\newtcolorbox{encadre}[2]{enhanced,breakable,colback=#1!5!white,colframe=#1!5!white,
+  borderline west={2.5pt}{0pt}{#1},boxrule=0pt,arc=0pt,left=9pt,right=8pt,top=5pt,bottom=5pt,
+  coltitle=#1!85!black,fonttitle=\bfseries,title={#2},attach title to upper={\par\smallskip}}
+\newcommand{\cheminsource}[1]{{\par\vspace{-2pt}\footnotesize\color{discret}\ttfamily #1\par\smallskip}}
