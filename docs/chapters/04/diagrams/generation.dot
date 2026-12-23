@@ -1,0 +1,3 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.32; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+t [label="1 tokeniser"]; v [label="2 vectoriser"]; c [label="3 traverser\nles couches"]; n [label="4 noter"]; h [label="5 choisir"]; a [label="6 fini ?", shape=diamond, margin="0.02,0.02"]; d [label="7 décoder"]; k [label="cache\nclés et valeurs", shape=cylinder];
+t->v->c->n->h->a; a->d [label="oui"]; a->v [label="non, un seul jeton", color="#C8553D", constraint=false]; c->k [dir=both, constraint=false]; {rank=same; c; k} }

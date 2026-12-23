@@ -1,0 +1,10 @@
+digraph { rankdir=TB; nodesep=0.22; ranksep=0.32; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+w2v [label="Word2Vec, 2013\nun vecteur par mot"]; att [label="Attention, 2014\npour traduire"];
+tr [label="Transformer, 2017\nl'attention seule", fillcolor="#FBF1EE", color="#C8553D"];
+bert [label="Encodeur\nBERT, 2018"]; t5 [label="Encodeur-décodeur\nT5, 2019"]; gpt [label="Décodeur\nGPT-3, 2020"];
+vit [label="Images\nViT, 2020"]; ins [label="Suivre une consigne\nInstructGPT, 2022"]; lla [label="Poids ouverts\nLLaMA, 2023"];
+sw [label="Experts\nSwitch, 2021"]; mix [label="Décodeur à experts\nMixtral, 2023"]; r1 [label="Raisonnement\nDeepSeek-R1, 2025"];
+hyb [label="Attention hybride, un million de jetons\nDeepSeek-V4, Kimi K3, Qwen4, 2026", fillcolor="#FBF1EE", color="#C8553D"];
+dif [label="Diffusion de texte\nDiffusionGemma, 2026"];
+w2v->att->tr; tr->bert; tr->t5; tr->gpt; bert->vit; t5->sw; gpt->ins; gpt->lla; sw->mix; lla->mix; mix->r1; ins->r1; r1->hyb; vit->hyb; mix->dif;
+{rank=same; bert; t5; gpt} }

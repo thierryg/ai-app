@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 4 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 5 sur 34.
 
 ## Sommaire
 
@@ -41,7 +41,7 @@ make -j4 check                 # lance tous les contrôles
 | 01 | [Environnement de travail et installation des dépendances](#chapitre-01) | Fondamental | 11 h | 6 h | rédigé |
 | 02 | [Architecture logicielle, API et concurrence](#chapitre-02) | Fondamental | 13 h | 6 h | rédigé |
 | 03 | [DevOps et panorama des cinq cycles Ops](#chapitre-03) | Fondamental | 11 h | 6 h | rédigé |
-| 04 | [Évolution et fonctionnement interne des LLM](#chapitre-04) | Fondamental | 13 h | 6 h | à venir |
+| 04 | [Évolution et fonctionnement interne des LLM](#chapitre-04) | Fondamental | 13 h | 6 h | rédigé |
 | 05 | [Inférence locale, quantification et serving](#chapitre-05) | Ingénierie | 11 h | 6 h | à venir |
 | 06 | [API de modèles, streaming et sorties structurées](#chapitre-06) | Ingénierie | 11 h | 6 h | à venir |
 | 07 | [Prompt engineering et context engineering](#chapitre-07) | Ingénierie | 11 h | 6 h | à venir |
@@ -203,6 +203,7 @@ Prérequis : Algèbre linéaire, probabilités, Python.
   - 04.4.2 Questions ouvertes (15 min)
   - 04.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Un benchmark dont les résultats étaient contaminés
+- **Documents** : [cours](docs/chapters/04/cours.md), [slides](docs/chapters/04/slides.md), [atelier](examples/04/enonce.md), [solution](examples/04/solution/README.md), [vérification](docs/chapters/04/verification.md), [démonstration](docs/chapters/04/demo.md)
 
 <a id="chapitre-05"></a>
 

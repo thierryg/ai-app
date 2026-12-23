@@ -8,7 +8,8 @@
 | 1 | Chapitre 01, pilote | Terminé, relu en image |
 | 2 | Chapitre 02 | Terminé, relu en image |
 | 3 | Chapitre 03 | Terminé, relu et exécuté dans l'usine locale |
-| 4 à 32 | Chapitres 04 à 32 | En attente |
+| 4 | Chapitre 04 | Terminé, relu en image |
+| 5 à 32 | Chapitres 05 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -17,7 +18,7 @@
 - **Flowise remplacé par Activepieces** dans l'atelier du chapitre 19 : dépôt archivé le 13 août 2026. Flowise est présenté pour l'historique, signalé déprécié, et devient l'étude de cas du chapitre.
 - **Modèle des TP : `qwen3.5:2b`** (Apache 2.0). Meilleur compromis mesuré sur le GPU de référence. Repli sur `granite4:micro`.
 - **Troisième framework du chapitre 14 : CrewAI.** **Forge et CI locales : Forgejo.** **Secrets : OpenBao** comparé à Vault, dont la licence n'est plus libre.
-- **Deux images Docker** : une pour les documents, une pour les sept langages. Les fichiers y sont copiés, sans montage, à cause de SSHFS.
+- **Trois images Docker** : une pour les documents, une pour les sept langages, une pour PyTorch (chapitre 04). Les fichiers y sont copiés, sans montage, à cause de SSHFS.
 - **Titres et durées** : `programme.yaml` fait foi, `make check` le compare à `PROMPT.md`.
 - **Auteur des PDF** : Thierry GAYET, avec courriel, confirmé par le commanditaire.
 - **Enchaînement** : tous les chapitres à la suite, sans validation intermédiaire, avec un niveau de détail d'ouvrage de référence.
@@ -75,6 +76,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Classement** : 50 technologies pratiquées, le plafond du cahier des charges. Syft, Gitleaks et Ruff, appelés par le pipeline fourni, sont « comparés ». Open WebUI aussi : aucun TP ne l'utilise.
 - **Outillage** : `make complet` sortait en erreur même quand le PDF était bon, corrigé.
 - **Longueur** : 23 pages de cours, sous les 40 à 70 indicatives.
+
+## Chapitre 04, terminé le 23 décembre 2026
+
+- **Fait** : cours (26 pages), 41 slides avec notes, 9 exemples, 3 mini-labs, workflow de génération, incident, atelier en Python, Rust et C++ (13 tests communs), mini-GPT, vérification, démonstration.
+- **Image ajoutée** : `cursus-ia/ia:1` (1,67 Go), PyTorch 2.16.0 pour processeur, Transformers 5.27.1, tiktoken 0.14.0, SmolLM2-135M à une révision figée. Aucun réseau à l'exécution.
+- **Mesuré** : toutes les sorties du cours, dont attention réelle, cache (12 fois plus rapide), répétition (51 %) et surapprentissage. Durées relevées sur deux processeurs.
+- **Vérifié à la source** : architectures de DeepSeek-V4-Pro, Kimi K3, GLM-5.3 et Qwen4-35B-A3B dans leurs `config.json` et fiches. L'arbre s'inspire de Yang et al., redessiné et prolongé : les flèches de 2024 à 2026 sont une lecture pédagogique, pas une généalogie publiée.
+- **Non vérifié** : paramètres actifs de Kimi K3 et paramètres de GLM-5.3, marqués « non relevé ». L'ablation des positions n'a qu'un tirage.
+- **Longueur** : sous les 40 à 70 pages indicatives.
 
 ## Chapitre 34, ajouté le 23 décembre 2026
 

@@ -1,0 +1,4 @@
+digraph { rankdir=TB; nodesep=0.35; ranksep=0.3; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="Le score vient-il d'une source\nindépendante de l'éditeur ?"]; b [label="Même réglage pour tous :\nessais, outils, effort ?"]; c [label="Écart plus grand\nque la marge ?"]; d [label="Questions absentes\nde l'entraînement ?"]; e [label="La tâche ressemble-t-elle\nà la vôtre ?"];
+z [label="Indice faible :\nmesurez vous-même", fillcolor="#FBF1EE", color="#C8553D"]; g [label="Présélection de 2 ou 3 modèles,\npuis essai sur VOS questions"];
+a->b->c->d->e->g [label="oui"]; a->z; b->z; c->z; d->z; e->z [label="non"]; z->g }

@@ -41,6 +41,7 @@ make images            # une fois, ou après modification de docker/
 make syllabus          # après modification d'un fichier YAML
 make chapitre N=01     # PDF d'un chapitre
 make complet           # un seul PDF avec tous les documents des chapitres rédigés
+python3 scripts/conteneur.py ia python3 examples/04/…   # PyTorch et petit modèle réel, sans réseau
 make modele            # serveur Ollama et modèle des TP, `make modele-arret` ensuite
 make -j4 check         # tous les contrôles, en parallèle
 python3 scripts/tester_exemples.py --chapitre 01 --langage rust
@@ -69,4 +70,5 @@ Le dépôt est sur SSHFS : Docker ne peut pas le monter avec `-v`. Passer par `s
 
 - `examples/NN/solution/<langage>/Makefile` avec les cibles `construire` et `executer`.
 - Les tests de `examples/NN/tests/` sont communs à tous les langages. Le faux serveur LLM est fourni par `LLM_BASE_URL`.
+- Un dossier de tests qui a besoin de PyTorch contient un fichier `.image-ia` : il est testé dans l'image `ia`.
 - C et C++ : `-Wall -Wextra`, AddressSanitizer et UBSan.

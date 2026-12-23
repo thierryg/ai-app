@@ -1,0 +1,57 @@
+- terme: Alignement
+  anglais: alignment
+  definition: Entraînement qui rapproche les réponses d'un modèle de ce que souhaitent ses concepteurs et ses utilisateurs.
+- terme: Attention
+  anglais: attention
+  definition: Calcul par lequel chaque jeton reçoit un mélange des autres, dosé selon leur ressemblance avec sa requête.
+- terme: BPE
+  anglais: byte pair encoding
+  definition: Méthode de découpage qui fusionne sans cesse la paire de symboles la plus fréquente.
+- terme: Contamination
+  anglais: data contamination
+  definition: Présence de questions d'un examen dans les données d'entraînement du modèle évalué.
+- terme: DPO
+  anglais: direct preference optimization
+  definition: Apprentissage par préférences qui compare directement deux réponses, sans modèle de récompense.
+- terme: Embedding
+  anglais: embedding
+  definition: Vecteur qui représente un mot, un jeton ou un texte. Des sens proches donnent des vecteurs proches.
+- terme: Hallucination
+  anglais: hallucination
+  definition: Affirmation fausse mais plausible produite par un modèle.
+- terme: Jeton
+  anglais: token
+  definition: Morceau de texte du vocabulaire d'un modèle. C'est son unité de lecture, d'écriture et de facturation.
+- terme: KV cache
+  anglais: key-value cache
+  definition: Mémoire des clés et des valeurs déjà calculées, qui évite de relire tout le texte à chaque jeton.
+- terme: Masque causal
+  anglais: causal mask
+  definition: Règle qui interdit à un jeton de voir ceux qui le suivent.
+- terme: Mélange d'experts
+  anglais: mixture of experts, MoE
+  definition: Architecture dont seuls quelques sous-réseaux, choisis par un routeur, travaillent pour chaque jeton.
+- terme: Perte
+  anglais: loss
+  definition: Mesure de la surprise du modèle devant le bon jeton. L'entraînement cherche à la réduire.
+- terme: RLHF
+  anglais: reinforcement learning from human feedback
+  definition: Alignement par renforcement, guidé par un modèle qui imite des jugements humains.
+- terme: RoPE
+  anglais: rotary position embedding
+  definition: Codage de la position par rotation des vecteurs. Le score dépend de la distance entre deux jetons.
+- terme: Softmax
+  anglais: softmax
+  definition: Fonction qui transforme des scores en parts positives dont la somme vaut 1.
+- terme: Surapprentissage
+  anglais: overfitting
+  definition: Situation où un modèle retient ses exemples et progresse sur eux, mais recule sur des données nouvelles.
+- terme: Température
+  anglais: temperature
+  definition: Nombre qui divise les scores avant le softmax. Bas, il renforce les favoris ; haut, il aplatit les écarts.
+- terme: Top-p
+  anglais: nucleus sampling
+  definition: Tirage limité au plus petit groupe de jetons dont la probabilité totale atteint p.
+- terme: Transformer
+  anglais: transformer
+  definition: Architecture publiée en 2017, faite de blocs qui alternent attention et réflexion.
