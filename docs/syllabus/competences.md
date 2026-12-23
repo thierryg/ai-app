@@ -349,3 +349,15 @@ Chaque chapitre vise cinq objectifs, du savoir à la conception. Chacun est éva
 | Développer | Développer une plateforme complète et testée | Déploiement depuis un clone neuf |
 | Diagnostiquer | Diagnostiquer un incident surprise | Service rétabli et retour d'expérience rédigé |
 | Concevoir | Concevoir une architecture justifiée | Qualité, coût et risques arbitrés |
+
+# Partie X. Panorama du marché
+
+## Chapitre 34. Acteurs, plateformes et agents IA du marché
+
+| Niveau | L'étudiant sait… | Critère de réussite |
+|----|------------|------------|
+| Connaître | Citer les quatre couches du marché et leurs principaux acteurs | Classer douze produits sans confusion de couche |
+| Expliquer | Expliquer pourquoi un même éditeur occupe plusieurs couches | Séparer modèle, plateforme et agent pour trois éditeurs |
+| Développer | Développer un outil de veille et de choix | Les tests communs passent, un dépôt archivé est détecté |
+| Diagnostiquer | Diagnostiquer la disparition d'un modèle ou d'un produit | Distinguer retrait, panne et refus d'accès |
+| Concevoir | Concevoir un choix d'acteur justifié et réversible | Grille, sensibilité et plan de sortie présentés |

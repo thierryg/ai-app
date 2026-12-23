@@ -1,6 +1,6 @@
 <!-- Fichier généré par scripts/generer_syllabus.py : ne pas modifier à la main. -->
 
-33 chapitres, **436 h**, dont **340 h encadrées** et 96 h de travail personnel. La pratique (démonstrations et TP) représente 228 h, soit 67 % des heures encadrées.
+34 chapitres, **447 h**, dont **349 h encadrées** et 98 h de travail personnel. La pratique (démonstrations et TP) représente 234 h, soit 67 % des heures encadrées.
 
 # Partie I. Fondations (59 h)
 
@@ -358,3 +358,15 @@
 
 - Cahier des charges, rôles et grille de notation
 - Dossier d'architecture : décisions et preuves
+
+# Partie X. Panorama du marché (11 h)
+
+## Chapitre 34. Acteurs, plateformes et agents IA du marché
+
+**Niveau** : Ingénierie. **Durée** : 11 h (cours 2, démonstration 1, pratique 5, personnel 2, vérification 1). **Chapitres requis** : 01, 02. **Prérequis** : Appel d'une API HTTP, lecture de JSON.
+
+- Quatre couches : fournisseur, plateforme, agent, infrastructure
+- Le paysage par usage : code, recherche, entreprise, voix, automatisation
+- Choisir, surveiller et pouvoir partir
+
+**Étude de cas** : Gemini CLI remplacé par Antigravity CLI : trente jours pour migrer

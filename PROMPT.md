@@ -127,8 +127,12 @@ Règle : **au moins 60 % des heures encadrées sont pratiques** (démonstrations
 | 32 | IA multimodale : vision, audio, image, vidéo | Expert | 2 | 1 | 5 | 2 | 1 | 11 |
 | | **Partie IX. Synthèse** | | | | | | | |
 | 33 | Projet d'ingénierie et soutenance | Expert | 1 | 0 | 16 | 16 | 3 | 36 |
+| | **Partie X. Panorama du marché** | | | | | | | |
+| 34 | Acteurs, plateformes et agents IA du marché | Ingénierie | 2 | 1 | 5 | 2 | 1 | 11 |
 
-**Total : 436 h**, dont **340 h encadrées** et 96 h de travail personnel. La pratique représente 228 h, soit 67 % des heures encadrées. Sans les deux options : 415 h.
+**Total : 447 h**, dont **349 h encadrées** et 98 h de travail personnel. La pratique représente 234 h, soit 67 % des heures encadrées. Sans les deux options : 426 h.
+
+Le chapitre 34 a été ajouté à la demande du commanditaire. Il garde le dernier numéro pour ne pas décaler les autres, mais **s'enseigne après le chapitre 12**, avant la partie sur les agents.
 
 Dans `docs/syllabus/planning.md`, détaille chaque chapitre **par séquence de 15 à 45 minutes** (contenu, activité, support), avec des sommes qui retombent sur ce tableau. Fournis une répartition par semaine sur deux semestres, et un **parcours court** qui indique les chapitres et séquences à retirer si le volume disponible est inférieur.
 
@@ -166,6 +170,7 @@ Chaque entrée donne la théorie, puis l'atelier principal (→).
 - **31** : agents de code, compréhension de dépôt, revue de PR, Playwright, Computer Use, évaluation, risques. → Agent de revue de code évalué sur des défauts connus.
 - **32** : VLM, transcription, synthèse vocale, agents vocaux temps réel, diffusion, vidéo, consentement et contenus synthétiques. → Assistant qui lit une capture d'écran et répond à l'oral.
 - **33** : cahier des charges, dossier d'architecture, code, tests, analyse de coûts, analyse de menace, choix argumenté des cycles Ops, exploitation en conditions d'incident, soutenance, grille de notation.
+- **34** : quatre couches (fournisseurs de modèles, plateformes, agents prêts à l'emploi, infrastructure), acteurs par usage (généralistes, code, recherche, entreprise, métier, voix, automatisation du navigateur, hébergement), formats d'API, cycle de vie des modèles et des produits, choix, dépendance et plan de sortie. Chaque acteur est vérifié sur sa source officielle ; les rachats, changements de nom et arrêts sont signalés. → Outil de veille et de choix, testé sur un catalogue daté.
 
 ### Les cinq cycles Ops
 
@@ -267,6 +272,7 @@ La cartographie source comporte 26 sections : 20 familles technologiques, puis 6
 | 20 Infrastructure | 01, 03, 25 |
 | 21 Compléments | répartis par sujet |
 | 22 à 26 Synthèses | introduction du 01, dossier d'architecture du 33 |
+| Cartographie des acteurs et agents (demande du 23 décembre 2026) | 34, avec renvois vers 05, 08, 14, 17, 19, 25, 31 et 32 |
 
 Dans `docs/syllabus/couverture.md`, associe **chaque technologie** à un chapitre et à un degré de traitement : **pratiqué** (utilisé en TP), **comparé** (analysé dans le cours) ou **cité** (inventaire seulement). Environ 50 technologies au plus sont « pratiquées ». Ne cherche pas à tout approfondir.
 
@@ -385,6 +391,7 @@ Volumes indicatifs : 40 à 70 pages de cours, 35 à 50 slides. L'ensemble doit p
 | 03, 04, 05, 07, 09, 10, 12, 15, 17, 18, 20 à 23, 25, 28 à 30 | Python 3 et au moins deux autres, choisis pour leur intérêt |
 | 14, 19, 26, 27, 31, 32 | Langage natif des outils, autres langages si pertinent |
 | 24, 33 | Selon le sujet |
+| 34 | Python 3 et au moins deux autres |
 
 - Python 3 est l'implémentation de référence, sauf justification.
 - Les langages absents sont listés avec la raison dans le README de la solution. Ne pas créer de dossier vide ni d'implémentation artificielle.

@@ -1,0 +1,7 @@
+digraph {
+  rankdir=LR; nodesep=0.25; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.06"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  q1 [label="Besoin\ncourant ?", fillcolor="#FBF1EE", color="#C8553D"]; q3 [label="Logique\nà écrire ?", fillcolor="#FBF1EE", color="#C8553D"]; q2 [label="Données\nexportables ?", fillcolor="#FBF1EE", color="#C8553D"];
+  a [label="Agent prêt à l'emploi"]; b [label="Plateforme visuelle"]; c [label="Framework et\nmodèle distant"]; d [label="Framework et\nmodèle local"];
+  q1 -> a [label="oui"]; q1 -> q3 [label="non"]; q3 -> b [label="peu"]; q3 -> q2 [label="beaucoup"]; q2 -> c [label="oui"]; q2 -> d [label="non"];
+}

@@ -1,0 +1,11 @@
+{
+ "couche": "plateforme",
+ "licence_libre": true,
+ "poids": {"reprise": 5, "outils": 3, "prise_en_main": 2},
+ "notes": {
+  "LangGraph": {"reprise": 5, "outils": 4, "prise_en_main": 2},
+  "CrewAI": {"reprise": 3, "outils": 4, "prise_en_main": 4},
+  "smolagents": {"reprise": 1, "outils": 3, "prise_en_main": 5},
+  "AutoGen": {"reprise": 4, "outils": 4, "prise_en_main": 4}
+ }
+}

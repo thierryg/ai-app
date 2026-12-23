@@ -1577,3 +1577,50 @@ chapitres:
     - {duree: 45, titre: Démonstration et incident}
     - {duree: 45, titre: Questions du jury}
     - {duree: 45, titre: Bilan et restitution}
+- numero: 34
+  titre: Acteurs, plateformes et agents IA du marché
+  partie: Partie X. Panorama du marché
+  niveau: Ingénierie
+  option: false
+  enseigner_apres: 12
+  heures: {cours: 2, demonstration: 1, pratique: 5, personnel: 2, evaluation: 1}
+  chapitres_requis: [1, 2]
+  prerequis: Appel d'une API HTTP, lecture de JSON
+  objectifs:
+  - niveau: connaître
+    enonce: Citer les quatre couches du marché et leurs principaux acteurs
+    critere: Classer douze produits sans confusion de couche
+  - niveau: expliquer
+    enonce: Expliquer pourquoi un même éditeur occupe plusieurs couches
+    critere: Séparer modèle, plateforme et agent pour trois éditeurs
+  - niveau: développer
+    enonce: Développer un outil de veille et de choix
+    critere: Les tests communs passent, un dépôt archivé est détecté
+  - niveau: diagnostiquer
+    enonce: Diagnostiquer la disparition d'un modèle ou d'un produit
+    critere: Distinguer retrait, panne et refus d'accès
+  - niveau: concevoir
+    enonce: Concevoir un choix d'acteur justifié et réversible
+    critere: Grille, sensibilité et plan de sortie présentés
+  seances:
+    cours:
+    - {duree: 45, titre: 'Quatre couches : fournisseur, plateforme, agent, infrastructure'}
+    - {duree: 45, titre: 'Le paysage par usage : code, recherche, entreprise, voix, automatisation'}
+    - {duree: 30, titre: 'Choisir, surveiller et pouvoir partir'}
+    demonstration:
+    - {duree: 30, titre: 'Un même agent, deux fournisseurs, une seule boucle'}
+    - {duree: 30, titre: 'Relever l''état de dépôts réels et lire les surprises'}
+    pratique:
+    - {type: mini-lab, duree: 30, titre: Classer des produits dans la bonne couche}
+    - {type: mini-lab, duree: 30, titre: Traduire un appel d'outil entre deux formats d'API}
+    - {type: mini-lab, duree: 30, titre: 'Interpréter la réponse d''une forge : vivant, archivé ou inconnu'}
+    - {type: atelier, duree: 45, titre: 'Découverte : lire et critiquer le catalogue'}
+    - {type: atelier, duree: 45, titre: 'Application : filtrer et noter selon un besoin'}
+    - {type: atelier, duree: 45, titre: 'Application : surveiller l''état des projets'}
+    - {type: atelier, duree: 45, titre: 'Approfondissement : sensibilité du choix et plan de sortie'}
+    - {type: incident, duree: 30, titre: Le modèle a été retiré pendant la nuit}
+    evaluation:
+    - {duree: 15, titre: QCM}
+    - {duree: 15, titre: Questions ouvertes}
+    - {duree: 30, titre: 'Code, diagnostic et conception'}
+  etude_de_cas: 'Gemini CLI remplacé par Antigravity CLI : trente jours pour migrer'

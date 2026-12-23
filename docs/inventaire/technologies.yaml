@@ -4,6 +4,7 @@
 # « architecture » et « cas_usage » sont obligatoires pour les technologies pratiquées ;
 # pour les autres, ils sont complétés à la rédaction du chapitre concerné.
 - nom: LangChain
+  editeur: LangChain
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Composants et intégrations pour applications LLM
@@ -19,6 +20,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/langchain-ai/langchain
 - nom: LangGraph
+  editeur: LangChain
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Agents décrits comme des graphes d'états avec persistance
@@ -68,6 +70,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/deepset-ai/haystack
 - nom: Semantic Kernel
+  editeur: Microsoft
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: SDK d'orchestration de Microsoft, précédant Agent Framework
@@ -83,6 +86,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/microsoft/semantic-kernel
 - nom: AutoGen
+  editeur: Microsoft
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Framework multi-agents historique de Microsoft
@@ -97,7 +101,9 @@
   alternatives: [LangGraph, CrewAI, Pydantic AI, LangChain, Microsoft Agent Framework]
   verifie_le: '2026-12-23'
   source: https://github.com/microsoft/autogen
+  note: 'Dépôt archivé : à ne pas choisir pour un nouveau projet'
 - nom: Microsoft Agent Framework
+  editeur: Microsoft
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Successeur commun d'AutoGen et de Semantic Kernel
@@ -128,6 +134,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/ag2ai/ag2
 - nom: CrewAI
+  editeur: CrewAI
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Équipes d'agents organisées en rôles et en tâches
@@ -192,6 +199,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/apache/burr
 - nom: smolagents
+  editeur: Hugging Face
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Agents légers dont les actions sont du code
@@ -207,6 +215,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/huggingface/smolagents
 - nom: OpenAI Agents SDK
+  editeur: OpenAI
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Agents, handoffs, garde-fous et traces
@@ -222,6 +231,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/openai/openai-agents-python
 - nom: Google ADK
+  editeur: Google
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Kit de développement d'agents de Google
@@ -237,6 +247,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/google/adk-python
 - nom: Claude Agent SDK
+  editeur: Anthropic
   categorie: Frameworks d'orchestration LLM et d'agents
   famille: framework-agent
   description: Construction d'agents sur le moteur de Claude Code
@@ -342,6 +353,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/julep-ai/julep
 - nom: n8n
+  editeur: n8n
   categorie: Plateformes No-Code et Low-Code
   famille: no-code
   description: Automatisation visuelle, intégrations et agents
@@ -376,6 +388,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/node-red/node-red
 - nom: Flowise
+  editeur: FlowiseAI
   categorie: Plateformes No-Code et Low-Code
   famille: no-code
   description: Construction visuelle d'agents. Déprécié, dépôt archivé le 13 août 2026, présenté pour l'historique
@@ -2630,6 +2643,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/LibreOffice/core
 - nom: Claude Code
+  editeur: Anthropic
   categorie: Agents de développement
   famille: agent-code
   description: Agent de développement en terminal
@@ -2645,6 +2659,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/anthropics/claude-code
 - nom: OpenAI Codex
+  editeur: OpenAI
   categorie: Agents de développement
   famille: agent-code
   description: Agent de programmation
@@ -2735,6 +2750,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/RooCodeInc/Roo-Code
 - nom: Continue
+  editeur: Cursor
   categorie: Agents de développement
   famille: agent-code
   description: Assistant open source pour IDE
@@ -2749,6 +2765,7 @@
   alternatives: [Claude Code, OpenAI Codex, Aider, OpenHands, OpenCode]
   verifie_le: '2026-12-23'
   source: https://github.com/continuedev/continue
+  note: Le site officiel annonce le rachat par Cursor
 - nom: Goose
   categorie: Agents de développement
   famille: agent-code
@@ -2810,6 +2827,7 @@
   verifie_le: '2026-12-23'
   source: https://github.com/Pythagora-io/gpt-pilot
 - nom: Devin
+  editeur: Cognition
   categorie: Agents de développement
   famille: agent-code
   description: Agent de développement commercial
@@ -5983,3 +6001,1670 @@
   alternatives: [Docling, Unstructured, Marker, Apache Tika]
   verifie_le: '2026-12-23'
   source: https://github.com/tesseract-ocr/tesseract
+- nom: Claude (Anthropic)
+  editeur: Anthropic
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles Claude et API Messages
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://platform.claude.com/docs/en/about-claude/model-deprecations
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://platform.claude.com/docs/en/about-claude/model-deprecations
+- nom: OpenAI API
+  editeur: OpenAI
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles GPT et API associées
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://openai.com/api/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://openai.com/api/
+- nom: Gemini
+  editeur: Google
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles multimodaux de Google
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://deepmind.google
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://deepmind.google
+- nom: Microsoft Foundry
+  editeur: Microsoft
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: 'Plateforme Azure pour modèles et agents, auparavant Azure AI Foundry'
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://azure.microsoft.com/en-us/products/ai-foundry
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://azure.microsoft.com/en-us/products/ai-foundry
+  note: 'Renommé : la page Azure AI Foundry s''intitule désormais Microsoft Foundry'
+- nom: Amazon Bedrock AgentCore
+  editeur: Amazon Web Services
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: Services gérés pour déployer et exploiter des agents
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://aws.amazon.com/bedrock/agentcore/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://aws.amazon.com/bedrock/agentcore/
+- nom: Amazon Nova
+  editeur: Amazon Web Services
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: 'Famille de modèles de fondation d''Amazon'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://aws.amazon.com/nova/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://aws.amazon.com/nova/
+- nom: Muse
+  editeur: Meta
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: 'Famille de modèles de Meta, dont Muse Spark annoncé en avril 2026'
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://ai.meta.com/blog/introducing-muse-spark-msl/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://ai.meta.com/blog/introducing-muse-spark-msl/
+  note: 'À l''annonce : API en aperçu privé, pas de poids publiés'
+- nom: Llama
+  editeur: Meta
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles à poids ouverts de Meta
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://ai.meta.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://ai.meta.com
+- nom: Grok
+  editeur: xAI
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles et assistant de xAI
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://x.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://x.ai
+  note: 'Page officielle refusée aux lecteurs automatiques (HTTP 403) : à relire à la main'
+- nom: Mistral AI
+  editeur: Mistral AI
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Modèles à poids ouverts et services européens
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://mistral.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://mistral.ai
+- nom: DeepSeek
+  editeur: DeepSeek
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Modèles généralistes et de raisonnement à poids ouverts
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.deepseek.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.deepseek.com
+- nom: Cohere
+  editeur: Cohere
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Modèles et solutions destinés aux entreprises
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://cohere.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://cohere.com
+- nom: Jamba
+  editeur: AI21 Labs
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: 'Famille de modèles d''AI21 Labs'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.ai21.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.ai21.com
+  note: 'Page officielle refusée aux lecteurs automatiques (HTTP 403) : à relire à la main'
+- nom: Pi
+  editeur: Inflection AI
+  couche: agent
+  categorie: Agents généralistes et assistants
+  famille: agent-generaliste
+  description: Assistant conversationnel personnel
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://inflection.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://inflection.ai
+- nom: Kimi
+  editeur: Moonshot AI
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles et assistant de Moonshot AI
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.moonshot.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.moonshot.ai
+- nom: GLM
+  editeur: Z.ai
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: 'Famille de modèles de Z.ai, auparavant Zhipu AI'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://z.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://z.ai
+- nom: MiniMax
+  editeur: MiniMax
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Modèles multimodaux et produits associés
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.minimax.io
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.minimax.io
+- nom: Qwen
+  editeur: Alibaba Cloud
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: 'Famille de modèles, dont le modèle local des TP'
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://qwen.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://qwen.ai
+- nom: Hunyuan
+  editeur: Tencent
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles de Tencent
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://hunyuan.tencent.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://hunyuan.tencent.com
+- nom: Doubao
+  editeur: ByteDance
+  couche: agent
+  categorie: Agents généralistes et assistants
+  famille: agent-generaliste
+  description: Assistant grand public de ByteDance
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.doubao.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.doubao.com
+- nom: HyperCLOVA X
+  editeur: Naver
+  couche: fournisseur
+  categorie: Fournisseurs de modèles
+  famille: fournisseur-modele
+  description: Famille de modèles de Naver
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://clova.ai/hyperclova
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://clova.ai/hyperclova
+- nom: Qwen-Agent
+  editeur: Alibaba Cloud
+  couche: plateforme
+  categorie: 'Frameworks d''orchestration LLM et d''agents'
+  famille: framework-agent
+  description: 'Framework d''agents associé aux modèles Qwen'
+  langages: [Python]
+  chapitre: 14
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/QwenLM/Qwen-Agent
+  documentation: https://github.com/QwenLM/Qwen-Agent
+  maintenance: {etat: peu actif, dernier_commit: '2026-03-04'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/QwenLM/Qwen-Agent
+- nom: MetaGPT
+  editeur: Foundation Agents
+  couche: plateforme
+  categorie: 'Frameworks d''orchestration LLM et d''agents'
+  famille: framework-agent
+  description: 'Collaboration d''agents organisés en rôles'
+  langages: [Python]
+  chapitre: 17
+  traitement: cité
+  licence: MIT
+  type_licence: libre
+  depot: https://github.com/FoundationAgents/MetaGPT
+  documentation: https://github.com/FoundationAgents/MetaGPT
+  maintenance: {etat: peu actif, dernier_commit: '2026-01-21'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/FoundationAgents/MetaGPT
+- nom: CAMEL
+  editeur: CAMEL-AI
+  couche: plateforme
+  categorie: 'Frameworks d''orchestration LLM et d''agents'
+  famille: framework-agent
+  description: Framework de recherche sur les systèmes multi-agents
+  langages: [Python]
+  chapitre: 17
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/camel-ai/camel
+  documentation: https://github.com/camel-ai/camel
+  maintenance: {etat: actif, dernier_commit: '2026-12-21'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/camel-ai/camel
+- nom: NeMo Agent Toolkit
+  editeur: NVIDIA
+  couche: plateforme
+  categorie: 'Frameworks d''orchestration LLM et d''agents'
+  famille: framework-agent
+  description: 'Bibliothèque pour relier et mesurer des équipes d''agents'
+  langages: [Python]
+  chapitre: 14
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/NVIDIA/NeMo-Agent-Toolkit
+  documentation: https://github.com/NVIDIA/NeMo-Agent-Toolkit
+  maintenance: {etat: archivé, dernier_commit: '2026-12-08'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/NVIDIA/NeMo-Agent-Toolkit
+  note: Fin de vie annoncée par NVIDIA dans le dépôt
+- nom: Cloudflare Agents
+  editeur: Cloudflare
+  couche: plateforme
+  categorie: 'Frameworks d''orchestration LLM et d''agents'
+  famille: framework-agent
+  description: Agents avec état exécutés sur le réseau de Cloudflare
+  langages: [TypeScript]
+  chapitre: 14
+  traitement: cité
+  licence: MIT
+  type_licence: libre
+  depot: https://github.com/cloudflare/agents
+  documentation: https://github.com/cloudflare/agents
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/cloudflare/agents
+- nom: Botpress
+  editeur: Botpress
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: 'Plateforme d''agents pour le support client'
+  langages: [TypeScript]
+  chapitre: 19
+  traitement: cité
+  licence: MIT
+  type_licence: libre
+  depot: https://github.com/botpress/botpress
+  documentation: https://github.com/botpress/botpress
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/botpress/botpress
+- nom: Coze Studio
+  editeur: ByteDance
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: 'Version à dépôt public de la plateforme d''agents Coze'
+  langages: [Go, TypeScript]
+  chapitre: 19
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/coze-dev/coze-studio
+  documentation: https://github.com/coze-dev/coze-studio
+  maintenance: {etat: actif, dernier_commit: '2026-07-29'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/coze-dev/coze-studio
+- nom: Voiceflow
+  editeur: Voiceflow
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: Agents de conversation et vocaux pour la relation client
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.voiceflow.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.voiceflow.com
+- nom: Gumloop
+  editeur: Gumloop
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: 'Création d''agents en équipe avec contrôle des accès'
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.gumloop.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.gumloop.com
+- nom: Relevance AI
+  editeur: Relevance AI
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: Agents pour les équipes commerciales et marketing
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://relevanceai.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://relevanceai.com
+- nom: StackAI
+  editeur: StackAI
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: 'Plateforme sans code d''agents d''entreprise'
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.stackai.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.stackai.com
+- nom: MindStudio
+  editeur: MindStudio
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: 'Création d''agents sans programmation'
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.mindstudio.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.mindstudio.ai
+- nom: Dust
+  editeur: Dust
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: 'Agents d''équipe reliés aux connaissances de l''entreprise'
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://dust.tt
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://dust.tt
+- nom: Beam AI
+  editeur: Beam AI
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: Automatisation de processus par agents
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://beam.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://beam.ai
+- nom: Lyzr
+  editeur: Lyzr
+  couche: plateforme
+  categorie: Plateformes No-Code et Low-Code
+  famille: no-code
+  description: 'Infrastructure d''agents en local ou en nuage privé'
+  langages: [Service]
+  chapitre: 19
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.lyzr.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.lyzr.ai
+- nom: Lindy
+  editeur: Lindy
+  couche: agent
+  categorie: Agents généralistes et assistants
+  famille: agent-generaliste
+  description: 'Assistant professionnel relié aux outils de l''entreprise'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.lindy.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.lindy.ai
+- nom: Manus
+  editeur: Manus
+  couche: agent
+  categorie: Agents généralistes et assistants
+  famille: agent-generaliste
+  description: Agent généraliste qui exécute des tâches complètes
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://manus.im
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://manus.im
+  note: 'Rachat par Meta annoncé fin 2025, puis défait en 2026 selon la presse'
+- nom: Genspark
+  editeur: Genspark
+  couche: agent
+  categorie: Agents généralistes et assistants
+  famille: agent-generaliste
+  description: Agent généraliste et espace de travail
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.genspark.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.genspark.ai
+  note: 'Page officielle refusée aux lecteurs automatiques (HTTP 403) : à relire à la main'
+- nom: ChatGPT
+  editeur: OpenAI
+  couche: agent
+  categorie: Agents généralistes et assistants
+  famille: agent-generaliste
+  description: 'Assistant d''OpenAI, avec recherche approfondie et agents'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://chatgpt.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://chatgpt.com
+- nom: Microsoft Copilot
+  editeur: Microsoft
+  couche: agent
+  categorie: Agents généralistes et assistants
+  famille: agent-generaliste
+  description: Assistant de Microsoft
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.microsoft.com/en-us/microsoft-copilot
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.microsoft.com/en-us/microsoft-copilot
+  note: 'Page officielle refusée aux lecteurs automatiques (HTTP 403) : à relire à la main'
+- nom: Gemini CLI
+  editeur: Google
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: Agent en ligne de commande de Google
+  langages: [TypeScript]
+  chapitre: 31
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/google-gemini/gemini-cli
+  documentation: https://github.com/google-gemini/gemini-cli
+  maintenance: {etat: actif, dernier_commit: '2026-12-22'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/google-gemini/gemini-cli
+  note: 'Remplacé par Antigravity CLI : accès grand public coupé le 18 juin 2026, accès entreprise et par clé payante maintenu'
+- nom: Antigravity
+  editeur: Google
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: 'Plateforme de développement agentique : bureau, IDE, CLI et SDK'
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://antigravity.google
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://antigravity.google
+- nom: Jules
+  editeur: Google
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: Agent de développement asynchrone
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://jules.google
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://jules.google
+- nom: Cursor
+  editeur: Cursor
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: Éditeur et agents de développement
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://cursor.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://cursor.com
+- nom: Devin Desktop
+  editeur: Cognition
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: 'Poste de commande d''agents de développement, auparavant Windsurf'
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://devin.ai/desktop
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://devin.ai/desktop
+  note: 'L''adresse windsurf.com y renvoie'
+- nom: Replit Agent
+  editeur: Replit
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: 'Agent de création d''applications'
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://replit.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://replit.com
+- nom: Amp
+  editeur: Amp
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: Agent et environnement de développement
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://ampcode.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://ampcode.com
+- nom: Kiro
+  editeur: Amazon Web Services
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: Développement guidé par des spécifications
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://kiro.dev
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://kiro.dev
+- nom: Kimi CLI
+  editeur: Moonshot AI
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: 'Agent en ligne de commande, version Python'
+  langages: [Python]
+  chapitre: 31
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/MoonshotAI/kimi-cli
+  documentation: https://github.com/MoonshotAI/kimi-cli
+  maintenance: {etat: archivé, dernier_commit: '2026-09-22'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/MoonshotAI/kimi-cli
+  note: Remplacé par Kimi Code CLI
+- nom: Qwen Code
+  editeur: Alibaba Cloud
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: Agent en ligne de commande pour modèles Qwen
+  langages: [TypeScript]
+  chapitre: 31
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/QwenLM/qwen-code
+  documentation: https://github.com/QwenLM/qwen-code
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/QwenLM/qwen-code
+- nom: Mistral Vibe
+  editeur: Mistral AI
+  couche: agent
+  categorie: Agents de développement
+  famille: agent-code
+  description: Agent en ligne de commande de Mistral AI
+  langages: [Python]
+  chapitre: 31
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/mistralai/mistral-vibe
+  documentation: https://github.com/mistralai/mistral-vibe
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/mistralai/mistral-vibe
+- nom: Agent TARS
+  editeur: ByteDance
+  couche: agent
+  categorie: Pilotage de navigateur
+  famille: navigateur
+  description: Agent multimodal pilotant navigateur et ordinateur
+  langages: [TypeScript]
+  chapitre: 31
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/bytedance/UI-TARS-desktop
+  documentation: https://github.com/bytedance/UI-TARS-desktop
+  maintenance: {etat: archivé, dernier_commit: '2026-10-09'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/bytedance/UI-TARS-desktop
+- nom: AGI-0
+  editeur: 'AGI, Inc.'
+  couche: agent
+  categorie: Pilotage de navigateur
+  famille: navigateur
+  description: 'Modèles d''action et agent pour téléphone et ordinateur'
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://theagi.company
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://theagi.company
+  note: 'L''adresse multion.ai y renvoie'
+- nom: ACT-1
+  editeur: Adept
+  couche: agent
+  categorie: Pilotage de navigateur
+  famille: navigateur
+  description: 'Modèle d''action présenté en 2022'
+  langages: [Service]
+  chapitre: 31
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.adept.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.adept.ai
+  note: 'Une partie de l''équipe a rejoint Amazon en 2024 ; site non vérifiable (HTTP 403)'
+- nom: Perplexity
+  editeur: Perplexity
+  couche: agent
+  categorie: 'Agents de recherche et d''analyse documentaire'
+  famille: agent-recherche
+  description: Recherche avec sources et agent de travail
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.perplexity.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.perplexity.ai
+- nom: Glean
+  editeur: Glean
+  couche: agent
+  categorie: 'Agents de recherche et d''analyse documentaire'
+  famille: agent-recherche
+  description: 'Recherche et agents sur les données de l''entreprise'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.glean.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.glean.com
+- nom: Elicit
+  editeur: Elicit
+  couche: agent
+  categorie: 'Agents de recherche et d''analyse documentaire'
+  famille: agent-recherche
+  description: Assistant de recherche scientifique
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://elicit.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://elicit.com
+- nom: Consensus
+  editeur: Consensus
+  couche: agent
+  categorie: 'Agents de recherche et d''analyse documentaire'
+  famille: agent-recherche
+  description: 'Moteur de recherche d''articles évalués par des pairs'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://consensus.app
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://consensus.app
+- nom: You.com
+  editeur: You.com
+  couche: infrastructure
+  categorie: Technologies complémentaires
+  famille: recherche-web
+  description: 'Recherche web et inférence pour applications d''IA'
+  langages: [Service]
+  chapitre: 8
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://you.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://you.com
+- nom: Jina Reader
+  editeur: Jina AI
+  couche: infrastructure
+  categorie: Technologies complémentaires
+  famille: recherche-web
+  description: Conversion de pages web en texte pour LLM
+  langages: [TypeScript]
+  chapitre: 10
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/jina-ai/reader
+  documentation: https://github.com/jina-ai/reader
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/jina-ai/reader
+- nom: Agentforce
+  editeur: Salesforce
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: 'Agents intégrés à l''environnement Salesforce'
+  langages: [Service]
+  chapitre: 34
+  traitement: comparé
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.salesforce.com/agentforce/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.salesforce.com/agentforce/
+- nom: ServiceNow AI Agents
+  editeur: ServiceNow
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Agents pour les services informatiques
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.servicenow.com/products/ai-agents.html
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.servicenow.com/products/ai-agents.html
+  note: 'Page officielle refusée aux lecteurs automatiques (HTTP 403) : à relire à la main'
+- nom: Moveworks
+  editeur: ServiceNow
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Assistant pour les employés
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.moveworks.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.moveworks.com
+  note: Rachat par ServiceNow conclu le 15 décembre 2025
+- nom: watsonx Orchestrate
+  editeur: IBM
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: 'Coordination et gouvernance d''agents d''entreprise'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.ibm.com/products/watsonx-orchestrate
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.ibm.com/products/watsonx-orchestrate
+- nom: Joule
+  editeur: SAP
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Assistant intégré aux logiciels SAP
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.sap.com/products/artificial-intelligence/ai-assistant.html
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.sap.com/products/artificial-intelligence/ai-assistant.html
+  note: 'Page officielle refusée aux lecteurs automatiques (HTTP 403) : à relire à la main'
+- nom: Oracle AI Agents
+  editeur: Oracle
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Agents pour les applications et données Oracle
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.oracle.com/artificial-intelligence/ai-agents/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.oracle.com/artificial-intelligence/ai-agents/
+- nom: Palantir AIP
+  editeur: Palantir
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: 'Usage de LLM sur le réseau privé d''une organisation'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.palantir.com/platforms/aip/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.palantir.com/platforms/aip/
+- nom: UiPath
+  editeur: UiPath
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: 'Orchestration d''agents, de robots logiciels et de personnes'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.uipath.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.uipath.com
+- nom: Automation Anywhere
+  editeur: Automation Anywhere
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Automatisation agentique de processus
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.automationanywhere.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.automationanywhere.com
+- nom: Workday
+  editeur: Workday
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Agents pour les ressources humaines et la finance
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.workday.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.workday.com
+- nom: Pega
+  editeur: Pega
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Automatisation de processus métier
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.pega.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.pega.com
+- nom: Kore.ai
+  editeur: Kore.ai
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: Agents pour le service client et les employés
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://kore.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://kore.ai
+- nom: Appian
+  editeur: Appian
+  couche: plateforme
+  categorie: 'Agents d''entreprise'
+  famille: agent-entreprise
+  description: 'Orchestration de processus, d''agents et de personnes'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://appian.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://appian.com
+- nom: Sierra
+  editeur: Sierra
+  couche: agent
+  categorie: Agents métier spécialisés
+  famille: agent-metier
+  description: Agents de relation client
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://sierra.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://sierra.ai
+- nom: Decagon
+  editeur: Decagon
+  couche: agent
+  categorie: Agents métier spécialisés
+  famille: agent-metier
+  description: Agents de service client
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://decagon.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://decagon.ai
+- nom: Harvey
+  editeur: Harvey
+  couche: agent
+  categorie: Agents métier spécialisés
+  famille: agent-metier
+  description: Assistance juridique
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.harvey.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.harvey.ai
+- nom: Ema
+  editeur: Ema
+  couche: agent
+  categorie: Agents métier spécialisés
+  famille: agent-metier
+  description: 'Agents pour ressources humaines, informatique et finance'
+  langages: [Service]
+  chapitre: 34
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.ema.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.ema.ai
+- nom: ElevenLabs
+  editeur: ElevenLabs
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: 'Synthèse vocale et plateforme d''agents vocaux'
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://elevenlabs.io
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://elevenlabs.io
+- nom: Vapi
+  editeur: Vapi
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: 'Plateforme d''agents vocaux pour développeurs'
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://vapi.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://vapi.ai
+- nom: Retell AI
+  editeur: Retell AI
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: Agents téléphoniques entrants et sortants
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.retellai.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.retellai.com
+- nom: LiveKit Agents
+  editeur: LiveKit
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: 'Framework libre d''agents vocaux et temps réel'
+  langages: [Python]
+  chapitre: 32
+  traitement: cité
+  licence: Apache-2.0
+  type_licence: libre
+  depot: https://github.com/livekit/agents
+  documentation: https://github.com/livekit/agents
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/livekit/agents
+- nom: Pipecat
+  editeur: Pipecat
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: Framework libre de chaînes vocales temps réel
+  langages: [Python]
+  chapitre: 32
+  traitement: cité
+  licence: BSD-2-Clause
+  type_licence: libre
+  depot: https://github.com/pipecat-ai/pipecat
+  documentation: https://github.com/pipecat-ai/pipecat
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/pipecat-ai/pipecat
+- nom: Hume AI
+  editeur: Hume AI
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: 'Évaluation et mesure d''IA vocales'
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.hume.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.hume.ai
+  note: 'Accord de licence et départs vers Google DeepMind en janvier 2026, selon la presse'
+- nom: Deepgram
+  editeur: Deepgram
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: 'API de transcription, de synthèse et d''agents vocaux'
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://deepgram.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://deepgram.com
+- nom: AssemblyAI
+  editeur: AssemblyAI
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: 'API de transcription et d''analyse de la parole'
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.assemblyai.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.assemblyai.com
+- nom: Cartesia
+  editeur: Cartesia
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: 'Synthèse, transcription et agents vocaux temps réel'
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.cartesia.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.cartesia.ai
+- nom: PlayAI
+  editeur: Meta
+  couche: plateforme
+  categorie: Agents vocaux
+  famille: agent-vocal
+  description: Synthèse vocale et agents de conversation
+  langages: [Service]
+  chapitre: 32
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://techcrunch.com/2025/07/13/meta-acquires-voice-startup-play-ai/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://techcrunch.com/2025/07/13/meta-acquires-voice-startup-play-ai/
+  note: Racheté par Meta en juillet 2025 ; play.ai ne répondait pas le 23 décembre 2026
+- nom: NVIDIA NIM
+  editeur: NVIDIA
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: 'Conteneurs d''inférence prêts à déployer'
+  langages: [Service]
+  chapitre: 5
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://docs.nvidia.com/nim/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://docs.nvidia.com/nim/
+- nom: Hugging Face Inference Endpoints
+  editeur: Hugging Face
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: Déploiement géré de modèles
+  langages: [Service]
+  chapitre: 25
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://huggingface.co/inference-endpoints
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://huggingface.co/inference-endpoints
+- nom: Baseten
+  editeur: Baseten
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: Entraînement et service de modèles
+  langages: [Service]
+  chapitre: 25
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.baseten.co
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.baseten.co
+- nom: Truss
+  editeur: Baseten
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: Empaquetage de modèles pour leur mise en service
+  langages: [Python]
+  chapitre: 25
+  traitement: cité
+  licence: MIT
+  type_licence: libre
+  depot: https://github.com/basetenlabs/truss
+  documentation: https://github.com/basetenlabs/truss
+  maintenance: {etat: actif, dernier_commit: '2026-12-23'}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://github.com/basetenlabs/truss
+- nom: Together AI
+  editeur: Together AI
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: 'Inférence, fine-tuning et grappes de GPU'
+  langages: [Service]
+  chapitre: 25
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.together.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.together.ai
+- nom: Fireworks AI
+  editeur: Fireworks AI
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: Inférence et entraînement de modèles ouverts
+  langages: [Service]
+  chapitre: 25
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://fireworks.ai
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://fireworks.ai
+- nom: Runpod
+  editeur: Runpod
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: Location de GPU et calcul sans serveur
+  langages: [Service]
+  chapitre: 25
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://www.runpod.io
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://www.runpod.io
+- nom: Modal
+  editeur: Modal
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: 'Exécution sans serveur de charges d''IA'
+  langages: [Service]
+  chapitre: 25
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://modal.com
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://modal.com
+- nom: Workers AI
+  editeur: Cloudflare
+  couche: infrastructure
+  categorie: 'Hébergement de modèles et d''agents'
+  famille: hebergement
+  description: Inférence sur le réseau de Cloudflare
+  langages: [Service]
+  chapitre: 25
+  traitement: cité
+  licence: à vérifier
+  type_licence: à vérifier
+  depot: null
+  documentation: https://developers.cloudflare.com/workers-ai/
+  maintenance: {etat: service ou source hors GitHub}
+  alternatives: []
+  verifie_le: '2026-12-23'
+  source: https://developers.cloudflare.com/workers-ai/

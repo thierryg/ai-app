@@ -1,0 +1,9 @@
+digraph {
+  rankdir=TB; nodesep=0.5; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=13, margin="0.25,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  a [label="Agent prêt à l'emploi : un but et des outils\nClaude Code, Manus, Devin"];
+  p [label="Plateforme : la boucle, l'état, les droits\nLangGraph, n8n, Agentforce"];
+  f [label="Fournisseur : des messages, une réponse\nClaude, GPT, Mistral, Qwen"];
+  i [label="Infrastructure : calcul, service, recherche\nvLLM, Ollama, Modal, Tavily"];
+  a -> p [label=" est construit avec"]; p -> f [label=" appelle"]; f -> i [label=" est exécuté sur"]; p -> i [label=" s'exécute sur"];
+}

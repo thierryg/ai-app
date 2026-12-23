@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+state "Actif" as A
+state "Ancien\n(plus d'évolution)" as L
+state "Déprécié\n(date annoncée)" as D
+state "Retiré\n(erreur 404)" as R
+[*] --> A
+A --> L
+L --> D
+A --> D : annonce
+D --> R : à la date prévue
+R --> [*]
+@enduml

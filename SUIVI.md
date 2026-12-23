@@ -5,9 +5,12 @@
 | Phase | Contenu | État |
 |---|---|---|
 | 0 | Socle : syllabus, inventaire, gabarits, chaîne PDF, faux serveur LLM | Validée le 23 décembre 2026 |
-| 1 | Chapitre 01, pilote | En cours |
-| 2 à 32 | Chapitres 02 à 32 | En attente |
+| 1 | Chapitre 01, pilote | Terminé, relu en image |
+| 2 | Chapitre 02 | Terminé, relu en image |
+| 3 | Chapitre 03 | Non commencé : versions des outils relevées, décision attendue sur l'exécuteur Forgejo |
+| 4 à 32 | Chapitres 04 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
+| 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
 ## Décisions de la phase 0
 
@@ -41,11 +44,47 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - `make -j4 check` réussit dans le dépôt et depuis une copie neuve.
 - Sept défauts injectés, tous détectés : pied de page de slide incomplet, durée fausse, renvoi et citation inconnus, crédit d'image absent, secret, chapitre incomplet, solution C++ erronée.
 - PDF de démonstration relus en image. Les sept chaînes de langage répondent dans l'image ; seuls Python 3 et C++23 ont une solution testée, les cinq autres viennent avec le chapitre 01.
-- Ollama de mesure : conteneur `cursus-ia-ollama`, arrêté, avec les deux modèles retenus. `docker start cursus-ia-ollama`, puis port local 11500.
+- Ollama de mesure : conteneur `cursus-ia-ollama` supprimé lors du nettoyage de Docker du 23 décembre 2026, avec ses modèles. À recréer avant le prochain essai sur modèle réel.
+
+## Chapitre 01
+
+- **Fait** : cours, 50 slides avec notes, 6 exemples, 3 mini-labs, workflow, incident, atelier dans les sept langages, diagnostic, vérification et corrigé, démonstration, premier incrément du fil rouge.
+- **`qwen3.5:2b` raisonne par défaut** : 41,8 s, 1 500 jetons et un texte vide, contre environ 1 s avec `reasoning_effort: none`. Tous les ateliers utilisant ce modèle doivent prévoir `LLM_REASONING_EFFORT`.
+- **Réseaux Docker du poste épuisés** : une seule plage dans `daemon.json`, non modifiée. Chaque `compose.yaml` déclare un petit sous-réseau explicite. Déjà pris : `10.214.1.0/26` (chapitre 01) et `10.214.2.0/28` (fil rouge).
+- **Étude de cas** : LiteLLM, d'après la publication de l'équipe, qui décrivait une enquête encore en cours.
+- **À relire par un humain** : durées des séquences, jamais essayées avec des étudiants. Le cours est plus court que le volume indicatif de 40 à 70 pages.
+- **Non fait** : aucune photo, faute d'image libre pertinente ; pas d'essai sur un second poste.
+
+## Chapitre 02
+
+- **Fait** : cours, slides avec notes, 7 exemples, 3 mini-labs avec version de départ et corrigé, incident, atelier dans les sept langages (17 tests communs), workflow API + PostgreSQL, vérification, démonstration.
+- **Fil rouge, incrément 02** : `fil-rouge/api`, API hexagonale avec contrat OpenAPI validé et clés d'idempotence.
+- **Mesure** : `examples/02/mesures/mesurer.py` compare les sept clients sous charge.
+- **Limites** : ThreadSanitizer non utilisé ; une clé reste « en cours » si l'API s'arrête brutalement (chapitre 20) ; clé non liée à un utilisateur.
+- **Sous-réseaux** : `10.214.1.64/27`.
+- **Méthode** : les plages `lignes="…"` se vérifient à la relecture ; `scripts/tester_exemples.py` teste désormais les exemples, l'incident, les mini-labs et le fil rouge, six à la fois.
+
+## Chapitre 03, à décider avant de commencer
+
+L'exécuteur de Forgejo doit lancer des conteneurs. Deux possibilités : monter le socket Docker de l'hôte (équivaut à root sur le poste), ou un Docker imbriqué dans un conteneur privilégié. Aucune n'a été mise en place.
+Versions relevées le 23 décembre 2026 : Syft 1.58.0, Grype 0.124.0, Trivy 0.77.0, Gitleaks 8.30.1, Cosign 3.1.7. Version de Forgejo à relever.
+
+## Chapitre 34, ajouté le 23 décembre 2026
+
+- **Origine** : cartographie des acteurs fournie par le commanditaire. Numéro 34 pour ne rien décaler, mais enseigné après le chapitre 12 (`enseigner_apres` dans `programme.yaml`).
+- **Fait** : cours, 44 slides avec notes, 7 exemples, 3 mini-labs, workflow de veille, incident, atelier en Python, Go et Rust (17 tests communs), vérification, démonstration.
+- **Inventaire** : 97 acteurs ajoutés, avec éditeur, couche et remarque. Les tableaux du cours et `examples/34/donnees/catalogue.json` en sont tirés.
+- **Écarts avec la liste fournie** : Windsurf devenu Devin Desktop ; Continue racheté par Cursor ; MultiOn devenu AGI, Inc. ; Moveworks racheté par ServiceNow ; NeMo Agent Toolkit, Agent TARS, AutoGen, Flowise, Roo Code et Tabby archivés ; Gemini CLI fermé aux particuliers.
+- **Non relu** (HTTP 403) : pages de xAI, AI21, Genspark, SAP, ServiceNow, Adept et Microsoft Copilot. Le site play.ai ne répondait pas.
+- **Presse seulement** : situation de Manus et de Hume AI. Les licences des services commerciaux restent « à vérifier ».
+
+## PDF complet
+
+`make complet` produit `output/cursus-complet.pdf` : tous les documents Markdown des chapitres rédigés, sommaire cliquable, signets, pagination continue contrôlée page par page. Les notes du formateur n'y sont pas, car elles reprennent les slides. `--public etudiant` retire corrigés, solutions et démonstrations.
 
 ## Points ouverts
 
-- **Inventaire** : 392 technologies relevées. Existence, archivage, licence et activité proviennent de GitHub. Architecture et cas d'usage sont remplis pour les 50 technologies pratiquées ; les autres seront complétés au chapitre concerné. Les services commerciaux gardent la mention « à vérifier » pour la licence, ainsi que Camunda.
+- **Inventaire** : 489 technologies relevées. Existence, archivage, licence et activité proviennent de GitHub. Architecture et cas d'usage sont remplis pour les 50 technologies pratiquées ; les autres seront complétés au chapitre concerné. Les services commerciaux gardent la mention « à vérifier » pour la licence, ainsi que Camunda.
 - **Liens non vérifiables automatiquement** (HTTP 403) : documentation de MySQL et d'OpenShift.
 - **Études de cas** : les thèmes sont fixés, les sources publiques restent à trouver à la rédaction.
 - **vLLM, SGLang, fine-tuning et vidéo** : non essayés sur ce GPU.

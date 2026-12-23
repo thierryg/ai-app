@@ -1,0 +1,16 @@
+@startuml
+actor "Utilisateur" as U
+participant "Agent\n(but et outils)" as A
+participant "Plateforme\n(boucle)" as P
+participant "Fournisseur\n(modèle)" as F
+participant "Outil" as O
+U -> A : Puis-je choisir Flowise ?
+A -> P : question, outils permis
+P -> F : messages
+F --> P : demande d'outil : etat_du_depot
+P -> O : exécute, après contrôle
+O --> P : archivé
+P -> F : messages et résultat
+F --> P : texte final
+P --> U : Non, le dépôt est archivé
+@enduml

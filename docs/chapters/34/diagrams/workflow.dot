@@ -1,0 +1,7 @@
+digraph {
+  rankdir=LR; nodesep=0.35; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=12]; edge [color="#5F6C7B", fontname="Inter", fontsize=11];
+  a [label="Planifier\nchaque lundi"]; b [label="Relever\nl'état"]; c [label="Changement ?", shape=diamond, style=filled, fillcolor="#FBF1EE", color="#C8553D"];
+  d [label="Proposer"]; e [label="Une personne\ndécide", fillcolor="#EEF5EC", color="#3E7C3A"]; f [label="Publier\nle catalogue"]; g [label="Noter les\nnon vérifiés"]; h [label="Fin"];
+  a -> b -> c; c -> d [label="code 1"]; c -> g [label="code 3"]; c -> h [label="code 0"]; d -> e -> f;
+}

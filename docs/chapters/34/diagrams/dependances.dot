@@ -1,0 +1,8 @@
+digraph {
+  rankdir=LR; nodesep=0.25; ranksep=0.6;
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=12]; edge [color="#5F6C7B", fontname="Inter", fontsize=11];
+  s1 [label="Assistant support"]; s2 [label="Résumé de réunions"]; s3 [label="Revue de code"];
+  f [label="Framework"]; v [label="Agent vocal"]; c [label="Agent de code"]; b [label="Base vectorielle"];
+  m [label="Modèle principal", fillcolor="#FBF1EE", color="#C8553D"]; r [label="Modèle de secours"];
+  s1 -> f; s1 -> b; s1 -> m; s1 -> r [style=dashed, label="ou"]; s2 -> v; v -> m; s3 -> c; c -> m;
+}

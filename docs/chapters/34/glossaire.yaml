@@ -1,0 +1,41 @@
+- terme: Fournisseur de modèle
+  anglais: model provider
+  definition: Organisation qui entraîne un modèle et le met à disposition, par une API ou sous forme de fichiers.
+- terme: Plateforme d'agents
+  anglais: agent platform
+  definition: Logiciel qui permet de construire des agents. Il fait tourner la boucle, garde l'état et exécute les outils.
+- terme: Agent
+  definition: Programme qui poursuit un but en choisissant lui-même ses étapes et ses outils, dans des limites fixées.
+- terme: Agent prêt à l'emploi
+  definition: Agent livré avec son but et ses outils, que l'on utilise sans le construire.
+- terme: Infrastructure
+  definition: Ensemble des services de calcul, d'inférence, de stockage ou de recherche sur lesquels reposent les autres couches.
+- terme: Poids ouverts
+  anglais: open weights
+  definition: Paramètres d'un modèle rendus téléchargeables. La licence, les données et le code d'entraînement peuvent rester restreints ou inconnus.
+- terme: Source disponible
+  anglais: source available
+  definition: Code lisible, mais dont la licence restreint certains usages, souvent la revente comme service.
+- terme: Dépôt archivé
+  anglais: archived repository
+  definition: Dépôt passé en lecture seule. Il ne recevra plus de correction, sauf si son propriétaire le rouvre.
+- terme: Dépréciation
+  anglais: deprecation
+  definition: Annonce qu'un produit encore utilisable sera retiré, souvent avec une date et un remplaçant.
+- terme: Retrait
+  anglais: retirement
+  definition: Moment où un modèle ou un service cesse de répondre.
+- terme: Dépendance à un fournisseur
+  anglais: vendor lock-in
+  definition: Situation où le coût d'un changement empêche en pratique de partir.
+- terme: Plan de sortie
+  anglais: exit plan
+  definition: Description écrite de ce qu'il faudrait remplacer, exporter et retester pour quitter un acteur.
+- terme: Critère éliminatoire
+  definition: Exigence dont l'absence écarte un candidat, quelles que soient ses autres qualités.
+- terme: Analyse de sensibilité
+  anglais: sensitivity analysis
+  definition: Étude de l'effet d'une petite variation des hypothèses sur le résultat.
+- terme: Quota
+  anglais: rate limit
+  definition: Nombre maximal de requêtes acceptées pendant une durée donnée.

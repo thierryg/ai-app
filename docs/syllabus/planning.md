@@ -2,7 +2,7 @@
 
 # Répartition sur deux semestres
 
-Deux semestres de 14 semaines, soit environ 12,1 h encadrées par semaine. Un chapitre peut chevaucher deux semaines.
+Deux semestres de 14 semaines, soit environ 12,5 h encadrées par semaine. Un chapitre peut chevaucher deux semaines.
 
 | Semestre | Semaine | Chapitres |
 |---|---|----------------|
@@ -11,27 +11,27 @@ Deux semestres de 14 semaines, soit environ 12,1 h encadrées par semaine. Un ch
 | 1 | 3 | 03, 04 |
 | 1 | 4 | 04, 05, 06 |
 | 1 | 5 | 06, 07 |
-| 1 | 6 | 07, 08 |
-| 1 | 7 | 08, 09, 10 |
+| 1 | 6 | 07, 08, 09 |
+| 1 | 7 | 09, 10 |
 | 1 | 8 | 10, 11 |
 | 1 | 9 | 11, 12 |
-| 1 | 10 | 12, 13 |
+| 1 | 10 | 12, 34, 13 |
 | 1 | 11 | 13, 14 |
-| 1 | 12 | 14, 15, 16 |
-| 1 | 13 | 16, 17 |
-| 1 | 14 | 17, 18 |
-| 2 | 15 | 18, 19 |
+| 1 | 12 | 14, 15 |
+| 1 | 13 | 15, 16 |
+| 1 | 14 | 16, 17 |
+| 2 | 15 | 17, 18, 19 |
 | 2 | 16 | 19, 20 |
 | 2 | 17 | 20, 21 |
-| 2 | 18 | 21, 22, 23 |
-| 2 | 19 | 23, 24 |
-| 2 | 20 | 24, 25 |
+| 2 | 18 | 21, 22 |
+| 2 | 19 | 22, 23 |
+| 2 | 20 | 23, 24, 25 |
 | 2 | 21 | 25, 26 |
 | 2 | 22 | 26, 27 |
 | 2 | 23 | 27, 28 |
 | 2 | 24 | 28, 29 |
-| 2 | 25 | 29, 30, 31 |
-| 2 | 26 | 31, 32 |
+| 2 | 25 | 29, 30 |
+| 2 | 26 | 30, 31, 32 |
 | 2 | 27 | 32, 33 |
 | 2 | 28 | 33 |
 
@@ -43,7 +43,7 @@ Si le volume disponible est inférieur, retirer dans cet ordre :
 2. les chapitres 27 (fine-tuning) et 30 (AIOps), dont l'essentiel est présenté aux chapitres 03 et 28 ;
 3. les séquences « Approfondissement » des ateliers, proposées en travail personnel.
 
-Le parcours passe alors de 340 h à **286 h encadrées**.
+Le parcours passe alors de 349 h à **294 h encadrées**.
 
 # Détail par chapitre
 
@@ -863,3 +863,26 @@ Total encadré : 9 h. Travail personnel : 2 h.
 | Vérification | 45 min | Bilan et restitution | verification.md |
 
 Total encadré : 20 h. Travail personnel : 16 h.
+
+## Chapitre 34. Acteurs, plateformes et agents IA du marché
+
+| Activité | Durée | Contenu | Support |
+|------|---|----------------|--------|
+| Cours | 45 min | Quatre couches : fournisseur, plateforme, agent, infrastructure | slides et cours |
+| Cours | 45 min | Le paysage par usage : code, recherche, entreprise, voix, automatisation | slides et cours |
+| Cours | 30 min | Choisir, surveiller et pouvoir partir | slides et cours |
+| Démonstration | 30 min | Un même agent, deux fournisseurs, une seule boucle | script de démonstration |
+| Démonstration | 30 min | Relever l'état de dépôts réels et lire les surprises | script de démonstration |
+| Mini-lab | 30 min | Classer des produits dans la bonne couche | examples/34/mini-labs |
+| Mini-lab | 30 min | Traduire un appel d'outil entre deux formats d'API | examples/34/mini-labs |
+| Mini-lab | 30 min | Interpréter la réponse d'une forge : vivant, archivé ou inconnu | examples/34/mini-labs |
+| Atelier | 45 min | Découverte : lire et critiquer le catalogue | examples/34/enonce.md |
+| Atelier | 45 min | Application : filtrer et noter selon un besoin | examples/34/enonce.md |
+| Atelier | 45 min | Application : surveiller l'état des projets | examples/34/enonce.md |
+| Atelier | 45 min | Approfondissement : sensibilité du choix et plan de sortie | examples/34/enonce.md |
+| Incident | 30 min | Le modèle a été retiré pendant la nuit | examples/34/incident |
+| Vérification | 15 min | QCM | verification.md |
+| Vérification | 15 min | Questions ouvertes | verification.md |
+| Vérification | 30 min | Code, diagnostic et conception | verification.md |
+
+Total encadré : 9 h. Travail personnel : 2 h.

@@ -1,6 +1,6 @@
 <!-- Fichier généré par scripts/generer_syllabus.py : ne pas modifier à la main. -->
 
-392 technologies : 50 pratiquées en TP, 121 comparées dans le cours, 221 citées dans l'inventaire.
+489 technologies : 50 pratiquées en TP, 132 comparées dans le cours, 307 citées dans l'inventaire.
 
 Un état autre que « actif » est signalé entre parenthèses.
 
@@ -30,7 +30,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 - **Pratiqué** : Ollama, llama.cpp.
 - **Comparé** : vLLM, SGLang, ONNX Runtime, CUDA.
-- **Cité** : Hugging Face TGI (archivé), LocalAI, LM Studio, Jan, MLX, TensorRT-LLM, NVIDIA Triton, OpenLLM, MLC LLM, Aphrodite Engine, ExLlamaV2 (peu actif), KoboldCpp, GPT4All (peu actif), PowerInfer (peu actif), OpenVINO, AMD ROCm, LiteRT (TensorFlow Lite).
+- **Cité** : Hugging Face TGI (archivé), LocalAI, LM Studio, Jan, MLX, TensorRT-LLM, NVIDIA Triton, OpenLLM, MLC LLM, Aphrodite Engine, ExLlamaV2 (peu actif), KoboldCpp, GPT4All (peu actif), PowerInfer (peu actif), OpenVINO, AMD ROCm, LiteRT (TensorFlow Lite), NVIDIA NIM.
 
 ## Chapitre 06. API de modèles, streaming et sorties structurées
 
@@ -44,7 +44,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 ## Chapitre 08. Tool calling et exécution d'outils
 
-- **Cité** : Jira, Linear, Proxmox VE API, libvirt, Nextcloud, Tavily, Exa, Brave Search API.
+- **Cité** : Jira, Linear, Proxmox VE API, libvirt, Nextcloud, Tavily, Exa, Brave Search API, You.com.
 
 ## Chapitre 09. Gateway LLM, routage et FinOps
 
@@ -56,7 +56,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 - **Pratiqué** : NATS, Docling.
 - **Comparé** : Apache Kafka, RabbitMQ, Airbyte, dlt, DuckDB, Polars, pandas, SeaweedFS, Garage, Crawl4AI, Unstructured, Marker, Tesseract.
-- **Cité** : LibreOffice, Redpanda (archivé), Apache Pulsar, Apache NiFi, Meltano, Apache Spark, Apache Flink, dbt, MinIO (archivé), Apache Iceberg, Delta Lake, Firecrawl, Scrapy, Apache Tika.
+- **Cité** : LibreOffice, Redpanda (archivé), Apache Pulsar, Apache NiFi, Meltano, Apache Spark, Apache Flink, dbt, MinIO (archivé), Apache Iceberg, Delta Lake, Firecrawl, Scrapy, Apache Tika, Jina Reader.
 
 ## Chapitre 11. Embeddings, recherche vectorielle et reranking
 
@@ -74,7 +74,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 - **Pratiqué** : LangGraph, CrewAI, Pydantic AI.
 - **Comparé** : LangChain, Microsoft Agent Framework, smolagents, OpenAI Agents SDK, Google ADK, Claude Agent SDK, Mastra.
-- **Cité** : Semantic Kernel, AutoGen (archivé), AG2, Burr, Agno, Atomic Agents, BeeAI Framework, Julep.
+- **Cité** : Semantic Kernel, AutoGen (archivé), AG2, Burr, Agno, Atomic Agents, BeeAI Framework, Julep, Qwen-Agent (peu actif), NeMo Agent Toolkit (archivé), Cloudflare Agents.
 
 ## Chapitre 15. Mémoire, état et contexte des agents
 
@@ -88,7 +88,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 ## Chapitre 17. Systèmes multi-agents et A2A
 
 - **Pratiqué** : A2A.
-- **Cité** : ACP (archivé), x402.
+- **Cité** : ACP (archivé), x402, MetaGPT (peu actif), CAMEL.
 
 ## Chapitre 18. Interfaces agentiques et validation humaine
 
@@ -100,7 +100,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 - **Pratiqué** : n8n, Node-RED, Langflow, Dify, Activepieces.
 - **Comparé** : Flowise (archivé), Windmill.
-- **Cité** : Make, Zapier, Pipedream, Automatisch (peu actif), Huginn, Microsoft Power Automate, Appsmith, Budibase, Retool.
+- **Cité** : Make, Zapier, Pipedream, Automatisch (peu actif), Huginn, Microsoft Power Automate, Appsmith, Budibase, Retool, Botpress, Coze Studio, Voiceflow, Gumloop, Relevance AI, StackAI, MindStudio, Dust, Beam AI, Lyzr.
 
 ## Chapitre 20. Exécution durable et orchestration distribuée
 
@@ -134,7 +134,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 - **Pratiqué** : K3s, Helm, Argo CD.
 - **Comparé** : Kubernetes, Kustomize, Ansible, Terraform, OpenTofu, Flux CD, NVIDIA DCGM, NVIDIA GPU Operator.
-- **Cité** : Kyverno, Authentik, Zitadel, Dex, Ory Kratos, MicroK8s, Nomad, OpenShift (peu actif), Pulumi, Crossplane, Packer, Tekton, Ceph.
+- **Cité** : Kyverno, Authentik, Zitadel, Dex, Ory Kratos, MicroK8s, Nomad, OpenShift (peu actif), Pulumi, Crossplane, Packer, Tekton, Ceph, Hugging Face Inference Endpoints, Baseten, Truss, Together AI, Fireworks AI, Runpod, Modal, Workers AI.
 
 ## Chapitre 26. MLOps : du jeu de données au réentraînement
 
@@ -156,10 +156,15 @@ Un état autre que « actif » est signalé entre parenthèses.
 
 - **Pratiqué** : Playwright.
 - **Comparé** : Browser Use, Claude Code, OpenAI Codex, Aider (peu actif), OpenHands, OpenCode.
-- **Cité** : Puppeteer, Selenium, Stagehand, Skyvern, Browserbase, Chrome DevTools Protocol, SWE-agent, Cline, Roo Code (archivé), Continue, Goose, Mentat (introuvable), GPT Pilot (peu actif), Devin, Factory Droid, Tabby (archivé), WebArena (peu actif), BrowserGym, UI-TARS (archivé).
+- **Cité** : Puppeteer, Selenium, Stagehand, Skyvern, Browserbase, Chrome DevTools Protocol, SWE-agent, Cline, Roo Code (archivé), Continue, Goose, Mentat (introuvable), GPT Pilot (peu actif), Devin, Factory Droid, Tabby (archivé), WebArena (peu actif), BrowserGym, UI-TARS (archivé), Gemini CLI, Antigravity, Jules, Cursor, Devin Desktop, Replit Agent, Amp, Kiro, Kimi CLI (archivé), Qwen Code, Mistral Vibe, Agent TARS (archivé), AGI-0, ACT-1.
 
 ## Chapitre 32. IA multimodale : vision, audio, image, vidéo
 
 - **Pratiqué** : faster-whisper, Piper.
 - **Comparé** : Stable Diffusion et SDXL (peu actif), FLUX (peu actif), ComfyUI, Diffusers, Whisper, whisper.cpp, LLaVA (peu actif), Qwen-VL (peu actif), OpenCV.
-- **Cité** : AUTOMATIC1111 (peu actif), InvokeAI, Fooocus (peu actif), Krita AI Diffusion, Wan, HunyuanVideo, LTX-Video, CogVideoX (peu actif), AnimateDiff (peu actif), VideoCrafter (peu actif), NVIDIA NeMo, Vosk, FunASR, Moonshine, Kokoro (peu actif), Coqui TTS et XTTS, F5-TTS, Fish Speech, Parler-TTS (peu actif), StyleTTS2 (peu actif), OpenVoice (peu actif), MeloTTS (peu actif), InternVL (peu actif), MiniCPM-V, Florence-2, Grounding DINO (peu actif), SAM 2 (peu actif), YOLO, Detectron2.
+- **Cité** : AUTOMATIC1111 (peu actif), InvokeAI, Fooocus (peu actif), Krita AI Diffusion, Wan, HunyuanVideo, LTX-Video, CogVideoX (peu actif), AnimateDiff (peu actif), VideoCrafter (peu actif), NVIDIA NeMo, Vosk, FunASR, Moonshine, Kokoro (peu actif), Coqui TTS et XTTS, F5-TTS, Fish Speech, Parler-TTS (peu actif), StyleTTS2 (peu actif), OpenVoice (peu actif), MeloTTS (peu actif), InternVL (peu actif), MiniCPM-V, Florence-2, Grounding DINO (peu actif), SAM 2 (peu actif), YOLO, Detectron2, ElevenLabs, Vapi, Retell AI, LiveKit Agents, Pipecat, Hume AI, Deepgram, AssemblyAI, Cartesia, PlayAI.
+
+## Chapitre 34. Acteurs, plateformes et agents IA du marché
+
+- **Comparé** : Claude (Anthropic), OpenAI API, Gemini, Microsoft Foundry, Amazon Bedrock AgentCore, Muse, Mistral AI, Qwen, Manus, Perplexity, Agentforce.
+- **Cité** : Amazon Nova, Llama, Grok, DeepSeek, Cohere, Jamba, Pi, Kimi, GLM, MiniMax, Hunyuan, Doubao, HyperCLOVA X, Lindy, Genspark, ChatGPT, Microsoft Copilot, Glean, Elicit, Consensus, ServiceNow AI Agents, Moveworks, watsonx Orchestrate, Joule, Oracle AI Agents, Palantir AIP, UiPath, Automation Anywhere, Workday, Pega, Kore.ai, Appian, Sierra, Decagon, Harvey, Ema.
