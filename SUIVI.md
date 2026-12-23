@@ -10,7 +10,8 @@
 | 3 | Chapitre 03 | Terminé, relu et exécuté dans l'usine locale |
 | 4 | Chapitre 04 | Terminé, relu en image |
 | 5 | Chapitre 05 | Terminé, relu en image |
-| 6 à 32 | Chapitres 06 à 32 | En attente |
+| 6 | Chapitre 06 | Terminé, relu en image |
+| 7 à 32 | Chapitres 07 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -95,6 +96,19 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Non exécuté** : vLLM et SGLang, comparés d'après leur documentation ; perplexité de la version 16 bits ; courbes à 2 et 16 places, annoncées comme des prévisions.
 - **Limite** : trente questions de qualité, marge d'environ 15 points. Le cours le dit.
 - **Données locales** : volume Docker `cursus-gguf`, environ 13 Go. `./moteur.sh detruire` le supprime.
+
+## Chapitre 06, terminé le 23 décembre 2026
+
+- **Fait** : cours (29 pages), 35 slides avec notes, 6 exemples et un essai sur un vrai modèle, 3 mini-labs, workflow d'extraction en huit nœuds, incident, atelier dans les sept langages (26 tests communs), vérification, démonstration, une capture d'interface. Incrément 06 du fil rouge : réponse en flux.
+- **Exécuté** : Qwen3.5-2B en Q8_0 sur llama.cpp 1.2.0, dans les deux formats d'API ; six stratégies d'extraction sur 24 messages ; annulation ; grammaire GBNF.
+- **Découvert** : llama.cpp 1.2.0 ignore en silence `output_config` sur `/v1/messages` ; une grammaire échoue (code 500) si la réflexion n'est pas désactivée dans la requête.
+- **Non exécuté** : tout appel à un fournisseur payant ; `schema_enforcement_failed` ; Outlines et Instructor, comparés d'après leur documentation.
+- **Limite** : 24 messages seulement. Un écart de un à trois cas peut venir du hasard. Longueur sous les 40 à 70 pages indicatives.
+- **Outil ajouté** : `scripts/capturer.py` photographie une page servie sur le poste.
+
+## Vérifications complétées le 23 décembre 2026
+
+Les évaluations des chapitres 01 à 05 et 34 comptaient 6 QCM et 2 questions ouvertes, au lieu des 10 et 4 demandés par `PROMPT.md`. Elles ont été complétées. Le barème reste sur 20, dont la moitié pour le code, le diagnostic et la conception. Ces mêmes chapitres n'ont toujours aucune photo ni capture, alors que `PROMPT.md` en demande une à trois.
 
 ## Chapitre 34, ajouté le 23 décembre 2026
 

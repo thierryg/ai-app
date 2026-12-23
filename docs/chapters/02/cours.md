@@ -309,7 +309,7 @@ Un premier code fait un `SELECT` pour vérifier la clé, puis un `INSERT`. Il fo
 Deux demandes simultanées font toutes deux le `SELECT`, ne trouvent rien, puis insèrent. Vérifier puis agir laisse un intervalle. Il faut une seule opération indivisible.
 :::
 
-```{include="fil-rouge/api/assistant/adaptateurs.py" lignes="64-70"}
+```{include="fil-rouge/api/assistant/adaptateurs.py" lignes="91-97"}
 ```
 
 La clé primaire de PostgreSQL tranche, même si deux serveurs reçoivent la demande. Notre test envoie 20 demandes simultanées avec la même clé : une seule obtient le code 201.

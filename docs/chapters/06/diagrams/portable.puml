@@ -1,0 +1,20 @@
+@startuml
+skinparam classAttributeIconSize 0
+interface Modele {
+  completer(question) : texte
+  diffuser(question) : morceaux
+}
+class Assistant {
+  demander(clé, question)
+  demander_en_flux(clé, question)
+}
+class AdaptateurOpenai
+class AdaptateurAnthropic
+class FauxModele
+Assistant --> Modele : utilise
+Modele <|.. AdaptateurOpenai
+Modele <|.. AdaptateurAnthropic
+Modele <|.. FauxModele
+note right of Assistant : aucun nom\nde fournisseur ici
+note bottom of FauxModele : pour les tests
+@enduml

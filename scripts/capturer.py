@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Photographie une page web réellement servie sur ce poste, avec le Chromium de l'image « documentation ».
+
+    python3 scripts/capturer.py http://127.0.0.1:11700/ docs/chapters/05/images/interface.png \\
+        [--taper "question"] [--attendre 8] [--taille 1200x760]
+
+Le texte de --taper est saisi dans la zone active, puis validé. La capture est prise après --attendre secondes.
+Ajoutez ensuite la ligne de l'image dans CREDITS.md.
+"""
+import argparse
+import pathlib
+import subprocess
+
+PROGRAMME = r"""
+const { execSync } = require('child_process');
+const racine = execSync('npm root -g').toString().trim();
+const puppeteer = require(require.resolve('puppeteer', { paths: [racine + '/@mermaid-js/mermaid-cli'] }));
+const [url, texte, attendre, taille] = process.argv.slice(2);
+(async () => {
+  const [width, height] = taille.split('x').map(Number);
+  const navigateur = await (puppeteer.default ?? puppeteer).launch({
+    executablePath: '/usr/bin/chromium', args: ['--no-sandbox', '--disable-gpu'] });
+  const page = await navigateur.newPage();
+  await page.setViewport({ width, height, deviceScaleFactor: 2 });
+  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  if (texte) {
+    await new Promise((suite) => setTimeout(suite, 1500));
+    await page.keyboard.type(texte);
+    await page.keyboard.press('Enter');
+  }
+  await new Promise((suite) => setTimeout(suite, Number(attendre) * 1000));
+  process.stdout.write(Buffer.from(await page.screenshot({ type: 'png' })));
+  await navigateur.close();
+})().catch((erreur) => { console.error(erreur); process.exit(1); });
+"""
+
+
+def principal():
+    analyseur = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    analyseur.add_argument("url")
+    analyseur.add_argument("sortie", type=pathlib.Path)
+    analyseur.add_argument("--taper", default="")
+    analyseur.add_argument("--attendre", default="3")
+    analyseur.add_argument("--taille", default="1200x760")
+    o = analyseur.parse_args()
+    # Le réseau de l'hôte est nécessaire : les services des ateliers n'écoutent que sur 127.0.0.1.
+    image = subprocess.run(
+        ["docker", "run", "--rm", "-i", "--network", "host", "-e", "HOME=/tmp", "--entrypoint", "node",
+         "cursus-ia/documentation:1", "-", o.url, o.taper, o.attendre, o.taille],
+        input=PROGRAMME.encode(), stdout=subprocess.PIPE, check=True).stdout
+    o.sortie.parent.mkdir(parents=True, exist_ok=True)
+    o.sortie.write_bytes(image)
+    print(f"produit  {o.sortie}  ({len(image) // 1024} Kio)")
+
+
+if __name__ == "__main__":
+    principal()

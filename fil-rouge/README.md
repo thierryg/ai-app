@@ -35,3 +35,15 @@ Dossier `livraison` : le pipeline qui contrôle, construit, teste, signe et dép
 - `ruff.toml` : règles d'analyse statique.
 
 Il s'exécute dans l'usine locale de `examples/03/workflows/usine`, qui démarre un conteneur privilégié : lisez son `README.md` d'abord.
+
+## Incrément 06 : la réponse au fil de l'eau
+
+La même adresse répond en flux si le client le demande. Une seule clé, une seule génération, dans les deux modes.
+
+```bash
+curl -N http://127.0.0.1:8000/v1/questions -H "Accept: text/event-stream" \
+  -H "Idempotency-Key: essai-0001" -H "Content-Type: application/json" \
+  -d '{"question": "À quoi sert un journal système ?"}'
+```
+
+Le flux se termine toujours par un événement `fin` ou `erreur`. Si le lecteur part, la génération s'arrête et la clé est libérée.

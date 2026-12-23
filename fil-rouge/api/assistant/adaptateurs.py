@@ -11,22 +11,49 @@ class ModeleHttp:
     def __init__(self, base, modele, cle=None, effort=None, delai=30):
         self.base, self.modele, self.cle, self.effort, self.delai = base, modele, cle, effort, delai
 
-    def completer(self, question):
+    def _requete(self, question, **options):
         entetes = {"Content-Type": "application/json"}
         if self.cle:
             entetes["Authorization"] = f"Bearer {self.cle}"
-        corps = {"model": self.modele, "messages": [{"role": "user", "content": question}]}
+        corps = {"model": self.modele, "messages": [{"role": "user", "content": question}], **options}
         if self.effort:
             corps["reasoning_effort"] = self.effort
-        requete = urllib.request.Request(self.base + "/chat/completions", json.dumps(corps).encode(), entetes)
+        return urllib.request.Request(self.base + "/chat/completions", json.dumps(corps).encode(), entetes)
+
+    def completer(self, question):
         try:
-            with urllib.request.urlopen(requete, timeout=self.delai) as reponse:
+            with urllib.request.urlopen(self._requete(question), timeout=self.delai) as reponse:
                 texte = json.load(reponse)["choices"][0]["message"]["content"]
         except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError, TypeError) as erreur:
             raise ModeleIndisponible(f"le modèle n'a pas répondu correctement ({type(erreur).__name__})") from erreur
         if not texte:
             raise ModeleIndisponible("le modèle a renvoyé un texte vide")
         return texte
+
+    def diffuser(self, question):
+        recu = False
+        try:
+            # Quitter ce bloc, même à cause d'un lecteur parti, ferme la connexion : le modèle s'arrête.
+            with urllib.request.urlopen(self._requete(question, stream=True), timeout=self.delai) as reponse:
+                for ligne in reponse:  # Une ligne entière contient toujours des caractères entiers.
+                    if not ligne.startswith(b"data:"):
+                        continue
+                    donnees = ligne[5:].strip()
+                    if donnees == b"[DONE]":
+                        break
+                    bloc = json.loads(donnees)
+                    if bloc.get("error"):
+                        raise ValueError("erreur dans le flux")
+                    for choix in bloc.get("choices", []):
+                        if morceau := choix["delta"].get("content"):
+                            recu = True
+                            yield morceau
+                else:
+                    raise ValueError("flux coupé avant [DONE]")
+        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError) as erreur:
+            raise ModeleIndisponible(f"la réponse du modèle s'est interrompue ({type(erreur).__name__})") from erreur
+        if not recu:
+            raise ModeleIndisponible("le modèle a renvoyé un texte vide")
 
 
 class DepotMemoire:

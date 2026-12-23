@@ -1,0 +1,13 @@
+@startuml
+actor Lecteur
+participant Application as A
+participant "Modèle" as M
+Lecteur -> A : question
+A -> M : requête en flux
+M --> A : morceaux
+A --> Lecteur : morceaux
+Lecteur -> A : bouton Arrêter
+A -> M : ferme la connexion
+M -> M : annule la tâche,\nlibère la place
+A -> A : libère la clé\nde la demande
+@enduml

@@ -1,0 +1,5 @@
+digraph { rankdir=TB; nodesep=0.3; ranksep=0.35; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+p [shape=plain, style="", label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#1D4E89"><TR><TD BGCOLOR="#E8EEF5">paquet 1<BR/>data: {"texte":"r</TD><TD BGCOLOR="#FBF1EE">paquet 2<BR/>moitié de é</TD><TD BGCOLOR="#E8EEF5">paquet 3<BR/>autre moitié, puis seau"}</TD><TD BGCOLOR="#E8EEF5">paquet 4<BR/>ligne vide, data: …</TD></TR></TABLE>>];
+t [label="tampon d'octets\ngarde ce qui n'est pas fini", fillcolor="#FBF1EE", color="#C8553D"];
+l [label="lignes complètes"]; e [label="événement complet\nterminé par une ligne vide"]; j [label="JSON lisible\nréseau"];
+p->t->l->e->j }

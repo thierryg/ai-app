@@ -1,0 +1,15 @@
+@startuml
+participant Client
+participant "API de modèle" as S
+Client -> S : POST /chat/completions\nstream = true
+S --> Client : 200, text/event-stream
+S --> Client : data: rôle, contenu vide
+loop pour chaque jeton, ou petit groupe
+  S --> Client : data: morceau de texte
+  Client -> Client : affiche le morceau
+end
+S --> Client : data: raison de fin
+S --> Client : data: consommation
+S --> Client : data: [DONE]
+note over Client : sans [DONE],\nla réponse est incomplète
+@enduml

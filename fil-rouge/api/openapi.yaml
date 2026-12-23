@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Assistant d'administration Linux
-  version: 1.0.0
-  description: Fil rouge du cursus, incrément 02.
+  version: 1.1.0
+  description: Fil rouge du cursus, incréments 02 et 06.
 servers:
   - url: http://127.0.0.1:8000
 paths:
@@ -34,7 +34,15 @@ paths:
       responses:
         "200":
           description: Réponse déjà connue pour cette clé
-          content: {application/json: {schema: {$ref: "#/components/schemas/Echange"}}}
+          content:
+            application/json: {schema: {$ref: "#/components/schemas/Echange"}}
+            text/event-stream:
+              schema:
+                type: string
+                description: >-
+                  Avec l'en-tête Accept text/event-stream. Événements « texte » ({"texte": …}), puis un seul
+                  « fin » (un Echange) ou « erreur » ({"title": …, "detail": …}). Sans l'un des deux, le flux
+                  a été coupé.
         "201":
           description: Réponse créée
           headers:

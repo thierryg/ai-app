@@ -1,0 +1,42 @@
+- terme: Ancrage
+  anglais: grounding check
+  definition: Contrôle qui vérifie qu'une valeur extraite figure bien dans le texte source.
+- terme: Bloc de contenu
+  anglais: content block
+  definition: Élément typé d'une réponse au format Messages, par exemple un texte ou une demande d'outil.
+- terme: Delta
+  anglais: delta
+  definition: Morceau ajouté à la réponse par un événement du flux.
+- terme: Génération contrainte
+  anglais: constrained decoding
+  definition: Génération où les jetons qui rendraient le texte non conforme sont interdits à chaque étape.
+- terme: Grammaire GBNF
+  anglais: GBNF grammar
+  definition: Notation de llama.cpp qui décrit les textes autorisés sous forme de règles.
+- terme: JSON Schema
+  anglais: JSON Schema
+  definition: Vocabulaire JSON qui décrit la forme attendue d'un document JSON.
+- terme: Masque
+  anglais: logit mask
+  definition: Liste des jetons permis et interdits à une étape de la génération.
+- terme: Quota
+  anglais: rate limit
+  definition: Nombre maximal de requêtes ou de jetons acceptés pendant une durée.
+- terme: Raison de fin
+  anglais: finish reason, stop reason
+  definition: Champ qui indique pourquoi le modèle s'est arrêté, par exemple réponse complète ou limite atteinte.
+- terme: Refus
+  anglais: refusal
+  definition: Réponse où le modèle ou le fournisseur décline la demande. Elle ne respecte pas forcément le schéma.
+- terme: Rôle
+  anglais: role
+  definition: Origine d'un message, consigne de l'application, utilisateur ou modèle.
+- terme: Seau à jetons
+  anglais: token bucket
+  definition: Méthode de quota où des droits se reconstituent en continu, jusqu'à une réserve maximale.
+- terme: Sortie structurée
+  anglais: structured output
+  definition: Réponse dont la forme suit un schéma fourni dans la requête.
+- terme: SSE
+  anglais: server-sent events
+  definition: Format de flux HTTP où chaque événement est un texte terminé par une ligne vide.

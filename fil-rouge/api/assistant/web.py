@@ -1,5 +1,6 @@
 """Adaptateur HTTP : traduit les requêtes en appels du domaine, et ses refus en codes HTTP."""
 import http.server
+import itertools
 import json
 import os
 import re
@@ -58,12 +59,46 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
                 raise TypeError
         except (ValueError, KeyError, TypeError):
             return self.probleme(400, "corps-invalide", 'corps attendu : {"question": "texte"}')
+        if "text/event-stream" in self.headers.get("Accept", ""):
+            return self.diffuser(cle, question)
         try:
             echange, nouveau = self.assistant.demander(cle, question)
         except domaine.ErreurMetier as erreur:
-            code, nom = CODES[type(erreur)]
-            return self.probleme(code, nom, str(erreur), [("Retry-After", "1")] if code in (409, 503) else ())
+            return self.refuser(erreur)
         self.repondre(201 if nouveau else 200, vue(echange), entetes=[("Location", f"/v1/questions/{cle}")])
+
+
+    def refuser(self, erreur):
+        code, nom = CODES[type(erreur)]
+        self.probleme(code, nom, str(erreur), [("Retry-After", "1")] if code in (409, 503) else ())
+
+    def diffuser(self, cle, question):
+        """Réponse au fil de l'eau, en événements SSE : « texte » plusieurs fois, puis « fin » ou « erreur »."""
+        morceaux = self.assistant.demander_en_flux(cle, question)
+        try:
+            premier = next(morceaux)  # Tant que rien n'est parti, un vrai code HTTP reste possible.
+        except domaine.ErreurMetier as erreur:
+            return self.refuser(erreur)
+        self.close_connection = True  # Sans Content-Length, la fermeture marque la fin.
+        try:
+            self.send_response(200)
+            for nom, valeur in (("Content-Type", "text/event-stream; charset=utf-8"), ("Cache-Control", "no-store"),
+                                ("X-Accel-Buffering", "no"), ("Connection", "close")):
+                self.send_header(nom, valeur)
+            self.end_headers()
+            for morceau in itertools.chain([premier], morceaux):
+                self.evenement("texte", {"texte": morceau})
+            self.evenement("fin", vue(self.assistant.depot.lire(cle)))
+        except domaine.ErreurMetier as erreur:  # Trop tard pour un code 503 : l'erreur voyage dans le flux.
+            self.evenement("erreur", {"title": CODES[type(erreur)][1], "detail": str(erreur)})
+        except OSError:
+            pass  # Le lecteur est parti.
+        finally:
+            morceaux.close()  # Libère la clé et arrête le modèle si la réponse n'est pas terminée.
+
+    def evenement(self, nom, objet):
+        self.wfile.write(f"event: {nom}\ndata: {json.dumps(objet, ensure_ascii=False)}\n\n".encode())
+        self.wfile.flush()
 
 
 def vue(echange):

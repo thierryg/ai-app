@@ -1,0 +1,24 @@
+{"message": "PostgreSQL ne répond plus sur db-3, port 5432. Toute la facturation est arrêtée.", "attendu": {"service": "PostgreSQL", "gravite": "haute", "hote": "db-3", "port": 5432}}
+{"message": "Petit souci sans urgence : la page d'aide de l'intranet affiche une image cassée.", "attendu": {"service": "intranet", "gravite": "basse", "hote": null, "port": null}}
+{"message": "nginx renvoie des erreurs 502 sur web-01, port 443. Aucun client ne peut commander.", "attendu": {"service": "nginx", "gravite": "haute", "hote": "web-01", "port": 443}}
+{"message": "Le disque de l'hôte backup-2 est plein à 81 %. Rien d'urgent, à traiter cette semaine.", "attendu": {"service": "disque", "gravite": "basse", "hote": "backup-2", "port": null}}
+{"message": "Redis est très lent sur cache-7 (port 6379), les utilisateurs se plaignent mais le site fonctionne.", "attendu": {"service": "Redis", "gravite": "moyenne", "hote": "cache-7", "port": 6379}}
+{"message": "Plus aucun courriel ne part depuis ce matin ! Postfix est arrêté sur mail-1.", "attendu": {"service": "Postfix", "gravite": "haute", "hote": "mail-1", "port": null}}
+{"message": "Grafana : un graphique a disparu du tableau de bord. Simple gêne visuelle.", "attendu": {"service": "Grafana", "gravite": "basse", "hote": null, "port": null}}
+{"message": "SSH refuse les connexions sur srv-12, port 22. Nous n'avons plus aucun accès au serveur de production.", "attendu": {"service": "SSH", "gravite": "haute", "hote": "srv-12", "port": 22}}
+{"message": "RabbitMQ accumule du retard sur mq-4, port 5672. Les traitements finissent, avec dix minutes de retard.", "attendu": {"service": "RabbitMQ", "gravite": "moyenne", "hote": "mq-4", "port": 5672}}
+{"message": "Le DNS de dns-1 ne résout plus rien, port 53. Toute l'entreprise est bloquée.", "attendu": {"service": "DNS", "gravite": "haute", "hote": "dns-1", "port": 53}}
+{"message": "Faute d'orthographe dans le pied de page de GitLab. Aucune urgence.", "attendu": {"service": "GitLab", "gravite": "basse", "hote": null, "port": null}}
+{"message": "Elasticsearch répond une fois sur deux sur es-9, port 9200. La recherche est dégradée.", "attendu": {"service": "Elasticsearch", "gravite": "moyenne", "hote": "es-9", "port": 9200}}
+{"message": "MySQL est tombé sur db-8, port 3306, le site marchand est hors service.", "attendu": {"service": "MySQL", "gravite": "haute", "hote": "db-8", "port": 3306}}
+{"message": "Jenkins est un peu lent aujourd'hui, les équipes arrivent à travailler quand même.", "attendu": {"service": "Jenkins", "gravite": "moyenne", "hote": null, "port": null}}
+{"message": "Le certificat de vpn-2 expire dans deux mois. À prévoir, sans urgence.", "attendu": {"service": "certificat", "gravite": "basse", "hote": "vpn-2", "port": null}}
+{"message": "Kafka a perdu un nœud sur kafka-3, port 9092. Le service tient, mais plus lentement.", "attendu": {"service": "Kafka", "gravite": "moyenne", "hote": "kafka-3", "port": 9092}}
+{"message": "Impossible de se connecter à LDAP sur auth-1, port 389 : personne ne peut ouvrir sa session.", "attendu": {"service": "LDAP", "gravite": "haute", "hote": "auth-1", "port": 389}}
+{"message": "L'imprimante du deuxième étage imprime un peu pâle. Pas pressé.", "attendu": {"service": "imprimante", "gravite": "basse", "hote": null, "port": null}}
+{"message": "MongoDB : lectures ralenties sur mongo-5, port 27017. Gênant, mais le travail continue.", "attendu": {"service": "MongoDB", "gravite": "moyenne", "hote": "mongo-5", "port": 27017}}
+{"message": "Incendie dans la salle serveur, tout est coupé !", "attendu": {"service": "salle serveur", "gravite": "haute", "hote": null, "port": null}}
+{"message": "HAProxy sur lb-1, port 8443, ne distribue plus aucune requête. Production arrêtée.", "attendu": {"service": "HAProxy", "gravite": "haute", "hote": "lb-1", "port": 8443}}
+{"message": "Prometheus perd quelques mesures sur mon-2, port 9090. Impact partiel sur les alertes.", "attendu": {"service": "Prometheus", "gravite": "moyenne", "hote": "mon-2", "port": 9090}}
+{"message": "Renommer un lien dans le wiki quand quelqu'un aura le temps.", "attendu": {"service": "wiki", "gravite": "basse", "hote": null, "port": null}}
+{"message": "Tomcat plante toutes les heures sur app-6, port 8080, puis redémarre seul. Service perturbé.", "attendu": {"service": "Tomcat", "gravite": "moyenne", "hote": "app-6", "port": 8080}}
