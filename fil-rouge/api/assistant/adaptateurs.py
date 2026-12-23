@@ -11,11 +11,13 @@ class ModeleHttp:
     def __init__(self, base, modele, cle=None, effort=None, delai=30):
         self.base, self.modele, self.cle, self.effort, self.delai = base, modele, cle, effort, delai
 
-    def _requete(self, question, **options):
+    def _requete(self, messages, **options):
         entetes = {"Content-Type": "application/json"}
+        if isinstance(messages, str):
+            messages = [{"role": "user", "content": messages}]
         if self.cle:
             entetes["Authorization"] = f"Bearer {self.cle}"
-        corps = {"model": self.modele, "messages": [{"role": "user", "content": question}], **options}
+        corps = {"model": self.modele, "messages": messages, **options}
         if self.effort:
             corps["reasoning_effort"] = self.effort
         return urllib.request.Request(self.base + "/chat/completions", json.dumps(corps).encode(), entetes)
@@ -29,6 +31,15 @@ class ModeleHttp:
         if not texte:
             raise ModeleIndisponible("le modèle a renvoyé un texte vide")
         return texte
+
+    def echanger(self, messages, outils):
+        """Un tour avec des outils. Renvoie le message entier et la raison de fin."""
+        try:
+            with urllib.request.urlopen(self._requete(messages, tools=outils), timeout=self.delai) as reponse:
+                choix = json.load(reponse)["choices"][0]
+            return choix["message"], choix["finish_reason"]
+        except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError, TypeError) as erreur:
+            raise ModeleIndisponible(f"le modèle n'a pas répondu correctement ({type(erreur).__name__})") from erreur
 
     def diffuser(self, question):
         recu = False

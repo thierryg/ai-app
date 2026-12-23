@@ -12,7 +12,8 @@
 | 5 | Chapitre 05 | Terminé, relu en image |
 | 6 | Chapitre 06 | Terminé, relu en image |
 | 7 | Chapitre 07 | Terminé, relu en image |
-| 8 à 32 | Chapitres 08 à 32 | En attente |
+| 8 | Chapitre 08 | Terminé, relu en image |
+| 9 à 32 | Chapitres 09 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -114,6 +115,14 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Résultats inattendus, gardés dans le cours** : la position de l'information et le texte inutile n'ont aucun effet sur ce modèle. Les valeurs périmées, si : 5 réponses justes sur 30 à 2 579 jetons.
 - **Non exécuté** : DSPy, GEPA, Agenta et PromptLayer, comparés d'après leur documentation ou leur dépôt ; tout appel payant.
 - **Limite** : 60 cas étiquetés par l'auteur du cours, un seul petit modèle. Les scores varient de un à trois cas d'une exécution à l'autre. Longueur sous les 40 à 70 pages indicatives.
+
+## Chapitre 08, terminé le 23 décembre 2026
+
+- **Fait** : cours (21 pages), 31 slides de contenu avec notes, 6 exemples, 3 mini-labs, guichet d'approbation en huit nœuds, incident sur traces enregistrées, atelier dans les sept langages (23 tests communs), vérification, démonstration, une capture d'interface, incrément 08 du fil rouge.
+- **Exécuté** : Qwen3.5-2B en Q8_0 sur llama.cpp 1.2.0. Choix de l'outil sur 24 questions, cinq descriptions ou tailles de jeu ; 12 erreurs avec trois messages ; cinq versions de l'outil de l'incident ; cinq essais dans un conteneur sans réseau.
+- **Résultats inattendus, gardés dans le cours** : ce petit modèle appelle un outil même pour « Bonjour ! », malgré une consigne contraire. « Aucun résultat » arrête la boucle, mais le modèle en tire une conclusion fausse.
+- **Non exécuté** : tout appel payant ; le format Messages d'Anthropic et les outils hébergés, décrits d'après la documentation.
+- **Limite** : étude de cas fondée sur l'article de l'hébergeur ; le récit du client n'a été lu qu'à travers la presse. Moins de slides et de pages que les valeurs indicatives.
 
 ## Vérifications complétées le 23 décembre 2026
 

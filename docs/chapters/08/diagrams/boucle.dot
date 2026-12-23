@@ -1,0 +1,4 @@
+digraph { rankdir=TB; nodesep=0.35; ranksep=0.3; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="appeler le modèle"]; b [shape=diamond, style=filled, margin="0.02,0.02", label="des outils\ndemandés ?"]; f [label="réponse finale"];
+c [shape=diamond, style=filled, margin="0.02,0.02", fillcolor="#FBF1EE", color="#C8553D", label="limite ou\nrépétition ?"]; x [label="arrêt, motif noté", fillcolor="#FBF1EE", color="#C8553D"]; d [label="vérifier et exécuter\nchaque appel"]; e [label="ajouter la demande\net tous les résultats"];
+a->b; b->f [label="non"]; b->c [label="oui"]; c->x [label="oui"]; c->d [label="non"]; d->e; e->a [constraint=false, color="#C8553D"]; {rank=same; b; f} {rank=same; c; x} }

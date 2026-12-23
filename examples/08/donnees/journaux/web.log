@@ -1,0 +1,6 @@
+2026-12-23T08:00:02 INFO  démarrage du service web, port 8080
+2026-12-23T08:14:10 INFO  GET /commandes 200 en 41 ms
+2026-12-23T08:15:33 WARN  GET /commandes 200 en 2904 ms
+2026-12-23T08:15:51 ERROR base de données injoignable : connection refused (db:5432)
+2026-12-23T08:15:51 ERROR GET /commandes 500 en 5001 ms
+2026-12-23T08:16:20 ERROR base de données injoignable : connection refused (db:5432)

@@ -1,0 +1,15 @@
+@startuml
+actor Personne
+participant "Votre programme" as P
+participant "Modèle" as M
+participant "Outil" as O
+Personne -> P : le service web fonctionne-t-il ?
+P -> M : question + contrats des outils
+M --> P : j'aimerais etat_service("web")
+note over P : vérifie, puis décide
+P -> O : lance la sonde
+O --> P : active
+P -> M : tout l'historique + résultat
+M --> P : le service web fonctionne
+P --> Personne : le service web fonctionne
+@enduml

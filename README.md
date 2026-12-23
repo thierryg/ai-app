@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 8 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 9 sur 34.
 
 ## Sommaire
 
@@ -45,7 +45,7 @@ make -j4 check                 # lance tous les contrôles
 | 05 | [Inférence locale, quantification et serving](#chapitre-05) | Ingénierie | 11 h | 6 h | rédigé |
 | 06 | [API de modèles, streaming et sorties structurées](#chapitre-06) | Ingénierie | 11 h | 6 h | rédigé |
 | 07 | [Prompt engineering et context engineering](#chapitre-07) | Ingénierie | 11 h | 6 h | rédigé |
-| 08 | [Tool calling et exécution d'outils](#chapitre-08) | Ingénierie | 11 h | 6 h | à venir |
+| 08 | [Tool calling et exécution d'outils](#chapitre-08) | Ingénierie | 11 h | 6 h | rédigé |
 | 09 | [Gateway LLM, routage et FinOps](#chapitre-09) | Ingénierie | 10 h | 5 h | à venir |
 | 10 | [Pipelines de données et ingestion documentaire](#chapitre-10) | Ingénierie | 11 h | 6 h | à venir |
 | 11 | [Embeddings, recherche vectorielle et reranking](#chapitre-11) | Ingénierie | 13 h | 6 h | à venir |
@@ -331,6 +331,7 @@ Prérequis : Chapitres 06 et 07.
   - 08.4.2 Questions ouvertes (15 min)
   - 08.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Un outil trop permissif et ses conséquences
+- **Documents** : [cours](docs/chapters/08/cours.md), [slides](docs/chapters/08/slides.md), [atelier](examples/08/enonce.md), [solution](examples/08/solution/README.md), [vérification](docs/chapters/08/verification.md), [démonstration](docs/chapters/08/demo.md)
 
 <a id="chapitre-09"></a>
 

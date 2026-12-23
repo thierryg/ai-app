@@ -1,0 +1,4 @@
+2026-12-23T07:58:40 LOG  database system is ready to accept connections
+2026-12-23T08:15:12 WARN  espace libre sur /var/lib/postgresql : 1 %
+2026-12-23T08:15:30 FATAL could not write to file "pg_wal/xlogtemp.812": No space left on device
+2026-12-23T08:15:31 LOG  database system is shut down

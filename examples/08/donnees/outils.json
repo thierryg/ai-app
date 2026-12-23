@@ -1,0 +1,39 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "lister_journaux",
+      "description": "Donne le nom des journaux disponibles. À appeler d'abord, si le nom exact du journal n'est pas connu.",
+      "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "lire_journal",
+      "description": "Lit les dernières lignes d'un journal, de la plus ancienne à la plus récente. Sert à trouver la cause d'une panne. Ne dit pas si un service fonctionne en ce moment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fichier": {"type": "string", "description": "Nom rendu par lister_journaux, sans dossier. Exemple : web.log"},
+          "lignes": {"type": "integer", "minimum": 1, "maximum": 200, "description": "Nombre de lignes, de 1 à 200. 20 suffit le plus souvent."}
+        },
+        "required": ["fichier", "lignes"],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "etat_service",
+      "description": "Dit si un service fonctionne en ce moment : active, inactive ou failed. Ne donne pas la cause d'une panne.",
+      "parameters": {
+        "type": "object",
+        "properties": {"service": {"type": "string", "description": "Nom court du service, sans « .service ». Exemple : web"}},
+        "required": ["service"],
+        "additionalProperties": false
+      }
+    }
+  }
+]

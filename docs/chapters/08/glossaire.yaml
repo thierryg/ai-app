@@ -1,0 +1,33 @@
+- terme: Appel d'outil
+  anglais: tool call
+  definition: Demande écrite par le modèle, avec un nom d'outil et des arguments. Elle n'exécute rien.
+- terme: Bac à sable
+  anglais: sandbox
+  definition: Environnement fermé où un programme non fiable s'exécute sans réseau, sans secret et avec des ressources limitées.
+- terme: Boucle d'outils
+  anglais: tool loop
+  definition: Suite d'échanges où le programme exécute les outils demandés et rend les résultats, jusqu'à la réponse finale.
+- terme: Clé d'idempotence
+  anglais: idempotency key
+  definition: Identifiant d'une action, fabriqué par le programme, qui empêche de l'exécuter deux fois.
+- terme: Contrat d'outil
+  anglais: tool definition
+  definition: Nom, description et schéma des arguments d'un outil. C'est tout ce que le modèle en connaît.
+- terme: Idempotent
+  anglais: idempotent
+  definition: Se dit d'une opération que l'on peut refaire sans rien changer de plus.
+- terme: Liste fermée
+  anglais: allow list
+  definition: Liste des seules valeurs acceptées. Tout le reste est refusé.
+- terme: Moindre privilège
+  anglais: least privilege
+  definition: Principe qui n'accorde que les droits nécessaires à la tâche.
+- terme: Portée d'un jeton
+  anglais: token scope
+  definition: Étendue des actions et des ressources qu'un jeton d'accès autorise.
+- terme: Shell
+  anglais: shell
+  definition: Programme qui interprète une ligne de commande, avec des signes spéciaux comme le point-virgule.
+- terme: Tour
+  anglais: turn
+  definition: Un appel au modèle, suivi de l'exécution des outils qu'il demande.

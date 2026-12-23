@@ -47,3 +47,16 @@ curl -N http://127.0.0.1:8000/v1/questions -H "Accept: text/event-stream" \
 ```
 
 Le flux se termine toujours par un événement `fin` ou `erreur`. Si le lecteur part, la génération s'arrête et la clé est libérée.
+
+## Incrément 08 : des outils en lecture seule
+
+`assistant/outils.py` ajoute trois outils : lister les journaux, en lire la fin, donner l'état d'un service. Ils n'existent que si `JOURNAUX` est défini.
+
+```bash
+cd fil-rouge/api
+LLM_BASE_URL=http://127.0.0.1:11700/v1 LLM_MODEL=q8_0 SERVICES=web,base,file \
+  JOURNAUX=../../examples/08/donnees/journaux SONDE=$PWD/../../examples/08/donnees/sonde.sh \
+  python3 -m assistant.web
+```
+
+La boucle s'arrête après six tours, ou au troisième appel identique. En mode flux, la réponse arrive d'un seul bloc.

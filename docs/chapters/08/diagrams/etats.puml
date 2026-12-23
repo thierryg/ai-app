@@ -1,0 +1,13 @@
+@startuml
+hide empty description
+[*] --> attente : proposer
+attente --> approuvee : une personne accepte
+attente --> refusee : une personne refuse
+approuvee --> refusee : accord périmé
+approuvee --> en_cours : noté avant d'agir
+en_cours --> faite : résultat reçu
+en_cours --> inconnue : erreur ou coupure
+faite --> [*]
+refusee --> [*]
+inconnue --> [*] : une personne vérifie
+@enduml
