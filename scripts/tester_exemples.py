@@ -6,7 +6,7 @@
 Convention : chaque dossier examples/NN/solution/<langage>/ contient un Makefile avec les
 cibles « construire » et « executer ». Les tests de examples/NN/tests/ s'appliquent à tous
 les langages. Tout autre dossier contenant un fichier test_*.py (exemples du cours, outils,
-workflows) est testé aussi. Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
+workflows) est testé aussi. Un dossier marqué « .image-ia » l'est dans l'image « ia ». Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
 """
 import argparse
 import concurrent.futures
@@ -52,8 +52,13 @@ def principal():
     analyseur.add_argument("--chapitre", default="*")
     analyseur.add_argument("--langage", choices=LANGAGES)
     options = analyseur.parse_args()
-    if not conteneur.dans_conteneur("langages"):
-        sys.exit(conteneur.executer("langages", ["python3", "scripts/tester_exemples.py", *sys.argv[1:]]))
+    dans_ia = conteneur.dans_conteneur("ia")
+    if not dans_ia and not conteneur.dans_conteneur("langages"):
+        commande = ["python3", "scripts/tester_exemples.py", *sys.argv[1:]]
+        code = conteneur.executer("langages", commande)
+        if not options.langage and any(RACINE.glob(f"examples/{options.chapitre}/**/.image-ia")):
+            code = conteneur.executer("ia", commande) or code
+        sys.exit(code)
     dossiers = [d for d in sorted(RACINE.glob(f"examples/{options.chapitre}/solution/*/"))
                 if d.name in LANGAGES and (not options.langage or d.name == options.langage)]
     if not options.langage:
@@ -62,10 +67,12 @@ def principal():
         if options.chapitre == "*":  # Le fil rouge n'appartient à aucun chapitre en particulier.
             dossiers += sorted({f.parent for f in RACINE.glob("fil-rouge/**/test_*.py")})
         dossiers = [d for d in dossiers if not (d / ".echec-volontaire").exists()]
+    # Un dossier marqué « .image-ia » a besoin de PyTorch et du modèle réel : il n'est testé que dans cette image.
+    dossiers = [d for d in dossiers if (d / ".image-ia").exists() == dans_ia]
     if not dossiers:
         sys.exit("Aucune solution trouvée.")
     echecs = 0
-    with concurrent.futures.ThreadPoolExecutor(6) as executeur:
+    with concurrent.futures.ThreadPoolExecutor(2 if dans_ia else 6) as executeur:
         for dossier, erreur in zip(dossiers, executeur.map(tester, dossiers)):
             print(f"{'ÉCHEC ' if erreur else 'réussi'}  {dossier.relative_to(RACINE)}", flush=True)
             if erreur:
