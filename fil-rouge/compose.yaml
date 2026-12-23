@@ -36,6 +36,29 @@ services:
       interval: 5s
       retries: 12
 
+  # Incrément 09 : l'application ne parle plus au modèle, mais à la gateway écrite au chapitre 09.
+  gateway:
+    profiles: [test, reel]
+    build:
+      context: gateway
+      additional_contexts: {atelier: ../examples/09/solution/python3}
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY --from=atelier gateway.py /gateway.py
+        COPY config.json /config.json
+        USER 65534:65534
+        CMD ["python3", "-u", "/gateway.py", "/config.json"]
+    environment: {HOTE: 0.0.0.0, PORT: "8100"}
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:${PORT_GATEWAY:-8100}:8100"]
+    networks: [socle]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8100/sante', timeout=2)"]
+      interval: 2s
+      retries: 10
+
 volumes:
   modeles: {}
 

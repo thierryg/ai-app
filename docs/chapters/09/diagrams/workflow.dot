@@ -1,0 +1,3 @@
+digraph { rankdir=TB; nodesep=0.35; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="1 recevoir\nun alias"]; b [label="2 identifier\nclé, équipe"]; c [label="3 vérifier\nbudget, quota"]; d [label="4 chercher\ndans le cache"]; e [label="5 appeler\nle principal"]; f [label="6 se replier\nsi autorisé", fillcolor="#FBF1EE", color="#C8553D"]; g [label="7 chiffrer\nle prix"]; h [label="8 enregistrer\nla dépense"];
+{rank=same; a->b->c->d} {rank=same; h->g->f->e [dir=back]} a->h [style=invis]; b->g [style=invis]; c->f [style=invis]; d->e }

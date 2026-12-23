@@ -1,0 +1,15 @@
+@startuml
+participant "Application" as A
+participant "Gateway" as G
+participant "Principal" as P
+participant "Secours" as S
+A -> G : question, modèle « standard »
+G -> G : réserve le pire prix
+G -> P : question
+P --> G : 503
+note over G : premier échec noté
+G -> S : même question
+S --> G : réponse et compteurs
+G -> G : règle le vrai prix, libère le reste
+G --> A : réponse
+@enduml

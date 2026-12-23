@@ -1,0 +1,18 @@
+{
+  "equipes": {
+    "support": {"cle_sha256": "2f76bcc39315261c0bf50dd680e431fcece0523dce2c940ec4500e19a2711790", "budget_jour": 0.50, "requetes_minute": 30, "modeles": ["standard", "auto"]}
+  },
+  "modeles": {
+    "econome": [
+      {"nom": "local", "url": "http://127.0.0.1:11700/v1", "modele": "q8_0", "entree": 0.02, "cache": 0.02, "sortie": 0.10, "delai_ms": 20000}
+    ],
+    "standard": [
+      {"nom": "principal", "url": "http://127.0.0.1:8101/v1", "modele": "faux-llm-1", "cle_env": "CLE_PRINCIPAL", "entree": 2.0, "cache": 0.1, "sortie": 10.0, "delai_ms": 5000},
+      {"nom": "secours", "url": "http://127.0.0.1:8102/v1", "modele": "faux-llm-1", "cle_env": "CLE_SECOURS", "entree": 4.0, "cache": 0.2, "sortie": 20.0, "delai_ms": 5000}
+    ]
+  },
+  "routage": {"auto": {"simple": "econome", "difficile": "standard", "longueur": 400, "mots": ["pourquoi", "compare", "démontre"]}},
+  "sortie_max": 512,
+  "echecs_max": 3,
+  "repos_ms": 10000
+}

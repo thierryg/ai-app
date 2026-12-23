@@ -1,0 +1,10 @@
+@startuml
+hide empty description
+state "en service" as S
+state "au repos" as R
+[*] --> S
+S --> S : réponse correcte, compteur à zéro
+S --> R : 3 échecs de suite
+R --> S : après 10 secondes
+note right of R : aucun appel envoyé
+@enduml

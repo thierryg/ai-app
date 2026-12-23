@@ -1,0 +1,56 @@
+# LiteLLM devant deux faux fournisseurs. Aucun appel payant, aucun accès à Internet.
+name: cursus-gateway
+
+x-faux: &faux
+  build:
+    context: ../../../../outils/faux-llm
+    dockerfile_inline: |
+      FROM python:3.14.11-slim-trixie
+      COPY faux_llm.py /faux_llm.py
+      USER 65534:65534
+      CMD ["python3", "-u", "/faux_llm.py", "--hote", "0.0.0.0", "--port", "8000"]
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  networks: [interne]
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ghcr.io/berriai/litellm:v1.115.0@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
+        COPY config.yaml /app/config.yaml
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?voir .env.example}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?voir .env.example}
+      DATABASE_URL: postgresql://gateway:${MOT_DE_PASSE_BASE:?voir .env.example}@base:5432/gateway
+      CLE_PRINCIPAL: ${CLE_PRINCIPAL}
+      CLE_SECOURS: ${CLE_SECOURS}
+    ports: ["127.0.0.1:${PORT_GATEWAY:-4000}:4000"]
+    depends_on: {base: {condition: service_healthy}}
+    cap_drop: [ALL]
+    networks: [interne, facade]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:4000/health/readiness', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  base:
+    image: postgres:18-alpine
+    environment: {POSTGRES_USER: gateway, POSTGRES_PASSWORD: "${MOT_DE_PASSE_BASE}", POSTGRES_DB: gateway}
+    volumes: ["comptes:/var/lib/postgresql"]
+    networks: [interne]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "gateway"], interval: 2s, retries: 30}
+
+  principal: *faux
+  secours: *faux
+
+volumes:
+  comptes: {}
+
+networks:
+  interne: {internal: true, ipam: {config: [{subnet: "${RESEAU_INTERNE:-10.214.4.16/28}"}]}}
+  facade: {ipam: {config: [{subnet: "${RESEAU_FACADE:-10.214.4.32/28}"}]}}

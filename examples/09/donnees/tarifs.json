@@ -1,0 +1,10 @@
+{
+  "releve_le": "2026-12-24",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "unite": "dollars par million de jetons",
+  "modeles": {
+    "petit (Haiku 5.5)": {"entree": 0.10, "ecriture": 0.125, "cache": 0.01, "sortie": 0.50},
+    "moyen (Sonnet 5.6)": {"entree": 2.0, "ecriture": 2.5, "cache": 0.10, "sortie": 10.0},
+    "grand (Opus 5.6)": {"entree": 4.0, "ecriture": 5.0, "cache": 0.20, "sortie": 20.0}
+  }
+}

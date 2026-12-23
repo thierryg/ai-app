@@ -1,0 +1,13 @@
+{
+  "equipes": {
+    "assistant": {"cle_sha256": "6843cb9e6a2eee7210aee39df9e1f3bee931995d72f43ed48677141facf6ecbc", "budget_jour": 0.10, "requetes_minute": 60, "modeles": ["assistant"]}
+  },
+  "modeles": {
+    "assistant": [
+      {"nom": "local", "url": "http://modele:11434/v1", "modele": "qwen3.5:2b", "entree": 0.02, "cache": 0.02, "sortie": 0.10, "delai_ms": 60000}
+    ]
+  },
+  "sortie_max": 1024,
+  "echecs_max": 3,
+  "repos_ms": 5000
+}

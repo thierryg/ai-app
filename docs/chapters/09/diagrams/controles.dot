@@ -1,0 +1,3 @@
+digraph { rankdir=TB; nodesep=0.22; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="1 clé\nqui ?"]; b [label="2 modèle\npermis ?"]; c [label="3 quota\nrespecté ?"]; d [label="4 budget\nréservé ?"]; e [label="5 cible\net repli"]; f [label="6 prix\nréglé"]; x [label="refus immédiat, sans dépense", fillcolor="#FBF1EE", color="#C8553D"];
+{rank=same; a->b->c->d->e->f} a->x; b->x; c->x; d->x }

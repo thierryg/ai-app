@@ -1,0 +1,39 @@
+- terme: Alias de modèle
+  anglais: model alias
+  definition: Nom stable demandé par les applications. La gateway décide quel modèle réel y répond.
+- terme: Cache de réponses
+  anglais: response cache
+  definition: Réserve de réponses déjà payées, rendues sans appeler le modèle.
+- terme: Cache sémantique
+  anglais: semantic cache
+  definition: Cache qui sert aussi les questions proches. Il peut rendre une réponse fausse.
+- terme: Cascade
+  anglais: model cascade
+  definition: Essai d'un petit modèle, puis d'un grand seulement si la première réponse semble douteuse.
+- terme: Clé virtuelle
+  anglais: virtual key
+  definition: Clé créée par la gateway pour une équipe. Elle ne donne pas accès au fournisseur.
+- terme: Déni de portefeuille
+  anglais: denial of wallet
+  definition: Attaque qui vise à faire dépenser la victime plutôt qu'à arrêter son service.
+- terme: FinOps
+  anglais: FinOps
+  definition: Pratique qui réunit technique, finance et métier pour suivre et décider des dépenses informatiques.
+- terme: Gateway LLM
+  anglais: LLM gateway
+  definition: Serveur placé entre les applications et les modèles, qui contrôle, route, compte et se replie.
+- terme: Jeton en cache
+  anglais: cached token
+  definition: Jeton d'entrée déjà traité par le fournisseur lors d'un appel récent, facturé à prix réduit.
+- terme: Mise au repos
+  anglais: cooldown
+  definition: Période pendant laquelle un fournisseur en échec ne reçoit plus d'appels.
+- terme: Repli
+  anglais: fallback
+  definition: Envoi de la même requête à un autre modèle quand le premier est en panne.
+- terme: Réservation
+  anglais: reservation
+  definition: Blocage du prix maximal d'une requête avant l'appel, réglé ensuite au prix réel.
+- terme: Seuil de rentabilité
+  anglais: break-even point
+  definition: Volume à partir duquel deux solutions coûtent autant.

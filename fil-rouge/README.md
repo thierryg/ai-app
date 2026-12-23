@@ -60,3 +60,17 @@ LLM_BASE_URL=http://127.0.0.1:11700/v1 LLM_MODEL=q8_0 SERVICES=web,base,file \
 ```
 
 La boucle s'arrête après six tours, ou au troisième appel identique. En mode flux, la réponse arrive d'un seul bloc.
+
+## Incrément 09 : la gateway
+
+L'application ne connaît plus que l'alias `assistant`. La gateway du chapitre 09 choisit le modèle, compte la dépense et refuse au-delà du budget du jour.
+
+```bash
+cd fil-rouge
+docker compose --profile test up -d --build --wait       # ou --profile reel
+cd api
+LLM_BASE_URL=http://127.0.0.1:8100/v1 LLM_MODEL=assistant LLM_API_KEY=cle-fil-rouge-locale python3 -m assistant.web
+curl -s http://127.0.0.1:8100/couts -H "Authorization: Bearer cle-fil-rouge-locale"
+```
+
+`cle-fil-rouge-locale` est une clé d'exercice, valable sur votre poste seulement. Pour la changer, remplacez son empreinte SHA-256 dans `gateway/config.json`. Les prix du modèle local y sont une **estimation** : ils servent à suivre l'usage, pas à payer.

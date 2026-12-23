@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 9 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 10 sur 34.
 
 ## Sommaire
 
@@ -46,7 +46,7 @@ make -j4 check                 # lance tous les contrôles
 | 06 | [API de modèles, streaming et sorties structurées](#chapitre-06) | Ingénierie | 11 h | 6 h | rédigé |
 | 07 | [Prompt engineering et context engineering](#chapitre-07) | Ingénierie | 11 h | 6 h | rédigé |
 | 08 | [Tool calling et exécution d'outils](#chapitre-08) | Ingénierie | 11 h | 6 h | rédigé |
-| 09 | [Gateway LLM, routage et FinOps](#chapitre-09) | Ingénierie | 10 h | 5 h | à venir |
+| 09 | [Gateway LLM, routage et FinOps](#chapitre-09) | Ingénierie | 10 h | 5 h | rédigé |
 | 10 | [Pipelines de données et ingestion documentaire](#chapitre-10) | Ingénierie | 11 h | 6 h | à venir |
 | 11 | [Embeddings, recherche vectorielle et reranking](#chapitre-11) | Ingénierie | 13 h | 6 h | à venir |
 | 12 | [RAG, du naïf à l'agentique, et GraphRAG](#chapitre-12) | Ingénierie | 15 h | 8 h | à venir |
@@ -361,6 +361,7 @@ Prérequis : Chapitre 06, notions de coût.
   - 09.4.2 Questions ouvertes (15 min)
   - 09.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Une optimisation de coût publiée avec ses chiffres
+- **Documents** : [cours](docs/chapters/09/cours.md), [slides](docs/chapters/09/slides.md), [atelier](examples/09/enonce.md), [solution](examples/09/solution/README.md), [vérification](docs/chapters/09/verification.md), [démonstration](docs/chapters/09/demo.md)
 
 <a id="partie-3"></a>
 

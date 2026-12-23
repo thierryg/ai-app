@@ -13,7 +13,8 @@
 | 6 | Chapitre 06 | Terminé, relu en image |
 | 7 | Chapitre 07 | Terminé, relu en image |
 | 8 | Chapitre 08 | Terminé, relu en image |
-| 9 à 32 | Chapitres 09 à 32 | En attente |
+| 9 | Chapitre 09 | Terminé, relu en image |
+| 10 à 32 | Chapitres 10 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -123,6 +124,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Résultats inattendus, gardés dans le cours** : ce petit modèle appelle un outil même pour « Bonjour ! », malgré une consigne contraire. « Aucun résultat » arrête la boucle, mais le modèle en tire une conclusion fausse.
 - **Non exécuté** : tout appel payant ; le format Messages d'Anthropic et les outils hébergés, décrits d'après la documentation.
 - **Limite** : étude de cas fondée sur l'article de l'hébergeur ; le récit du client n'a été lu qu'à travers la presse. Moins de slides et de pages que les valeurs indicatives.
+
+## Chapitre 09, terminé le 24 décembre 2026
+
+- **Fait** : cours (21 pages), 31 slides de contenu avec notes, 6 exemples, 3 mini-labs, workflow LiteLLM en huit nœuds, incident sur journal fabriqué, atelier en Python, Go et Node.js (22 tests communs), vérification, démonstration, une capture du tableau de bord, incrément 09 du fil rouge.
+- **Exécuté** : LiteLLM 1.115.0 et PostgreSQL 18 devant deux faux fournisseurs (clés, cache, panne, budget). Énergie et débit de Qwen3.5-2B Q4_K_M pour 1 à 16 clients. Quatre stratégies de routage sur 60 problèmes, trois passages.
+- **Résultats inattendus, gardés dans le cours** : LiteLLM saute le repli si l'équipe n'a pas droit au modèle de secours, et laisse passer la requête qui franchit le budget. Le routage n'économise qu'environ 13 % et la cascade coûte plus que le traitement cher.
+- **Non expliqué** : avec 16 places sur le serveur, 8 clients obtiennent un débit très inférieur à celui de 8 places. Signalé dans le cours.
+- **Non exécuté** : tout fournisseur payant ; Kong, Portkey, Bifrost et les services hébergés, comparés d'après leur documentation.
+- **Hypothèses** : 400 $ d'exploitation mensuelle supposés ; débit mesuré sur une RTX A500, loyer relevé pour une RTX 4090. Prix du 24 décembre 2026.
 
 ## Vérifications complétées le 23 décembre 2026
 
