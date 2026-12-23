@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+hide empty description
+[*] --> Created : create
+Created --> Running : start
+Running --> Exited : fin du PID 1
+Exited --> Restarting : politique restart
+Restarting --> Running : nouvel essai
+Exited --> [*] : rm
+@enduml

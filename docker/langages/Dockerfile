@@ -23,10 +23,19 @@ COPY --from=java /opt/java/openjdk /opt/java/openjdk
 COPY --from=uv   /uv /uvx /usr/local/bin/
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 
+# Jackson pour Java, dont les empreintes sont vérifiées.
+COPY jackson.sha256 /opt/java-libs/
+RUN cd /opt/java-libs && while read -r _ jar; do nom=${jar%-*}; version=${jar##*-}; version=${version%.jar}; \
+      curl -sSfO "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/$nom/$version/$jar"; \
+    done < jackson.sha256 && sha256sum -c jackson.sha256
+
 ENV JAVA_HOME=/opt/java/openjdk \
     RUSTUP_HOME=/usr/local/rustup \
-    CARGO_HOME=/tmp/cargo GOPATH=/tmp/go GOCACHE=/tmp/go-build \
+    CARGO_HOME=/opt/cargo CARGO_NET_OFFLINE=true GOPATH=/tmp/go GOCACHE=/tmp/go-build \
     GOTOOLCHAIN=local HOME=/tmp \
     PATH=/usr/local/go/bin:/usr/local/cargo/bin:/opt/java/openjdk/bin:/usr/local/bin:/usr/bin:/bin \
-    CURSUS_CONTENEUR=langages
+    CURSUS_CONTENEUR=langages CLASSPATH_LIBS=/opt/java-libs/*
+
+COPY rust-cache /opt/rust-cache
+RUN cd /opt/rust-cache && CARGO_NET_OFFLINE=false cargo fetch && chmod -R a+rwX /opt/cargo /opt/rust-cache
 WORKDIR /work

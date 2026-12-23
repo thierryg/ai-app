@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+component "Votre éditeur\net terminal" as T
+component "Git" as G
+component "Docker Engine" as D
+component "Conteneur\ndes sept langages" as L
+component "Serveur de modèle\n(factice ou Ollama)" as M
+component "GPU (facultatif)" as X
+T --> G : versionne
+T --> D : commande
+D --> L : exécute
+D --> M : exécute
+L --> M : HTTP + JSON
+M --> X : calcule
+@enduml

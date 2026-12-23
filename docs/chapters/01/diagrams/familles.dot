@@ -1,0 +1,6 @@
+digraph {
+  rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=11]; edge [color="#5F6C7B"];
+  app [label="Votre application"]; orch [label="Orchestration\nQui fait quoi, dans quel ordre ?"]; acces [label="Accès aux modèles\nQuel modèle, à quel prix ?"];
+  inf [label="Inférence\nQui calcule ?"]; donnees [label="Données\nQue sait-on ?"]; outils [label="Outils et MCP\nQue peut-on faire ?"]; obs [label="Observabilité et évaluation\nEst-ce que cela marche ?"];
+  app -> orch; orch -> acces; orch -> donnees; orch -> outils; acces -> inf; orch -> obs [style=dashed]; acces -> obs [style=dashed];
+}

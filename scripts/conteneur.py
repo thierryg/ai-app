@@ -33,12 +33,12 @@ def archive():
 
 
 def executer(nom, commande, resultats=(), reseau=False):
-    """Lance la commande et rapatrie les dossiers « resultats ». Renvoie le code de sortie."""
+    """Lance la commande et rapatrie les dossiers ou fichiers « resultats ». Renvoie le code de sortie."""
     image = IMAGES[nom]
     if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode:
         sys.exit(f"Image {image} absente. Lancez d'abord : make images")
     script = ('tar -xf - && { "$@" >&2; code=$?; } ; '
-              + (f"mkdir -p {' '.join(resultats)} && tar -cf - {' '.join(resultats)} ; " if resultats else "")
+              + (f"mkdir -p {' '.join(r for r in resultats if not pathlib.Path(r).suffix) or '.'} && tar -cf - {' '.join(resultats)} ; " if resultats else "")
               + "exit $code")
     options = ["docker", "run", "--rm", "-i", "--user", f"{os.getuid()}:{os.getgid()}",
                "--cap-drop=ALL", "--security-opt=no-new-privileges",

@@ -1,0 +1,15 @@
+@startuml
+participant Client
+participant "Serveur de modèle" as S
+Client -> Client : lit l'environnement
+Client -> S : POST /v1/chat/completions\n{model, messages}
+alt code 200
+  S --> Client : {choices, usage}
+  Client -> Client : vérifie puis affiche le texte
+else code 4xx ou 5xx
+  S --> Client : {error}
+  Client -> Client : sortie 4
+else aucune réponse
+  Client -> Client : délai dépassé, sortie 3
+end
+@enduml

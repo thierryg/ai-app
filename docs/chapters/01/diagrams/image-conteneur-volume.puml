@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+component "Image\n(couches en lecture seule)" as I
+component "Conteneur A\n+ couche modifiable" as A
+component "Conteneur B\n+ couche modifiable" as B
+component "Volume\n(données durables)" as V
+I --> A : docker run
+I --> B : docker run
+A --> V : monte
+B --> V : monte
+note bottom of A : supprimé avec\nle conteneur
+note bottom of V : survit aux\nconteneurs
+@enduml

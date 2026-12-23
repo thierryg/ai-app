@@ -5,7 +5,8 @@
 
 Convention : chaque dossier examples/NN/solution/<langage>/ contient un Makefile avec les
 cibles « construire » et « executer ». Les tests de examples/NN/tests/ s'appliquent à tous
-les langages. Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
+les langages. Tout autre dossier contenant un fichier test_*.py (exemples du cours, outils,
+workflows) est testé aussi. Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
 """
 import argparse
 import concurrent.futures
@@ -29,10 +30,13 @@ def tester(dossier):
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
     environnement = {**os.environ, "SOLUTION": str(dossier),
                      "LLM_BASE_URL": f"http://127.0.0.1:{serveur.server_port}/v1"}
+    if dossier.name in LANGAGES and dossier.parent.name == "solution":
+        commandes = [(["make", "-s", "construire"], dossier),
+                     ([sys.executable, "-m", "unittest", "discover", "-s", str(dossier.parents[1] / "tests")], RACINE)]
+    else:  # Exemples du cours, outils et workflows : ils portent leurs propres tests.
+        commandes = [([sys.executable, "-m", "unittest", "discover", "-s", str(dossier)], RACINE)]
     try:
-        for commande, cwd in ((["make", "-s", "construire"], dossier),
-                              ([sys.executable, "-m", "unittest", "discover", "-s", str(dossier.parents[1] / "tests")],
-                               RACINE)):
+        for commande, cwd in commandes:
             retour = subprocess.run(commande, cwd=cwd, env=environnement, capture_output=True, text=True, timeout=300)
             if retour.returncode:
                 return retour.stdout + retour.stderr
@@ -51,13 +55,18 @@ def principal():
     if not conteneur.dans_conteneur("langages"):
         sys.exit(conteneur.executer("langages", ["python3", "scripts/tester_exemples.py", *sys.argv[1:]]))
     dossiers = [d for d in sorted(RACINE.glob(f"examples/{options.chapitre}/solution/*/"))
-                if d.is_dir() and (not options.langage or d.name == options.langage)]
+                if d.name in LANGAGES and (not options.langage or d.name == options.langage)]
+    if not options.langage:
+        dossiers += sorted({f.parent for f in RACINE.glob(f"examples/{options.chapitre}/**/test_*.py")
+                            if f.parent.name != "tests"})
+        if options.chapitre == "*":  # Le fil rouge n'appartient à aucun chapitre en particulier.
+            dossiers += sorted({f.parent for f in RACINE.glob("fil-rouge/**/test_*.py")})
     if not dossiers:
         sys.exit("Aucune solution trouvée.")
     echecs = 0
-    with concurrent.futures.ThreadPoolExecutor(4) as executeur:
+    with concurrent.futures.ThreadPoolExecutor(6) as executeur:
         for dossier, erreur in zip(dossiers, executeur.map(tester, dossiers)):
-            print(f"{'ÉCHEC ' if erreur else 'réussi'}  {dossier.relative_to(RACINE)}")
+            print(f"{'ÉCHEC ' if erreur else 'réussi'}  {dossier.relative_to(RACINE)}", flush=True)
             if erreur:
                 echecs += 1
                 print("    " + erreur.strip().replace("\n", "\n    "))

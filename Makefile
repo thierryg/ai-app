@@ -1,12 +1,13 @@
 PYTHON ?= python3
 N ?=
 
-.PHONY: aide images syllabus pdf etudiant chapitre check check-local liens tests test-outils propre
+.PHONY: aide images syllabus complet pdf etudiant chapitre check check-local liens tests test-outils propre
 
 aide:
 	@echo "make images            construit les images Docker"
 	@echo "make syllabus          régénère les documents du syllabus"
 	@echo "make pdf               construit tous les PDF modifiés"
+	@echo "make complet           construit un seul PDF avec tous les chapitres"
 	@echo "make etudiant          construit les PDF sans corrigés ni notes"
 	@echo "make chapitre N=01     construit un chapitre"
 	@echo "make -j4 check         lance tous les contrôles et les tests"
@@ -21,6 +22,9 @@ syllabus:
 
 pdf: syllabus
 	$(PYTHON) scripts/build_pdf.py --tout
+
+complet: syllabus
+	$(PYTHON) scripts/build_pdf.py --complet
 
 etudiant: syllabus
 	$(PYTHON) scripts/build_pdf.py --tout --public etudiant

@@ -4,6 +4,7 @@
     python3 scripts/build_pdf.py --chapitre 01 --type slides
     python3 scripts/build_pdf.py --tout
     python3 scripts/build_pdf.py --tout --public etudiant
+    python3 scripts/build_pdf.py --complet      un seul PDF : tous les documents des chapitres
 
 Le poste n'a besoin que de Docker et de Python 3 : le script se relance lui-même dans
 l'image documentaire. Seuls les documents modifiés sont reconstruits (--forcer pour tout).
@@ -97,6 +98,27 @@ def glossaire(dossier):
                      + f"\n:   {e['definition']}\n" for e in sorted(entrees, key=lambda e: e["terme"].lower()))
 
 
+def acteurs(familles, legende):
+    """Tableau des acteurs d'une ou plusieurs familles, tiré de l'inventaire."""
+    import yaml
+    familles = familles.split(",")
+    fiches = [t for t in yaml.safe_load((RACINE / "docs/inventaire/technologies.yaml").read_text())
+              if t["famille"] in familles]
+    if not fiches:
+        raise Echec(f"Aucun acteur dans l'inventaire pour : {', '.join(familles)}")
+    lignes = ["| Acteur | Rôle | État |", "|--------|------------------|------|"]
+    for t in sorted(fiches, key=lambda t: t["nom"].lower()):
+        note, etat = t.get("note") or "", t["maintenance"]["etat"]
+        etat = "service" if etat.startswith("service") else f"**{etat}**" if etat != "actif" else etat
+        if "403" in note:
+            etat, note = "service, non relu", "" if note.startswith("Page officielle") else note
+        editeur = t.get("editeur")
+        nom = f"[{t['nom']}]({t['source']})" if t.get("source") else t["nom"]
+        lignes.append(f"| {nom}" + (f" ({editeur})" if editeur and editeur.lower() not in t["nom"].lower() else "")
+                      + f" | {t['description']}" + (f". *{note}*" if note else "") + f" | {etat} |")
+    return "\n".join(lignes) + f"\n\n: {legende} {{#tbl:acteurs-{familles[0]}}}"
+
+
 def controler_pdf(pdf, formation, chapitre):
     """Chaque page doit porter son numéro, le nom de la formation et celui du chapitre."""
     pages = lancer(["pdftotext", "-layout", str(pdf), "-"], f"Lecture impossible : {pdf}").stdout.split("\f")[:-1]
@@ -113,14 +135,18 @@ def controler_pdf(pdf, formation, chapitre):
     return len(pages)
 
 
-def construire(genre, source, pdf, titre, numero, cursus, forcer, etat):
-    """Construit un PDF. Renvoie le nombre de pages, ou None s'il est déjà à jour."""
+def construire(genre, source, pdf, titre, numero, cursus, forcer, etat, complet=None):
+    """Construit un PDF. Renvoie le nombre de pages, ou None s'il est déjà à jour.
+
+    « complet » = (pages précédentes, total) numérote le document comme une partie du PDF complet.
+    """
     dossier = source.parent
     texte = source.read_text()
-    intitule = TYPES[genre][2] if genre in TYPES else SYLLABUS[genre]
+    intitule = TYPES[genre][2] if genre in TYPES else SYLLABUS.get(genre, "Sommaire")
     slides = genre in ("slides", "notes")
     if "<!-- glossaire -->" in texte:
         texte = texte.replace("<!-- glossaire -->", glossaire(dossier))
+    texte = re.sub(r"<!-- acteurs ([\w,-]+) : (.+?) -->", lambda m: acteurs(m[1], m[2]), texte)
     sans_code = re.sub(r"^(```+|~~~+).*?^\1", "", texte, flags=re.S | re.M)
     dependances = [RACINE / chemin for chemin in re.findall(r'include="([^"]+)"', texte)]
     diagrammes = []
@@ -137,7 +163,7 @@ def construire(genre, source, pdf, titre, numero, cursus, forcer, etat):
     communs = [*sorted((RACINE / "templates/latex").iterdir()), RACINE / "templates/pandoc/filtre.lua",
                *sorted((RACINE / "templates/diagrammes").iterdir()),
                RACINE / "docs/bibliography/references.bib", pathlib.Path(__file__)]
-    valeur = empreinte(texte, titre, json.dumps(cursus, default=str), *dependances, *communs)
+    valeur = empreinte(texte, titre, complet, json.dumps(cursus, default=str), *dependances, *communs)
     cle = str(pdf.relative_to(RACINE))
     if not forcer and etat.get(cle) == valeur:
         return None
@@ -157,7 +183,8 @@ def construire(genre, source, pdf, titre, numero, cursus, forcer, etat):
                       + f"\\input{{templates/latex/{'slides' if slides else 'document'}.tex}}\n"
                       + ("\\setbeameroption{show notes}\n" if genre == "notes" else "")
                       + ("" if slides or numero is None else
-                         f"\\renewcommand{{\\thesection}}{{{numero}.\\arabic{{section}}}}\n"))
+                         f"\\renewcommand{{\\thesection}}{{{numero}.\\arabic{{section}}}}\n")
+                      + (pagination(slides, pdf.stem, *complet) if complet else ""))
     markdown = travail / "document.md"
     markdown.write_text(texte)
     commande = ["pandoc", str(markdown), "--from=markdown+lists_without_preceding_blankline",
@@ -204,6 +231,18 @@ def construire(genre, source, pdf, titre, numero, cursus, forcer, etat):
     return pages
 
 
+def pagination(slides, prefixe, precedentes, total):
+    """Numérotation continue et noms de liens uniques, pour assembler les documents sans conflit."""
+    lignes = [f"\\AddToHook{{begindocument/before}}{{\\renewcommand*{{\\HyperDestNameFilter}}[1]{{{prefixe}.#1}}}}"]
+    if slides:
+        lignes.append("\\setbeamertemplate{footline}{\\piedformation{\\textbf{"
+                      f"\\number\\numexpr\\value{{page}}+{precedentes}\\relax\\,/\\,{total}}}}}}}")
+    else:
+        lignes += [f"\\AtBeginDocument{{\\setcounter{{page}}{{{precedentes + 1}}}}}",
+                   f"\\ofoot*{{\\thepage\\,/\\,{total}}}"]
+    return "\n".join(lignes) + "\n"
+
+
 def date_francaise(date):
     annee, mois, jour = str(date).split("-")
     noms = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
@@ -221,11 +260,12 @@ def principal():
     analyseur.add_argument("--chapitre", help="numéro du chapitre, par exemple 01")
     analyseur.add_argument("--type", choices=[*TYPES, "syllabus"], help="un seul type de document")
     analyseur.add_argument("--tout", action="store_true", help="tous les documents existants")
+    analyseur.add_argument("--complet", action="store_true", help="un seul PDF avec tous les documents des chapitres")
     analyseur.add_argument("--public", choices=["etudiant", "formateur"], default="formateur",
                            help="« etudiant » exclut corrigés, solutions et notes")
     analyseur.add_argument("--forcer", action="store_true", help="reconstruit même sans modification")
     options = analyseur.parse_args()
-    if not options.tout and not options.chapitre and options.type != "syllabus":
+    if not (options.tout or options.complet or options.chapitre) and options.type != "syllabus":
         analyseur.error("précisez --chapitre NN, --type syllabus ou --tout")
     if options.chapitre and not re.fullmatch(r"\d{1,2}", options.chapitre):
         analyseur.error("--chapitre attend un numéro, par exemple 01")
@@ -243,6 +283,10 @@ def principal():
     programme = yaml.safe_load((RACINE / "docs/syllabus/programme.yaml").read_text())
     titres = {f"{c['numero']:02d}": f"Chapitre {c['numero']:02d} · {c['titre']}" for c in programme["chapitres"]}
     titres |= {f"{numero:02d}": titre for numero, titre in annexes.items()}
+
+    if options.complet:
+        import pdf_complet
+        sys.exit(pdf_complet.assembler(cursus, programme["chapitres"], options.public, options.forcer))
 
     taches = []
     if options.type != "syllabus":

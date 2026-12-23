@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph P [Préparation]
+    direction LR
+    A[Lire .env] --> B[Construire les images] --> C[Créer les réseaux]
+  end
+  subgraph X [Exécution]
+    direction LR
+    D[Démarrer le modèle] --> E{Service sain ?}
+    E -->|non, réessayer| D
+    E -->|oui| F[Lancer le client] --> G[Rendre le code]
+  end
+  P --> X

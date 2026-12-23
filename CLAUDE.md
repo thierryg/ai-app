@@ -28,7 +28,7 @@ Cursus de Master en français : « Développement de workflows d'applications in
 | Donnée | Fichier |
 |---|---|
 | Titre, version et date du cursus | `docs/cursus.yaml` |
-| Chapitres, durées, objectifs | `docs/syllabus/programme.yaml` (les `.md` voisins sont générés) |
+| Chapitres, durées, objectifs | `docs/syllabus/programme.yaml` (les `.md` voisins et `README.md` sont générés) |
 | Technologies | `docs/inventaire/technologies.yaml` |
 | Bibliographie | `docs/bibliography/references.bib` |
 
@@ -40,6 +40,7 @@ Un titre ou une durée modifié dans `programme.yaml` doit l'être aussi dans le
 make images            # une fois, ou après modification de docker/
 make syllabus          # après modification d'un fichier YAML
 make chapitre N=01     # PDF d'un chapitre
+make complet           # un seul PDF avec tous les documents des chapitres rédigés
 make -j4 check         # tous les contrôles, en parallèle
 python3 scripts/tester_exemples.py --chapitre 01 --langage rust
 ```
@@ -52,6 +53,7 @@ Le dépôt est sur SSHFS : Docker ne peut pas le monter avec `-v`. Passer par `s
 - Code : bloc vide avec `{include="chemin/depuis/la/racine.py" lignes="8-16"}`. Ne jamais recopier du code testé.
 - Diagramme : `![Légende](diagrams/nom.puml){#fig:nom width=80%}`, formats `.puml`, `.mmd`, `.dot`.
 - Renvois : `[](#fig:nom)` et `[](#tbl:nom)`. Étiquette de tableau : `: Légende {#tbl:nom}`.
+- Tableau d'acteurs tiré de l'inventaire : `<!-- acteurs FAMILLE : Légende -->`.
 - Citation : `[@vaswani2017attention]`. Glossaire : `glossaire.yaml`, inséré par `<!-- glossaire -->`.
 - Encadrés : `attention`, `question`, `arret`, `reponse`, `retenir`, `minilab`, `panne`, `incident`, `cas`, `indice`. Exemple : `::: {.minilab titre="…"}`.
 - Photos : ligne dans `images/CREDITS.md` avec auteur, licence et source.

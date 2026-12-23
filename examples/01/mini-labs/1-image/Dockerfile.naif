@@ -1,0 +1,4 @@
+FROM python:3.14.11-slim-trixie
+COPY . /app
+RUN pip install --no-cache-dir -r /app/requirements.txt
+CMD ["python3", "/app/app.py"]

@@ -1,0 +1,44 @@
+# Fil rouge, incrément 01 : le socle. Deux profils, une même adresse pour l'application.
+#   docker compose --profile test up -d     modèle factice, sans GPU
+#   docker compose --profile reel up -d     Ollama
+name: fil-rouge
+
+services:
+  faux-modele:
+    profiles: [test]
+    build:
+      context: ../outils/faux-llm
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY faux_llm.py /faux_llm.py
+        USER 65534:65534
+        CMD ["python3", "-u", "/faux_llm.py", "--hote", "0.0.0.0", "--port", "11434"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:${PORT_MODELE:-11600}:11434"]
+    networks:
+      socle: {aliases: [modele]}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:11434/sante', timeout=2)"]
+      interval: 2s
+      retries: 10
+
+  ollama:
+    profiles: [reel]
+    image: ollama/ollama:0.40.25
+    volumes: ["modeles:/root/.ollama"]
+    ports: ["127.0.0.1:${PORT_MODELE:-11600}:11434"]
+    networks:
+      socle: {aliases: [modele]}
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 12
+
+volumes:
+  modeles: {}
+
+networks:
+  socle:
+    ipam: {config: [{subnet: "${RESEAU_SOCLE:-10.214.2.0/28}"}]}

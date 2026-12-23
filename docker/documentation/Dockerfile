@@ -24,5 +24,9 @@ RUN printf '{"executablePath":"/usr/bin/chromium","args":["--no-sandbox","--disa
 ENV TEXMFVAR=/var/cache/texmf TEXMFCACHE=/var/cache/texmf
 RUN mkdir -p "$TEXMFVAR" && luaotfload-tool --update --quiet && chmod -R a+rwX "$TEXMFVAR"
 
+# Assemblage du PDF complet : fusion, signets et liens.
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pypdf \
+ && rm -rf /var/lib/apt/lists/*
+
 ENV HOME=/tmp CURSUS_CONTENEUR=documentation
 WORKDIR /work

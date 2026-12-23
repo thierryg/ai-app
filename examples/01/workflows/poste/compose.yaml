@@ -1,0 +1,50 @@
+# Poste de travail : un serveur de modèle, une vérification, un client.
+name: poste-ia
+
+services:
+  modele:
+    build:
+      context: ../../../../outils/faux-llm
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY faux_llm.py /faux_llm.py
+        USER 65534:65534
+        CMD ["python3", "-u", "/faux_llm.py", "--hote", "0.0.0.0", "--port", "8099"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    ports: ["127.0.0.1:${PORT_MODELE:-8099}:8099"]
+    networks: [interne, bord]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8099/sante', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  client:
+    build:
+      context: ../../solution/python3
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY client.py /client.py
+        USER 65534:65534
+        ENTRYPOINT ["python3", "/client.py"]
+    command: ["Le poste est-il prêt ?"]
+    environment:
+      LLM_BASE_URL: http://modele:8099/v1
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      modele: {condition: service_healthy}
+    read_only: true
+    cap_drop: [ALL]
+    networks: [interne]
+
+# Sous-réseaux explicites : le workflow démarre même si les plages par défaut de Docker sont épuisées.
+networks:
+  interne:
+    internal: true
+    ipam: {config: [{subnet: "${RESEAU_INTERNE:-10.214.1.0/28}"}]}
+  bord:
+    ipam: {config: [{subnet: "${RESEAU_BORD:-10.214.1.16/28}"}]}

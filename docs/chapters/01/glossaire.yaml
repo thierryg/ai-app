@@ -1,0 +1,41 @@
+- terme: Image
+  anglais: image
+  definition: Modèle en lecture seule, fait de couches empilées, à partir duquel on crée des conteneurs.
+- terme: Conteneur
+  anglais: container
+  definition: Processus isolés du reste du système par le noyau Linux, démarrés à partir d'une image.
+- terme: Couche
+  anglais: layer
+  definition: Ensemble de fichiers ajoutés ou modifiés par une instruction de construction.
+- terme: Volume
+  anglais: volume
+  definition: Espace de stockage géré par Docker, dont la vie ne dépend pas de celle d'un conteneur.
+- terme: Espace de noms
+  anglais: namespace
+  definition: Mécanisme du noyau Linux qui limite ce qu'un processus voit, par exemple les autres processus ou le réseau.
+- terme: Groupe de contrôle
+  anglais: cgroup
+  definition: Mécanisme du noyau Linux qui limite ce qu'un processus consomme, par exemple la mémoire.
+- terme: PID 1
+  definition: Premier processus d'un conteneur. Quand il se termine, le conteneur s'arrête.
+- terme: Port
+  anglais: port
+  definition: Numéro qui désigne, sur une machine, le service destinataire d'une connexion réseau.
+- terme: Contrôle de santé
+  anglais: healthcheck
+  definition: Commande lancée régulièrement pour savoir si un service répond correctement.
+- terme: Empreinte
+  anglais: digest
+  definition: Valeur calculée à partir d'un contenu, qui change dès que ce contenu change.
+- terme: Fichier de verrouillage
+  anglais: lock file
+  definition: Fichier qui enregistre la version exacte, et souvent l'empreinte, de chaque dépendance.
+- terme: Dépendance transitive
+  anglais: transitive dependency
+  definition: Bibliothèque installée parce qu'une autre bibliothèque en a besoin.
+- terme: Jeton
+  anglais: token
+  definition: Unité de texte traitée par un modèle de langage, souvent un fragment de mot.
+- terme: Variable d'environnement
+  anglais: environment variable
+  definition: Couple nom et valeur transmis à un programme par celui qui le lance.

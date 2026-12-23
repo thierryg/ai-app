@@ -1,0 +1,1 @@
+# Aucune dépendance externe : le fichier existe pour observer le cache des couches.

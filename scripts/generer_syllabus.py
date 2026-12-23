@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Génère programme.md, planning.md, competences.md et couverture.md depuis les fichiers YAML.
+"""Génère README.md, programme.md, planning.md, competences.md et couverture.md depuis les fichiers YAML.
 
     python3 scripts/generer_syllabus.py             écrit les fichiers
     python3 scripts/generer_syllabus.py --verifier  échoue si un fichier n'est plus à jour
 """
+import json
 import pathlib
 import sys
 
@@ -13,6 +14,7 @@ import conteneur  # noqa: E402
 RACINE = conteneur.RACINE
 SYLLABUS = RACINE / "docs/syllabus"
 SEMAINES = 28
+CATALOGUE = "examples/34/donnees/catalogue.json"
 ACTIVITES = {"cours": "Cours", "demonstration": "Démonstration", "pratique": "Pratique", "evaluation": "Vérification"}
 SUPPORTS = {"cours": "slides et cours", "demonstration": "script de démonstration", "mini-lab": "examples/{n}/mini-labs",
             "atelier": "examples/{n}/enonce.md", "incident": "examples/{n}/incident", "evaluation": "verification.md"}
@@ -69,10 +71,10 @@ def programme(donnees, _):
 
 
 def repartition(chapitres):
-    """Répartit les heures encadrées sur les semaines, à charge égale, dans l'ordre du programme."""
+    """Répartit les heures encadrées sur les semaines, à charge égale, dans l'ordre d'enseignement."""
     capacite = sum(encadrees(c) for c in chapitres) / SEMAINES
     semaines, cumul = [{} for _ in range(SEMAINES)], 0.0
-    for c in chapitres:
+    for c in sorted(chapitres, key=lambda c: c.get("enseigner_apres", c["numero"] - 0.5)):
         reste = encadrees(c)
         while reste > 1e-9:
             indice = min(int(cumul / capacite + 1e-9), SEMAINES - 1)
@@ -150,24 +152,115 @@ def couverture(donnees, technologies):
     return "\n".join(sortie)
 
 
+COUCHES = {"framework-agent": "plateforme", "no-code": "plateforme", "agent-code": "agent", "navigateur": "agent",
+           "runtime-local": "infrastructure", "serving": "infrastructure", "gateway": "infrastructure"}
+
+
+def catalogue(_, technologies):
+    """Extrait de l'inventaire utilisé par le chapitre 34 : une fiche JSON par acteur, plateforme ou agent."""
+    fiches = []
+    for t in technologies:
+        couche = t.get("couche") or COUCHES.get(t["famille"])
+        if couche:
+            fiches.append({"nom": t["nom"], "editeur": t.get("editeur"), "couche": couche, "famille": t["famille"],
+                           "description": t["description"], "etat": t["maintenance"]["etat"],
+                           "type_licence": t["type_licence"], "depot": t["depot"], "source": t["source"],
+                           "chapitre": t["chapitre"], "note": t.get("note"), "verifie_le": str(t["verifie_le"])})
+    lignes = ",\n".join("  " + json.dumps(f, ensure_ascii=False) for f in sorted(fiches, key=lambda f: f["nom"].lower()))
+    return "[\n" + lignes + "\n]"
+
+
+def lien(texte, chemin):
+    """Lien si le fichier existe déjà, texte simple sinon : le README ne contient jamais de lien mort."""
+    return f"[{texte}]({chemin})" if (RACINE / chemin).exists() else texte
+
+
+def readme(donnees, technologies):
+    import yaml
+    cursus = yaml.safe_load((RACINE / "docs/cursus.yaml").read_text())
+    chapitres = donnees["chapitres"]
+    redige = {c["numero"]: (RACINE / f"docs/chapters/{c['numero']:02d}/cours.md").exists() for c in chapitres}
+    total = sum(sum(c["heures"].values()) for c in chapitres)
+    cadre = sum(encadrees(c) for c in chapitres)
+    sortie = [f"# {cursus['formation']}\n",
+              f"Cursus de Master, par {cursus['auteur']} (<{cursus['courriel']}>). Version {cursus['version']}.\n",
+              f"**{len(chapitres)} chapitres, {total} h dont {cadre} h encadrées, {len(technologies)} technologies "
+              f"recensées.** Chapitres rédigés : {sum(redige.values())} sur {len(chapitres)}.\n",
+              "## Sommaire\n", "- [Démarrage rapide](#démarrage-rapide)", "- [Vue d'ensemble](#vue-densemble)",
+              "- [Table des matières détaillée](#table-des-matières-détaillée)"]
+    for i, partie in enumerate(parties(chapitres), 1):
+        sortie.append(f"  - [{partie}](#partie-{i})")
+    sortie += ["- [Organisation du dépôt](#organisation-du-dépôt)", "- [Documents de référence](#documents-de-référence)\n",
+               "## Démarrage rapide\n", "Prérequis : Git, Docker, Python 3.11 ou plus récent.\n",
+               "```bash", "make images                    # construit les deux images Docker, une seule fois",
+               "make chapitre N=01             # produit les PDF du chapitre 01 dans output/",
+               "make -j4 check                 # lance tous les contrôles", "```\n",
+               "## Vue d'ensemble\n", "| N° | Chapitre | Niveau | Total | Pratique | État |", "|---|---|---|---|---|---|"]
+    for c in chapitres:
+        n, h = f"{c['numero']:02d}", c["heures"]
+        sortie.append(f"| {n} | [{c['titre']}](#chapitre-{n}) | {c['niveau']} | {sum(h.values())} h | "
+                      f"{h['pratique'] + h['demonstration']} h | {'rédigé' if redige[c['numero']] else 'à venir'} |")
+    sortie.append("\n## Table des matières détaillée\n")
+    for i, (partie, groupe) in enumerate(parties(chapitres).items(), 1):
+        sortie += [f'<a id="partie-{i}"></a>\n', f"### {partie}\n"]
+        for c in groupe:
+            n, h = f"{c['numero']:02d}", c["heures"]
+            requis = ", ".join(f"[{r:02d}](#chapitre-{r:02d})" for r in c["chapitres_requis"]) or "aucun"
+            sortie += [f'<a id="chapitre-{n}"></a>\n', f"#### Chapitre {n}. {c['titre']}\n",
+                       f"{c['niveau']} · {sum(h.values())} h (cours {h['cours']}, démonstration {h['demonstration']}, "
+                       f"pratique {h['pratique']}, personnel {h['personnel']}, vérification {h['evaluation']}) · "
+                       f"Chapitres requis : {requis}\n", f"Prérequis : {c['prerequis']}.\n"]
+            for rang, (titre, activite) in enumerate((("Cours", "cours"), ("Démonstrations", "demonstration"),
+                                                      ("Pratique", "pratique"), ("Vérification", "evaluation")), 1):
+                sortie.append(f"- **{n}.{rang} {titre}**")
+                for j, s in enumerate(c["seances"][activite], 1):
+                    genre = {"mini-lab": "Mini-lab : ", "incident": "Incident : "}.get(s.get("type"), "")
+                    sortie.append(f"  - {n}.{rang}.{j} {genre}{s['titre']} ({duree(s['duree'])})")
+            if c.get("etude_de_cas"):
+                sortie.append(f"- **Étude de cas** : {c['etude_de_cas']}")
+            if redige[c["numero"]]:
+                base = f"docs/chapters/{n}"
+                sortie.append("- **Documents** : " + ", ".join([
+                    lien("cours", f"{base}/cours.md"), lien("slides", f"{base}/slides.md"),
+                    lien("atelier", f"examples/{n}/enonce.md"), lien("solution", f"examples/{n}/solution/README.md"),
+                    lien("vérification", f"{base}/verification.md"), lien("démonstration", f"{base}/demo.md")]))
+            sortie.append("")
+    sortie += ["## Organisation du dépôt\n", "| Dossier | Contenu |", "|---|---|",
+               "| `docs/chapters/NN` | cours, slides, vérification, diagrammes, glossaire |",
+               "| `examples/NN` | exemples, mini-labs, workflows, incident, atelier et solutions |",
+               "| `fil-rouge` | plateforme construite de chapitre en chapitre |",
+               "| `docs/syllabus`, `docs/inventaire` | programme et technologies |",
+               "| `outils`, `scripts`, `docker`, `templates` | faux serveur LLM, génération, images, gabarits |",
+               "| `output` | PDF générés, non versionnés |\n",
+               "## Documents de référence\n"]
+    for nom, chemin in (("Programme", "docs/syllabus/programme.md"), ("Planning", "docs/syllabus/planning.md"),
+                        ("Compétences", "docs/syllabus/competences.md"),
+                        ("Couverture des technologies", "docs/syllabus/couverture.md"),
+                        ("Avancement", "SUIVI.md"), ("Cahier des charges", "PROMPT.md")):
+        sortie.append(f"- {lien(nom, chemin)}")
+    return "\n".join(sortie)
+
+
 def principal():
     if not conteneur.dans_conteneur("documentation"):
         verifier = "--verifier" in sys.argv
         sys.exit(conteneur.executer("documentation", ["python3", "scripts/generer_syllabus.py", *sys.argv[1:]],
-                                    resultats=() if verifier else ("docs/syllabus",)))
+                                    resultats=() if verifier else ("docs/syllabus", "README.md", CATALOGUE)))
     import yaml
     donnees = yaml.safe_load((SYLLABUS / "programme.yaml").read_text())
     technologies = yaml.safe_load((RACINE / "docs/inventaire/technologies.yaml").read_text())
     perimes = []
-    for fonction in (programme, planning, competences, couverture):
-        fichier = SYLLABUS / f"{fonction.__name__}.md"
-        texte = AVIS + fonction(donnees, technologies).rstrip() + "\n"
+    for fonction in (programme, planning, competences, couverture, catalogue, readme):
+        fichier = {readme: RACINE / "README.md", catalogue: RACINE / CATALOGUE}.get(
+            fonction, SYLLABUS / f"{fonction.__name__}.md")
+        avis = "" if fonction is catalogue else AVIS  # JSON n'admet pas de commentaire.
+        texte = avis + fonction(donnees, technologies).rstrip() + "\n"
         if "--verifier" in sys.argv:
             if not fichier.exists() or fichier.read_text() != texte:
                 perimes.append(fichier.name)
         else:
             fichier.write_text(texte)
-            print(f"écrit  docs/syllabus/{fichier.name}")
+            print(f"écrit  {fichier.relative_to(RACINE)}")
     if perimes:
         sys.exit("À régénérer (make syllabus) : " + ", ".join(perimes))
 

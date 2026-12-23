@@ -1,0 +1,19 @@
+name: minilab-02
+services:
+  serveur:
+    image: python:3.14.11-slim-trixie
+    command: ["python3", "-m", "http.server", "8000", "--directory", "/donnees"]
+    init: true
+    volumes: ["donnees:/donnees"]
+    networks: [prive]
+  visiteur:
+    image: python:3.14.11-slim-trixie
+    command: ["sleep", "infinity"]
+    init: true
+    networks: [prive]
+volumes:
+  donnees: {}
+networks:
+  prive:
+    internal: true
+    ipam: {config: [{subnet: "${RESEAU_PRIVE:-10.214.1.48/28}"}]}

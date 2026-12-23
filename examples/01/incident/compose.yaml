@@ -1,0 +1,20 @@
+name: incident-01
+services:
+  voisin:
+    image: python:3.14.11-slim-trixie
+    command: ["python3", "-m", "http.server", "8000"]
+    ports: ["127.0.0.1:18080:8000"]
+  service:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY service.py /service.py
+        CMD ["python3", "/service.py"]
+    restart: always
+    environment:
+      JETON_SERVICE: ${JETON_SERVICE:-}
+    ports: ["127.0.0.1:${PORT_SERVICE:-18081}:8000"]
+networks:
+  default:
+    ipam: {config: [{subnet: "${RESEAU_INCIDENT:-10.214.1.32/28}"}]}

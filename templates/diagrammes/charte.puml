@@ -24,3 +24,15 @@ skinparam note {
   BackgroundColor #FBF1EE
   BorderColor #C8553D
 }
+skinparam state {
+  BackgroundColor #E8EEF5
+  BorderColor #1D4E89
+}
+skinparam database {
+  BackgroundColor #E8EEF5
+  BorderColor #1D4E89
+}
+skinparam interface {
+  BackgroundColor #FBF1EE
+  BorderColor #C8553D
+}
