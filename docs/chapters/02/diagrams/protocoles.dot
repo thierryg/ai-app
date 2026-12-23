@@ -1,0 +1,7 @@
+digraph {
+  rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=11]; edge [color="#5F6C7B", fontname="Inter", fontsize=10];
+  q1 [label="Qui parle ?", shape=diamond, style=filled, fillcolor="#FBF1EE", color="#C8553D"]; q2 [label="Qui consomme ?", shape=diamond, style=filled, fillcolor="#FBF1EE", color="#C8553D"];
+  sse [label="SSE"]; ws [label="WebSocket"]; rest [label="REST"]; grpc [label="gRPC"]; gql [label="GraphQL"]; rpc [label="JSON-RPC"];
+  q1 -> sse [label="le serveur, en continu"]; q1 -> ws [label="les deux, à tout moment"]; q1 -> q2 [label="question, réponse"];
+  q2 -> rest [label="public, web"]; q2 -> grpc [label="services internes typés"]; q2 -> gql [label="écrans aux besoins variés"]; q2 -> rpc [label="outils et agents"];
+}

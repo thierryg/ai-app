@@ -1,0 +1,12 @@
+@startuml
+participant Client
+participant Serveur as S
+Client -> S : essai 1
+S --> Client : 503
+Client -> Client : attend 50 à 100 ms
+Client -> S : essai 2
+S --> Client : 503
+Client -> Client : attend 100 à 200 ms
+Client -> S : essai 3
+S --> Client : 200
+@enduml

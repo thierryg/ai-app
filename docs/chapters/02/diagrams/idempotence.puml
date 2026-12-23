@@ -1,0 +1,18 @@
+@startuml
+participant Client
+participant API
+database Base
+participant "Modèle" as M
+Client -> API : POST, clé demo-0001
+API -> Base : INSERT … ON CONFLICT DO NOTHING
+Base --> API : 1 ligne : clé libre
+API -> M : question
+M --> API : réponse
+API -> Base : UPDATE réponse
+API --> Client : 201
+Client -> API : même POST, même clé
+API -> Base : INSERT … ON CONFLICT DO NOTHING
+Base --> API : 0 ligne : clé connue
+API -> Base : SELECT
+API --> Client : 200, même réponse
+@enduml

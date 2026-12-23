@@ -1,4 +1,27 @@
 # Fil rouge
 
 Plateforme d'automatisation et d'administration Linux assistée par IA, construite de chapitre en chapitre.
-La progression est décrite dans `PROMPT.md`, section 7. Le premier incrément arrive avec le chapitre 01.
+La progression est décrite dans `PROMPT.md`, section 7.
+
+## Incrément 01 : le socle
+
+Un serveur de modèle joignable à la même adresse, qu'il soit factice ou réel.
+
+```bash
+docker compose --profile test up -d --wait
+curl http://127.0.0.1:11600/v1/models
+docker compose --profile test down
+```
+
+Avec un vrai modèle : `--profile reel`, puis `docker compose --profile reel exec ollama ollama pull qwen3.5:2b`.
+
+## Incrément 02 : l'API
+
+Dossier `api` : une API hexagonale devant le modèle, avec un contrat OpenAPI, des clés d'idempotence et une base PostgreSQL facultative.
+
+- `assistant/domaine.py` : les règles, sans HTTP ni SQL ;
+- `assistant/adaptateurs.py` : le modèle et les dépôts ;
+- `assistant/web.py` : la traduction vers HTTP ;
+- `openapi.yaml` : le contrat.
+
+Les tests se lancent avec `python3 scripts/tester_exemples.py`. Le lancement complet, avec PostgreSQL, est décrit dans `docs/chapters/02/cours.md`, section « Workflow complet ».

@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+component "Adaptateur HTTP\nweb.py" as W
+rectangle "Domaine" #FFFFFF {
+  component "Assistant\n(règles)" as A
+  interface "Modele" as PM
+  interface "Depot" as PD
+}
+component "ModeleHttp" as MH
+component "DepotPostgres" as DP
+W --> A : appelle
+A --> PM : utilise
+A --> PD : utilise
+MH ..> PM : réalise
+DP ..> PD : réalise
+@enduml

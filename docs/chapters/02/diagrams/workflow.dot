@@ -1,0 +1,9 @@
+digraph {
+  rankdir=LR; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=12]; edge [color="#5F6C7B", fontname="Inter", fontsize=11];
+  a [label="Lire et borner\nle corps"]; b [label="Valider clé\net question"];
+  c [label="Clé libre ?", shape=diamond, style=filled, fillcolor="#FBF1EE", color="#C8553D"];
+  d [label="Appeler\nle modèle"]; e [label="Réponse ?", shape=diamond, style=filled, fillcolor="#FBF1EE", color="#C8553D"];
+  f [label="Enregistrer\n201"]; g [label="Libérer la clé\n503"]; h [label="Rendre l'existant\n200, 409 ou 422"];
+  a -> b -> c; c -> d [label="oui"]; c -> h [label="non"]; d -> e; e -> f [label="oui"]; e -> g [label="non"];
+}

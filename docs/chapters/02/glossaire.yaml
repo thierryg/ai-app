@@ -1,0 +1,48 @@
+- terme: Architecture hexagonale
+  anglais: hexagonal architecture, ports and adapters
+  definition: Organisation où le cœur métier déclare ses besoins et où les détails techniques s'y raccordent.
+- terme: Port
+  definition: En architecture hexagonale, interface déclarée par le domaine pour exprimer un besoin. Sans rapport avec un port réseau.
+- terme: Adaptateur
+  anglais: adapter
+  definition: Code qui réalise un port avec une technique précise, ou qui traduit des appels extérieurs vers le domaine.
+- terme: Inversion de dépendance
+  anglais: dependency inversion
+  definition: Principe selon lequel le code technique dépend du métier, et non l'inverse.
+- terme: SSE
+  anglais: Server-Sent Events
+  definition: Format qui permet à un serveur d'envoyer des événements au client, au fil de l'eau, dans une réponse HTTP.
+- terme: Idempotence
+  anglais: idempotence
+  definition: Propriété d'une opération que l'on peut répéter sans changer le résultat final.
+- terme: Clé d'idempotence
+  anglais: idempotency key
+  definition: Identifiant choisi par le client pour que le serveur reconnaisse une demande répétée.
+- terme: Attente exponentielle
+  anglais: exponential backoff
+  definition: Attente qui double après chaque échec.
+- terme: Gigue
+  anglais: jitter
+  definition: Part de hasard ajoutée à une attente pour que les clients ne réessaient pas tous ensemble.
+- terme: Disjoncteur
+  anglais: circuit breaker
+  definition: Mécanisme qui cesse d'appeler un service en panne, puis vérifie de temps en temps s'il est rétabli.
+- terme: Cloisonnement
+  anglais: bulkhead
+  definition: Séparation des ressources pour qu'une dépendance en panne n'épuise pas celles des autres.
+- terme: Boucle d'événements
+  anglais: event loop
+  definition: Mécanisme qui exécute de nombreuses tâches en attente sur un seul thread, à tour de rôle.
+- terme: Thread virtuel
+  anglais: virtual thread
+  definition: Thread très léger géré par la machine Java, et non par le système d'exploitation.
+- terme: Latence
+  anglais: latency
+  definition: Durée entre l'envoi d'une demande et la réception de la réponse.
+- terme: p95
+  definition: Valeur que 95 % des mesures ne dépassent pas.
+- terme: JWT
+  anglais: JSON Web Token
+  definition: Jeton signé qui transporte des informations sur un utilisateur, lisibles par tous mais non modifiables sans la clé.
+- terme: OpenAPI
+  definition: Format standard de description d'une API HTTP, lisible par des humains et des outils.

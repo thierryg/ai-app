@@ -1,0 +1,60 @@
+# API hexagonale, base de données et modèle. Aucun service ne démarre avant que ses dépendances soient saines.
+name: api-ia
+
+services:
+  api:
+    build: ../../../../fil-rouge/api
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      LLM_BASE_URL: http://modele:8099/v1
+      DATABASE_URL: postgresql://assistant:${BASE_MOT_DE_PASSE:?définissez BASE_MOT_DE_PASSE}@base/assistant
+    ports: ["127.0.0.1:${PORT_API:-8000}:8000"]
+    networks: [interne, bord]
+    depends_on:
+      base: {condition: service_healthy}
+      modele: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/sante', timeout=2)"]
+      interval: 2s
+      retries: 15
+
+  base:
+    image: postgres:18.7-alpine3.24
+    environment:
+      POSTGRES_USER: assistant
+      POSTGRES_PASSWORD: ${BASE_MOT_DE_PASSE:?définissez BASE_MOT_DE_PASSE}
+    volumes: ["donnees:/var/lib/postgresql"]
+    networks: [interne]
+    healthcheck:
+      # -h force TCP : pendant l'initialisation, PostgreSQL n'écoute que sur son socket local.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "assistant"]
+      interval: 2s
+      retries: 20
+
+  modele:
+    build:
+      context: ../../../../outils/faux-llm
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY faux_llm.py /faux_llm.py
+        USER 65534:65534
+        CMD ["python3", "-u", "/faux_llm.py", "--hote", "0.0.0.0", "--port", "8099"]
+    init: true
+    networks: [interne]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8099/sante', timeout=2)"]
+      interval: 2s
+      retries: 10
+
+volumes:
+  donnees: {}
+
+networks:
+  interne:
+    internal: true
+    ipam: {config: [{subnet: "${RESEAU_INTERNE:-10.214.1.64/28}"}]}
+  bord:
+    ipam: {config: [{subnet: "${RESEAU_BORD:-10.214.1.80/28}"}]}

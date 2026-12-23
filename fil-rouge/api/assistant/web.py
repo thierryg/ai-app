@@ -1,0 +1,95 @@
+"""Adaptateur HTTP : traduit les requêtes en appels du domaine, et ses refus en codes HTTP."""
+import http.server
+import json
+import os
+import re
+import signal
+import threading
+
+from . import adaptateurs, domaine
+
+CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
+         domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
+CLE = re.compile(r"[A-Za-z0-9_-]{8,64}")
+TAILLE_MAXIMALE = 20_000
+
+
+class Gestionnaire(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    timeout = 10  # Un client trop lent ne garde pas un thread indéfiniment.
+    assistant = None
+
+    def repondre(self, code, objet, genre="application/json", entetes=()):
+        corps = json.dumps(objet, ensure_ascii=False).encode()
+        self.send_response(code)
+        for nom, valeur in (("Content-Type", genre), ("Content-Length", str(len(corps))), *entetes):
+            self.send_header(nom, valeur)
+        self.end_headers()
+        self.wfile.write(corps)
+
+    def probleme(self, code, nom, detail, entetes=()):
+        """Format d'erreur standard « application/problem+json », RFC 9457."""
+        self.repondre(code, {"type": f"/problemes/{nom}", "title": nom, "status": code, "detail": detail},
+                      "application/problem+json", entetes)
+
+    def do_GET(self):
+        if self.path == "/sante":
+            return self.repondre(200, {"etat": "ok"})
+        trouve = re.fullmatch(r"/v1/questions/([A-Za-z0-9_-]{8,64})", self.path)
+        echange = trouve and self.assistant.depot.lire(trouve[1])
+        if not echange:
+            return self.probleme(404, "introuvable", "ressource inconnue")
+        self.repondre(200, vue(echange))
+
+    def do_POST(self):
+        longueur = self.headers.get("Content-Length", "")
+        if not longueur.isdecimal() or int(longueur) > TAILLE_MAXIMALE:
+            self.close_connection = True  # Le corps n'est pas lu : la connexion n'est plus réutilisable.
+            return self.probleme(413, "corps-refuse", f"corps absent ou supérieur à {TAILLE_MAXIMALE} octets")
+        corps = self.rfile.read(int(longueur))
+        if self.path != "/v1/questions":
+            return self.probleme(404, "introuvable", "ressource inconnue")
+        cle = self.headers.get("Idempotency-Key", "")
+        if not CLE.fullmatch(cle):
+            return self.probleme(400, "cle-absente", "en-tête Idempotency-Key : 8 à 64 lettres, chiffres, - ou _")
+        try:
+            question = json.loads(corps)["question"]
+            if not isinstance(question, str):
+                raise TypeError
+        except (ValueError, KeyError, TypeError):
+            return self.probleme(400, "corps-invalide", 'corps attendu : {"question": "texte"}')
+        try:
+            echange, nouveau = self.assistant.demander(cle, question)
+        except domaine.ErreurMetier as erreur:
+            code, nom = CODES[type(erreur)]
+            return self.probleme(code, nom, str(erreur), [("Retry-After", "1")] if code in (409, 503) else ())
+        self.repondre(201 if nouveau else 200, vue(echange), entetes=[("Location", f"/v1/questions/{cle}")])
+
+
+def vue(echange):
+    return {"id": echange.cle, "question": echange.question, "reponse": echange.reponse,
+            "etat": "en_cours" if echange.reponse is None else "terminee"}
+
+
+def creer(assistant, hote="127.0.0.1", port=0):
+    classe = type("GestionnaireLie", (Gestionnaire,), {"assistant": assistant})
+    return http.server.ThreadingHTTPServer((hote, port), classe)
+
+
+def principal():
+    env = os.environ
+    modele = adaptateurs.ModeleHttp(env["LLM_BASE_URL"], env.get("LLM_MODEL", "faux-llm-1"),
+                                    env.get("LLM_API_KEY"), env.get("LLM_REASONING_EFFORT"))
+    adresse = env.get("DATABASE_URL")
+    depot = adaptateurs.DepotPostgres(adresse) if adresse else adaptateurs.DepotMemoire()
+    serveur = creer(domaine.Assistant(modele, depot), "0.0.0.0", int(env.get("PORT", "8000")))
+    # SIGTERM : on cesse d'accepter, puis les réponses en cours se terminent.
+    serveur.daemon_threads = False
+    signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=serveur.shutdown).start())
+    print("API prête sur le port", serveur.server_port, flush=True)
+    serveur.serve_forever()
+    serveur.server_close()
+
+
+if __name__ == "__main__":
+    principal()
