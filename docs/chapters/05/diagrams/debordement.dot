@@ -1,0 +1,4 @@
+digraph { rankdir=TB; nodesep=0.35; ranksep=0.3; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="Le débit est faible\nou le serveur refuse de démarrer"]; b [label="Mémoire GPU pleine ?", fillcolor="#FBF1EE", color="#C8553D"]; c [label="Toutes les couches\nsur la carte ?", fillcolor="#FBF1EE", color="#C8553D"]; d [label="Des demandes\nattendent ?", fillcolor="#FBF1EE", color="#C8553D"];
+e [label="Réduire contexte ou places,\npuis quantifier"]; f [label="Libérer la carte\nou choisir plus petit"]; g [label="Ajouter des places,\npuis des cartes"]; h [label="Limite du matériel :\nbande passante"];
+a->b; b->e [label="oui"]; b->c [label="non"]; c->f [label="non"]; c->d [label="oui"]; d->g [label="oui"]; d->h [label="non"] }

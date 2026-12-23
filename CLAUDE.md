@@ -43,6 +43,7 @@ make chapitre N=01     # PDF d'un chapitre
 make complet           # un seul PDF avec tous les documents des chapitres rédigés
 python3 scripts/conteneur.py ia python3 examples/04/…   # PyTorch et petit modèle réel, sans réseau
 make modele            # serveur Ollama et modèle des TP, `make modele-arret` ensuite
+examples/05/workflows/moteur/moteur.sh   # llama.cpp : preparer, servir, outil, arreter
 make -j4 check         # tous les contrôles, en parallèle
 python3 scripts/tester_exemples.py --chapitre 01 --langage rust
 ```

@@ -1,0 +1,6 @@
+digraph { rankdir=LR; ranksep=0.9; node [shape=plaintext, fontname="Inter", fontsize=13]; edge [color="#C8553D", fontname="Inter", fontsize=12];
+g [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="7" color="#1D4E89"><tr><td border="0"><b>Carte graphique, 4 096 Mio</b></td></tr>
+<tr><td height="60" bgcolor="#C9D8EA">poids : 1 251 Mio, fixes</td></tr><tr><td height="70" bgcolor="#F6D9D2" port="c">cache : 48 à 3 072 Mio<br/>grandit avec le contexte et les places</td></tr>
+<tr><td bgcolor="#E8EEF5">tampons : environ 150 Mio</td></tr><tr><td height="36">libre</td></tr></table>>];
+r [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="7" color="#C8553D"><tr><td border="0"><b>Mémoire vive</b></td></tr><tr><td height="60" bgcolor="#FBF1EE" port="r">couches sans place<br/>sur la carte</td></tr></table>>];
+g:c -> r:r [dir=both, label="si tout ne tient pas"]; }

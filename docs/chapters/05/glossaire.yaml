@@ -1,0 +1,39 @@
+- terme: Bande passante mémoire
+  anglais: memory bandwidth
+  definition: Quantité de données lue en mémoire par seconde. Elle limite la vitesse d'écriture d'un modèle.
+- terme: Débit
+  anglais: throughput
+  definition: Nombre de jetons écrits par seconde, pour un client ou pour tout le service.
+- terme: Écriture
+  anglais: decode
+  definition: Phase où le modèle produit ses jetons un par un.
+- terme: GGUF
+  anglais: GGUF
+  definition: Format de fichier unique contenant poids, réglages et tokeniseur, utilisé par llama.cpp et Ollama.
+- terme: Lecture
+  anglais: prefill
+  definition: Phase où le modèle traite tout le prompt en un bloc.
+- terme: Loi de Little
+  anglais: Little's law
+  definition: Nombre de demandes présentes égal aux arrivées par seconde multipliées par la durée d'une demande.
+- terme: Lot continu
+  anglais: continuous batching
+  definition: Traitement groupé où chaque place libérée est aussitôt reprise par une autre demande.
+- terme: Perplexité
+  anglais: perplexity
+  definition: Mesure de la surprise d'un modèle devant un texte réel. Plus elle est basse, mieux il le prédit.
+- terme: Point de rupture
+  anglais: saturation point
+  definition: Charge au-delà de laquelle le débit total ne monte plus et l'attente explose.
+- terme: Quantification
+  anglais: quantization
+  definition: Réduction du nombre de bits par poids, par arrondi au sein de petits blocs.
+- terme: safetensors
+  anglais: safetensors
+  definition: Format de stockage de poids qui ne peut pas exécuter de code.
+- terme: TTFT
+  anglais: time to first token
+  definition: Temps écoulé entre l'envoi d'une demande et la réception du premier jeton visible.
+- terme: VRAM
+  anglais: video memory
+  definition: Mémoire de la carte graphique, rapide et limitée.

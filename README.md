@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 5 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 6 sur 34.
 
 ## Sommaire
 
@@ -42,7 +42,7 @@ make -j4 check                 # lance tous les contrôles
 | 02 | [Architecture logicielle, API et concurrence](#chapitre-02) | Fondamental | 13 h | 6 h | rédigé |
 | 03 | [DevOps et panorama des cinq cycles Ops](#chapitre-03) | Fondamental | 11 h | 6 h | rédigé |
 | 04 | [Évolution et fonctionnement interne des LLM](#chapitre-04) | Fondamental | 13 h | 6 h | rédigé |
-| 05 | [Inférence locale, quantification et serving](#chapitre-05) | Ingénierie | 11 h | 6 h | à venir |
+| 05 | [Inférence locale, quantification et serving](#chapitre-05) | Ingénierie | 11 h | 6 h | rédigé |
 | 06 | [API de modèles, streaming et sorties structurées](#chapitre-06) | Ingénierie | 11 h | 6 h | à venir |
 | 07 | [Prompt engineering et context engineering](#chapitre-07) | Ingénierie | 11 h | 6 h | à venir |
 | 08 | [Tool calling et exécution d'outils](#chapitre-08) | Ingénierie | 11 h | 6 h | à venir |
@@ -234,6 +234,7 @@ Prérequis : Chapitre 04, notions de GPU.
   - 05.4.2 Questions ouvertes (15 min)
   - 05.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Le dimensionnement d'un service d'inférence en entreprise
+- **Documents** : [cours](docs/chapters/05/cours.md), [slides](docs/chapters/05/slides.md), [atelier](examples/05/enonce.md), [solution](examples/05/solution/README.md), [vérification](docs/chapters/05/verification.md), [démonstration](docs/chapters/05/demo.md)
 
 <a id="partie-2"></a>
 

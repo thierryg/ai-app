@@ -9,7 +9,8 @@
 | 2 | Chapitre 02 | Terminé, relu en image |
 | 3 | Chapitre 03 | Terminé, relu et exécuté dans l'usine locale |
 | 4 | Chapitre 04 | Terminé, relu en image |
-| 5 à 32 | Chapitres 05 à 32 | En attente |
+| 5 | Chapitre 05 | Terminé, relu en image |
+| 6 à 32 | Chapitres 06 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -85,6 +86,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Vérifié à la source** : architectures de DeepSeek-V4-Pro, Kimi K3, GLM-5.3 et Qwen4-35B-A3B dans leurs `config.json` et fiches. L'arbre s'inspire de Yang et al., redessiné et prolongé : les flèches de 2024 à 2026 sont une lecture pédagogique, pas une généalogie publiée.
 - **Non vérifié** : paramètres actifs de Kimi K3 et paramètres de GLM-5.3, marqués « non relevé ». L'ablation des positions n'a qu'un tirage.
 - **Longueur** : sous les 40 à 70 pages indicatives.
+
+## Chapitre 05, terminé le 23 décembre 2026
+
+- **Fait** : cours (18 pages), 24 slides avec notes, 7 exemples, 3 mini-labs, workflow en sept nœuds, incident, atelier en Python, Go et Node.js (12 tests communs), évaluation de qualité, vérification, démonstration.
+- **Exécuté** sur RTX A500 : llama.cpp 1.2.0 (image officielle figée par empreinte) et Ollama 0.40.25, avec le même GGUF. Qwen3.5-2B converti et quantifié ici, à une révision figée.
+- **Mesuré** : quatre précisions en vitesse et en qualité, répartition entre carte et processeur, courbes de charge à 1 et 8 places, mémoire de 4 096 à 262 144 jetons, refus au démarrage.
+- **Non exécuté** : vLLM et SGLang, comparés d'après leur documentation ; perplexité de la version 16 bits ; courbes à 2 et 16 places, annoncées comme des prévisions.
+- **Limite** : trente questions de qualité, marge d'environ 15 points. Le cours le dit.
+- **Données locales** : volume Docker `cursus-gguf`, environ 13 Go. `./moteur.sh detruire` le supprime.
 
 ## Chapitre 34, ajouté le 23 décembre 2026
 

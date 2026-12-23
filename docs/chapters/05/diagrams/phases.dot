@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.25; ranksep=0.3; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+f [label="file\nd'attente"]; p [label="lecture\ntout le prompt\nen un bloc", fillcolor="#FBF1EE", color="#C8553D"]; j1 [label="jeton 1"]; j2 [label="jeton 2"]; j3 [label="jeton 3"]; e [label="…"]; n [label="dernier\njeton"];
+f->p->j1->j2->j3->e->n; a [label="temps du premier jeton", shape=plaintext, style="", fontcolor="#C8553D"]; b [label="débit : jetons par seconde", shape=plaintext, style="", fontcolor="#1D4E89"];
+{rank=same; p; a} {rank=same; j3; b} a->p [style=dotted, arrowhead=none]; b->j3 [style=dotted, arrowhead=none] }
