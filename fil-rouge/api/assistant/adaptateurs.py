@@ -2,6 +2,7 @@
 import http.client
 import json
 import threading
+import time
 import urllib.request
 
 from .domaine import Echange, ModeleIndisponible
@@ -79,21 +80,30 @@ class ModeleHttp:
 
 class DepotMemoire:
     def __init__(self):
-        self.echanges, self.verrou = {}, threading.Lock()
+        self.echanges, self.dates, self.verrou = {}, {}, threading.Lock()
 
     def reserver(self, cle, question):
         with self.verrou:
             if cle in self.echanges:
                 return self.echanges[cle]
-            self.echanges[cle] = Echange(cle, question)
+            self.echanges[cle], self.dates[cle] = Echange(cle, question), time.time()
 
     def terminer(self, cle, reponse):
         with self.verrou:
-            self.echanges[cle] = Echange(cle, self.echanges[cle].question, reponse)
+            if cle in self.echanges:                            # Oublié pendant que le modèle répondait : il le reste.
+                self.echanges[cle] = Echange(cle, self.echanges[cle].question, reponse)
 
     def liberer(self, cle):
         with self.verrou:
             self.echanges.pop(cle, None)
+            self.dates.pop(cle, None)
+
+    def oublier(self, jours):
+        with self.verrou:
+            vieux = [cle for cle, date in self.dates.items() if date < time.time() - jours * 86400]
+            for cle in vieux:
+                del self.echanges[cle], self.dates[cle]
+        return len(vieux)
 
     def lire(self, cle):
         with self.verrou:
@@ -124,6 +134,10 @@ class DepotPostgres:
     def liberer(self, cle):
         with self.reserve.connection() as c:
             c.execute("DELETE FROM echange WHERE cle = %s AND reponse IS NULL", (cle,))
+
+    def oublier(self, jours):
+        with self.reserve.connection() as c:
+            return c.execute("DELETE FROM echange WHERE cree_le < now() - make_interval(days => %s)", (jours,)).rowcount
 
     def lire(self, cle):
         with self.reserve.connection() as c:

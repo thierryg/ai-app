@@ -28,7 +28,8 @@
 | 21 | Chapitre 21 | Terminé, relu en image |
 | 22 | Chapitre 22 | Terminé, relu en image |
 | 23 | Chapitre 23 | Terminé, relu en image |
-| 24 à 32 | Chapitres 24 à 32 | En attente |
+| 24 | Chapitre 24 | Terminé, relu en image |
+| 25 à 32 | Chapitres 25 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -243,6 +244,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 24, terminé le 25 décembre 2026
+
+- **Fait** : cours (22 pages), 30 slides de contenu avec notes, 6 exemples, 3 mini-labs, contrôleur de dossier, « porte » de conformité qui joue les preuves, dossier complet de la plateforme (4 systèmes, 8 risques, signé), incident à cinq écarts, étude du cas Uber (825 millions d'euros).
+- **Pas de solution en six langages** : l'atelier demande un dossier, aucun programme. Exception inscrite dans `docs/langages.yaml`.
+- **Défaut trouvé dans le fil rouge** : l'API gardait les questions sans limite de durée depuis l'incrément 02. Corrigé par l'incrément 24, testé en mémoire et sur un vrai PostgreSQL 18.
+- **Textes** : le règlement (UE) 2026/1744 a déplacé le haut risque à décembre 2027 et août 2028. Relus le 25 décembre 2026, dont une partie sur un site non officiel (artificialintelligenceact.eu), car EUR-Lex refuse les lectures automatiques. **À faire relire par un juriste** avant un usage hors du cours.
+- **Non vérifié directement** : contenu des normes ISO/IEC 42001 et 27001, payantes, décrites dans leurs grandes lignes ; pages de l'ISO et de l'autorité néerlandaise, qui répondent HTTP 403 (cas Uber lu chez l'EDPB et la CNIL).
+- **Non exécuté** : Presidio, le logiciel PIA, la porte dans une vraie forge ; les fichiers surveillés changeront aux chapitres suivants, et la signature du dossier tombera, comme prévu.
 
 ## Chapitre 23, terminé le 25 décembre 2026
 

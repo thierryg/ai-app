@@ -1,0 +1,38 @@
+{
+ "caisse": {
+  "role": "",
+  "classe": "",
+  "texte": "",
+  "raison": ""
+ },
+ "credit": {
+  "role": "",
+  "classe": "",
+  "texte": "",
+  "raison": ""
+ },
+ "chatbot": {
+  "role": "",
+  "classe": "",
+  "texte": "",
+  "raison": ""
+ },
+ "antispam": {
+  "role": "",
+  "classe": "",
+  "texte": "",
+  "raison": ""
+ },
+ "depot": {
+  "role": "",
+  "classe": "",
+  "texte": "",
+  "raison": ""
+ },
+ "orientation": {
+  "role": "",
+  "classe": "",
+  "texte": "",
+  "raison": ""
+ }
+}

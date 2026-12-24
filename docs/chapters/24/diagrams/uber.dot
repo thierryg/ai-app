@@ -1,0 +1,5 @@
+digraph uber { graph [rankdir=LR, nodesep=0.35, ranksep=0.4, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="Signal :\nsoupçon de fraude,\nnotes basses"]; b [label="Règle\nautomatique"]; d [label="Compte\nfermé", fillcolor="#FBF1EE", color="#C8553D"]; e [label="Plus de\nrevenu", fillcolor="#FBF1EE", color="#C8553D"];
+  h [label="Ce qui manquait :\nune personne qui enquête", fillcolor="#EAF4EC", color="#3C7D4E", style="rounded,filled,dashed"]; i [label="Ce qui manquait :\nprévenir, écouter", fillcolor="#EAF4EC", color="#3C7D4E", style="rounded,filled,dashed"];
+  {rank=same; b; h;} {rank=same; d; i;}
+  a->b->d->e; h->b [style=dashed, dir=none]; i->d [style=dashed, dir=none]; }

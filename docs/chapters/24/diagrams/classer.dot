@@ -1,0 +1,6 @@
+digraph classer { graph [rankdir=LR, nodesep=0.35, ranksep=0.45, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  q1 [label="Pratique\ninterdite ?\n(article 5)"]; q2 [label="Dans\nl'annexe III,\nou I ?"]; q3 [label="Tâche étroite\nET aucun\nprofilage ?"]; q4 [label="Parle à des\npersonnes, ou\ncrée du contenu ?"];
+  i [label="INTERDIT\narrêter", fillcolor="#FBF1EE", color="#C8553D"]; h [label="HAUT RISQUE\ndossier complet", fillcolor="#FDF6E8", color="#B8791F"]; e [label="EXCEPTION\nécrire, enregistrer", fillcolor="#FDF6E8", color="#B8791F"];
+  t [label="TRANSPARENCE\nle dire", fillcolor="#EAF4EC", color="#3C7D4E"]; m [label="MINIMAL\nle RGPD reste", fillcolor="#EAF4EC", color="#3C7D4E"];
+  {rank=same; q1; i;} {rank=same; q2; q3;} {rank=same; q4; t;}
+  q1->i [label="oui"]; q1->q2 [label="non"]; q2->q3 [label="oui"]; q2->q4 [label="non"]; q3->h [label="non"]; q3->e [label="oui"]; q4->t [label="oui"]; q4->m [label="non"]; }

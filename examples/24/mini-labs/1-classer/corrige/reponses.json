@@ -1,0 +1,38 @@
+{
+ "caisse": {
+  "role": "déployeur",
+  "classe": "interdit",
+  "texte": "article 5(1)(f)",
+  "raison": "Déduire les émotions de personnes au travail est interdit, sauf raison médicale ou de sécurité. Acheter le logiciel ne change rien."
+ },
+ "credit": {
+  "role": "fournisseur",
+  "classe": "haut risque",
+  "texte": "annexe III, point 5(b)",
+  "raison": "La solvabilité d'un particulier y est citée. Le conseiller ne change pas la classe : il fait partie des obligations."
+ },
+ "chatbot": {
+  "role": "fournisseur",
+  "classe": "transparence",
+  "texte": "article 50",
+  "raison": "Il parle à des personnes : elles doivent le savoir. Vous le mettez en service sous votre nom, vous êtes fournisseur."
+ },
+ "antispam": {
+  "role": "déployeur",
+  "classe": "minimal",
+  "texte": "aucun",
+  "raison": "Aucune obligation propre à ce texte. Le RGPD reste, car les courriels contiennent des données personnelles."
+ },
+ "depot": {
+  "role": "déployeur",
+  "classe": "exception",
+  "texte": "article 6(3)",
+  "raison": "Tâche étroite, sans profilage, dans un domaine de l'annexe III. L'évaluation s'écrit et le fournisseur enregistre le système."
+ },
+ "orientation": {
+  "role": "fournisseur",
+  "classe": "haut risque",
+  "texte": "annexe III, point 4",
+  "raison": "Il évalue des personnes : c'est un profilage. L'exception de l'article 6(3) tombe, même si le recruteur reste libre."
+ }
+}

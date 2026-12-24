@@ -1,0 +1,84 @@
+[
+ {
+  "nom": "Assistant d'exploitation",
+  "finalite": "Répondre aux questions de l'équipe sur la documentation interne et sur l'état d'un serveur, avec des preuves.",
+  "role": "fournisseur et déployeur",
+  "classe": "transparence",
+  "justification": "Il parle à des personnes : elles doivent le savoir (article 50). Il ne décide rien sur une personne et ne figure dans aucune ligne de l'annexe III.",
+  "modele": "Qwen3.5 4B ou 2B, poids ouverts, servi sur place",
+  "donnees": "questions posées, documents internes, journaux du serveur avec des noms de comptes et des adresses IP",
+  "usages_exclus": "Juger le travail d'un collègue à partir des journaux : ce serait l'annexe III, point 4, donc un autre système.",
+  "responsable": "Chef de projet de la plateforme",
+  "controle_humain": "La personne lit les preuves avant d'agir. L'assistant n'a que des outils de lecture.",
+  "profilage": false,
+  "donnees_personnelles": true,
+  "duree_conservation_jours": 30,
+  "prochaine_revue": "2027-06-30",
+  "surveille": [
+   "fil-rouge/api/assistant/agent.py",
+   "fil-rouge/api/assistant/documents.py",
+   "fil-rouge/api/assistant/outils.py",
+   "fil-rouge/api/assistant/sorties.py",
+   "fil-rouge/api/assistant/conservation.py"
+  ]
+ },
+ {
+  "nom": "Souvenirs de l'équipe",
+  "finalite": "Retenir un fait quand une personne le demande, et le rappeler plus tard dans une réponse.",
+  "role": "fournisseur et déployeur",
+  "classe": "transparence",
+  "justification": "Même interface que l'assistant, donc article 50. Un registre séparé, car la donnée dure plus longtemps et se corrige autrement.",
+  "modele": "le même, sans apprentissage",
+  "donnees": "des faits écrits à la demande, parfois sur une personne",
+  "usages_exclus": "Retenir seul, sans demande. Retenir la santé, l'absence ou l'opinion de quelqu'un.",
+  "responsable": "Chef de projet de la plateforme",
+  "controle_humain": "La liste complète se lit, et s'efface, à tout moment.",
+  "profilage": false,
+  "donnees_personnelles": true,
+  "duree_conservation_jours": 365,
+  "prochaine_revue": "2027-03-31",
+  "surveille": [
+   "fil-rouge/api/assistant/souvenirs.py"
+  ]
+ },
+ {
+  "nom": "Actions sur les services",
+  "finalite": "Proposer le redémarrage d'un service, puis l'exécuter une seule fois après l'accord d'une personne.",
+  "role": "fournisseur et déployeur",
+  "classe": "transparence",
+  "justification": "Serveur de formation, sans infrastructure critique. Chez un opérateur d'infrastructure numérique critique, un composant de sécurité relèverait de l'annexe III, point 2 : à reclasser avant tout autre usage.",
+  "modele": "le même, avec un outil d'action",
+  "donnees": "nom de la personne qui approuve, heure, action",
+  "usages_exclus": "Toute action sans accord. Tout service dont l'arrêt met une personne en danger.",
+  "responsable": "Responsable de l'exploitation",
+  "controle_humain": "Une personne approuve les arguments exacts. L'automate peut demander, jamais approuver.",
+  "profilage": false,
+  "donnees_personnelles": true,
+  "duree_conservation_jours": 365,
+  "prochaine_revue": "2027-03-31",
+  "surveille": [
+   "fil-rouge/operations/operations.py",
+   "fil-rouge/operations/intervention.py",
+   "fil-rouge/automate/alerte.json"
+  ]
+ },
+ {
+  "nom": "Notation avant livraison",
+  "finalite": "Comparer deux versions de l'assistant sur quarante-six questions, et refuser une version moins bonne.",
+  "role": "fournisseur et déployeur",
+  "classe": "minimal",
+  "justification": "Il note des réponses de programme, jamais des personnes, et ne parle à aucun utilisateur. Les questions sont inventées.",
+  "modele": "un modèle local comme juge",
+  "donnees": "aucune donnée réelle",
+  "usages_exclus": "Noter des conversations réelles sans retirer d'abord les données personnelles.",
+  "responsable": "Responsable qualité",
+  "controle_humain": "Une personne relit chaque refus et chaque cas critique.",
+  "profilage": false,
+  "donnees_personnelles": false,
+  "prochaine_revue": "2027-06-30",
+  "surveille": [
+   "fil-rouge/evaluation/cas.jsonl",
+   "fil-rouge/evaluation/pont.py"
+  ]
+ }
+]

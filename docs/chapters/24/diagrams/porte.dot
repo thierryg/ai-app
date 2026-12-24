@@ -1,0 +1,5 @@
+digraph porte { graph [rankdir=LR, nodesep=0.35, ranksep=0.4, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  c [label="1. Changement\nou lundi, 6 h"]; f [label="2. Forme\ndu dossier"]; p [label="3. Preuves\njouées"]; s [label="4. Signatures\nencore valables ?"]; l [label="6. Livraison", fillcolor="#EAF4EC", color="#3C7D4E"];
+  h [label="5. Une personne\nrelit et signe", fillcolor="#FDF6E8", color="#B8791F"]; x [label="Porte fermée\navec la raison", fillcolor="#FBF1EE", color="#C8553D"];
+  {rank=same; p; x;} {rank=same; s; h;}
+  c->f->p->s->l; f->x [label="case vide"]; p->x [label="test rouge"]; s->h [label="  a changé : relire", dir=both]; }

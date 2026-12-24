@@ -1,0 +1,8 @@
+[
+ {"id": "R1", "systeme": "Aide à la lecture des candidatures", "risque": "Une candidate compétente est écartée à tort", "gravite": 3, "controle": "Validation humaine de chaque proposition",
+  "preuve": "decisions.csv", "reste": "Une erreur de lecture du recruteur, rare", "accepte_par": "Direction des ressources humaines", "etat": "réduit"},
+ {"id": "R2", "systeme": "Aide à la lecture des candidatures", "risque": "Les notes dépendent de l'âge ou du sexe", "gravite": 4, "controle": "Mesure des écarts entre groupes, chaque trimestre",
+  "preuve": "mesures/ecarts-2026-T3.csv", "reste": "Des écarts faibles, sous le seuil d'alerte", "accepte_par": "Direction des ressources humaines", "etat": "réduit"},
+ {"id": "R3", "systeme": "Assistant des salariés", "risque": "Une réponse fausse sur un droit à congé", "gravite": 2, "controle": "Chaque réponse cite la note d'origine",
+  "preuve": "analyse.md", "reste": "Une note périmée est citée avec assurance", "accepte_par": "à définir", "etat": "réduit"}
+]

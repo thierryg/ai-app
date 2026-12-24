@@ -255,3 +255,17 @@ SECRETS=sk-…,motdepasse-base HOTES_PERMIS=aide.exemple.org python3 -m assistan
 **Un piège évité de peu.** La première version laissait passer les méthodes qu'elle ne connaissait pas. L'une d'elles, `structurer`, contournait tout. Un test compare maintenant la liste des méthodes du modèle à celle du filtre.
 
 Les outils de l'assistant restent en lecture seule. Le jour où il agira, placez devant eux la garde du chapitre 23.
+
+## Incrément 24 : ce que l'on ne garde plus ne peut plus fuir
+
+En écrivant le registre de la plateforme, une case est restée vide : *pendant combien de temps gardez-vous les questions ?* La réponse était **pour toujours**. La table `echange` existe depuis l'incrément 02, et rien ne l'avait jamais vidée. Aucun test ne pouvait le voir : tout fonctionnait.
+
+L'API oublie maintenant, au démarrage puis chaque jour, les échanges de plus de trente jours :
+
+```bash
+CONSERVATION_JOURS=7 python3 -m assistant.web        # de 1 à 3650, sinon l'API refuse de démarrer
+```
+
+Un oubli de réglage donne trente jours, pas l'éternité. Le code est dans `api/assistant/conservation.py`, les tests dans `api/test_conservation.py`. Ils visent aussi une vraie base, avec `TEST_DATABASE_URL`.
+
+**Ce qui reste ouvert.** Les souvenirs (incrément 15), le journal d'audit de la console (18) et les sauvegardes ont chacun leur durée, à décider. Le dossier complet est dans `examples/24/solution/dossier`.

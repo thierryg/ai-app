@@ -1,0 +1,4 @@
+digraph nist { graph [rankdir=LR, nodesep=0.4, ranksep=0.7, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  subgraph cluster_g { label="GOVERN : qui décide, selon quelles règles ?"; fontname="Inter"; fontsize=15; color="#3C7D4E"; style="rounded,dashed"; margin=18;
+    map [label="MAP\nà quoi sert-il ?\nqui touche-t-il ?"]; me [label="MEASURE\ncomment sait-on\nqu'il va bien ?"]; ma [label="MANAGE\nque fait-on de ce\nqu'on a trouvé ?"];
+    map->me->ma; ma->map [label="un changement, un incident", constraint=false]; } }

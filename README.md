@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 24 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 25 sur 34.
 
 ## Sommaire
 
@@ -61,7 +61,7 @@ make -j4 check                 # lance tous les contrôles
 | 21 | [Évaluation et tests des systèmes IA](#chapitre-21) | Expert | 11 h | 6 h | rédigé |
 | 22 | [Observabilité des LLM et des agents](#chapitre-22) | Expert | 11 h | 6 h | rédigé |
 | 23 | [Sécurité des applications agentiques](#chapitre-23) | Expert | 15 h | 8 h | rédigé |
-| 24 | [Gouvernance, conformité et gestion des risques](#chapitre-24) | Expert | 8 h | 3 h | à venir |
+| 24 | [Gouvernance, conformité et gestion des risques](#chapitre-24) | Expert | 8 h | 3 h | rédigé |
 | 25 | [Déploiement, CI/CD, Kubernetes et GPU](#chapitre-25) | Expert | 15 h | 8 h | à venir |
 | 26 | [MLOps : du jeu de données au réentraînement](#chapitre-26) | Expert | 16 h | 9 h | à venir |
 | 27 | [Fine-tuning et adaptation des modèles](#chapitre-27) | Expert | 14 h | 7 h | à venir |
@@ -868,6 +868,7 @@ Prérequis : Chapitre 23.
   - 24.4.2 Questions ouvertes (15 min)
   - 24.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Une décision publique d'une autorité de contrôle
+- **Documents** : [cours](docs/chapters/24/cours.md), [slides](docs/chapters/24/slides.md), [atelier](examples/24/enonce.md), [solution](examples/24/solution/README.md), [vérification](docs/chapters/24/verification.md), [démonstration](docs/chapters/24/demo.md)
 
 <a id="chapitre-25"></a>
 

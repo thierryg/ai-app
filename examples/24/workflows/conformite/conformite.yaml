@@ -1,0 +1,16 @@
+# À placer dans .forgejo/workflows/ ou .github/workflows/, à côté de la livraison du chapitre 03.
+name: conformite
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"                                         # Chaque lundi : une revue peut expirer sans aucun commit.
+
+jobs:
+  porte:
+    runs-on: atelier
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Le dossier décrit-il encore le système ?
+        run: python3 examples/24/workflows/conformite/porte.py verifier examples/24/solution/dossier --racine .

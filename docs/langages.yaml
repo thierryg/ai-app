@@ -5,6 +5,7 @@ obligatoires: [c, cpp23, golang, rust, nodejs, python3]
 exceptions:
   "14": trois frameworks d'agents écrits en Python
   "19": six plateformes visuelles, et une version en code
+  "24": un dossier de risques à instruire, aucun programme demandé
 
 # Dette connue. Une ligne disparaît quand la version passe les tests communs.
 a_porter: {}

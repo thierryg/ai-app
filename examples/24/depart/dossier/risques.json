@@ -1,0 +1,15 @@
+[
+ {
+  "id": "R1",
+  "systeme": "Assistant d'exploitation",
+  "risque": "",
+  "gravite": null,
+  "probabilite": null,
+  "controle": "",
+  "preuve": "",
+  "reste": "",
+  "accepte_par": "",
+  "etat": "en cours",
+  "echeance": ""
+ }
+]

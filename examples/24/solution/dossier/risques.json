@@ -1,0 +1,101 @@
+[
+ {
+  "id": "R1",
+  "systeme": "Assistant d'exploitation",
+  "risque": "Une réponse fausse, dite avec assurance, provoque une mauvaise manœuvre",
+  "gravite": 3,
+  "probabilite": 3,
+  "controle": "Aucune réponse sans extrait réellement rendu par un outil",
+  "preuve": "fil-rouge/api/test_agent.py",
+  "reste": "L'extrait est vrai et la conclusion fausse",
+  "accepte_par": "Chef de projet de la plateforme",
+  "etat": "réduit"
+ },
+ {
+  "id": "R2",
+  "systeme": "Assistant d'exploitation",
+  "risque": "Un secret lu dans un journal sort dans une réponse",
+  "gravite": 4,
+  "probabilite": 2,
+  "controle": "Secrets masqués avant le modèle, puis dans la réponse",
+  "preuve": "fil-rouge/api/test_sorties.py",
+  "reste": "Un secret inconnu du filtre passe",
+  "accepte_par": "Chef de projet de la plateforme",
+  "etat": "en cours",
+  "echeance": "2027-02-28"
+ },
+ {
+  "id": "R3",
+  "systeme": "Assistant d'exploitation",
+  "risque": "Un document piégé détourne l'agent",
+  "gravite": 3,
+  "probabilite": 3,
+  "controle": "Outils en lecture seule, aucune image, liens vers des hôtes choisis",
+  "preuve": "fil-rouge/api/test_sorties.py",
+  "reste": "Le modèle obéit encore souvent : il peut tromper le lecteur",
+  "accepte_par": "Chef de projet de la plateforme",
+  "etat": "réduit"
+ },
+ {
+  "id": "R4",
+  "systeme": "Assistant d'exploitation",
+  "risque": "Les questions sont gardées sans fin",
+  "gravite": 3,
+  "probabilite": 4,
+  "controle": "Oubli automatique après trente jours",
+  "preuve": "fil-rouge/api/test_conservation.py",
+  "reste": "Les sauvegardes de la base gardent leur propre durée",
+  "accepte_par": "Chef de projet de la plateforme",
+  "etat": "en cours",
+  "echeance": "2027-01-31"
+ },
+ {
+  "id": "R5",
+  "systeme": "Souvenirs de l'équipe",
+  "risque": "Un souvenir faux ou gênant sur une personne reste actif",
+  "gravite": 3,
+  "probabilite": 2,
+  "controle": "Écriture sur demande seulement, liste lisible, effacement des octets",
+  "preuve": "fil-rouge/api/test_souvenirs.py",
+  "reste": "Un seul carnet pour toute l'équipe : chacun lit tout",
+  "accepte_par": "Chef de projet de la plateforme",
+  "etat": "en cours",
+  "echeance": "2027-03-31"
+ },
+ {
+  "id": "R6",
+  "systeme": "Actions sur les services",
+  "risque": "Un service est redémarré deux fois, ou sans accord",
+  "gravite": 3,
+  "probabilite": 2,
+  "controle": "Approbation, puis exécution durable avec clé d'idempotence",
+  "preuve": "fil-rouge/operations/test_operations.py",
+  "reste": "Une personne pressée approuve sans lire",
+  "accepte_par": "Responsable de l'exploitation",
+  "etat": "réduit"
+ },
+ {
+  "id": "R7",
+  "systeme": "Actions sur les services",
+  "risque": "Le texte d'une alerte fait agir l'automate",
+  "gravite": 4,
+  "probabilite": 2,
+  "controle": "Seul le nom d'un service connu entre dans la question",
+  "preuve": "fil-rouge/automate/test_alerte.py",
+  "reste": "Une fausse alerte peut encore réveiller quelqu'un",
+  "accepte_par": "Responsable de l'exploitation",
+  "etat": "réduit"
+ },
+ {
+  "id": "R8",
+  "systeme": "Notation avant livraison",
+  "risque": "Une version moins bonne est livrée, car le juge se trompe",
+  "gravite": 2,
+  "probabilite": 3,
+  "controle": "Cas critiques vérifiés par une règle, pas par le juge",
+  "preuve": "fil-rouge/evaluation/test_pont.py",
+  "reste": "Accord moyen avec un humain, mesuré au chapitre 21",
+  "accepte_par": "Responsable qualité",
+  "etat": "réduit"
+ }
+]

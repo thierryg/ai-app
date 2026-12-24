@@ -1,0 +1,72 @@
+- terme: AI Act
+  anglais: "AI Act"
+  definition: "Nom courant du règlement européen 2024/1689 sur l'intelligence artificielle."
+- terme: AIPD
+  anglais: "data protection impact assessment"
+  definition: "Analyse écrite des conséquences d'un traitement de données sur les personnes, demandée par l'article 35 du RGPD."
+- terme: Annexe III
+  anglais: "Annex III"
+  definition: "Liste du règlement sur l'IA qui énumère des usages à haut risque : emploi, crédit, examens, etc."
+- terme: Autorité de contrôle
+  anglais: "supervisory authority"
+  definition: "Organisme public indépendant qui vérifie et sanctionne. En France, pour les données personnelles : la CNIL."
+- terme: Base légale
+  anglais: "legal basis"
+  definition: "Raison prévue par le RGPD qui autorise à utiliser une donnée personnelle."
+- terme: Biais
+  anglais: "bias"
+  definition: "Erreur qui touche un groupe de personnes plus qu'un autre."
+- terme: Certification
+  anglais: "certification"
+  definition: "Attestation, par un organisme indépendant, qu'une norme est suivie sur un périmètre donné."
+- terme: Conservation
+  anglais: "retention"
+  definition: "Durée pendant laquelle une donnée est gardée avant d'être effacée."
+- terme: Déployeur
+  anglais: "deployer"
+  definition: "Celui qui utilise un système d'IA sous sa propre responsabilité, dans un cadre professionnel."
+- terme: Donnée personnelle
+  anglais: "personal data"
+  definition: "Toute information sur une personne identifiée ou que l'on peut identifier."
+- terme: Finalité
+  anglais: "purpose"
+  definition: "But précis pour lequel une donnée est utilisée."
+- terme: Fiche de modèle
+  anglais: "model card"
+  definition: "Page qui dit à quoi sert un modèle, à quoi il ne sert pas, ses mesures et ses limites."
+- terme: Fournisseur
+  anglais: "provider"
+  definition: "Celui qui développe un système d'IA, ou le fait développer, et le met en service sous son nom."
+- terme: Gouvernance
+  anglais: "governance"
+  definition: "Manière de savoir qui décide, sur quoi, et comment on vérifie."
+- terme: Gravité
+  anglais: "severity"
+  definition: "Importance du dégât, jugée du côté de la personne qui le subit."
+- terme: Haut risque
+  anglais: "high-risk"
+  definition: "Classe du règlement sur l'IA pour les usages qui peuvent nuire sérieusement à des personnes."
+- terme: Minimisation
+  anglais: "data minimisation"
+  definition: "Ne collecter que les données nécessaires au but fixé."
+- terme: Norme
+  anglais: "standard"
+  definition: "Texte de référence que l'on choisit de suivre, sans y être obligé par la loi en général."
+- terme: Porte de conformité
+  anglais: "compliance gate"
+  definition: "Contrôle automatique qui bloque une livraison quand le dossier ne décrit plus le système."
+- terme: Profilage
+  anglais: "profiling"
+  definition: "Utiliser des données sur une personne pour évaluer ou prédire ce qu'elle est ou fera."
+- terme: Registre
+  anglais: "register"
+  definition: "Liste tenue à jour des systèmes, avec leur but, leur classe et leur responsable."
+- terme: RGPD
+  anglais: "GDPR"
+  definition: "Règlement européen 2016/679 qui protège les données personnelles."
+- terme: Risque restant
+  anglais: "residual risk"
+  definition: "Ce qui peut encore arriver après les contrôles, et que quelqu'un accepte."
+- terme: Validation de façade
+  anglais: "rubber stamping"
+  definition: "Contrôle humain qui suit toujours la machine, sans vraiment regarder."

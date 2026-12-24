@@ -1,0 +1,19 @@
+[
+ {
+  "nom": "Assistant d'exploitation",
+  "finalite": "",
+  "role": "",
+  "classe": "",
+  "justification": "",
+  "modele": "",
+  "donnees": "",
+  "usages_exclus": "",
+  "responsable": "",
+  "controle_humain": "",
+  "profilage": null,
+  "donnees_personnelles": null,
+  "duree_conservation_jours": null,
+  "prochaine_revue": "",
+  "surveille": []
+ }
+]

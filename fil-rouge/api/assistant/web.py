@@ -7,7 +7,7 @@ import re
 import signal
 import threading
 
-from . import adaptateurs, agent, documents, domaine, equipe, outils, sorties, souvenirs, traces
+from . import adaptateurs, agent, conservation, documents, domaine, equipe, outils, sorties, souvenirs, traces
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
          domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
@@ -163,6 +163,8 @@ def principal():
     modele = sorties.ReponseSure(modele, filtre)  # En dernier : rien ne peut sortir sans passer ici.
     adresse = env.get("DATABASE_URL")
     depot = adaptateurs.DepotPostgres(adresse) if adresse else adaptateurs.DepotMemoire()
+    arret = threading.Event()
+    conservation.entretenir(depot, conservation.jours(env.get("CONSERVATION_JOURS")), arret)
     collecteur = env.get("OTEL_EXPORTER_OTLP_ENDPOINT")  # Sans ce réglage, rien n'est mesuré ni envoyé.
     traceur = traces.Traceur(collecteur, env.get("OTEL_SERVICE_NAME", "fil-rouge-api")) if collecteur else None
     serveur = creer(domaine.Assistant(modele, depot), "0.0.0.0", int(env.get("PORT", "8000")), carnet, traceur)
@@ -171,6 +173,7 @@ def principal():
     signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=serveur.shutdown).start())
     print("API prête sur le port", serveur.server_port, flush=True)
     serveur.serve_forever()
+    arret.set()
     serveur.server_close()
 
 

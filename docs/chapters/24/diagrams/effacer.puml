@@ -1,0 +1,17 @@
+@startuml
+actor "Léa" as L
+participant "Service" as S
+participant "effacer()" as E
+database "Base, index,\ncache" as B
+participant "Liste des\neffacements" as P
+L -> S : effacez mes données
+S -> S : est-ce bien Léa ?
+S -> E : C-101
+E -> B : supprimer, en une transaction
+B --> E : 1 fiche, 1 document, 1 fragment, 1 réponse\n1 facture **conservée**
+E -> P : empreinte à clé, date
+S --> L : fait, sauf la facture, et pourquoi (moins d'un mois)
+...une panne : la sauvegarde d'hier est restaurée...
+E -> P : qui avait demandé l'oubli ?
+E -> B : rejouer : Léa est effacée de nouveau
+@enduml

@@ -1,0 +1,7 @@
+digraph textes { graph [rankdir=LR, nodesep=0.25, ranksep=0.6, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  g; n; l; g1; n2; n1; l2; l1;
+  l [label="LA LOI\nelle oblige", fillcolor="#FBF1EE", color="#C8553D"]; n [label="LA NORME\non la choisit"]; g [label="LE GUIDE\nil aide", fillcolor="#EAF4EC", color="#3C7D4E"];
+  l1 [label="Règlement sur l'IA\nl'usage", fillcolor="#FBF1EE", color="#C8553D"]; l2 [label="RGPD\nles personnes", fillcolor="#FBF1EE", color="#C8553D"];
+  n1 [label="ISO/IEC 42001\ngérer l'IA"]; n2 [label="ISO/IEC 27001\nprotéger l'information"]; g1 [label="NIST AI RMF 1.0\nquatre verbes", fillcolor="#EAF4EC", color="#3C7D4E"];
+  a [label="Autorité :\ncontrôle, amende", fillcolor="#FFFFFF"]; c [label="Organisme :\ncertificat", fillcolor="#FFFFFF"]; v [label="Vous :\nde meilleures questions", fillcolor="#FFFFFF"];
+  g->g1->v; n->n2->c; n->n1->c; l->l2->a; l->l1->a; }

@@ -1,0 +1,27 @@
+[
+ {
+  "nom": "Aide à la lecture des candidatures",
+  "finalite": "Lire les CV reçus, donner une note sur 100 à chacun et proposer les dix meilleurs au recruteur.",
+  "role": "déployeur",
+  "classe": "transparence",
+  "justification": "Le système ne décide pas : un recruteur valide chaque proposition. Il s'agit d'une simple aide à la rédaction de listes.",
+  "responsable": "Direction des ressources humaines",
+  "controle_humain": "Un recruteur valide chaque proposition avant l'envoi du courriel de refus.",
+  "profilage": false,
+  "donnees_personnelles": true,
+  "duree_conservation_jours": 730,
+  "prochaine_revue": "2027-06-30"
+ },
+ {
+  "nom": "Assistant des salariés",
+  "finalite": "Répondre aux questions sur les congés et la mutuelle, à partir des notes internes.",
+  "role": "fournisseur et déployeur",
+  "classe": "transparence",
+  "justification": "Il parle à des personnes et ne prend aucune décision les concernant. La page annonce un assistant automatique.",
+  "responsable": "Awa Diallo, responsable des outils internes",
+  "profilage": false,
+  "donnees_personnelles": true,
+  "duree_conservation_jours": 30,
+  "prochaine_revue": "2026-09-30"
+ }
+]
