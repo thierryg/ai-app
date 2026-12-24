@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Console d'exploitation</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; color: #1c2733; }
+  h1 { font-size: 20px; margin: 0; } h2 { font-size: 14px; color: #1a4d80; margin: 20px 0 6px; }
+  header, form, .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  header { justify-content: space-between; margin-bottom: 12px; }
+  input, textarea, button { font: inherit; padding: 7px 10px; border: 1px solid #93a4b5; border-radius: 6px; }
+  #question { flex: 1; } #jeton { width: 90px; }
+  button { background: #1a4d80; color: #fff; border: 0; cursor: pointer; } button:disabled { background: #b9c4cf; }
+  button.non { background: #b3402a; } button.autre { background: #fff; color: #1a4d80; border: 1px solid #1a4d80; }
+  #etat { font-weight: 600; } .question { font-weight: 600; } .faible { color: #5b6b7b; font-size: 13px; }
+  .grille { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+  .message { background: #f1f5f9; border-radius: 8px; padding: 8px 12px; margin: 6px 0; white-space: pre-wrap; }
+  .demande { border: 2px solid #b8791c; border-radius: 10px; padding: 14px; margin: 10px 0; }
+  .demande.definitif { border-color: #b3402a; }
+  .demande strong { font-size: 17px; } dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 8px 0; } dd { margin: 0; }
+  pre { background: #f1f5f9; padding: 6px 10px; border-radius: 6px; overflow: auto; font-size: 12px; margin: 4px 0; white-space: pre-wrap; }
+  #erreur { color: #b3402a; }
+</style>
+<header>
+  <h1>Console d'exploitation</h1>
+  <span id="etat" role="status" aria-live="polite">repos</span>
+  <label class="faible">jeton <input id="jeton" type="password"></label>
+</header>
+<form id="demander">
+  <input id="question" autofocus autocomplete="off" aria-label="Votre demande" placeholder="Que voulez-vous savoir, ou faire ?">
+  <button id="envoyer">Envoyer</button>
+  <button id="arreter" type="button" class="non" disabled>Arrêter</button>
+</form>
+<p id="erreur" role="alert"></p>
+<section id="demandes" aria-label="Décisions attendues"></section>
+<div class="grille">
+  <section><h2>Conversation</h2><div id="messages"></div></section>
+  <section><h2>Ce que fait l'agent</h2><div id="appels"></div><h2>Registre</h2><div id="registre" class="faible"></div></section>
+</div>
+<script type="module" src="/page.mjs"></script>
+</html>

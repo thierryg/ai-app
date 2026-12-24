@@ -1,0 +1,36 @@
+- terme: AG-UI
+  anglais: Agent-User Interaction Protocol
+  definition: Protocole ouvert qui décrit, sous forme d'événements, le dialogue entre un agent et son interface.
+- terme: Aperçu
+  anglais: dry run, preview
+  definition: Calcul de ce qu'une action provoquerait, sans rien exécuter.
+- terme: Correctif JSON
+  anglais: JSON Patch
+  definition: Liste de modifications (ajouter, remplacer, retirer) à appliquer en entier à un document JSON.
+- terme: Empreinte d'accord
+  anglais: approval digest
+  definition: Condensé de l'action et de ses conséquences, renvoyé avec l'accord pour prouver ce que la personne a vu.
+- terme: Exécution
+  anglais: run
+  definition: Un passage de l'agent, d'une demande jusqu'à une issue ; une conversation en contient plusieurs.
+- terme: Expiration
+  anglais: expiry
+  definition: Date après laquelle une demande d'accord ne peut plus être acceptée.
+- terme: Interruption
+  anglais: interrupt
+  definition: Issue d'une exécution qui s'arrête pour poser une question à une personne.
+- terme: Lassitude d'approbation
+  anglais: approval fatigue
+  definition: Baisse d'attention d'une personne à qui l'on demande trop d'accords, jusqu'à tout accepter.
+- terme: Photo d'état
+  anglais: snapshot
+  definition: État complet envoyé d'un coup, qui remplace ce que la page connaissait.
+- terme: Piste d'audit
+  anglais: audit trail
+  definition: Registre où l'on ajoute seulement, qui dit qui a décidé quoi, quand, et avec quel résultat.
+- terme: Reprise
+  anglais: resume
+  definition: Nouvelle exécution qui apporte les réponses aux questions d'une exécution interrompue.
+- terme: Validation humaine
+  anglais: human in the loop
+  definition: Point du traitement où une personne doit accepter, modifier ou refuser avant la suite.

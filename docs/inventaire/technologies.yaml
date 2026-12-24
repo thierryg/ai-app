@@ -908,9 +908,9 @@
   documentation: https://docs.ag-ui.com
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [MCP, A2A, ACP]
-  architecture: Flux d'événements typés de l'agent vers l'interface
+  architecture: Requête HTTP, puis flux SSE d'événements typés ; version 1.0, interruptions et reprise par une nouvelle exécution
   cas_usage: Afficher et piloter un agent
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/ag-ui-protocol/ag-ui
 - nom: OpenAPI
   categorie: Protocoles et standards

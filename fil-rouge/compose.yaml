@@ -133,8 +133,49 @@ services:
     ports: ["127.0.0.1:8111:8000"]
     networks: [connaissances, socle]
 
+  # Incrément 18 : la console d'approbation de l'atelier, devant une salle des machines simulée. Le modèle passe par la gateway.
+  salle:
+    profiles: [console]
+    build: &console
+      context: ../examples/18
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY monde/monde.py solution/python3/console.py page/page.html page/page.mjs page/vue.mjs /ex/
+        RUN install -d -o 65534 -g 65534 /donnees
+        ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+        USER 65534:65534
+    command: ["python3", "/ex/monde.py", "--port", "8000", "--hote", "0.0.0.0"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    networks: [socle]
+    healthcheck: &pret {test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/sante', timeout=2)"], interval: 2s, retries: 15}
+
+  console:
+    profiles: [console]
+    build: *console
+    command: ["python3", "/ex/console.py", "8000"]
+    environment:
+      ADRESSE: 0.0.0.0
+      PAGE: /ex
+      DOSSIER: /donnees
+      MONDE_URL: http://salle:8000
+      LLM_BASE_URL: http://gateway:8100/v1
+      LLM_MODEL: assistant
+      LLM_API_KEY: ${CLE_GATEWAY:-cle-fil-rouge-locale}
+      JETONS: ${JETONS_CONSOLE:-{"ana":{"nom":"ana","droits":["lire","demander","approuver"]}}}
+    volumes: ["registre:/donnees"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:${PORT_CONSOLE:-8122}:8000"]
+    networks: [socle]
+    depends_on: {salle: {condition: service_healthy}}
+    healthcheck: *pret
+
 volumes:
   modeles: {}
+  registre: {}
   connaissances: {}
   vecteurs: {}
   encodeurs: {name: cursus-modeles, external: true}

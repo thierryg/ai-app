@@ -22,7 +22,8 @@
 | 15 | Chapitre 15 | Terminé, relu en image |
 | 16 | Chapitre 16 | Terminé, relu en image |
 | 17 | Chapitre 17 | Terminé, relu en image |
-| 18 à 32 | Chapitres 18 à 32 | En attente |
+| 18 | Chapitre 18 | Terminé, relu en image |
+| 19 à 32 | Chapitres 19 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -209,6 +210,16 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Non exécuté** : le SDK officiel et le kit de conformité contre les versions Node.js et Go ; les liaisons gRPC et HTTP+JSON ; les cartes signées.
 - **Défaut laissé visible** : dans la capture, un lecteur manque une panne et la synthèse affirme qu'il n'y en a pas d'autre. Le cours s'en sert.
 
+## Chapitre 18, terminé le 24 décembre 2026
+
+- **Fait** : cours (23 pages), 37 slides de contenu avec notes, 6 exemples, 3 mini-labs dont un en JavaScript, console d'approbation en Python, Node.js et Java (29 tests communs, événements validés par le schéma officiel AG-UI 1.0), page web, incident, étude de cas, vérification, démonstration, incrément 18 du fil rouge.
+- **Vérifié** : client officiel `@ag-ui/client` 1.0.7 contre les trois versions (installation réseau, hors tests automatiques). Dix défauts introduits dans la version Python, tous détectés après l'ajout d'un test.
+- **Mesuré** : dix demandes, Qwen3.5 4B : 6 questions avec la règle, 9 sans, pour les mêmes 9 actions. Open WebUI 0.14.3 : 11 063 jetons pour un message de deux mots avec ses outils intégrés, 12 sans.
+- **Défauts trouvés en essayant** : refus attribué à la mauvaise personne par le modèle ; suite d'une action refusée exécutée quand même. Le second est corrigé, le premier est atténué. Le cours raconte les deux.
+- **Étude de cas** : deux publications d'Anthropic sur son propre produit et un communiqué d'Uber. Le cours signale le conflit d'intérêts.
+- **Non exécuté** : l'incrément 18 avec le profil `reel` (essayé avec le faux modèle, à travers la gateway) ; les intégrations AG-UI des frameworks, dont l'option LangGraph citée d'après sa documentation ; la page dans un lecteur d'écran.
+- **Changé** : Chainlit n'est plus proposé, son dépôt est archivé.
+
 ## Vérifications complétées le 23 décembre 2026
 
 Les évaluations des chapitres 01 à 05 et 34 comptaient 6 QCM et 2 questions ouvertes, au lieu des 10 et 4 demandés par `PROMPT.md`. Elles ont été complétées. Le barème reste sur 20, dont la moitié pour le code, le diagnostic et la conception. Ces mêmes chapitres n'ont toujours aucune photo ni capture, alors que `PROMPT.md` en demande une à trois.
@@ -229,7 +240,7 @@ Les évaluations des chapitres 01 à 05 et 34 comptaient 6 QCM et 2 questions ou
 ## Points ouverts
 
 - **Inventaire** : 489 technologies relevées. Existence, archivage, licence et activité proviennent de GitHub. Architecture et cas d'usage sont remplis pour les 50 technologies pratiquées ; les autres seront complétés au chapitre concerné. Les services commerciaux gardent la mention « à vérifier » pour la licence, ainsi que Camunda.
-- **Liens non vérifiables automatiquement** (HTTP 403) : documentation de MySQL et d'OpenShift.
+- **Liens non vérifiables automatiquement** (HTTP 403 ou 406) : documentation de MySQL et d'OpenShift, communiqué d'Uber (ouvert et lu autrement).
 - **Études de cas** : les thèmes sont fixés, les sources publiques restent à trouver à la rédaction.
 - **vLLM, SGLang, fine-tuning et vidéo** : non essayés sur ce GPU.
 - **Montage SSHFS** : le 24 décembre 2026, des lectures étaient refusées par vagues (« Operation not permitted »). Le travail se fait sur une copie locale, recopiée puis comparée.

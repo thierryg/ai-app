@@ -1,0 +1,44 @@
+# Une interface prête à l'emploi, Open WebUI, branchée sur la gateway du chapitre 9. Elle ne connaît ni le modèle, ni son adresse.
+name: cursus-interface
+
+services:
+  gateway:
+    build:
+      context: .
+      additional_contexts: {atelier: ../../../09/solution/python3}
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY --from=atelier gateway.py /gateway.py
+        COPY gateway.json /config.json
+        USER 65534:65534
+        CMD ["python3", "-u", "/gateway.py", "/config.json"]
+    environment: {HOTE: 0.0.0.0, PORT: "8000"}
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+
+  interface:
+    image: ghcr.io/open-webui/open-webui:v0.14.3-slim
+    environment:
+      OPENAI_API_BASE_URL: http://gateway:8000/v1
+      OPENAI_API_KEY: ${CLE_EQUIPE:-tp-interface}
+      OPENAI_API_CONFIGS: '{"0": {"enable": true, "model_ids": ["assistant"]}}'   # La gateway ne publie pas de liste : on la déclare.
+      DEFAULT_MODEL_METADATA: '{"capabilities": {"builtin_tools": false}}'   # Sinon, ses outils partent avec chaque question.
+      ENABLE_OLLAMA_API: "False"
+      WEBUI_AUTH: ${WEBUI_AUTH:-False}                 # Sans comptes, pour ce TP sur 127.0.0.1. À activer dès qu'une seconde personne s'en sert.
+      ENABLE_SIGNUP: "False"
+      OFFLINE_MODE: "True"
+      ENABLE_VERSION_UPDATE_CHECK: "False"
+      ENABLE_TITLE_GENERATION: "False"
+      ENABLE_TAGS_GENERATION: "False"
+      ENABLE_FOLLOW_UP_GENERATION: "False"
+      DEFAULT_LOCALE: fr-FR
+    volumes: ["interface:/app/backend/data"]
+    ports: ["127.0.0.1:8121:8080"]
+    depends_on: [gateway]
+
+networks:
+  default: {name: cursus-inference, external: true}
+
+volumes:
+  interface: {}

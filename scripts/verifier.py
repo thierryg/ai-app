@@ -183,7 +183,7 @@ def adresse_valide(url):
             with urllib.request.urlopen(urllib.request.Request(url, headers=entetes), timeout=15):
                 return None
         except urllib.error.HTTPError as erreur:
-            if erreur.code in (401, 403, 405, 429):
+            if erreur.code in (401, 403, 405, 406, 429):
                 return f"non vérifiable (HTTP {erreur.code}) : {url}", False
             motif = f"HTTP {erreur.code}"
             if erreur.code in (404, 410):

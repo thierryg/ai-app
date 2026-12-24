@@ -1,0 +1,28 @@
+{
+ "equipes": {
+  "interface": {
+   "cle_sha256": "09f06854606bf5f333c9cfbb31cc99897a10c1ec7fd5822d5c3142dfe57c65bb",
+   "budget_jour": 0.05,
+   "requetes_minute": 30,
+   "modeles": [
+    "assistant"
+   ]
+  }
+ },
+ "modeles": {
+  "assistant": [
+   {
+    "nom": "local",
+    "url": "http://cursus-llamacpp:8080/v1",
+    "modele": "4b-q4_k_m",
+    "entree": 0.02,
+    "cache": 0.02,
+    "sortie": 0.1,
+    "delai_ms": 120000
+   }
+  ]
+ },
+ "sortie_max": 1024,
+ "echecs_max": 3,
+ "repos_ms": 5000
+}

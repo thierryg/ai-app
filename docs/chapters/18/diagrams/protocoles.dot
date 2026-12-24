@@ -1,0 +1,3 @@
+digraph { rankdir=LR; nodesep=0.4; ranksep=1.1; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  P [label="une personne", fillcolor=white]; I [label="interface", fillcolor="#EAF4EC", color="#3C7D4E"]; A [label="agent"]; O [label="outils, données"]; B [label="un autre agent"];
+  P -> I [label="regarde,\ndécide", dir=both]; I -> A [label="AG-UI", dir=both, penwidth=2.5, color="#3C7D4E"]; A -> O [label="MCP", dir=both]; A -> B [label="A2A", dir=both]; }

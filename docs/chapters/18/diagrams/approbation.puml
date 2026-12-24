@@ -1,0 +1,21 @@
+@startuml
+actor "Ana" as P
+participant "Page" as I
+participant "Console" as C
+participant "Registre" as R
+participant "Salle des\nmachines" as M
+C -> M : aperçu : redémarrer api
+M --> C : 41 personnes, version 7
+C -> I : RUN_FINISHED, interrupt\nmessage, expiresAt, empreinte
+I -> P : « 41 personnes seront coupées »
+P -> I : Accepter
+I -> C : POST /agent, resume\napproved, empreinte
+C -> M : aperçu, de nouveau
+M --> C : identique
+C -> R : décision : ana, accord
+note over R : écrit **avant** d'agir
+C -> M : action, version 7\nIdempotency-Key : l'appel
+M --> C : faite
+C -> R : résultat
+C -> I : TOOL_CALL_RESULT, puis la suite
+@enduml

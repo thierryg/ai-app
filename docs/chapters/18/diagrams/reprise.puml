@@ -1,0 +1,17 @@
+@startuml
+participant "Page" as I
+participant "Console" as C
+participant "Modèle" as M
+I -> C : POST /agent
+C -> M : question
+C --> I : événements 0 à 12
+I -[#C8553D]x C : la connexion tombe
+note over I : « connexion perdue »\nsurtout pas « terminé »
+M --> C : la suite
+note over C : l'exécution continue
+I -> C : GET /fils/nuit-24
+C --> I : RUN_STARTED, photo des messages, de l'état
+C --> I : tous les événements, de 0 à 40
+note over I : la photo **remplace**,\nelle ne s'ajoute pas
+C --> I : la suite, en direct
+@enduml

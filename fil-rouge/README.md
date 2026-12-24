@@ -160,3 +160,15 @@ AGENT=equipe python3 -m assistant.web               # depuis fil-rouge/api
 ```
 
 Rassembler ne coûte aucun appel : le programme place les deux réponses côte à côte, avec leurs preuves. Si un agent échoue, la réponse le dit. `AGENT=1` garde l'agent unique : mesurez les deux sur vos questions avant de choisir. Les tests sont dans `api/test_equipe.py`.
+
+## Incrément 18 : agir, avec un accord
+
+Jusqu'ici, la plateforme lisait et expliquait. Elle peut maintenant agir, à une condition : une décision inscrite au registre, avant l'action.
+
+```bash
+docker compose --profile reel --profile console up -d --build --wait
+xdg-open http://127.0.0.1:8122                      # jeton d'exercice : ana
+docker compose exec console cat /donnees/audit.jsonl
+```
+
+La console est celle de l'atelier du chapitre 18. Elle passe par la gateway : ses jetons sont comptés avec les autres. Les services qu'elle redémarre sont **simulés** (`salle`). Le chapitre 20 donnera à ces actions une reprise sur panne, le chapitre 23 de vrais comptes.

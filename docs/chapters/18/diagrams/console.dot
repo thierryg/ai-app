@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.45; ranksep=0.35; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  P [label="1. page\nvue.mjs, page.mjs", fillcolor=white]; C [label="2. recevoir\ndroits, forme, une seule fois"]; M [label="3. modèle\npropose", fillcolor="#FDF6E8", color="#B8791F"]; A [label="4. aperçu\nce qui se passerait"]; G [label="5. règle\nréversible, 0 touché ?", fillcolor="#EAF4EC", color="#3C7D4E"];
+  H [label="6. attente\nenregistrée sur disque", fillcolor="#FDF6E8", color="#B8791F"]; D [label="7. décision\nempreinte comparée"]; R [label="8. registre\naudit.jsonl", fillcolor="#EAF4EC", color="#3C7D4E"]; X [label="9. action\nclé = numéro de l'appel", fillcolor="#FBF1EE", color="#C8553D"];
+  {rank=same; P; C; M} P -> C -> M; {rank=same; H; G; A} {rank=same; D; R; X}
+  M -> A; H -> G [dir=back, label=" non "]; G -> A [dir=back]; H -> D [label=" oui / non"]; D -> R -> X; G -> R [label=" oui, signé\n « règle »"];
+  D -> H [label="a changé ", style=dashed, color="#C8553D", constraint=false]; P -> H [style=invis]; C -> G [style=invis]; A -> X [style=invis]; X -> M [label=" résultat", style=dashed, constraint=false]; }

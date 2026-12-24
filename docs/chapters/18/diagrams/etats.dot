@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.55; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  A [label="repos"]; B [label="en cours\nétape : réflexion, outils"]; D [label="attend votre\ndécision", fillcolor="#FDF6E8", color="#B8791F"];
+  F [label="terminé", fillcolor="#EAF4EC", color="#3C7D4E"]; X [label="arrêté\npar vous", fillcolor="#FBF1EE", color="#C8553D"]; E [label="en échec\nraison connue", fillcolor="#FBF1EE", color="#C8553D"]; P [label="connexion perdue\nissue inconnue", style="rounded,filled,dashed", fillcolor="#FBF1EE", color="#C8553D"];
+  A -> B [label="question"]; B -> D [label="action à valider"]; D -> B [label="décision"]; B -> F; B -> X; B -> E; B -> P [style=dashed]; P -> B [label="reprise du flux", style=dashed]; }

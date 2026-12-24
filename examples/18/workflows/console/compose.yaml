@@ -1,0 +1,48 @@
+# La console d'approbation, devant une petite salle des machines. Le modèle est celui du chapitre 5.
+# Les jetons ci-dessous ne protègent que ce TP, sur ce poste. Un vrai déploiement les reçoit d'un coffre (chapitre 23).
+name: cursus-console
+
+x-commun: &commun
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+
+services:
+  monde:                                               # Il n'est pas publié : seul un accord inscrit au registre l'atteint.
+    <<: *commun
+    build: &python
+      context: ../..
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY monde/monde.py solution/python3/console.py page/page.html page/page.mjs page/vue.mjs /ex/
+        RUN install -d -o 65534 -g 65534 /donnees
+        ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+        USER 65534:65534
+    command: ["python3", "/ex/monde.py", "--port", "8000", "--hote", "0.0.0.0"]
+    healthcheck: &sante {test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/sante', timeout=2)"], interval: 2s, retries: 15}
+
+  console:
+    <<: *commun
+    build: *python
+    command: ["python3", "/ex/console.py", "8000"]
+    environment:
+      ADRESSE: 0.0.0.0
+      PAGE: /ex
+      DOSSIER: /donnees
+      MONDE_URL: http://monde:8000
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://cursus-llamacpp:8080/v1}
+      LLM_MODEL: ${LLM_MODEL:-4b-q4_k_m}
+      DELAI_ACCORD: ${DELAI_ACCORD:-900}
+      SEUIL: ${SEUIL:-0}
+      JETONS: '{"ana": {"nom": "ana", "droits": ["lire", "demander", "approuver"]}, "bob": {"nom": "bob", "droits": ["lire", "demander"]}}'
+    volumes: ["registre:/donnees"]
+    ports: ["127.0.0.1:8120:8000"]
+    depends_on: {monde: {condition: service_healthy}}
+    healthcheck: *sante
+
+networks:
+  default: {name: cursus-inference, external: true}
+
+volumes:
+  registre: {}
