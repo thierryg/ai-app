@@ -1,0 +1,5 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.7; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  subgraph cluster_a { label="Vous écrivez"; fontname="Inter"; fontsize=15; color="#9fb0c3"; o [label="outils"]; c [label="consigne"]; r [label="règles de fin"]; }
+  subgraph cluster_b { label="Le framework ajoute"; fontname="Inter"; fontsize=15; color="#C8553D"; node [fillcolor="#FBF1EE", color="#C8553D"]; b [label="boucle et historique"]; t [label="textes et réglages"]; e [label="reprises sur erreur"]; }
+  m [label="requête HTTP\nvers le modèle", fillcolor="#EAF4EC", color="#3C7D4E"];
+  o -> b; c -> t; r -> e; b -> m; t -> m; e -> m; }

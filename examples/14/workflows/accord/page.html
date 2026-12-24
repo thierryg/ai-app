@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Réparations sous accord</title>
+<style>
+  body { font: 16px/1.45 Inter, system-ui, sans-serif; max-width: 62rem; margin: 1.5rem auto; padding: 0 1rem; color: #1c2733; }
+  h1 { font-size: 1.25rem; color: #1D4E89; }
+  form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  select, button { font: inherit; padding: .45rem .7rem; border: 1px solid #9fb0c3; border-radius: 6px; background: #fff; }
+  select { flex: 1; min-width: 0; }
+  button { border: 0; background: #1D4E89; color: #fff; } button.non { background: #C8553D; } button:disabled { background: #9fb0c3; }
+  main { display: grid; grid-template-columns: 1fr 15rem; gap: 1.5rem; }
+  #graphe { display: flex; align-items: center; gap: .6rem; margin: .5rem 0 1rem; color: #5F6C7B; }
+  #graphe span { border: 2px solid #9fb0c3; border-radius: 8px; padding: .35rem .8rem; color: #1c2733; } #graphe .ici { border-color: #C8553D; background: #FBF1EE; font-weight: 600; }
+  #accord { border: 2px solid #C8553D; border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1rem; } #accord p { margin: 0 0 .6rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 4rem 6rem 1fr auto; gap: .5rem; padding: .35rem .6rem; border-left: 4px solid #1D4E89; margin-bottom: .3rem; background: #F4F7FB; }
+  code { font: .9em "JetBrains Mono", monospace; overflow-wrap: anywhere; } small { color: #5F6C7B; }
+  aside div { padding: .3rem .6rem; border-radius: 6px; margin-bottom: .3rem; background: #EAF4EC; } aside .panne { background: #FBF1EE; color: #a33d23; }
+  #etat { font-weight: 600; min-height: 1.5rem; }
+</style>
+<h1>Réparations sous accord</h1>
+<form><select id="tache" aria-label="Mission"></select><button id="lancer">Lancer</button><button id="panne" type="button" class="non">Couper le programme</button></form>
+<div id="graphe"><span>decider</span>→<span>approuver</span>→<span>agir</span>→ decider, ou fin</div>
+<main><section>
+  <div id="accord" hidden><p></p><button id="oui">Accepter</button> <button id="non" class="non">Refuser</button></div>
+  <ol id="journal"></ol><div id="etat"></div><button id="reprise" hidden>Reprendre</button></section><aside id="monde"></aside></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const element = (nom, texte, classe = "") => Object.assign(document.createElement(nom), { textContent: texte, className: classe });
+const envoyer = (chemin, corps = {}) => fetch(chemin, { method: "POST", body: JSON.stringify(corps) });
+let mission = localStorage.mission;                              // La page aussi peut se fermer et revenir.
+
+async function rafraichir() {
+  const [toutes, monde] = await Promise.all(["/missions", "/monde"].map(async (c) => (await fetch(c)).json()));
+  $("#monde").replaceChildren(...Object.entries(monde.services).map(([nom, s]) => element("div", `${nom} : ${s.etat}`, s.etat === "en marche" ? "" : "panne")));
+  const m = toutes.find((x) => x.mission === mission);
+  if (!m) return;
+  document.querySelectorAll("#graphe span").forEach((s) => s.classList.toggle("ici", s.textContent === m.suivant[0]));
+  const attente = m.active ? [] : m.attente.flat();
+  $("#accord").hidden = !attente.length;
+  $("#accord p").textContent = "L'agent demande : " + attente.map((a) => `${a.outil}(${a.service})`).join(", ");
+  $("#journal").replaceChildren(...m.journal.map((l) => {
+    const li = element("li", "");
+    li.append(element("small", `tour ${l.tour}`), element("strong", l.etat), element("code", l.outil ? `${l.outil}(${l.arguments.service ?? ""})` : l.raison ?? ""), element("small", l.statut ?? ""));
+    return li;
+  }));
+  $("#lancer").disabled = m.active;
+  $("#reprise").hidden = m.active || attente.length > 0 || !m.suivant.length;
+  $("#etat").textContent = m.fin ? `${m.fin.issue} : ${m.fin.compte_rendu}` : attente.length ? "En attente de votre accord. Aucun calcul en cours." : `Nœud suivant : ${m.suivant[0]}…`;
+}
+
+async function veiller() {
+  try { await rafraichir(); } catch { $("#etat").textContent = "Programme coupé. La page attend son retour…"; }
+  setTimeout(veiller, 700);
+}
+
+$("form").addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  const r = await (await envoyer("/missions", { tache: $("#tache").value })).json();
+  if (r.mission) mission = localStorage.mission = r.mission;
+});
+for (const [id, accord] of [["#oui", true], ["#non", false]]) $(id).addEventListener("click", () => { $("#accord").hidden = true; envoyer("/accord", { mission, accord }); });
+$("#reprise").addEventListener("click", () => envoyer("/reprise"));
+$("#panne").addEventListener("click", () => envoyer("/panne").catch(() => {}));
+
+(async () => {
+  for (const t of await (await fetch("/taches")).json()) $("#tache").append(Object.assign(element("option", t.demande), { value: t.nom }));
+  if (location.hash) mission = location.hash.slice(1);           // #identifiant montre une mission précise.
+  veiller();
+})();
+</script>
+</html>

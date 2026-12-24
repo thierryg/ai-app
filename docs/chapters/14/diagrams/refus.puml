@@ -1,0 +1,14 @@
+@startuml
+participant "Votre code" as V
+participant "Pydantic AI" as P
+participant "Modèle" as M
+V -> P : run_sync(demande, deps)
+P -> M : outils, et le type de sortie
+M --> P : issue = « à peu près », minutes = 90
+P -> P : validation : deux erreurs
+P -> M : les deux erreurs, champ par champ
+M --> P : issue = « resolu », minutes = 12
+P -> V : votre validateur : est-ce prouvé ?
+V --> P : oui
+P --> V : Bilan(issue='resolu', minutes=12)
+@enduml

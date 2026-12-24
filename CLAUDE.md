@@ -71,5 +71,5 @@ Le dépôt est sur SSHFS : Docker ne peut pas le monter avec `-v`. Passer par `s
 
 - `examples/NN/solution/<langage>/Makefile` avec les cibles `construire` et `executer`.
 - Les tests de `examples/NN/tests/` sont communs à tous les langages. Le faux serveur LLM est fourni par `LLM_BASE_URL`.
-- Un dossier de tests qui a besoin de PyTorch contient un fichier `.image-ia` : il est testé dans l'image `ia`.
+- Un dossier de tests qui a besoin de PyTorch contient un fichier `.image-ia` : il est testé dans l'image `ia`. Un fichier `.image-agents` fait de même avec l'image `agents` ; son contenu nomme l'environnement (`langgraph`, `pydantic`, `crewai`).
 - C et C++ : `-Wall -Wextra`, AddressSanitizer et UBSan.

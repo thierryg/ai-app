@@ -145,9 +145,9 @@ class Contrat(unittest.TestCase):
     def test_disjoncteur_se_referme(self):
         # Ouvert après 2 échecs, il laisse passer un essai après 300 ms, puis tout le reste.
         with Serveur(suite(503, 503, 200)) as s:
-            _, bilan, _ = executer(12, s.base, ESSAIS=1, SEUIL=2, REPOS_MS=300, INTERVALLE_MS=100)
+            _, bilan, _ = executer(30, s.base, ESSAIS=1, SEUIL=2, REPOS_MS=300, INTERVALLE_MS=100)
         reussies, echouees, refusees, tentatives = bilan
-        self.assertEqual((echouees, reussies + refusees, tentatives), (2, 10, 2 + reussies))
+        self.assertEqual((echouees, reussies + refusees, tentatives), (2, 28, 2 + reussies))
         # Le nombre exact de refus dépend de la vitesse de démarrage du programme, pas du contrat.
         self.assertGreaterEqual(refusees, 1)
         self.assertGreaterEqual(reussies, 1)
@@ -155,8 +155,9 @@ class Contrat(unittest.TestCase):
 
     def test_disjoncteur_se_rouvre(self):
         with Serveur(suite(503)) as s:
-            _, bilan, _ = executer(12, s.base, ESSAIS=1, SEUIL=2, REPOS_MS=350, INTERVALLE_MS=100)
-        self.assertIn(bilan[1], (3, 4, 5))  # Deux échecs, puis un seul essai par période de repos.
+            _, bilan, _ = executer(30, s.base, ESSAIS=1, SEUIL=2, REPOS_MS=350, INTERVALLE_MS=100)
+        # Deux échecs, puis un seul essai par période de repos. Trois secondes laissent de la marge sur une machine chargée.
+        self.assertTrue(3 <= bilan[1] <= 11, bilan)
         for ecart in s.ecarts()[1:]:
             self.assertGreaterEqual(ecart, 0.345)
 

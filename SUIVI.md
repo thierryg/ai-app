@@ -18,8 +18,9 @@
 | 11 | Chapitre 11 | Terminé, relu en image |
 | 12 | Chapitre 12 | Terminé, relu en image |
 | 13 | Chapitre 13 | Terminé, relu en image |
-| 14 | Chapitre 14 | En cours : solutions, exemples, mini-labs et incident testés |
-| 15 à 32 | Chapitres 15 à 32 | En attente |
+| 14 | Chapitre 14 | Terminé, relu en image |
+| 15 | Chapitre 15 | En cours : solutions, exemples, mini-labs et incident testés |
+| 16 à 32 | Chapitres 16 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -169,7 +170,16 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Résultats à retenir** : 7 missions sur 10 pour les trois architectures avec le 4B, comme un script fixe. Une consigne d'une phrase fait mieux que nos six règles (8 sur 10). Quand un service meurt après son redémarrage, le contrôle de fin supprime les deux faux succès sur dix.
 - **Corrigé en route** : notre détecteur de boucle arrêtait des missions qui avançaient. L'erreur est racontée dans le cours.
 - **Limites** : un seul passage par mission, dix missions, deux petits modèles. L'incrément du fil rouge est testé avec des serveurs simulés.
-- **Gabarit** : les en-têtes de tableau orphelins en haut de page sont corrigés pour tous les chapitres. Les PDF des chapitres 01 à 12 et 34 sont à régénérer.
+- **Gabarit** : les en-têtes de tableau orphelins en haut de page sont corrigés pour tous les chapitres. Les PDF des chapitres 01 à 12 et 34 ont été régénérés.
+
+## Chapitre 14, terminé le 24 décembre 2026
+
+- **Fait** : cours (20 pages), 34 slides de contenu avec notes, 6 exemples, 3 mini-labs, atelier en LangGraph, Pydantic AI et CrewAI (13 tests communs), workflow d'accord humain avec coupure et reprise, incident sur relevé réel, vérification, démonstration. Image Docker `agents` : cinq environnements isolés.
+- **Vérifié** : dix missions réelles avec chacun des trois frameworks ; requêtes interceptées pour cinq frameworks ; incident reproduit avec quatre versions de CrewAI ; une mission sous accord coupée puis reprise avec le vrai modèle.
+- **Résultats à retenir** : 7, 8 et 8 missions sur 10, contre 7 sans framework ; aucun faux succès. Une version mineure (CrewAI 1.8.1 → 1.9.0) suffit à ce qu'aucun outil ne s'exécute.
+- **Corrigé en route** : un nœud LangGraph modifiait l'état reçu, ce qui faussait parfois l'état enregistré après une coupure. L'erreur est racontée dans le cours. Les dix missions LangGraph ont été mesurées avant cette correction, qui ne change pas les requêtes.
+- **Tests du chapitre 02** : deux tests du disjoncteur échouaient sur une machine chargée. Ils ont maintenant trois secondes de marge, et passent dans les sept langages.
+- **Limites** : un seul passage par mission. L'article de l'étude de cas est lu dans l'archive web.archive.org : le site d'origine ne répond plus.
 
 ## Vérifications complétées le 23 décembre 2026
 

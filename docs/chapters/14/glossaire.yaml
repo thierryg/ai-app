@@ -1,0 +1,39 @@
+- terme: Arête conditionnelle
+  anglais: conditional edge
+  definition: Flèche d'un graphe dont la destination est choisie par une fonction, au moment de l'exécution.
+- terme: Checkpointer
+  anglais: checkpointer
+  definition: Composant qui enregistre l'état d'un graphe après chaque étape, pour pouvoir le reprendre.
+- terme: Crochet
+  anglais: hook
+  definition: Fonction que le framework appelle à un moment précis, par exemple juste avant un appel au modèle.
+- terme: Dépendance injectée
+  anglais: injected dependency
+  definition: Objet donné à l'agent au lancement, au lieu d'être créé par lui. Un test peut en fournir un faux.
+- terme: Équipe
+  anglais: crew
+  definition: Dans CrewAI, plusieurs agents décrits par un rôle, qui se passent des résultats de tâche en tâche.
+- terme: Fil
+  anglais: thread
+  definition: Dans LangGraph, l'identifiant qui relie tous les états enregistrés d'une même mission.
+- terme: Framework
+  anglais: framework
+  definition: Bibliothèque qui tient la boucle principale et appelle votre code, et non l'inverse.
+- terme: Garde-fou
+  anglais: guardrail
+  definition: Contrôle placé sur une entrée ou une sortie, qui peut la refuser.
+- terme: Interruption
+  anglais: interrupt
+  definition: Arrêt volontaire d'un graphe, qui attend une réponse extérieure sans occuper de calcul.
+- terme: Nœud
+  anglais: node
+  definition: Étape d'un graphe. Une fonction qui reçoit l'état et rend ce qu'elle change.
+- terme: Réducteur
+  anglais: reducer
+  definition: Règle qui dit comment fusionner une nouvelle valeur avec l'ancienne, par exemple ajouter au lieu de remplacer.
+- terme: Télémétrie
+  anglais: telemetry
+  definition: Mesures d'usage qu'un logiciel envoie à son éditeur.
+- terme: Version épinglée
+  anglais: pinned version
+  definition: Numéro de version exact, écrit dans le projet. Une mise à jour devient alors une décision.

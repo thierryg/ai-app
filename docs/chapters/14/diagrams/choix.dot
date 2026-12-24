@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.5; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="Votre boucle tient-elle\nen deux cents lignes ?"]; b [label="Faut-il attendre, reprendre,\nou montrer un graphe ?"]; c [label="La sortie doit-elle être\nun objet strict ?"]; d [label="Voulez-vous essayer vite\nune équipe de rôles ?"];
+  node [fillcolor="#EAF4EC", color="#3C7D4E"]; z [label="gardez votre code"]; l [label="LangGraph"]; p [label="Pydantic AI"]; k [label="CrewAI, puis mesurez"]; n [label="revenez au besoin"];
+  a -> b [label="  non"]; b -> c [label="  non"]; c -> d [label="  non"]; d -> n [label="  non"];
+  { rank=same; a; z } { rank=same; b; l } { rank=same; c; p } { rank=same; d; k }
+  a -> z [label="oui"]; b -> l [label="oui"]; c -> p [label="oui"]; d -> k [label="oui"]; }

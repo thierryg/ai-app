@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.5; ranksep=0.65; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  s [label="début", shape=circle, fontsize=13, margin="0.02"]; d [label="1 DÉCIDER\nle modèle propose"]; p [label="2 APPROUVER\nune personne répond", fillcolor="#FBF1EE", color="#C8553D"]; a [label="3 AGIR\nle programme exécute"]; f [label="fin", shape=doublecircle, fontsize=13, margin="0.02", fillcolor="#EAF4EC", color="#3C7D4E"];
+  db [label="SQLite\nun état par nœud", shape=cylinder, fillcolor="#F4F7FB"];
+  s -> d; d -> p [label="réparation"]; d -> a [label="lecture"]; p -> a; a -> d [label="continuer"]; a -> f [label="fin prouvée"]; d -> f [label="budget"]; { rank=same; p; db } p -> db [dir=both, style=dashed, label="attend"]; }

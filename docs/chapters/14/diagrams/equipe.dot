@@ -1,0 +1,3 @@
+digraph { rankdir=LR; nodesep=0.45; ranksep=0.6; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  q [label="tâche 1\npourquoi en panne ?"]; e [label="Enquêteur\nun rôle, un but"]; r [label="« Le disque du\ncache est plein. »", shape=note, fillcolor="#F4F7FB"]; t [label="tâche 2\nécrire la consigne"]; w [label="Rédacteur\nun rôle, un but"]; f [label="consigne", fillcolor="#EAF4EC", color="#3C7D4E"];
+  q -> e -> r; r -> w [label="copié dans\nla requête"]; t -> w -> f; }
