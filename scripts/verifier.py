@@ -199,7 +199,7 @@ def liens():
                 *(RACINE / "docs").rglob("*.yaml"), *(RACINE / "examples").rglob("*.md")]
     for fichier in fichiers:
         for url in re.findall(r"https?://(?:[^\s<>()\"'{}`|,]|,(?=[\w-]))+", sans_code(fichier.read_text())):
-            if not re.match(r"https?://(?:127\.|localhost)", url):
+            if not re.match(r"https?://(?:127\.|[^/.]+(?:[:/]|$))", url):
                 adresses.setdefault(url.rstrip(".;:*]"), str(fichier.relative_to(RACINE)))
     with concurrent.futures.ThreadPoolExecutor(32) as executeur:
         for (url, origine), resultat in zip(adresses.items(), executeur.map(adresse_valide, adresses)):
@@ -211,8 +211,27 @@ def liens():
                     print(f"  avertissement, {message}")
 
 
+def langages():
+    """Six langages par atelier. Ce qui reste à porter est déclaré dans docs/langages.yaml, et n'y reste pas une fois fait."""
+    regle = lire_yaml(RACINE / "docs/langages.yaml")
+    exceptions, a_porter = regle["exceptions"], regle["a_porter"] or {}
+    for solution in sorted(RACINE.glob("examples/*/solution")):
+        chapitre = solution.parent.name
+        if chapitre == "00" or chapitre in exceptions:
+            continue
+        absents = {nom for nom in regle["obligatoires"] if not (solution / nom / "Makefile").exists()}
+        declares = set(a_porter.get(chapitre, []))
+        for nom in sorted(absents - declares):
+            yield f"examples/{chapitre}/solution : version {nom} absente"
+        for nom in sorted(declares - absents):
+            yield f"docs/langages.yaml : {chapitre} {nom} est fait, retirez la ligne"
+    reste = sum(map(len, a_porter.values()))
+    if reste:
+        print(f"  avertissement, {reste} versions encore à porter (docs/langages.yaml)")
+
+
 CONTROLES = {"syllabus": syllabus, "inventaire": inventaire, "trame": trame, "slides": slides,
-             "references": references, "credits": credits_images, "secrets": secrets, "liens": liens}
+             "references": references, "credits": credits_images, "langages": langages, "secrets": secrets, "liens": liens}
 
 
 def principal():

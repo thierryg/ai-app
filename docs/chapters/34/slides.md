@@ -579,7 +579,7 @@ La vraie question : *l'équipe est-elle débutante ?*
 
 - `choisir` : éliminer, noter, expliquer
 - `veiller` : comparer au réel
-- Python, Go ou Rust
+- C, C++23, Go, Rust, Node.js ou Python
 - 17 tests communs, sans Internet
 - Durée : 3 heures
 

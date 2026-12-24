@@ -385,17 +385,21 @@ Volumes indicatifs : 40 à 70 pages de cours, 35 à 50 slides. L'ensemble doit p
 
 ### Langages
 
+**Règle permanente** (commanditaire, 24 décembre 2026) : la solution de chaque atelier existe dans **six langages** : C, C++23, Go, Rust, Node.js et Python 3.
+
 | Chapitres | Implémentations |
 |---|---|
-| 01, 02, 06, 08, 11, 13, 16 | **Les sept** : C, C++23, Go, Python 3, Rust, Node.js, Java |
-| 03, 04, 05, 07, 09, 10, 12, 15, 17, 18, 20 à 23, 25, 28 à 30 | Python 3 et au moins deux autres, choisis pour leur intérêt |
-| 14, 19, 26, 27, 31, 32 | Langage natif des outils, autres langages si pertinent |
-| 24, 33 | Selon le sujet |
-| 34 | Python 3 et au moins deux autres |
+| Tous, sauf les lignes suivantes | **Les six** : `c`, `cpp23`, `golang`, `rust`, `nodejs`, `python3` |
+| 01, 02, 06, 08, 11, 13, 16 | Les six, et Java |
+| 07, 10, 18 | Les six, et la version Java déjà écrite |
+| 14, 19, 26, 27, 31, 32 | L'atelier porte sur un outil : langage natif de l'outil, et les six pour tout code qui n'en dépend pas |
+| 24, 33 | Selon le sujet, les six dès qu'un programme est demandé |
 
+- La liste des versions encore à porter est dans `docs/langages.yaml`. `make check` échoue si une version manque sans y figurer. Un chapitre nouveau n'a pas le droit d'y entrer.
+- Quand un outil n'a pas de bibliothèque officielle dans un langage, la version de ce langage respecte le même contrat par un autre moyen, et le README dit lequel.
 - Python 3 est l'implémentation de référence, sauf justification.
-- Les langages absents sont listés avec la raison dans le README de la solution. Ne pas créer de dossier vide ni d'implémentation artificielle.
-- Pour les chapitres à sept langages, l'atelier porte sur un protocole ou un algorithme (HTTP, SSE, JSON-RPC, similarité), pas sur un framework.
+- Un langage absent, s'il est permis par la règle, est listé avec la raison dans le README de la solution. Ne pas créer de dossier vide ni d'implémentation artificielle.
+- Quand les six langages sont demandés, l'atelier porte sur un protocole ou un algorithme (HTTP, SSE, JSON-RPC, similarité), pas sur un framework.
 - Toutes les versions respectent le même contrat et passent **les mêmes tests** de `examples/NN/tests/`.
 - Code idiomatique, dépendances minimales et versions figées. En C et C++ : compilation avec `-Wall -Wextra`, tests sous AddressSanitizer et UBSan.
 - Un **faux serveur LLM déterministe**, local et compatible avec l'API utilisée, permet de lancer tous les tests sans GPU, sans clé et sans réseau. Un essai avec un vrai modèle vient en complément.

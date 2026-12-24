@@ -74,9 +74,13 @@ La limite grandit avec le nombre de recherches : deux passages de plus par quest
 
 Autre détail : une tranche `nil` devient `null` en JSON, là où le contrat attend `[]`. Et la bibliothèque standard de Go ne fait pas la normalisation Unicode NFKC : les deux autres versions l'appliquent, pas celle-ci. Sur notre corpus, rien ne change. Sur des textes extraits de PDF, ajoutez `golang.org/x/text`.
 
+**C, C++23 et Rust : même limite que Go** pour la normalisation NFKC. Pour les minuscules, `to_lowercase` de Rust connaît toutes les langues. En C et en C++, `tolower` ne voit que des octets, et « É » en occupe deux : une fonction traite les lettres du français.
+
+**C : assembler un texte sans compter.** `open_memstream` ouvre un fichier qui vit en mémoire et grandit tout seul. On y écrit avec `fprintf`. Aucune taille à calculer, donc aucune à se tromper.
+
 # Tests et résultats
 
-Les 21 tests communs passent dans les trois langages. Le faux modèle récite un scénario, et le faux service de recherche note chaque demande.
+Les 21 tests communs passent dans les six langages. Le faux modèle récite un scénario, et le faux service de recherche note chaque demande.
 
 Mesures du 24 décembre 2026, modèle Qwen3.5 4B en 4 bits, solution Python :
 

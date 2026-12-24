@@ -585,7 +585,7 @@ après : cedb34e23465
 - Optimiser sans se tromper
 
 ::: notes
-**À dire** : 19 tests, trois langages. Rappeler la règle : test.jsonl reste fermé.
+**À dire** : 19 tests, sept versions. Rappeler la règle : test.jsonl reste fermé.
 
 **Durée** : 2 minutes.
 :::

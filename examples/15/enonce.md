@@ -25,7 +25,7 @@ L'agent d'exploitation oublie tout dès qu'on ferme la fenêtre. S'il tombe pend
 - `examples/15/mesures/comparer.py` : huit mémoires comparées avec un vrai modèle.
 - Votre travail : `examples/15/travail/<langage>/`, avec un `Makefile` et les cibles `construire`, `commande` et `executer`.
 
-Python et Node.js ont SQLite intégré. L'image `langages` fournit la bibliothèque pour C et C++.
+Python et Node.js ont SQLite intégré. L'image `langages` fournit la bibliothèque pour C, C++, Go et Rust.
 
 # Contrat d'entrée et de sortie
 

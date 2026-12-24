@@ -12,7 +12,7 @@ Le support veut interroger ses procédures. On vous remet un dossier : dix docum
 # Prérequis
 
 - Mini-labs du chapitre 10 terminés.
-- Un langage au choix. Les solutions fournies sont en Python, Java et Node.js.
+- Un langage au choix. Les solutions fournies sont en C, C++23, Go, Rust, Node.js, Python et Java.
 - Aucun modèle, aucun courtier : les messages arrivent sur l'entrée standard.
 
 # Architecture de départ

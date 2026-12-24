@@ -536,7 +536,7 @@ astreinte — Interdire — incident
 
 - RAG naïf, puis cinq étapes
 - Une mesure par étape
-- 21 tests communs, trois langages
+- 21 tests communs, six langages
 - À la fin : quelle étape vaut son prix ?
 
 ::: notes

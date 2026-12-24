@@ -13,7 +13,7 @@ Le service du chapitre 11 trouve des passages. Les collègues, eux, veulent une 
 # Prérequis
 
 - Mini-labs du chapitre 12 terminés.
-- Un langage parmi trois : Python, Node.js ou Go.
+- Un langage au choix. Les solutions fournies sont en C, C++23, Go, Rust, Node.js et Python.
 - Pour les mesures : l'image `cursus-ia/recherche:1`, les modèles du chapitre 11, le moteur du chapitre 5. Les tests n'ont besoin de rien : ils simulent le modèle et la recherche.
 
 # Architecture de départ

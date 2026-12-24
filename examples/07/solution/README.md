@@ -76,11 +76,19 @@ Un canal borné limite les demandes simultanées, et chaque goroutine écrit dan
 
 **Python : les fils suffisent.** Le programme attend le réseau, il ne calcule pas. Le verrou global de l'interpréteur ne gêne donc pas.
 
-**Arrondir.** Pour six gains et aucune perte, $p$ vaut exactement 0,03125. Le calcul par logarithmes tombe un cheveu au-dessus : les trois programmes affichent 0,0313, alors que `04_signe.py`, exact, affiche 0,0312. La décision ne change pas. Le test commun accepte les deux.
+**Arrondir.** Pour six gains et aucune perte, $p$ vaut exactement 0,03125. Le calcul par logarithmes tombe un cheveu au-dessus : tous nos programmes affichent 0,0313, alors que `04_signe.py`, exact, affiche 0,0312. La décision ne change pas. Le test commun accepte les deux.
+
+**C++23 : une exception ne change pas de fil toute seule.** Si elle s'échappe d'un fil, le programme s'arrête net. On la range dans un `std::exception_ptr`, et on la relance dans le fil principal.
+
+**Rust : une erreur est une valeur.** Le programme a deux façons d'échouer, donc deux codes de sortie. Une énumération les nomme, et `match` oblige à traiter les deux.
+
+**C : les noms d'en-têtes.** Certaines bibliothèques HTTP envoient `authorization` en minuscules, d'autres `Authorization`. Les deux sont corrects : la norme ignore la casse. Un serveur qui compare lettre à lettre refuse un client valable. Notre propre faux serveur avait ce défaut ; la version Rust l'a révélé.
+
+**Node.js : `suivant++` suffit.** Un seul fil exécute le programme : rien ne peut s'intercaler au milieu de cette instruction.
 
 # Tests et résultats
 
-Les 19 tests communs passent en Python, en Go et en Java. Le modèle y est remplacé par un faux serveur.
+Les 19 tests communs passent dans les sept versions : C, C++23, Go, Rust, Node.js, Python et Java. Le modèle y est remplacé par un faux serveur.
 
 Avec Qwen3.5-2B Q8_0, llama.cpp 1.2.0 et une RTX A500, le 23 décembre 2026 :
 

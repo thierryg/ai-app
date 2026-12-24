@@ -66,7 +66,7 @@ public final class Ingerer {
 
     static int compter(String texte) {
         String propre = texte.strip();
-        return propre.isEmpty() ? 0 : propre.split("\\s+").length;
+        return propre.isEmpty() ? 0 : propre.split("(?U)\\s+").length;
     }
 
     // --- Des octets au texte propre ---

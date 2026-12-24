@@ -225,7 +225,7 @@ réserver, puis régler :  30 dépensés
 
 ## Laisser reposer
 
-![](diagrams/repos.puml){height=62%}
+![](diagrams/repos.puml){height=52%}
 
 Attente moyenne : 6,0 s, puis **1,3 s**
 
@@ -446,7 +446,7 @@ en cache : Comment activer la double authentification…
 - Router et calculer un seuil
 
 ::: notes
-**À dire** : 22 tests, trois solutions : Python, Go, Node.js.
+**À dire** : 22 tests, six solutions, une par langage.
 
 **Durée** : 2 minutes.
 :::

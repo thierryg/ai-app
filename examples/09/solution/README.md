@@ -79,9 +79,26 @@ Succès, refus, panne ou client parti : tous les chemins passent ici.
 
 Le flux demande une attention de plus : un morceau réseau peut couper une ligne, ou même une lettre, en deux. D'où le décodeur et la variable `reste`.
 
+**C, C++23 et Rust : pas de serveur dans la bibliothèque standard.** Le fichier `http` de chaque version en contient un, volontairement petit : un fil par connexion, une demande par connexion. Trois détails y comptent :
+
+- un client qui part ne doit pas tuer le programme (`MSG_NOSIGNAL` en C et en C++) ;
+- chaque lecture a un délai, sinon un client muet occupe un fil pour toujours ;
+- après un refus 413, on lit encore un peu ce que le client envoie. Fermer trop tôt lui ferait perdre la réponse.
+
+En production, prenez une bibliothèque éprouvée, comme `axum` en Rust, et un serveur frontal pour le chiffrement.
+
+**Solder le compte, quoi qu'il arrive.** Une réservation oubliée bloquerait le budget d'une équipe. En C++, un destructeur solde ; en Rust, c'est `Drop`. Aucun chemin de sortie ne peut l'éviter, pas même une exception :
+
+```{include="examples/09/solution/cpp23/gateway.cpp" lignes="115-128"}
+```
+
+En C, rien de tel : la fonction `traiter` n'a que deux sorties, et chacune appelle `solder`. C'est au relecteur de le vérifier.
+
+**Compter des lettres.** La règle `auto` compare une longueur de texte. En C et en C++, `strlen` et `size` comptent des octets : « é » compterait double. On passe par des caractères larges, après `setlocale`.
+
 # Tests et résultats
 
-Les 22 tests communs passent dans les trois langages. Ils couvrent les refus, les budgets simultanés, six formes de panne, la mise au repos, trois cas de flux, le routage et le journal.
+Les 22 tests communs passent dans les six langages. Ils couvrent les refus, les budgets simultanés, six formes de panne, la mise au repos, trois cas de flux, le routage et le journal.
 
 La gateway Python a aussi servi le fil rouge devant le faux modèle : une question de 3 jetons lus et 5 écrits, facturée 560 nanodollars, soit 3 × 20 + 5 × 100.
 

@@ -79,7 +79,7 @@ Après cinq attentes, la réponse prudente est de **revenir**. Une version que l
 
 # Différences entre langages
 
-L'atelier existe en Python, Go et Node.js, trois langages courants pour ces outils.
+L'atelier existe en six langages. Le calcul est le même partout. Ce qui change, c'est la façon de refuser une mauvaise mesure.
 
 **Go : l'absence se confond avec zéro.** Un champ JSON manquant laisse un `int64` à 0. « Aucun échec mesuré » deviendrait « zéro échec ». Les pointeurs distinguent les deux :
 
@@ -90,15 +90,27 @@ L'atelier existe en Python, Go et Node.js, trois langages courants pour ces outi
 
 **Node.js : un seul type de nombre.** `100.5` et `100` ont le même type. `Number.isSafeInteger` refuse les décimales, et les entiers trop grands pour être exacts.
 
-| | Python | Go | Node.js |
-|--------|------|------|------|
-| Fichier à livrer | source et interpréteur | un exécutable | source et Node.js |
-| Champ absent | exception | valeur zéro, silencieuse | `undefined`, silencieux |
-| Entier trop grand | sans limite | débordement silencieux | perte de précision |
+**Rust : le type refuse à votre place.** Un champ absent, nul ou décimal ne peut pas devenir un `i64`. La lecture échoue avant la première ligne de métier.
+
+**C++23 : l'erreur est dans le type de retour.** `std::expected<Entree, std::string>` contient soit les mesures, soit la raison du refus :
+
+```{include="examples/03/solution/cpp23/juge.cpp" lignes="32-42"}
+```
+
+**C : tout nombre JSON est un `double`.** cJSON ne distingue pas `100` de `100.0`. La solution refuse les décimales, et les entiers au-delà de 2^53, qui ne sont plus exacts.
+
+| | Champ absent | Entier trop grand | À livrer |
+|------|-------------|-------------|-------|
+| Python | exception | sans limite | source et interpréteur |
+| Go | valeur zéro, silencieuse | débordement silencieux | un exécutable |
+| Node.js | `undefined`, silencieux | perte de précision | source et Node.js |
+| Rust | erreur à la lecture | `i128`, sinon arrêt en mode débogage | un exécutable |
+| C++23 | exception de `at()` | `__int128`, sinon comportement indéfini | un exécutable |
+| C | pointeur nul, à tester | `__int128`, sinon comportement indéfini | un exécutable |
 
 # Tests et résultats
 
-Les 12 tests communs passent dans les trois langages. L'usine a traité dix-neuf exécutions pendant la préparation du chapitre, mini-labs compris. Le relevé est dans `examples/03/donnees/executions.json`, échecs compris.
+Les 12 tests communs passent dans les six langages. Le C et le C++ sont compilés avec AddressSanitizer et UBSan. L'usine a traité dix-neuf exécutions pendant la préparation du chapitre, mini-labs compris. Le relevé est dans `examples/03/donnees/executions.json`, échecs compris.
 
 # Améliorations possibles
 

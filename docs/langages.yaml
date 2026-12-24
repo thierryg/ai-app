@@ -1,0 +1,10 @@
+# Langages obligatoires pour la solution de chaque atelier. Règle : PROMPT.md, « Langages ». Contrôle : scripts/verifier.py langages
+obligatoires: [c, cpp23, golang, rust, nodejs, python3]
+
+# Ateliers qui portent sur un outil, et non sur un protocole ou un algorithme.
+exceptions:
+  "14": trois frameworks d'agents écrits en Python
+  "19": six plateformes visuelles, et une version en code
+
+# Dette connue. Une ligne disparaît quand la version passe les tests communs.
+a_porter: {}

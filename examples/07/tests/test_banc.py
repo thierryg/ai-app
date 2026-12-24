@@ -33,7 +33,7 @@ class Modele:
                 with verrou:
                     rang = len(moi.requetes)
                     moi.requetes.append(corps)
-                    moi.entetes.append(dict(self.headers.items()))
+                    moi.entetes.append(self.headers)      # Cet objet ignore la casse des noms, comme HTTP.
                     moi.presents += 1
                     moi.record = max(moi.record, moi.presents)
                 texte = repondre(corps["messages"][-1]["content"], rang)

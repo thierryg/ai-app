@@ -341,7 +341,7 @@ Un seul fichier SQLite, quatre tables, huit opérations. Le programme lit une op
 
 **Pourquoi SQLite ?** Un fichier, aucun serveur, et des transactions sûres. Pour plusieurs machines, le même schéma va dans PostgreSQL. Vérifiez alors l'effacement de nouveau : les règles y sont différentes.
 
-**Trois langages.** Python et Node.js ont SQLite intégré. En C++23, nous écrivons l'enveloppe à la main : la connexion et la requête se ferment seules, et la transaction s'annule si personne ne la valide.
+**Six langages.** Python et Node.js ont SQLite intégré. Go passe par cgo, Rust par une petite enveloppe `unsafe`. En C++23, nous écrivons l'enveloppe à la main : la connexion et la requête se ferment seules, et la transaction s'annule si personne ne la valide.
 
 ```{include="examples/15/solution/cpp23/memoire.cpp" lignes="95-110"}
 ```

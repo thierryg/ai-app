@@ -75,9 +75,15 @@ La personne et la date sont dans la requête SQL. Le tri vient ensuite. Dans l'o
 ```{include="examples/15/solution/cpp23/memoire.cpp" lignes="95-110"}
 ```
 
+**Go : appeler SQLite par cgo.** La bibliothèque standard n'a pas de pilote. Quelques fonctions C suffisent ici. En production, prenez `modernc.org/sqlite`, qui évite le compilateur C, ou `mattn/go-sqlite3`.
+
+**Rust : tout le code `unsafe` dans un fichier.** Le compilateur ne peut pas vérifier un appel à une bibliothèque C. On enferme donc ces appels dans `sqlite.rs`, et `Drop` rend les ressources. Le reste du programme garde ses garanties. En production, prenez `rusqlite`.
+
+**C : la même interface, sans filet.** Chaque sortie de fonction doit fermer ce qui a été ouvert. Comparez avec la classe `Transaction` de la version C++.
+
 # Tests et résultats
 
-Les 18 tests communs passent en Python, Node.js et C++23. Le test 06 tue le programme avec le signal `SIGKILL`, pendant que l'outil travaille. Le test 17 relit les fichiers octet par octet.
+Les 18 tests communs passent dans les six langages. Le test 06 tue le programme avec le signal `SIGKILL`, pendant que l'outil travaille. Le test 17 relit les fichiers octet par octet.
 
 | Ce que le modèle reçoit | Présent, sur 12 | Passé, sur 10 | Inconnu, sur 8 | **Total, sur 30** | Jetons lus |
 |--------|--|--|--|--|--|

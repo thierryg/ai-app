@@ -56,7 +56,7 @@ Relisez la condition `code not in (200, 404)`. Seules deux réponses permettent 
 
 # Différences entre langages
 
-L'atelier existe en Python, Go et Rust. Le C, le C++, Java et Node.js n'apporteraient ici aucune idée nouvelle : le sujet est la prudence du raisonnement, pas le langage.
+L'atelier existe en six langages. Le sujet reste la prudence du raisonnement : chaque langage la rend plus ou moins facile à oublier.
 
 **Go : `nil` n'est pas une liste vide.** Une tranche non initialisée s'écrit `null` en JSON, et le programme suivant échoue. De plus, une `map` se parcourt dans un ordre aléatoire. Sans tri, la raison affichée changerait d'une exécution à l'autre.
 
@@ -70,11 +70,17 @@ L'atelier existe en Python, Go et Rust. Le C, le C++, Java et Node.js n'apporter
 
 La bibliothèque standard de Rust ne lit pas les dates. Plutôt qu'une dépendance, dix lignes calculent le nombre de jours. L'année y commence en mars : le 29 février devient le dernier jour et ne dérange plus personne.
 
+**C++23 : le doute, avec `std::variant`.** Quatre petites structures jouent le rôle des quatre cas. `std::visit` ne compile pas s'il en manque un. La date se lit avec `std::chrono::parse`, sans calcul à la main.
+
+**C : rien n'oblige à y penser.** Le code HTTP est un simple entier, et 0 veut dire « aucune réponse ». La discipline vient de la condition, la même qu'en Python : seuls 200 et 404 autorisent une conclusion.
+
+**Node.js : `fetch` ne se plaint pas.** Une réponse 500 n'est pas une exception. Et `notes[nom]` trouve aussi les propriétés héritées : pour un acteur nommé « constructor », il rendrait une fonction. D'où `Object.hasOwn`.
+
 **Python : le plus court.** `match` sur la liste des arguments sert à la fois d'aiguillage et de contrôle d'usage.
 
 # Tests et résultats
 
-Les 17 tests passent dans les trois langages. Un relevé réel de dix dépôts, le 23 décembre 2026, a donné dix projets vérifiés et aucun changement.
+Les 17 tests passent dans les six langages. Un relevé réel de dix dépôts, le 23 décembre 2026, a donné dix projets vérifiés et aucun changement.
 
 **Limite observée.** Le catalogue contient 85 dépôts sur GitHub, et le quota sans jeton est de 60 requêtes par heure. Un relevé complet sans jeton se termine donc avec le code 3. C'est le comportement voulu : il annonce qu'il est incomplet.
 

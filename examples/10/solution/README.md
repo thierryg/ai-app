@@ -76,9 +76,25 @@ L'état est écrit **avant** la sortie. Si le programme tombe entre les deux, le
 
 Autre écart : le tri. `localeCompare` suit la langue de la machine. Pour un résultat identique partout, on compare les octets.
 
+**Go, Rust, C et C++ : pas de normalisation Unicode.** « é » peut s'écrire en une lettre, ou en « e » suivi d'un accent. Les bibliothèques standard de ces quatre langages ne savent pas les réunir. Une petite table compose les lettres du français. Elle ne suffirait pas au vietnamien : prenez alors ICU, `golang.org/x/text` ou `unicode-normalization`.
+
+**Go : des expressions rationnelles sans surprise.** Elles s'exécutent en un temps proportionnel au texte, même sur une entrée piégée. Le prix : pas de référence arrière. Il faut une règle par balise HTML, au lieu d'une seule pour toutes.
+
+**C++23 : la durée de vie d'un objet temporaire.** Cette boucle doit nommer l'objet qu'elle parcourt :
+
+```{include="examples/10/solution/cpp23/ingerer.cpp" lignes="528-530"}
+```
+
+Sans cette variable, la boucle lisait une mémoire déjà rendue, et les tests passaient parfois. AddressSanitizer l'a vu au premier essai. C++23 corrige la règle du langage, mais pas encore le compilateur GCC 14 utilisé ici.
+
+**C et Java : qu'est-ce qu'un espace ?** Notre comparaison a trouvé un écart de un mot entre Java et les autres. En Java, `\s` ne reconnaît que les espaces ASCII. Le drapeau `(?U)` lui apprend ceux d'Unicode. En C, `iswspace` dépend de la langue réglée avec `setlocale` : sans cet appel, aucun accent n'est reconnu.
+
 # Tests et résultats
 
-Les 27 tests communs passent dans les trois langages. Sur le corpus complet, les trois sorties ont été comparées champ par champ : 13 documents, 48 fragments, 7 refus, mêmes identités.
+Les 27 tests communs passent dans les sept versions : C, C++23, Go, Rust, Node.js, Python et Java. Leurs sorties ont été comparées champ par champ :
+
+- corpus complet : 13 documents, 48 fragments, 7 refus, mêmes identités ;
+- quinze textes difficiles, écrits pour l'occasion : accents décomposés, espaces rares, entités HTML, secrets. Sept documents acceptés, huit refusés, partout les mêmes.
 
 Non essayé : un corpus de plus de vingt documents, des pages HTML quelconques, d'autres langues que le français.
 

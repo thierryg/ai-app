@@ -69,7 +69,8 @@ Le dépôt est sur SSHFS : Docker ne peut pas le monter avec `-v`. Passer par `s
 
 ## Code des ateliers
 
+- **Six langages pour la solution de chaque atelier : `c`, `cpp23`, `golang`, `rust`, `nodejs`, `python3`** (règle du commanditaire, 24 décembre 2026 ; exceptions dans `PROMPT.md`, « Langages »). Java reste là où il existe. Versions encore à porter : `docs/langages.yaml`, contrôlé par `make check`.
 - `examples/NN/solution/<langage>/Makefile` avec les cibles `construire` et `executer`.
 - Les tests de `examples/NN/tests/` sont communs à tous les langages. Le faux serveur LLM est fourni par `LLM_BASE_URL`.
-- Un dossier de tests qui a besoin de PyTorch contient un fichier `.image-ia` : il est testé dans l'image `ia`. Un fichier `.image-agents` fait de même avec l'image `agents` ; son contenu nomme l'environnement (`langgraph`, `pydantic`, `crewai`).
+- Un dossier de tests qui a besoin de PyTorch contient un fichier `.image-ia` : il est testé dans l'image `ia`. Un fichier `.image-agents` fait de même avec l'image `agents` ; son contenu nomme l'environnement (`langgraph`, `pydantic`, `crewai`). De même `.image-durable`, avec `temporal` ou `dbos`.
 - C et C++ : `-Wall -Wextra`, AddressSanitizer et UBSan.

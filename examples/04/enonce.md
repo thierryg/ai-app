@@ -12,7 +12,7 @@ Vous utilisez des modèles de langage tous les jours. Dans cet atelier, vous en 
 # Prérequis
 
 - Les trois mini-labs du chapitre 04.
-- L'image `ia`, construite par `make images`. Python, Rust ou C++ au choix, Python pour le mini-GPT.
+- L'image `ia`, construite par `make images`. Un langage au choix. Les solutions fournies sont en C, C++23, Go, Rust, Node.js et Python. Le mini-GPT, lui, s'écrit en Python.
 
 # Architecture de départ
 

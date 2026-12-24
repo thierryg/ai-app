@@ -75,11 +75,26 @@ La première ligne a une histoire. Notre jeu de tests d'origine laissait passer 
 ```{include="examples/18/solution/nodejs/console.mjs" lignes="244-248"}
 ```
 
+**Go : réveiller tout le monde.** Fermer un canal réveille tous ceux qui l'écoutent. À chaque événement, on ferme l'ancien et on en crée un nouveau. `select` ajoute sans effort le délai de quinze secondes et le départ du lecteur.
+
+```{include="examples/18/solution/golang/main.go" lignes="310-314"}
+```
+
+**Rust : l'emprunt remplace la discipline.** Pendant une exécution, elle seule doit toucher aux messages et à l'état. Ailleurs, c'est un commentaire. Ici, la structure `Travail` est *retirée* du fil au départ et rendue à la fin. Deux exécutions à la fois ne peuvent pas s'écrire.
+
+**C++23 et C : la mémoire des événements.** Un lecteur lent suit encore une exécution quand la suivante commence. `shared_ptr` compte les lecteurs en C++. En C, c'est le champ `tenue`, et le dernier qui part libère tout.
+
+**C et C++ : l'écriture durable.** `std::ofstream` et `fclose` ne garantissent rien en cas de coupure de courant. Il faut appeler `fsync`, donc descendre au niveau du système.
+
+**La forme canonique.** L'empreinte exige d'écrire deux objets égaux de la même façon. Python, Go, Rust et `nlohmann::json` trient les clés, sur demande ou d'office. Node.js et cJSON gardent l'ordre d'arrivée : on trie soi-même, à chaque niveau.
+
+**Une alerte sans conséquence.** Helgrind, qui cherche les accès concurrents, en signale un dans cJSON : la bibliothèque range sa dernière erreur dans une variable globale. Nous ne la lisons jamais. Si vous appelez `cJSON_GetErrorPtr`, il vous faudra un verrou.
+
 # Tests et résultats
 
-- **29 tests communs** passent en Python, Node.js et Java. Chaque événement est validé par le schéma officiel AG-UI 1.0.
+- **29 tests communs** passent dans les sept versions : C, C++23, Go, Rust, Node.js, Python et Java. Chaque événement est validé par le schéma officiel AG-UI 1.0.
 - **Dix défauts introduits** dans la version Python : tous sont détectés.
-- **Client officiel** `@ag-ui/client` 1.0.7 : une demande, un accord et une fin réussie, avec les trois versions. Cet essai demande le réseau et ne fait pas partie des tests automatiques.
+- **Client officiel** `@ag-ui/client` 1.0.7 : une demande, un accord et une fin réussie, avec les versions Python, Node.js et Java. Cet essai demande le réseau et ne fait pas partie des tests automatiques.
 - **Vrai modèle**, Qwen3.5 4B, dix demandes : neuf actions, six questions avec la règle, neuf sans elle.
 
 # Améliorations possibles

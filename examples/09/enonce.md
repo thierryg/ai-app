@@ -12,7 +12,7 @@ Trois équipes appellent des modèles, chacune à sa façon. La direction veut u
 # Prérequis
 
 - Mini-labs du chapitre 09 terminés.
-- Un langage au choix. Les solutions fournies sont en Python, Go et Node.js.
+- Un langage au choix. Les solutions fournies sont en C, C++23, Go, Rust, Node.js et Python.
 - Aucun modèle réel n'est nécessaire.
 
 # Architecture de départ

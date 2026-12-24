@@ -13,7 +13,7 @@ Votre équipe veut héberger son propre modèle. Trois personnes ont mesuré tro
 
 - Mini-labs du chapitre 05 terminés.
 - `./moteur.sh preparer` exécuté : environ 10 Go de disque. Sans carte graphique, `GPU=non`.
-- Python, Go ou Node.js.
+- Un langage au choix. Les solutions fournies sont en C, C++23, Go, Rust, Node.js et Python.
 
 # Architecture de départ
 

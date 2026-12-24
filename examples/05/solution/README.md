@@ -83,9 +83,18 @@ La rupture suit le nombre de places : attendez-la autour de 2 clients dans le pr
 
 La dernière ligne cache une vraie différence : en Python, un serveur qui envoie un octet de temps en temps ne dépasse jamais le délai.
 
+**C : un compteur partagé, aucun verrou.** Les fils se distribuent les demandes avec un entier atomique. Deux fils ne peuvent pas recevoir le même numéro :
+
+```{include="examples/05/solution/c/banc.c" lignes="151-151"}
+```
+
+**C++23 : `std::jthread` attend tout seul.** L'ancien `std::thread` arrête le programme si l'on oublie `join`. Celui-ci le fait à la sortie du bloc.
+
+**Rust : des fils qui empruntent.** `thread::scope` promet que tous les fils sont finis à la sortie. Le compilateur accepte alors qu'ils lisent nos variables, sans copie ni compteur de références.
+
 # Tests et résultats
 
-Les 12 tests communs passent dans les trois langages. Le serveur de test impose des délais connus, avec une tolérance : une machine chargée ajoute quelques dizaines de millisecondes.
+Les 12 tests communs passent dans les six langages. Le serveur de test impose des délais connus, avec une tolérance : une machine chargée ajoute quelques dizaines de millisecondes.
 
 # Améliorations possibles
 

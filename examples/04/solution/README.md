@@ -105,15 +105,29 @@ La table se lit avec `at()`, qui vérifie l'indice, et non avec `[]`.
 
 **Python : le plus court, mais le plus lent** pour ces boucles. Les bibliothèques de tokenisation écrivent leur cœur en Rust.
 
-| | Python | Rust | C++ |
-|--------|------|------|------|
-| Compter les paires | `Counter` | `HashMap` | `std::map`, déjà triée |
-| Commande inconnue | `match` et exception | refusée à la lecture du JSON | exception |
-| Indice invalide | exception | `Option` à traiter | `at()` lève une exception |
+**C : pas de dictionnaire.** On trie toutes les paires. Les identiques se suivent, il reste à mesurer la plus longue série. À égalité, la première rencontrée est aussi la plus petite :
+
+```{include="examples/04/solution/c/mini.c" lignes="143-159"}
+```
+
+La mémoire vient d'une **réserve** : tout ce qui est alloué est chaîné, puis libéré d'un coup à la sortie. Pour un programme qui traite une seule demande, c'est plus sûr que vingt `free`.
+
+**Go : l'ordre d'une `map` change à chaque parcours**, comme en Rust. En revanche, un tableau de taille fixe, `[2]int`, peut servir de clé.
+
+**Node.js : un tableau ne peut pas servir de clé.** Deux tableaux `[1, 2]` sont deux objets différents. La paire devient donc un seul nombre. Autre piège : un indice hors du tableau rend `undefined`, puis `NaN`, sans un mot.
+
+| | Compter les paires | Indice invalide |
+|------|-------------|-------------|
+| Python | `Counter` | exception |
+| Rust | `HashMap`, sans ordre stable | `Option` à traiter |
+| C++23 | `std::map`, déjà triée | `at()` lève une exception |
+| Go | `map`, sans ordre stable | arrêt brutal, à contrôler avant |
+| Node.js | `Map`, clé numérique | `undefined`, silencieux |
+| C | tri, puis séries | lecture hors limites, à contrôler avant |
 
 # Tests et résultats
 
-Les 13 tests communs passent dans les trois langages. Le C++ est compilé avec AddressSanitizer et UBSan. Le mini-GPT, le cache et le workflow ont leurs propres tests, exécutés dans l'image `ia` avec le modèle réel.
+Les 13 tests communs passent dans les six langages. Le C et le C++ sont compilés avec AddressSanitizer et UBSan. Le mini-GPT, le cache et le workflow ont leurs propres tests, exécutés dans l'image `ia` avec le modèle réel.
 
 # Améliorations possibles
 

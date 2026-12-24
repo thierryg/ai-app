@@ -12,7 +12,7 @@ Le service informatique veut trier ses messages en cinq catégories. Un premier 
 # Prérequis
 
 - Mini-labs du chapitre 07 terminés.
-- Un langage au choix : Python, Go ou Java. Le contrat convient à tout autre langage.
+- Un langage au choix. Les solutions fournies sont en C, C++23, Go, Rust, Node.js, Python et Java.
 - Le moteur du chapitre 05 pour les mesures réelles. Les tests s'en passent.
 
 # Architecture de départ
