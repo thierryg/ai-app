@@ -20,7 +20,8 @@
 | 13 | Chapitre 13 | Terminé, relu en image |
 | 14 | Chapitre 14 | Terminé, relu en image |
 | 15 | Chapitre 15 | Terminé, relu en image |
-| 16 à 32 | Chapitres 16 à 32 | En attente |
+| 16 | Chapitre 16 | Terminé, relu en image |
+| 17 à 32 | Chapitres 17 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -189,6 +190,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Corrigé en route** : notre correcteur trouvait « vega » dans « sauvegarde » ; le modèle imitait ses propres réponses, puis celles du programme. Les deux erreurs sont racontées dans le cours.
 - **Image `langages`** : bibliothèque SQLite ajoutée pour C et C++.
 - **Limites** : un petit modèle, un seul passage, deux conversations inventées. Mem0, Graphiti, Letta et Zep sont décrits, pas exécutés.
+
+## Chapitre 16, terminé le 24 décembre 2026
+
+- **Fait** : cours (23 pages), 32 slides de contenu avec notes, 6 exemples, 3 mini-labs, atelier dans les sept langages (24 tests communs, chaque réponse validée par le schéma officiel), passerelle devant deux sites, incident sur le vrai SDK 1.30.0, étude de cas rejouée, vérification, démonstration, incrément 16 du fil rouge.
+- **Vérifié** : spécification MCP 2026-07-28 lue à la source ; SDK officiel 2.4.1 contre les sept serveurs, en HTTP, et contre le serveur Python en `stdio` ; suite de conformité 0.2.0, 53 vérifications sur 59, identiques dans les sept langages.
+- **Mesuré** : description piégée, Qwen3.5 4B, 20 questions : 11 fuites, et 11 encore avec une consigne de prudence.
+- **Rejoué** : CVE-2025-53109 et 53110 sur trois versions publiées. La version 2025.3.28 est vulnérable, malgré une formulation ambiguë de l'avis.
+- **Problème rencontré** : avec Compose 2.24.6 et Docker 25, un conteneur relié à deux réseaux n'en a reçu qu'un. Tout le TP est sur `cursus-inference`.
+- **Non exécuté** : MCP Inspector (interface graphique), et une connexion OAuth complète avec navigateur. Le serveur de jetons du TP est une simplification, le cours le dit.
 
 ## Vérifications complétées le 23 décembre 2026
 

@@ -1,0 +1,16 @@
+@startuml
+actor "Alice" as A
+participant "Hôte" as H
+participant "Serveur 1" as S1
+participant "Serveur 2" as S2
+H -> S1 : tools/call redemarrer_service(orion)
+S1 --> H : input_required\n« Redémarrer orion ? » + enveloppe signée
+note right of S1 : ne garde rien
+H -> A : Redémarrer orion ?
+A --> H : oui
+H -> S2 : même demande + réponse + enveloppe
+S2 -> S2 : cachet, personne,\nservice, heure
+S2 --> H : complete : redémarrage demandé
+H -> S1 : la même, encore une fois
+S1 --> H : complete : déjà fait
+@enduml

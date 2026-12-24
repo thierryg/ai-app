@@ -1,0 +1,13 @@
+@startuml
+participant "Client" as C
+participant "Serveur MCP" as S
+participant "Serveur\nd'autorisation" as J
+C -> S : tools/list, sans jeton
+S --> C : 401, resource_metadata=…
+C -> S : GET /.well-known/oauth-protected-resource/mcp
+S --> C : jetons délivrés par J, droits : lire
+C -> J : connexion de la personne (navigateur, PKCE)\nresource = ce serveur
+J --> C : jeton : alice, lire, aud = ce serveur
+C -> S : tools/list + jeton
+S --> C : 200, la liste d'Alice
+@enduml

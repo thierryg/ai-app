@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.35; ranksep=0.75; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="assistant\nmodèle, accords"]; j [label="serveur de jetons", fillcolor="#FDF6E8", color="#B8791F"]; k [label="catalogue relu\nempreintes", shape=cylinder, fillcolor="#FDF6E8", color="#B8791F"];
+  g [label="PASSERELLE\nfiltre, préfixe, échange,\njournalise"]; s1 [label="Paris (Python)", fillcolor="#EAF4EC", color="#3C7D4E"]; s2 [label="Lyon (JavaScript)", fillcolor="#EAF4EC", color="#3C7D4E"];
+  a -> g [label="jeton pour\nla passerelle"]; g -> s1 [label="jeton pour Paris"]; g -> s2 [label="jeton pour Lyon"]; g -> j [label="échange", dir=both]; k -> g [label="compare"]; {rank=same; j; g; k} }

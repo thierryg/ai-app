@@ -140,3 +140,13 @@ curl -s -X DELETE http://127.0.0.1:8000/v1/souvenirs
 ```
 
 Une nouvelle valeur ferme l'ancienne, sans la détruire. L'effacement remplit les octets de zéros. Il n'y a qu'un carnet par installation : la séparation entre personnes viendra avec les comptes. Les tests sont dans `api/test_souvenirs.py`.
+
+## Incrément 16 : les mêmes outils, pour tous les hôtes
+
+Jusqu'ici, seul notre assistant savait lire nos journaux. `assistant/mcp.py` offre les trois mêmes outils à n'importe quel hôte MCP : un éditeur, un autre agent, une application de bureau.
+
+```bash
+JOURNAUX=/var/log/demo SERVICES=web,base python3 -m assistant.mcp     # depuis fil-rouge/api
+```
+
+Le programme parle par l'entrée standard. Aucun port ne s'ouvre. Il n'y a que de la lecture, et les limites du chapitre 8 s'appliquent sans changement : l'outil ne sait pas qui l'appelle, et n'a pas à le savoir. Les actions, elles, attendront la confirmation humaine et les comptes. Les tests sont dans `api/test_mcp.py`.

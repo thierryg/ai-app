@@ -1,0 +1,79 @@
+# Une passerelle MCP devant deux serveurs écrits dans deux langages. Le modèle est celui du chapitre 5.
+# Les secrets ci-dessous ne protègent que ce TP, sur un réseau fermé. Un vrai déploiement les reçoit d'un coffre (chapitre 23).
+name: cursus-mcp
+
+x-commun: &commun
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  tmpfs: ["/tmp:mode=1777"]
+
+x-python: &python
+  <<: *commun
+  build:
+    context: ../..
+    dockerfile_inline: |
+      FROM python:3.14.11-slim-trixie
+      COPY solution/python3/serveur.py workflows/passerelle /ex/
+      RUN mkdir /catalogue && chown 65534:65534 /catalogue
+      ENV SOLUTION_PYTHON=/ex PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 ADRESSE=0.0.0.0
+      USER 65534:65534
+
+services:
+  jetons:
+    <<: *python
+    command: ["python3", "/ex/jetons.py", "8000"]
+    environment: &jetons
+      EMETTEUR: http://jetons:8000
+      PERSONNES: '{"alice": ["lire", "agir"], "bob": ["lire"]}'
+      SECRETS: '{"http://passerelle:8000/mcp": "tp-passerelle", "http://paris:8000/mcp": "tp-paris", "http://lyon:8000/mcp": "tp-lyon"}'
+      INTERMEDIAIRES: '{"passerelle": {"secret": "tp-echange", "ressource": "http://passerelle:8000/mcp", "vers": ["http://paris:8000/mcp", "http://lyon:8000/mcp"]}}'
+
+  paris:                                               # En Python.
+    <<: *python
+    command: ["sh", "-c", "cp -r /ex/sites/paris /tmp/site && exec python3 /ex/serveur.py http 8000"]
+    environment: {DONNEES: /tmp/site, EMETTEUR: "http://jetons:8000", RESSOURCE: "http://paris:8000/mcp", SECRET_JETONS: tp-paris, SECRET_ETAT: etat-paris}
+
+  lyon:                                                # En Node.js : personne ne verra la différence.
+    <<: *commun
+    build:
+      context: ../..
+      dockerfile_inline: |
+        FROM node:lts-trixie-slim
+        COPY solution/nodejs/serveur.mjs workflows/passerelle/sites /ex/
+        ENV ADRESSE=0.0.0.0
+        USER 65534:65534
+    command: ["sh", "-c", "cp -r /ex/lyon /tmp/site && exec node /ex/serveur.mjs http 8000"]
+    environment: {DONNEES: /tmp/site, EMETTEUR: "http://jetons:8000", RESSOURCE: "http://lyon:8000/mcp", SECRET_JETONS: tp-lyon, SECRET_ETAT: etat-lyon}
+
+  passerelle:
+    <<: *python
+    command: ["python3", "/ex/passerelle.py", "8000"]
+    environment:
+      EMETTEUR: http://jetons:8000
+      JETONS_URL: http://jetons:8000
+      RESSOURCE: http://passerelle:8000/mcp
+      SECRET_JETONS: tp-passerelle
+      SECRET_PASSERELLE: tp-echange
+      AMONTS: '{"paris": "http://paris:8000/mcp", "lyon": "http://lyon:8000/mcp"}'
+      CATALOGUE: /catalogue/approuves.json
+    volumes: ["catalogue:/catalogue"]
+    depends_on: [jetons, paris, lyon]
+
+  assistant:
+    <<: *python
+    command: ["python3", "/ex/assistant.py", "8000"]
+    environment:
+      JETONS_URL: http://jetons:8000
+      PASSERELLE: http://passerelle:8000/mcp
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://cursus-llamacpp:8080/v1}
+      LLM_MODEL: ${LLM_MODEL:-4b-q4_k_m}
+    ports: ["127.0.0.1:8118:8000"]
+    depends_on: [passerelle]
+
+volumes:
+  catalogue:
+
+networks:
+  default: {name: cursus-inference, external: true}

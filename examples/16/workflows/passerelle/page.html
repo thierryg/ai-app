@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Deux sites, une passerelle</title>
+<style>
+ body{font:16px/1.45 Inter,system-ui,sans-serif;margin:24px;color:#1b2733}h1,h2{color:#1D4E89;margin:0 0 10px}h1{font-size:22px}h2{font-size:17px}
+ main{display:grid;grid-template-columns:1fr 1fr;gap:28px}select,input,button{font:inherit;padding:7px 9px;border:1px solid #9db0c5;border-radius:6px}
+ button{background:#1D4E89;color:#fff;border:0;cursor:pointer}.non{background:#C8553D}form{display:flex;gap:8px;margin-top:12px}form input{flex:1}
+ .b{padding:8px 12px;border-radius:8px;margin:7px 0;background:#F3F6FB;width:fit-content;max-width:92%}.user{background:#EAF4EC;margin-left:auto}.tool{font:13px monospace;background:#fff;border:1px dashed #9db0c5}
+ #q{border-left:4px solid #B8791F;background:#FDF6E8;padding:12px;margin-top:10px}#q[hidden]{display:none}.t{font:12.5px/1.45 monospace;border-bottom:1px solid #dde4ec;padding:5px 0;word-break:break-word}.t b{color:#1D4E89}
+</style>
+<h1>Deux sites, une passerelle</h1><main><section><h2>Conversation de <select id="p"><option>alice<option>bob</select></h2><div id="c"></div>
+<div id="q" hidden><p id="qt"></p><button id="oui">Confirmer</button> <button id="non" class="non">Refuser</button></div>
+<form id="f"><input id="m" placeholder="Votre demande" autocomplete="off" autofocus><button>Envoyer</button></form></section>
+<section><h2>Messages MCP entre l'assistant et la passerelle</h2><div id="t"></div></section></main>
+<script>
+ const $=(i)=>document.getElementById(i);let messages=[],attente=null;
+ const bloc=(classe,texte,ou)=>{const d=document.createElement("div");d.className=classe;d.textContent=texte;ou.append(d);return d};
+ function montrer(){$("c").replaceChildren();for(const m of messages){if(m.role==="system")continue;
+   if(m.tool_calls)bloc("b tool","→ "+m.tool_calls[0].function.name+" "+m.tool_calls[0].function.arguments,$("c"));
+   if(m.content)bloc("b "+m.role,(m.role==="tool"?"← ":"")+m.content,$("c"))}}
+ function tracer(t){for(const x of t){const d=bloc("t","",$("t")),b=document.createElement("b");b.textContent=x.envoye.method+" ";
+   const p=x.envoye.params,r=x.recu.result,e=x.recu.error;d.append(b,(p.name??"")+(p.requestState?" + réponse + état":"")+" ⇒ "+x.statut+" ",
+     e?`erreur ${e.code} : ${e.message}`:r.tools?r.tools.map(o=>o.name).join(", "):r.resultType==="input_required"?"input_required : "+r.inputRequests.accord.params.message:r.content[0].text)}}
+ async function envoyer(reponse){$("q").hidden=true;$("m").disabled=true;
+   const r=await fetch("/",{method:"POST",body:JSON.stringify({personne:$("p").value,messages,reponse})}),d=await r.json();$("m").disabled=false;$("m").focus();
+   if(!r.ok)return bloc("b",d.erreur,$("c"));messages=d.messages;montrer();tracer(d.trace);
+   if(d.etat==="question"){attente=d.demande;$("qt").textContent=attente.inputRequests.accord.params.message;$("q").hidden=false}}
+ $("f").onsubmit=(e)=>{e.preventDefault();if(!$("m").value.trim())return;messages.push({role:"user",content:$("m").value});$("m").value="";montrer();envoyer()};
+ const repondre=(accord)=>envoyer({inputResponses:{accord},requestState:attente.requestState});
+ $("oui").onclick=()=>repondre({action:"accept",content:{confirmer:true}});$("non").onclick=()=>repondre({action:"decline"});
+ $("p").onchange=()=>{messages=[];$("q").hidden=true;$("t").replaceChildren();montrer()};
+</script></html>

@@ -1,0 +1,51 @@
+- terme: Audience
+  anglais: audience
+  definition: Service auquel un jeton est destiné, champ « aud ». Un service refuse tout jeton destiné à un autre.
+- terme: Capacité
+  anglais: capability
+  definition: Fonction facultative du protocole qu'un client ou un serveur déclare savoir utiliser.
+- terme: Client MCP
+  anglais: MCP client
+  definition: Partie de l'hôte qui dialogue avec un seul serveur MCP.
+- terme: Échange de jeton
+  anglais: token exchange
+  definition: Obtention d'un nouveau jeton, pour un autre service, en présentant celui que l'on a reçu.
+- terme: Élicitation
+  anglais: elicitation
+  definition: Question posée à la personne par un serveur MCP, par l'intermédiaire de l'hôte.
+- terme: Empoisonnement d'outil
+  anglais: tool poisoning
+  definition: Attaque qui place des consignes pour le modèle dans la définition d'un outil.
+- terme: Hôte MCP
+  anglais: MCP host
+  definition: Application utilisée par la personne. Elle parle au modèle, gère les accords et possède les clients MCP.
+- terme: JSON-RPC
+  anglais: JSON-RPC
+  definition: Format de messages JSON pour appeler une fonction à distance, avec un numéro, une méthode et des paramètres.
+- terme: MCP
+  anglais: Model Context Protocol
+  definition: Protocole ouvert qui permet à une application d'IA de découvrir et d'utiliser des outils et des données fournis par d'autres programmes.
+- terme: Notification
+  anglais: notification
+  definition: Message JSON-RPC sans numéro, auquel personne ne répond.
+- terme: Passerelle MCP
+  anglais: MCP gateway
+  definition: Programme placé devant plusieurs serveurs MCP. Il filtre les outils, échange les jetons et journalise.
+- terme: Requête à plusieurs allers-retours
+  anglais: multi round-trip request, MRTR
+  definition: Demande à laquelle le serveur répond par une question. Le client la renvoie entière, avec la réponse et l'état reçu.
+- terme: Ressource MCP
+  anglais: resource
+  definition: Donnée en lecture, désignée par une adresse, que l'application choisit d'ajouter au contexte.
+- terme: Retrait de tapis
+  anglais: rug pull
+  definition: Changement de la définition d'un outil après son approbation.
+- terme: Serveur d'autorisation
+  anglais: authorization server
+  definition: Service qui identifie la personne et délivre les jetons d'accès.
+- terme: Serveur MCP
+  anglais: MCP server
+  definition: Programme qui expose des outils, des ressources ou des prompts selon le protocole MCP.
+- terme: Streamable HTTP
+  anglais: Streamable HTTP
+  definition: Transport réseau de MCP. Une demande par POST, une réponse en JSON ou en flux d'événements.

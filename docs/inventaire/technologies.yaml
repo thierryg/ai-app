@@ -861,8 +861,8 @@
   alternatives: [A2A, AG-UI, ACP]
   architecture: Client et serveur échangeant du JSON-RPC, cœur sans état depuis la révision 2026-07-28
   cas_usage: Brancher des outils sur une application IA
-  verifie_le: '2026-12-23'
-  source: https://github.com/modelcontextprotocol/modelcontextprotocol
+  verifie_le: '2026-12-24'
+  source: https://modelcontextprotocol.io/specification/2026-07-28
 - nom: A2A
   categorie: Protocoles et standards
   famille: protocole-agent

@@ -1,0 +1,5 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.9; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  p [label="la personne", fillcolor="white"]; l [label="modèle", fillcolor="white"];
+  subgraph cluster_h { label="HÔTE : décide, demande les accords"; fontname="Inter"; fontsize=15; color="#1D4E89"; h [label="conversation\ndroits, accords"]; c1 [label="client 1"]; c2 [label="client 2"]; h -> c1; h -> c2; }
+  s1 [label="serveur « supervision »\nétat, journaux", fillcolor="#EAF4EC", color="#3C7D4E"]; s2 [label="serveur « annuaire »\nécrit par un tiers", fillcolor="#FBF1EE", color="#C8553D"];
+  p -> h [dir=both]; l -> h [dir=both, label="messages"]; c1 -> s1 [label="stdio"]; c2 -> s2 [label="HTTP, jeton"]; }
