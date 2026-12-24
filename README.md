@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 13 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 14 sur 34.
 
 ## Sommaire
 
@@ -50,7 +50,7 @@ make -j4 check                 # lance tous les contrôles
 | 10 | [Pipelines de données et ingestion documentaire](#chapitre-10) | Ingénierie | 11 h | 6 h | rédigé |
 | 11 | [Embeddings, recherche vectorielle et reranking](#chapitre-11) | Ingénierie | 13 h | 6 h | rédigé |
 | 12 | [RAG, du naïf à l'agentique, et GraphRAG](#chapitre-12) | Ingénierie | 15 h | 8 h | rédigé |
-| 13 | [Architectures d'agents, codées sans framework](#chapitre-13) | Ingénierie | 15 h | 8 h | à venir |
+| 13 | [Architectures d'agents, codées sans framework](#chapitre-13) | Ingénierie | 15 h | 8 h | rédigé |
 | 14 | [Frameworks d'agents : comparaison et choix](#chapitre-14) | Ingénierie | 14 h | 8 h | à venir |
 | 15 | [Mémoire, état et contexte des agents](#chapitre-15) | Ingénierie | 10 h | 5 h | à venir |
 | 16 | [MCP : serveurs, clients et autorisation](#chapitre-16) | Ingénierie | 15 h | 8 h | à venir |
@@ -502,6 +502,7 @@ Prérequis : Chapitre 08.
   - 13.4.2 Questions ouvertes (15 min)
   - 13.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Un cas où un workflow fixe a battu l'agent
+- **Documents** : [cours](docs/chapters/13/cours.md), [slides](docs/chapters/13/slides.md), [atelier](examples/13/enonce.md), [solution](examples/13/solution/README.md), [vérification](docs/chapters/13/verification.md), [démonstration](docs/chapters/13/demo.md)
 
 <a id="chapitre-14"></a>
 

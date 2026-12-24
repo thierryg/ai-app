@@ -1,0 +1,3 @@
+digraph { rankdir=LR; nodesep=0.35; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  d [label="demande"]; r [label="raisonner\nque me manque-t-il ?"]; a [label="agir\nun outil"]; o [label="observer\nle résultat"]; f [label="terminer", fillcolor="#EAF4EC", color="#3C7D4E"];
+  d -> r -> a -> o; o -> r [label="  recommencer  ", constraint=false]; r -> f [label="assez de faits"]; }

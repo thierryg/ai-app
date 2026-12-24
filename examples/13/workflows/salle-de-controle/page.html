@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Salle de contrôle de l'agent</title>
+<style>
+  body { font: 16px/1.45 Inter, system-ui, sans-serif; max-width: 62rem; margin: 1.5rem auto; padding: 0 1rem; color: #1c2733; }
+  h1 { font-size: 1.25rem; color: #1D4E89; }
+  form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  select, button { font: inherit; padding: .45rem .7rem; border: 1px solid #9fb0c3; border-radius: 6px; background: #fff; }
+  select:first-child { flex: 1; min-width: 0; }
+  button { border: 0; background: #1D4E89; color: #fff; } #arret { background: #C8553D; } button:disabled { background: #9fb0c3; }
+  main { display: grid; grid-template-columns: 1fr 15rem; gap: 1.5rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 4rem 6.5rem 1fr auto; gap: .5rem; padding: .35rem .6rem; border-left: 4px solid #9fb0c3; margin-bottom: .3rem; background: #F4F7FB; }
+  li.erreur, li.refuser { border-color: #C8553D; } li.ok { border-color: #1D4E89; } li.terminer, li.accepte { border-color: #3C7D4E; }
+  code { font: .9em "JetBrains Mono", monospace; overflow-wrap: anywhere; } small, .tour { color: #5F6C7B; }
+  aside div { padding: .3rem .6rem; border-radius: 6px; margin-bottom: .3rem; background: #EAF4EC; } aside .panne { background: #FBF1EE; color: #a33d23; }
+  #fin { margin-top: .8rem; font-weight: 600; }
+</style>
+<h1>Salle de contrôle de l'agent</h1>
+<form><select id="tache" aria-label="Mission"></select>
+  <select id="mode" aria-label="Architecture"><option value="react">ReAct</option><option value="plan">planifier</option><option value="critique">critique</option></select>
+  <button id="lancer">Lancer</button><button id="arret" type="button" disabled>Arrêter</button></form>
+<main><section><ol id="trace"></ol><div id="fin"></div></section><aside id="monde"></aside></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const element = (nom, texte, classe = "") => Object.assign(document.createElement(nom), { textContent: texte, className: classe });
+
+async function montrerMonde() {
+  const { services } = await (await fetch("/monde")).json();
+  $("#monde").replaceChildren(...Object.entries(services).map(([nom, s]) => element("div", `${nom} : ${s.etat}`, s.etat === "en marche" ? "" : "panne")));
+}
+
+function ajouter(l) {
+  const li = element("li", "", `${l.statut ?? ""} ${l.etat}`);
+  const detail = l.outil ? `${l.outil}(${Object.values(l.arguments).join(", ")})` : l.raison ?? (l.etat === "planifier" ? l.etapes_du_plan.join(" → ") : "");
+  li.append(element("span", `tour ${l.tour}`, "tour"), element("strong", l.etat), element("code", detail), element("small", `${l.statut ?? ""} ${l.jetons} jetons`));
+  $("#trace").append(li);
+}
+
+$("form").addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  $("#trace").replaceChildren(); $("#fin").textContent = "Mission en cours…"; $("#lancer").disabled = true; $("#arret").disabled = false;
+  const reponse = await fetch("/missions", { method: "POST", body: JSON.stringify({ tache: $("#tache").value, mode: $("#mode").value }) });
+  await montrerMonde();
+  const lecteur = reponse.body.pipeThrough(new TextDecoderStream()).getReader();
+  let reste = "";
+  for (;;) {
+    const { value, done } = await lecteur.read();
+    if (done) break;
+    const lignes = (reste + value).split("\n");
+    reste = lignes.pop();                                      // Un bloc réseau peut couper une ligne en deux.
+    for (const l of lignes.map((t) => JSON.parse(t))) {
+      if (l.fin) $("#fin").textContent = `${l.fin} : ${l.reponse} (${l.tours} tours, ${l.jetons} jetons)`;
+      else ajouter(l);
+    }
+    await montrerMonde();
+  }
+  $("#lancer").disabled = false; $("#arret").disabled = true;
+});
+$("#arret").addEventListener("click", () => fetch("/arret", { method: "POST" }));
+
+(async () => {
+  for (const t of await (await fetch("/taches")).json()) $("#tache").append(Object.assign(element("option", t.demande), { value: t.nom }));
+  await montrerMonde();
+  const [tache, mode] = location.hash.slice(1).split(",");       // #chaine,plan lance directement une mission.
+  if (tache) { $("#tache").value = tache; $("#mode").value = mode || "react"; $("form").requestSubmit(); }
+})();
+</script>
+</html>

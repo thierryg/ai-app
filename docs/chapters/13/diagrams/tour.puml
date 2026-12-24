@@ -1,0 +1,18 @@
+@startuml
+participant "Agent\n(le programme)" as A
+participant "Modèle" as M
+participant "Outils" as O
+participant "Journal" as J
+A -> A : budget suffisant ?
+A -> M : consigne, demande, tout l'historique
+M --> A : redemarrer(base)
+A -> O : redemarrer(base)
+O --> A : « commande envoyée »
+A -> J : base à vérifier
+A -> M : le même message, plus le résultat
+M --> A : terminer(resolu)
+A -> J : base relue depuis ?
+J --> A : non
+A -> M : refusé : rien ne prouve que base fonctionne
+M --> A : lire_etat(base)
+@enduml

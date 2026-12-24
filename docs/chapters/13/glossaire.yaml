@@ -1,0 +1,42 @@
+- terme: Agent
+  anglais: agent
+  definition: Programme où un modèle choisit lui-même les actions suivantes, dans des limites fixées par le code.
+- terme: Autocorrection
+  anglais: self-correction
+  definition: Reprise de son propre travail par un modèle. Elle aide surtout quand un fait extérieur montre l'erreur.
+- terme: Budget
+  anglais: budget
+  definition: Limite fixée pour toute une mission, en tours, en jetons, en temps ou en argent.
+- terme: Condition d'arrêt
+  anglais: stopping condition
+  definition: Règle écrite dans le code qui met fin à la boucle, quoi que dise le modèle.
+- terme: Critique
+  anglais: critic, evaluator
+  definition: Appel séparé qui relit un travail et dit ce qui manque.
+- terme: Détection de boucle
+  anglais: loop detection
+  definition: Contrôle qui arrête un agent quand le même appel donne plusieurs fois le même résultat.
+- terme: État final
+  anglais: terminal state
+  definition: État d'où l'on ne sort plus. Une mission s'y achève, en succès ou en échec déclaré.
+- terme: Machine à états
+  anglais: state machine
+  definition: Liste d'états et de passages permis entre eux. Tout ce qui n'y figure pas est interdit.
+- terme: Observation
+  anglais: observation
+  definition: Résultat d'un outil, rendu au modèle avant sa décision suivante. Une erreur en est une aussi.
+- terme: Planifier puis exécuter
+  anglais: plan-and-execute
+  definition: Architecture où le modèle écrit d'abord la liste des étapes, puis les suit ou les corrige.
+- terme: ReAct
+  anglais: reasoning and acting
+  definition: Boucle où le modèle alterne raisonnement, action et observation.
+- terme: Routeur
+  anglais: router
+  definition: Étape qui envoie chaque demande vers le bon traitement, par des règles ou par un modèle.
+- terme: Trace
+  anglais: trace
+  definition: Journal complet d'une mission, tour par tour, qui permet de la comprendre après coup.
+- terme: Workflow
+  anglais: workflow
+  definition: Suite d'étapes dont l'ordre est écrit dans le code, même quand certaines appellent un modèle.

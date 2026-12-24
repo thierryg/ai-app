@@ -17,9 +17,10 @@
 \RedeclareSectionCommand[tocnumwidth=3.2em]{section}
 \RedeclareSectionCommand[tocindent=3.2em,tocnumwidth=3.8em]{subsection}
 % Pas de titre isolé en bas de page, et des figures qui restent à leur place.
+% \Needspace coupe tout de suite. \needspace laisse le choix à TeX, et longtable répète alors un en-tête orphelin.
 \usepackage{needspace}
-\AddToHook{cmd/section/before}{\needspace{7\baselineskip}}
-\AddToHook{cmd/subsection/before}{\needspace{6\baselineskip}}
+\AddToHook{cmd/section/before}{\Needspace{13\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{9\baselineskip}}
 \usepackage{float}
 \floatplacement{figure}{H}
 \AtBeginDocument{\renewcommand{\tablename}{Tableau}}

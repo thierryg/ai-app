@@ -114,3 +114,16 @@ python3 -m assistant.web
 ```
 
 Sans `RECHERCHE_URL`, l'assistant répond comme avant. Le domaine n'a pas changé : `ModeleAvecDocuments` a la même interface qu'un modèle simple. Les tests sont dans `api/test_documents.py`.
+
+## Incrément 13 : un agent borné
+
+Avec `AGENT=1`, l'assistant choisit lui-même entre les documents et les outils système. Il a dix tours et deux minutes. Sa réponse doit citer des extraits réellement rendus par un outil, sinon le programme la refuse.
+
+```bash
+cd fil-rouge/api                                    # après les variables de l'incrément 12
+export AGENT=1 SERVICES=web,base,file JOURNAUX=../../examples/08/donnees/journaux
+export SONDE=$PWD/../../examples/08/donnees/sonde.sh
+python3 -m assistant.web
+```
+
+Chaque étape s'écrit sur la sortie d'erreur, une ligne JSON par étape, sans le contenu lu. Tous les outils sont en lecture seule : cet agent explique, il ne répare pas. Les tests sont dans `api/test_agent.py`.

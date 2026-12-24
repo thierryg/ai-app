@@ -117,5 +117,5 @@ class ModeleAvecOutils:
         raise ModeleIndisponible(f"pas de réponse après {self.tours} tours d'outils")
 
     def diffuser(self, question):
-        """La réponse finale arrive d'un bloc : le flux des appels d'outils viendra avec l'agent, chapitre 13."""
+        """La réponse finale arrive d'un bloc."""
         yield self.completer(question)

@@ -17,7 +17,9 @@
 | 10 | Chapitre 10 | Terminé, relu en image |
 | 11 | Chapitre 11 | Terminé, relu en image |
 | 12 | Chapitre 12 | Terminé, relu en image |
-| 13 à 32 | Chapitres 13 à 32 | En attente |
+| 13 | Chapitre 13 | Terminé, relu en image |
+| 14 | Chapitre 14 | En cours : solutions, exemples, mini-labs et incident testés |
+| 15 à 32 | Chapitres 15 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -160,6 +162,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Résultats à retenir** : 36 puis 48 réponses justes sur 54 avec le 4B. Avec le 2B, le gain est presque nul : le goulot est la génération.
 - **Limites** : le jeu est petit, et les consignes ont été réglées en le lisant ; la réserve de 20 questions corrige en partie ce biais. GraphRAG de Microsoft, LightRAG, Neo4j, RAGFlow et Haystack n'ont pas été exécutés. Le graphe du cours est une version réduite. L'incrément du fil rouge est testé avec des serveurs simulés, pas avec tous les conteneurs ensemble.
 
+## Chapitre 13, terminé le 24 décembre 2026
+
+- **Fait** : cours (21 pages), 34 slides de contenu avec notes, 6 exemples, 3 mini-labs, monde simulé et dix missions, salle de contrôle, incident sur relevé réel, atelier dans les sept langages (21 tests communs), vérification, démonstration, incrément 13 du fil rouge.
+- **Vérifié** : dix missions réelles, trois architectures, deux modèles (Qwen3.5 2B et 4B), avec et sans contrôle de fin, avec consigne longue et courte.
+- **Résultats à retenir** : 7 missions sur 10 pour les trois architectures avec le 4B, comme un script fixe. Une consigne d'une phrase fait mieux que nos six règles (8 sur 10). Quand un service meurt après son redémarrage, le contrôle de fin supprime les deux faux succès sur dix.
+- **Corrigé en route** : notre détecteur de boucle arrêtait des missions qui avançaient. L'erreur est racontée dans le cours.
+- **Limites** : un seul passage par mission, dix missions, deux petits modèles. L'incrément du fil rouge est testé avec des serveurs simulés.
+- **Gabarit** : les en-têtes de tableau orphelins en haut de page sont corrigés pour tous les chapitres. Les PDF des chapitres 01 à 12 et 34 sont à régénérer.
+
 ## Vérifications complétées le 23 décembre 2026
 
 Les évaluations des chapitres 01 à 05 et 34 comptaient 6 QCM et 2 questions ouvertes, au lieu des 10 et 4 demandés par `PROMPT.md`. Elles ont été complétées. Le barème reste sur 20, dont la moitié pour le code, le diagnostic et la conception. Ces mêmes chapitres n'ont toujours aucune photo ni capture, alors que `PROMPT.md` en demande une à trois.
@@ -183,4 +194,5 @@ Les évaluations des chapitres 01 à 05 et 34 comptaient 6 QCM et 2 questions ou
 - **Liens non vérifiables automatiquement** (HTTP 403) : documentation de MySQL et d'OpenShift.
 - **Études de cas** : les thèmes sont fixés, les sources publiques restent à trouver à la rédaction.
 - **vLLM, SGLang, fine-tuning et vidéo** : non essayés sur ce GPU.
+- **Montage SSHFS** : le 24 décembre 2026, des lectures étaient refusées par vagues (« Operation not permitted »). Le travail se fait sur une copie locale, recopiée puis comparée.
 - **Images Docker** : versions des langages figées, mais les paquets Debian et l'étiquette `node:lts` peuvent évoluer à la reconstruction.

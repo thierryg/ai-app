@@ -1,0 +1,6 @@
+digraph { nodesep=0.35; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  a [label="Les étapes sont-elles\nconnues d'avance ?"]; b [label="Seul le tri\nest incertain ?"]; c [label="Une erreur se voit-elle,\net se répare-t-elle ?"]; d [label="La tâche vaut-elle\nle coût et l'attente ?"];
+  node [fillcolor="#FBF1EE", color="#C8553D"]; s [label="script ou workflow fixe"]; r [label="routeur\net workflows"]; h [label="l'agent propose,\nun humain décide"]; w [label="un appel simple"]; g [label="agent borné", fillcolor="#EAF4EC", color="#3C7D4E"];
+  a -> b [label=" non"]; b -> c [label=" non"]; c -> d [label=" oui"]; d -> g [label=" oui"];
+  a -> s [label="oui"]; b -> r [label="oui"]; c -> h [label="non"]; d -> w [label="non"];
+  {rank=same; a; s} {rank=same; b; r} {rank=same; c; h} {rank=same; d; w} }
