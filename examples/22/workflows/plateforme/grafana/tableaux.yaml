@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+  - {name: cursus, type: file, options: {path: /var/lib/tableaux}}

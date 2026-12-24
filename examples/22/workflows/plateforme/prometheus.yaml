@@ -1,0 +1,5 @@
+global: {evaluation_interval: 15s}
+rule_files: [regles.yaml]
+storage: {tsdb: {out_of_order_time_window: 10m}}
+otlp:
+  promote_resource_attributes: [service.name, deployment.environment.name]

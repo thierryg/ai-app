@@ -219,3 +219,22 @@ python3 examples/21/solution/python3/barriere.py decider reference.json candidat
 Le mot de passe du Wi-Fi est le cas critique : l'assistant n'a pas le droit de l'inventer.
 
 Les tests relient la barrière, le pont et la vraie API, avec un faux modèle : `python3 -m unittest discover -s fil-rouge/evaluation`.
+
+## Incrément 22 : suivre une question de bout en bout
+
+L'API envoie maintenant des traces, si on lui donne une adresse :
+
+```bash
+docker compose -f examples/22/workflows/plateforme/compose.yaml up -d --build      # la plateforme du chapitre 22
+cd fil-rouge/api
+LLM_BASE_URL=http://127.0.0.1:11700/v1 LLM_MODEL=4b-q4_k_m OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:8139 python3 -m assistant.web
+```
+
+Un seul fichier ajouté, `api/assistant/traces.py`. Il se place aux deux portes du programme : les requêtes qui entrent, les appels HTTP qui sortent. **Le domaine et les adaptateurs n'ont pas changé d'une ligne.**
+
+- Chaque réponse porte un en-tête `X-Trace-Id`. Un utilisateur se plaint : ce numéro ouvre la trace.
+- Le chemin d'un appel est noté, jamais l'adresse complète ni la question.
+- Le collecteur en panne ne retarde aucune réponse : les traces attendent dans une file, puis sont perdues, et comptées.
+- Un seul programme écrit les jetons : la gateway de l'incrément 09. Les compter aussi ici les doublerait.
+
+**À vous.** La réponse au fil de l'eau n'a pas de mesure du premier mot. Où la prendriez-vous sans toucher au domaine ?

@@ -1,0 +1,72 @@
+# La plateforme d'observabilité : un collecteur, trois magasins, un seul écran. Tout est local, rien ne part sur Internet.
+name: cursus-observabilite
+
+x-commun: &commun
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  collecteur:                                          # Le seul que les applications connaissent.
+    <<: *commun
+    build: {context: ., dockerfile_inline: "FROM otel/opentelemetry-collector-contrib:0.167.0\nCOPY collecteur.yaml /etc/otelcol-contrib/config.yaml\n"}
+    ports: ["127.0.0.1:8139:4318"]
+    mem_limit: 400m
+    networks: [observabilite, inference]
+    depends_on: [tempo, prometheus, loki]
+
+  tempo:                                               # Les traces.
+    <<: *commun
+    build: {context: ., dockerfile_inline: "FROM grafana/tempo:3.1.2\nCOPY tempo.yaml /etc/tempo.yaml\n"}
+    command: ["-target=all", "-config.file=/etc/tempo.yaml"]
+    ports: ["127.0.0.1:8140:3200"]
+    volumes: ["traces:/var/tempo"]
+    mem_limit: 700m
+    networks: [observabilite]
+
+  prometheus:                                          # Les métriques, et les alertes.
+    <<: *commun
+    build: {context: ., dockerfile_inline: "FROM prom/prometheus:v3.17.0\nCOPY prometheus.yaml regles.yaml regles_test.yaml /etc/prometheus/\n"}
+    command: ["--config.file=/etc/prometheus/prometheus.yaml", "--web.enable-otlp-receiver", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=15d"]
+    ports: ["127.0.0.1:8138:9090"]
+    volumes: ["metriques:/prometheus"]
+    mem_limit: 500m
+    networks: [observabilite]
+
+  loki:                                                # Les journaux.
+    <<: *commun
+    build: {context: ., dockerfile_inline: "FROM grafana/loki:3.7.11\nCOPY loki.yaml /etc/loki/local-config.yaml\n"}
+    volumes: ["journaux:/loki"]
+    mem_limit: 500m
+    networks: [observabilite]
+
+  grafana:                                             # L'écran.
+    <<: *commun
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM grafana/grafana:13.4.1
+        COPY grafana/sources.yaml /etc/grafana/provisioning/datasources/
+        COPY grafana/tableaux.yaml /etc/grafana/provisioning/dashboards/
+        COPY grafana/agent.json /var/lib/tableaux/
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"                # Sur ce poste seulement : le port n'est ouvert que sur 127.0.0.1.
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Editor
+      GF_USERS_DEFAULT_THEME: light
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    ports: ["127.0.0.1:8137:3000"]
+    volumes: ["ecran:/var/lib/grafana"]
+    mem_limit: 600m
+    networks: [observabilite]
+    depends_on: [tempo, prometheus, loki]
+
+networks:
+  observabilite:
+    ipam: {config: [{subnet: 10.214.4.176/28}]}
+  inference: {name: cursus-inference, external: true}
+
+volumes: {traces: {}, metriques: {}, journaux: {}, ecran: {}}

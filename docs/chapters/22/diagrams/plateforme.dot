@@ -1,0 +1,11 @@
+digraph plateforme {
+  graph [rankdir=LR, nodesep=0.4, ranksep=0.75, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="1. Agent\ninstrumenté", fillcolor="#FDF6E8", color="#B8791F"];
+  subgraph cluster_c { label="Collecteur"; fontname="Inter"; fontsize=14; color="#5F6C7B"; style="rounded,dashed";
+    b [label="2. Limiter\nla mémoire"]; c [label="3. Masquer"]; d [label="4. Trier\nà la fin"]; {rank=same; b; c; d;} b -> c -> d; }
+  t [label="5. Tempo\ntraces"]; p [label="6. Prometheus\nmétriques"]; l [label="7. Loki\njournaux"];
+  g [label="8. Grafana\nun seul écran", fillcolor="#EAF4EC", color="#3C7D4E"]; r [label="9. Alerte\nune action", fillcolor="#FBF1EE", color="#C8553D"];
+  a -> b [label="OTLP"]; d -> t; b -> p [label="métriques"]; c -> l [label="journaux"]; t -> g; p -> g; l -> g; p -> r;
+}

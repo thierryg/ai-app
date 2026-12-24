@@ -1,0 +1,11 @@
+# Ajouté à collecteur.yaml quand Langfuse tourne : les mêmes traces partent aussi chez lui. L'agent ne change pas.
+exporters:
+  otlp_http/langfuse:
+    endpoint: http://web:3000/api/public/otel
+    headers:
+      Authorization: "Bearer ${env:LANGFUSE_CLE_SECRETE}"
+      langfuse-project-id: agent
+      x-langfuse-ingestion-version: "4"
+service:
+  pipelines:
+    traces: {exporters: [otlp_grpc/tempo, otlp_http/langfuse]}

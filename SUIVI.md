@@ -26,7 +26,8 @@
 | 19 | Chapitre 19 | Terminé, relu en image |
 | 20 | Chapitre 20 | Terminé, relu en image |
 | 21 | Chapitre 21 | Terminé, relu en image |
-| 22 à 32 | Chapitres 22 à 32 | En attente |
+| 22 | Chapitre 22 | Terminé, relu en image |
+| 23 à 32 | Chapitres 23 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -241,6 +242,14 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 22, terminé le 24 décembre 2026
+
+- **Fait** : cours (22 pages), 32 slides de contenu avec notes, 6 exemples, 3 mini-labs, incident, atelier en six langages (23 tests communs), plateforme complète (collecteur, Tempo, Prometheus, Loki, Grafana), trois alertes testées, Langfuse en option, étude de cas Anthropic, vérification, démonstration. Fil rouge : incrément 22, `api/assistant/traces.py`.
+- **Mesuré** avec Qwen3.5 4B : une date en tête de la consigne fait passer la part du cache de 97 à 30 %, et l'attente du premier mot de 0,46 à 2,63 s. Coût par mission multiplié par 3,9, aucun span en erreur. Les signaux bruts sont dans `examples/22/incident/signaux.jsonl`.
+- **Titre de l'incident** : le programme annonce une latence qui « triple ». Notre mesure donne 5,7 pour le premier mot, et 1,4 pour la mission entière. Le cours dit les vrais chiffres.
+- **Limites** : conventions `gen_ai` 0.1.0, au statut Development ; le tableau de bord du cours montre un trafic simulé ; seule la version Python a été reliée à la vraie plateforme ; l'agent écrit OTLP à la main, sans le SDK officiel ; Langfuse n'affiche ni le coût ni les messages structurés.
+- **Non exécuté** : LangSmith, Phoenix, OpenLLMetry, Alloy et Jaeger, décrits d'après leur documentation ; l'envoi d'une alerte à un destinataire ; la démonstration minutée.
 
 ## Chapitre 21, terminé le 24 décembre 2026
 

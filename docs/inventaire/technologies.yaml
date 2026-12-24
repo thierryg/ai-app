@@ -3506,7 +3506,7 @@
   alternatives: [LangSmith, Arize Phoenix, OpenLLMetry, Helicone, Opik]
   architecture: Services web et worker, PostgreSQL, ClickHouse, cache et stockage objet
   cas_usage: Tracer et évaluer une application LLM
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/langfuse/langfuse
 - nom: Arize Phoenix
   categorie: Évaluation, tests et observabilité
@@ -5451,7 +5451,7 @@
   alternatives: [VictoriaMetrics, Netdata, Zabbix]
   architecture: Collecte par interrogation, base de séries temporelles et PromQL
   cas_usage: Métriques et alertes
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/prometheus/prometheus
 - nom: Grafana
   categorie: Infrastructure et exploitation
@@ -5468,7 +5468,7 @@
   alternatives: []
   architecture: Serveur web interrogeant des sources de données
   cas_usage: Tableaux de bord
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/grafana/grafana
 - nom: Loki
   categorie: Infrastructure et exploitation
@@ -5485,7 +5485,7 @@
   alternatives: []
   architecture: Journaux indexés par étiquettes seulement, blocs en stockage objet
   cas_usage: Centraliser les journaux
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/grafana/loki
 - nom: Promtail
   categorie: Infrastructure et exploitation
@@ -5532,7 +5532,7 @@
   alternatives: [Jaeger, Tempo]
   architecture: API, SDK, protocole OTLP et collecteur
   cas_usage: Instrumenter sans dépendre d'un éditeur
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/open-telemetry/opentelemetry-specification
 - nom: Jaeger
   categorie: Infrastructure et exploitation
@@ -5547,7 +5547,7 @@
   documentation: https://www.jaegertracing.io/docs/
   maintenance: {etat: actif, dernier_commit: '2026-12-22'}
   alternatives: [OpenTelemetry, Tempo]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/jaegertracing/jaeger
 - nom: Tempo
   categorie: Infrastructure et exploitation
@@ -5562,7 +5562,7 @@
   documentation: https://grafana.com/docs/tempo/latest/
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [OpenTelemetry, Jaeger]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/grafana/tempo
 - nom: Fluent Bit
   categorie: Infrastructure et exploitation

@@ -7,7 +7,7 @@ import re
 import signal
 import threading
 
-from . import adaptateurs, agent, documents, domaine, equipe, outils, souvenirs
+from . import adaptateurs, agent, documents, domaine, equipe, outils, souvenirs, traces
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
          domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
@@ -130,9 +130,9 @@ class Serveur(http.server.ThreadingHTTPServer):
     request_queue_size = 128  # 5 par défaut : au-delà, une connexion est rejetée et retentée une seconde plus tard.
 
 
-def creer(assistant, hote="127.0.0.1", port=0, souvenirs=None):
+def creer(assistant, hote="127.0.0.1", port=0, souvenirs=None, traceur=None):
     classe = type("GestionnaireLie", (Gestionnaire,), {"assistant": assistant, "souvenirs": souvenirs})
-    return Serveur((hote, port), classe)
+    return Serveur((hote, port), traces.tracer(classe, traceur) if traceur else classe)
 
 
 def principal():
@@ -159,7 +159,9 @@ def principal():
         modele = souvenirs.ModeleAvecSouvenirs(modele, carnet)
     adresse = env.get("DATABASE_URL")
     depot = adaptateurs.DepotPostgres(adresse) if adresse else adaptateurs.DepotMemoire()
-    serveur = creer(domaine.Assistant(modele, depot), "0.0.0.0", int(env.get("PORT", "8000")), carnet)
+    collecteur = env.get("OTEL_EXPORTER_OTLP_ENDPOINT")  # Sans ce réglage, rien n'est mesuré ni envoyé.
+    traceur = traces.Traceur(collecteur, env.get("OTEL_SERVICE_NAME", "fil-rouge-api")) if collecteur else None
+    serveur = creer(domaine.Assistant(modele, depot), "0.0.0.0", int(env.get("PORT", "8000")), carnet, traceur)
     # SIGTERM : on cesse d'accepter, puis les réponses en cours se terminent.
     serveur.daemon_threads = False
     signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=serveur.shutdown).start())

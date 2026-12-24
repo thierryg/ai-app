@@ -1,0 +1,13 @@
+digraph enquete {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.35, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="1. Quand ? Le graphique donne l'heure"];
+  b [label="2. Où ? Une trace d'avant, une d'après, côte à côte"];
+  c [label="Outil"]; d [label="Modèle"]; e [label="Agent : plus de tours"];
+  f [label="Écriture lente"]; g [label="Premier mot lent"];
+  h [label="3. Quoi d'autre a changé à la même heure ?", fillcolor="#FDF6E8", color="#B8791F"];
+  i [label="Plus de jetons\nd'entrée"]; j [label="Moins de cache"]; k [label="Ni l'un ni l'autre :\nfile d'attente"];
+  l [label="4. Essayer de se contredire, puis corriger", fillcolor="#EAF4EC", color="#3C7D4E"];
+  a -> b; b -> c; b -> d; b -> e; d -> f; d -> g; g -> h; h -> i; h -> j; h -> k; j -> l; i -> l; k -> l;
+}

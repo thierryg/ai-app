@@ -1,0 +1,57 @@
+# Les alertes se testent sans attendre une vraie panne :
+#   docker compose exec prometheus promtool test rules /etc/prometheus/regles_test.yaml
+# « 0+6x60 » : part de zéro, ajoute 6 à chaque minute, soixante fois.
+rule_files: [regles.yaml]
+evaluation_interval: 1m
+tests:
+  - name: une mission sur trois échoue
+    interval: 1m
+    input_series:
+      - {series: 'gen_ai_invoke_agent_duration_seconds_count', values: "0+4x60"}
+      - {series: 'gen_ai_invoke_agent_duration_seconds_count{error_type="outil"}', values: "0+2x60"}
+    alert_rule_test:
+      - {eval_time: 4m, alertname: MissionsEnEchec, exp_alerts: []}                       # Trop tôt : on attend cinq minutes.
+      - eval_time: 30m
+        alertname: MissionsEnEchec
+        exp_alerts:
+          - exp_labels: {gravite: reveil}
+            exp_annotations:
+              resume: "Plus d'une mission sur cinq échoue."
+              action: "Ouvrir une trace en erreur. Si un seul outil échoue, le désactiver. Sinon, revenir à la version précédente."
+
+  - name: trop peu de missions pour réveiller quelqu'un
+    interval: 1m
+    input_series:                                                                         # Trois missions par heure, toutes en échec.
+      - {series: 'gen_ai_invoke_agent_duration_seconds_count{service_name="agent",error_type="timeout"}', values: "0+0.05x60"}
+    alert_rule_test:
+      - {eval_time: 30m, alertname: MissionsEnEchec, exp_alerts: []}
+
+  - name: le premier mot arrive après huit secondes
+    interval: 1m
+    input_series:
+      - {series: 'gen_ai_client_inference_time_to_first_chunk_seconds_bucket{le="2.56"}', values: "0+0x60"}
+      - {series: 'gen_ai_client_inference_time_to_first_chunk_seconds_bucket{le="5.12"}', values: "0+1x60"}
+      - {series: 'gen_ai_client_inference_time_to_first_chunk_seconds_bucket{le="10.24"}', values: "0+10x60"}
+      - {series: 'gen_ai_client_inference_time_to_first_chunk_seconds_bucket{le="+Inf"}', values: "0+10x60"}
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: PremierMotLent
+        exp_alerts:
+          - exp_labels: {gravite: reveil}
+            exp_annotations:
+              resume: "Une demande sur vingt attend son premier mot plus de cinq secondes."
+              action: "Comparer la part de cache et la file d'attente, avant et après le début. Si le cache est tombé, chercher ce qui change dans le début de la consigne."
+
+  - name: dépense stable, puis multipliée par cinq le lendemain
+    interval: 10m
+    input_series:
+      - {series: 'cursus_cout_EUR_total{service_name="agent"}', values: "0+0.2x144 28.8+1x20"}
+    alert_rule_test:
+      - {eval_time: 20h, alertname: DepenseInhabituelle, exp_alerts: []}
+      - eval_time: 26h
+        alertname: DepenseInhabituelle
+        exp_alerts:
+          - exp_labels: {gravite: journee}
+            exp_annotations:
+              resume: "La dépense de la dernière heure dépasse trois fois celle d'hier à la même heure."
+              action: "Classer les conversations par coût. Une seule domine : agent en boucle. Toutes augmentent : consigne ou modèle changé."

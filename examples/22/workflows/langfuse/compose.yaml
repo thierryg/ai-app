@@ -1,0 +1,99 @@
+# Langfuse chez soi : deux programmes et quatre magasins. Les secrets viennent de .env, écrit par preparer.sh.
+# D'après le fichier officiel de la version 4.105.0, réduit à ce que le TP utilise.
+name: cursus-langfuse
+
+x-commun: &commun
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  networks: [langfuse]
+
+x-langfuse: &langfuse
+  NEXTAUTH_URL: http://127.0.0.1:8142
+  DATABASE_URL: "postgresql://postgres:${CLE_BASE}@postgres:5432/postgres"
+  SALT: "${CLE_SEL}"
+  ENCRYPTION_KEY: "${CLE_CHIFFREMENT}"
+  TELEMETRY_ENABLED: "false"                           # Sinon, des statistiques d'usage partent chez l'éditeur.
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: "${CLE_CLICKHOUSE}"
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: redis
+  REDIS_AUTH: "${CLE_REDIS}"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: "${CLE_MINIO}"
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+
+services:
+  web:                                                 # L'écran et l'entrée des traces.
+    <<: *commun
+    image: langfuse/langfuse:4.105.0
+    depends_on: &magasins
+      postgres: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      minio: {condition: service_started}
+    ports: ["127.0.0.1:8142:3000"]
+    mem_limit: 1500m
+    environment:
+      <<: *langfuse
+      NEXTAUTH_SECRET: "${CLE_SESSION}"
+      LANGFUSE_INIT_ORG_ID: cursus                     # Tout est créé au premier démarrage : aucun clic.
+      LANGFUSE_INIT_ORG_NAME: Cursus
+      LANGFUSE_INIT_PROJECT_ID: agent
+      LANGFUSE_INIT_PROJECT_NAME: Agent d'exploitation
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: "${LANGFUSE_CLE_PUBLIQUE}"
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: "${LANGFUSE_CLE_SECRETE}"
+      LANGFUSE_INIT_USER_EMAIL: formation@example.org
+      LANGFUSE_INIT_USER_NAME: Formation
+      LANGFUSE_INIT_USER_PASSWORD: "${LANGFUSE_MOT_DE_PASSE}"
+
+  worker:                                              # Range les traces en arrière-plan.
+    <<: *commun
+    image: langfuse/langfuse-worker:4.105.0
+    depends_on: *magasins
+    mem_limit: 1200m
+    environment: *langfuse
+
+  clickhouse:                                          # Les traces : une base faite pour compter vite.
+    <<: *commun
+    image: clickhouse/clickhouse-server:26.3.62.3
+    user: "101:101"
+    environment: {CLICKHOUSE_DB: default, CLICKHOUSE_USER: clickhouse, CLICKHOUSE_PASSWORD: "${CLE_CLICKHOUSE}"}
+    volumes: ["traces:/var/lib/clickhouse"]
+    mem_limit: 2500m
+    healthcheck: {test: "wget -q --spider http://localhost:8123/ping || exit 1", interval: 5s, retries: 20}
+
+  postgres:                                            # Les comptes, les projets, les consignes.
+    <<: *commun
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: "${CLE_BASE}", TZ: UTC, PGTZ: UTC}
+    volumes: ["comptes:/var/lib/postgresql/data"]
+    mem_limit: 400m
+    healthcheck: {test: "pg_isready -U postgres", interval: 3s, retries: 20}
+
+  redis:                                               # La file d'attente entre web et worker.
+    <<: *commun
+    image: redis:7
+    command: ["--requirepass", "${CLE_REDIS}", "--maxmemory-policy", "noeviction"]
+    mem_limit: 200m
+    healthcheck: {test: "redis-cli ping", interval: 3s, retries: 20}
+
+  minio:                                               # Les envois bruts, gardés avant d'être rangés.
+    <<: *commun
+    image: cgr.dev/chainguard/minio
+    entrypoint: sh
+    command: ["-c", "mkdir -p /data/langfuse && minio server --address :9000 /data"]
+    environment: {MINIO_ROOT_USER: minio, MINIO_ROOT_PASSWORD: "${CLE_MINIO}"}
+    volumes: ["envois:/data"]
+    mem_limit: 400m
+
+networks:
+  langfuse:
+    ipam: {config: [{subnet: 10.214.4.192/28}]}
+
+volumes: {traces: {}, comptes: {}, envois: {}}

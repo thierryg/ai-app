@@ -1,0 +1,32 @@
+receivers:
+  otlp:
+    protocols:
+      http: {endpoint: 0.0.0.0:4318}
+      grpc: {endpoint: 0.0.0.0:4317}
+
+processors:
+  memory_limiter: {check_interval: 1s, limit_mib: 300, spike_limit_mib: 60}    # En premier : mieux vaut refuser que tomber.
+  redaction:                                                                    # Seconde barrière, si une application oublie de masquer.
+    allow_all_keys: true
+    blocked_values:
+      - "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+"
+      - "(\\+33 ?|0)[1-9]([ .-]?[0-9]{2}){4}"
+      - "(sk|key|token)-[A-Za-z0-9_-]{16,}"
+  tail_sampling:                                                                # Attend la fin de la trace, puis décide.
+    decision_wait: 10s
+    policies:
+      - {name: erreurs, type: status_code, status_code: {status_codes: [ERROR]}}
+      - {name: lenteurs, type: latency, latency: {threshold_ms: 30000}}
+      - {name: reste, type: probabilistic, probabilistic: {sampling_percentage: 100}}    # 100 % en TP. À baisser quand le trafic monte.
+
+exporters:
+  otlp_grpc/tempo: {endpoint: "tempo:4317", tls: {insecure: true}}
+  otlp_http/prometheus: {endpoint: "http://prometheus:9090/api/v1/otlp", tls: {insecure: true}}
+  otlp_http/loki: {endpoint: "http://loki:3100/otlp", tls: {insecure: true}}
+
+service:
+  telemetry: {metrics: {level: none}}
+  pipelines:
+    traces: {receivers: [otlp], processors: [memory_limiter, redaction, tail_sampling], exporters: [otlp_grpc/tempo]}
+    metrics: {receivers: [otlp], processors: [memory_limiter], exporters: [otlp_http/prometheus]}
+    logs: {receivers: [otlp], processors: [memory_limiter, redaction], exporters: [otlp_http/loki]}

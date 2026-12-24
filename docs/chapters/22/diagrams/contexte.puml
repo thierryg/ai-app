@@ -1,0 +1,17 @@
+@startuml
+participant "Site web" as W
+participant "Agent" as A
+participant "Modèle" as M
+participant "Outil" as O
+database "Collecteur" as C
+W -> A : question\ntraceparent : 00-**4bf9**…-**00f0**…-01
+note right of A : trace 4bf9, parent 00f0\nnouveau span a1c2
+A -> M : consigne\ntraceparent : 00-**4bf9**…-**b3d4**…-01
+M --> A : réponse, au fil de l'eau
+A -> O : redemarrer\ntraceparent : 00-**4bf9**…-**c5e6**…-01
+O --> A : fait
+A --> W : réponse, numéro de trace 4bf9
+A ->> C : trois spans, trace 4bf9
+O ->> C : un span, trace 4bf9
+note over C : quatre spans venus de deux programmes,\nune seule histoire
+@enduml

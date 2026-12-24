@@ -1,0 +1,10 @@
+# docker compose -f compose.yaml -f compose.langfuse.yaml --env-file ../langfuse/.env up -d --build
+services:
+  collecteur:
+    build: {context: ., dockerfile_inline: "FROM otel/opentelemetry-collector-contrib:0.167.0\nCOPY collecteur.yaml langfuse.yaml /etc/otelcol-contrib/\n"}
+    command: ["--config=/etc/otelcol-contrib/collecteur.yaml", "--config=/etc/otelcol-contrib/langfuse.yaml"]
+    environment: {LANGFUSE_CLE_SECRETE: "${LANGFUSE_CLE_SECRETE}"}
+    networks: [langfuse]
+
+networks:
+  langfuse: {name: cursus-langfuse_langfuse, external: true}

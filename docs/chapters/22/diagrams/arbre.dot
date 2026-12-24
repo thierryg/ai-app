@@ -1,0 +1,9 @@
+digraph arbre {
+  graph [rankdir=TB, nodesep=0.25, ranksep=0.45, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="invoke_agent exploitation\n25,2 s · 0,0034 €", fillcolor="#FDF6E8", color="#B8791F"];
+  b [label="chat\n2,6 s"]; c [label="execute_tool\nlister_services\n1 ms", fillcolor="#EAF4EC", color="#3C7D4E"]; d [label="chat\n3,1 s"]; e [label="execute_tool\npurger_disque\n1 ms", fillcolor="#EAF4EC", color="#3C7D4E"]; f [label="chat\n5,8 s"];
+  g [label="requête HTTP\nchez l'outil", fillcolor="#EAF4EC", color="#3C7D4E"];
+  a -> b; a -> c; a -> d; a -> e; a -> f; c -> g [style=dashed, label="traceparent"];
+}

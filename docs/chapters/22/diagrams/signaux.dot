@@ -1,0 +1,9 @@
+digraph signaux {
+  graph [rankdir=LR, nodesep=0.35, ranksep=0.7, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  m [label="Métriques\ndes nombres, dans le temps\n« est-ce que ça va mal ? »"];
+  t [label="Traces\nle parcours d'une demande\n« où passe le temps ? »", fillcolor="#FDF6E8", color="#B8791F"];
+  j [label="Journaux\nce qui s'est dit, à cet instant\n« pourquoi ? »", fillcolor="#EAF4EC", color="#3C7D4E"];
+  m -> t [label="même heure"]; t -> j [label="même numéro\nde trace"];
+}

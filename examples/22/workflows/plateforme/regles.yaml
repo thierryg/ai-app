@@ -1,0 +1,31 @@
+# Trois alertes. Chacune décrit ce que vit une personne, dit quoi faire, et attend quelques minutes avant de réveiller quelqu'un.
+groups:
+  - name: agent
+    rules:
+      - alert: MissionsEnEchec
+        expr: |
+          sum(rate(gen_ai_invoke_agent_duration_seconds_count{error_type!=""}[10m]))
+            / sum(rate(gen_ai_invoke_agent_duration_seconds_count[10m])) > 0.2
+          and sum(increase(gen_ai_invoke_agent_duration_seconds_count[10m])) >= 10
+        for: 5m
+        labels: {gravite: reveil}
+        annotations:
+          resume: "Plus d'une mission sur cinq échoue."
+          action: "Ouvrir une trace en erreur. Si un seul outil échoue, le désactiver. Sinon, revenir à la version précédente."
+      - alert: PremierMotLent
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(gen_ai_client_inference_time_to_first_chunk_seconds_bucket[10m]))) > 5
+        for: 10m
+        labels: {gravite: reveil}
+        annotations:
+          resume: "Une demande sur vingt attend son premier mot plus de cinq secondes."
+          action: "Comparer la part de cache et la file d'attente, avant et après le début. Si le cache est tombé, chercher ce qui change dans le début de la consigne."
+      - alert: DepenseInhabituelle
+        expr: |
+          sum(rate(cursus_cout_EUR_total[1h])) > 3 * sum(rate(cursus_cout_EUR_total[1h] offset 1d))
+          and sum(increase(cursus_cout_EUR_total[1h])) > 1
+        for: 15m
+        labels: {gravite: journee}
+        annotations:
+          resume: "La dépense de la dernière heure dépasse trois fois celle d'hier à la même heure."
+          action: "Classer les conversations par coût. Une seule domine : agent en boucle. Toutes augmentent : consigne ou modèle changé."

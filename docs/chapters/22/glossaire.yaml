@@ -1,0 +1,51 @@
+- terme: Alerte
+  anglais: "alert"
+  definition: "Message envoyé automatiquement quand une mesure franchit une limite assez longtemps. Elle doit appeler une action."
+- terme: Attribut
+  anglais: "attribute"
+  definition: "Information attachée à un span : une clé, une valeur. Exemple : le nom du modèle."
+- terme: Cardinalité
+  anglais: "cardinality"
+  definition: "Nombre de valeurs différentes d'une étiquette. Trop grande, elle rend un magasin de métriques inutilisable."
+- terme: Centile
+  anglais: "percentile"
+  definition: "Valeur sous laquelle se trouve une part donnée des mesures. 95e centile à 5 s : une demande sur vingt attend plus de 5 s."
+- terme: Collecteur
+  anglais: "collector"
+  definition: "Programme qui reçoit les signaux des applications, les nettoie, les trie, puis les range dans les bons magasins."
+- terme: Échantillonnage
+  anglais: "sampling"
+  definition: "Ne garder qu'une partie des traces. À la fin : on décide quand on connaît le résultat."
+- terme: Histogramme
+  anglais: "histogram"
+  definition: "Mesures rangées dans des cases. On garde le nombre par case, pas chaque valeur."
+- terme: Instrumenter
+  anglais: "instrumentation"
+  definition: "Ajouter à un programme le code qui mesure et raconte ce qu'il fait."
+- terme: Journal
+  anglais: "log"
+  definition: "Ligne datée écrite par un programme. Reliée à une trace, elle dit pourquoi."
+- terme: Métrique
+  anglais: "metric"
+  definition: "Nombre suivi dans le temps, avec quelques étiquettes : durée, quantité, erreurs."
+- terme: Observabilité
+  anglais: "observability"
+  definition: "Capacité à répondre à une question nouvelle sur un système, sans modifier son code."
+- terme: OpenTelemetry
+  anglais: "OpenTelemetry, OTel"
+  definition: "Standard ouvert : des noms communs, des bibliothèques et un protocole pour les traces, les métriques et les journaux."
+- terme: OTLP
+  anglais: "OpenTelemetry Protocol"
+  definition: "Protocole d'envoi d'OpenTelemetry. Il passe par gRPC, ou par HTTP avec un corps binaire ou JSON."
+- terme: Premier mot
+  anglais: "time to first token, time to first chunk"
+  definition: "Temps entre l'envoi de la demande et l'arrivée du premier morceau de réponse."
+- terme: Span
+  anglais: "span"
+  definition: "Une étape mesurée : un nom, un début, une fin, un parent, des attributs. Mot anglais gardé tel quel."
+- terme: Trace
+  anglais: "trace"
+  definition: "Tous les spans d'une même demande, reliés en arbre, même s'ils viennent de plusieurs programmes."
+- terme: traceparent
+  anglais: "traceparent"
+  definition: "En-tête HTTP normalisé qui transporte le numéro de trace et celui du span appelant."
