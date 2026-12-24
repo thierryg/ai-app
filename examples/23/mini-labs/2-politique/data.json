@@ -1,0 +1,5 @@
+{
+ "roles": {"support": ["lire_ticket", "lire_client", "lire_commande", "rembourser"], "stagiaire": ["lire_ticket", "lire_commande"]},
+ "effets": {"rembourser": true},
+ "plafond": 50
+}

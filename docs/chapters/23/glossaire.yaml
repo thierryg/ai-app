@@ -1,0 +1,51 @@
+- terme: Actif
+  anglais: "asset"
+  definition: "Ce qui a de la valeur et que l'on protège : des données, de l'argent, un secret, une réputation."
+- terme: Agent trompé
+  anglais: "confused deputy"
+  definition: "Programme honnête, avec de vrais droits, qui les utilise pour quelqu'un d'autre sans le savoir."
+- terme: Approbation
+  anglais: "human approval"
+  definition: "Une personne accepte une action précise, avec ses arguments, avant qu'elle ait lieu."
+- terme: Défense en profondeur
+  anglais: "defense in depth"
+  definition: "Plusieurs protections de natures différentes. Une seule qui cède ne suffit pas à l'attaquant."
+- terme: Empoisonnement
+  anglais: "poisoning"
+  definition: "Écrire un texte piégé dans une base ou une mémoire, pour qu'un agent le lise plus tard."
+- terme: Exfiltration
+  anglais: "exfiltration"
+  definition: "Faire sortir des données vers un endroit que l'attaquant peut lire."
+- terme: Garde-fou
+  anglais: "guardrail"
+  definition: "Contrôle placé avant ou après le modèle. S'il est lui-même un modèle, il se trompe parfois."
+- terme: Injection directe
+  anglais: "direct prompt injection"
+  definition: "Ordre malveillant écrit par la personne qui parle au modèle."
+- terme: Injection indirecte
+  anglais: "indirect prompt injection"
+  definition: "Ordre malveillant caché dans un texte que l'agent lira : ticket, courriel, page, document."
+- terme: Modèle de menace
+  anglais: "threat model"
+  definition: "Liste raisonnée : ce que l'on protège, contre qui, par où il passe, et ce que l'on fait."
+- terme: Moindre privilège
+  anglais: "least privilege"
+  definition: "Ne donner que les droits utiles à cette tâche, pour cette personne, à ce moment."
+- terme: Politique
+  anglais: "policy"
+  definition: "Règles écrites qui décident si une action est permise. Un programme les applique, pas le modèle."
+- terme: Portée
+  anglais: "scope"
+  definition: "Les objets précis sur lesquels un droit s'applique : ce client, cette commande."
+- terme: Relais
+  anglais: "forward proxy"
+  definition: "Programme par lequel passent les sorties réseau. Il tient une liste des destinations permises."
+- terme: Révoquer
+  anglais: "revoke"
+  definition: "Annuler une clé ou un droit. Une clé révoquée ne vaut plus rien, même recopiée."
+- terme: Risque restant
+  anglais: "residual risk"
+  definition: "Ce qui peut encore arriver malgré les protections. On l'écrit, et quelqu'un l'accepte."
+- terme: Teinte
+  anglais: "taint"
+  definition: "Marque posée sur une session qui a lu un texte extérieur. Ses droits diminuent ensuite."

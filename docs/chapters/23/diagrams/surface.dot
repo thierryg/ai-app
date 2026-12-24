@@ -1,0 +1,13 @@
+digraph surface {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.8, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  subgraph cluster_e { label="Ce qui entre"; fontname="Inter"; fontsize=14; color="#C8553D"; style="rounded,dashed";
+    d [label="demande", fillcolor="#FBF1EE", color="#C8553D"]; t [label="ticket, courriel,\npage web", fillcolor="#FBF1EE", color="#C8553D"];
+    b [label="base de documents", fillcolor="#FBF1EE", color="#C8553D"]; m [label="mémoire,\nautre agent", fillcolor="#FBF1EE", color="#C8553D"]; }
+  a [label="Modèle\ntout est du texte", fillcolor="#FDF6E8", color="#B8791F"];
+  subgraph cluster_s { label="Ce qui a de la valeur"; fontname="Inter"; fontsize=14; color="#3C7D4E"; style="rounded,dashed";
+    c [label="fiches clients", fillcolor="#EAF4EC", color="#3C7D4E"]; e [label="argent", fillcolor="#EAF4EC", color="#3C7D4E"];
+    k [label="secrets", fillcolor="#EAF4EC", color="#3C7D4E"]; p [label="parole de\nl'entreprise", fillcolor="#EAF4EC", color="#3C7D4E"]; }
+  d -> a; t -> a; b -> a; m -> a; a -> c [label="lire"]; a -> k; a -> e [label="agir"]; a -> p [label="répondre"];
+}

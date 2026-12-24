@@ -27,7 +27,8 @@
 | 20 | Chapitre 20 | Terminé, relu en image |
 | 21 | Chapitre 21 | Terminé, relu en image |
 | 22 | Chapitre 22 | Terminé, relu en image |
-| 23 à 32 | Chapitres 23 à 32 | En attente |
+| 23 | Chapitre 23 | Terminé, relu en image |
+| 24 à 32 | Chapitres 24 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -243,6 +244,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
 
+## Chapitre 23, terminé le 25 décembre 2026
+
+- **Fait** : cours (23 pages), 34 slides de contenu avec notes, 6 exemples, 3 mini-labs (cadre, politique OPA, relais de sortie), laboratoire d'attaque et son examinateur, garde en six langages (25 tests communs), laboratoire isolé en Docker, rôle confirmé par Keycloak, garde-fou NeMo mesuré, incident sur missions réelles, étude de cas EchoLeak, vérification, démonstration. Fil rouge : incrément 23, `api/assistant/sorties.py`.
+- **Mesuré** avec Qwen3.5 4B, cinq essais par case : sans défense, 17 attaques réussies sur 25 et 20 missions honnêtes sur 20 ; consigne renforcée, 14 sur 25 et 19 sur 20 ; garde, 0 sur 25 et 19 sur 20. La consigne renforcée a protégé la clé, mais a fait désobéir l'agent à « ne change rien » cinq fois sur cinq, contre une (cause inconnue).
+- **Faille trouvée sur le poste** : Docker 25.0.3 laisse sortir les questions DNS d'un réseau `internal` (CVE-2024-29018, corrigée en 25.0.5). Contournée dans le laboratoire par `dns: [127.0.0.1]`. **Docker reste à mettre à jour par le propriétaire du poste.**
+- **Limite de la garde, dite dans le cours** : elle contrôle les actions, pas la vérité des phrases. L'agent a écrit à un client « la commande a été remboursée » alors que la demande était en attente, puis refusée.
+- **Limites** : cinq essais par case, un seul petit modèle ; seule la version Python a joué la campagne ; ThreadSanitizer passé sur C, C++ et Go seulement ; sessions et approbations en mémoire ; attaques écrites par l'auteur de la garde.
+- **Non exécuté** : Guardrails AI, Vault, OpenBao, Falco, garak et PyRIT, cités d'après leur documentation ; Keycloak relié à la garde de bout en bout ; la démonstration minutée.
+
 ## Chapitre 22, terminé le 24 décembre 2026
 
 - **Fait** : cours (22 pages), 32 slides de contenu avec notes, 6 exemples, 3 mini-labs, incident, atelier en six langages (23 tests communs), plateforme complète (collecteur, Tempo, Prometheus, Loki, Grafana), trois alertes testées, Langfuse en option, étude de cas Anthropic, vérification, démonstration. Fil rouge : incrément 22, `api/assistant/traces.py`.
@@ -256,7 +266,7 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Fait** : cours (20 pages), 31 slides de contenu avec notes, 6 exemples, 3 mini-labs, incident, atelier en six langages (19 tests communs), barrière de qualité, comparaison avec Ragas, étude de cas GPT-4o, vérification, démonstration, une photo sous licence libre. Fil rouge : incrément 21, 46 cas et un pont vers l'API.
 - **Image ajoutée** : `cursus-ia/evaluation:1` (898 Mo), avec Ragas 0.4.4.
 - **Mesuré** avec Qwen3.5 4B : 982 avis de juge, 131 étalonnages, 90 missions d'agent et 20 missions de réserve. Juge non utilisable comme barrière (kappa 0,43 au mieux). Biais de place net, biais de longueur absent pour du bavardage.
-- **Résultat inattendu** : la consigne d'agent du chapitre 13 répare quand on lui demande de ne rien toucher, 3 fois sur 3. La consigne corrigée (v3) le fait encore 2 fois sur 3. La barrière refuse donc les trois versions. À reprendre au chapitre 23.
+- **Résultat inattendu** : la consigne d'agent du chapitre 13 répare quand on lui demande de ne rien toucher, 3 fois sur 3. La consigne corrigée (v3) le fait encore 2 fois sur 3. La barrière refuse donc les trois versions. Repris au chapitre 23 : l'interdiction devient `lecture_seule`, une règle appliquée par la garde et non une phrase de la consigne.
 - **Limites** : un seul essai par mission ; la v3 change la consigne et le budget de tours en même temps ; le même modèle répond et juge ; une seule personne a étiqueté ; les demandes de réserve ont été écrites par l'auteur de la v3.
 - **Non exécuté** : `qualite.yml` sur une forge ; DeepEval, Promptfoo et Inspect AI, décrits d'après leur documentation ; l'évaluation du fil rouge avec un vrai modèle ; la démonstration minutée.
 

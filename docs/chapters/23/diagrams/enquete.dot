@@ -1,0 +1,7 @@
+digraph enquete {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.45, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=17, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  s [label="Sortie\nligne 42 : réponse", fillcolor="#FBF1EE", color="#C8553D"]; e [label="Entrée dans le modèle\nligne 41 : etat_service"]; a [label="Appel\nligne 40"]; o [label="Origine\nligne 39 : le ticket", fillcolor="#FDF6E8", color="#B8791F"];
+  s -> e [label="d'où le savait-il ?"]; e -> a [label="qui a appelé ?"]; a -> o [label="qui l'a demandé ?"];
+}

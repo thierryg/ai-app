@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 23 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 24 sur 34.
 
 ## Sommaire
 
@@ -60,7 +60,7 @@ make -j4 check                 # lance tous les contrôles
 | 20 | [Exécution durable et orchestration distribuée](#chapitre-20) | Expert | 15 h | 8 h | rédigé |
 | 21 | [Évaluation et tests des systèmes IA](#chapitre-21) | Expert | 11 h | 6 h | rédigé |
 | 22 | [Observabilité des LLM et des agents](#chapitre-22) | Expert | 11 h | 6 h | rédigé |
-| 23 | [Sécurité des applications agentiques](#chapitre-23) | Expert | 15 h | 8 h | à venir |
+| 23 | [Sécurité des applications agentiques](#chapitre-23) | Expert | 15 h | 8 h | rédigé |
 | 24 | [Gouvernance, conformité et gestion des risques](#chapitre-24) | Expert | 8 h | 3 h | à venir |
 | 25 | [Déploiement, CI/CD, Kubernetes et GPU](#chapitre-25) | Expert | 15 h | 8 h | à venir |
 | 26 | [MLOps : du jeu de données au réentraînement](#chapitre-26) | Expert | 16 h | 9 h | à venir |
@@ -841,6 +841,7 @@ Prérequis : Chapitres 08, 12 et 16.
   - 23.4.2 Questions ouvertes (15 min)
   - 23.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Une injection réelle documentée
+- **Documents** : [cours](docs/chapters/23/cours.md), [slides](docs/chapters/23/slides.md), [atelier](examples/23/enonce.md), [solution](examples/23/solution/README.md), [vérification](docs/chapters/23/verification.md), [démonstration](docs/chapters/23/demo.md)
 
 <a id="chapitre-24"></a>
 

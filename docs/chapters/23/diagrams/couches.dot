@@ -1,0 +1,11 @@
+digraph couches {
+  graph [rankdir=TB, nodesep=0.3, ranksep=0.35, bgcolor="transparent", compound=true];
+  node [shape=box, style="rounded,filled", fillcolor="#EAF4EC", color="#3C7D4E", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  x [label="Texte piégé", fillcolor="#FBF1EE", color="#C8553D"];
+  subgraph cluster_a { label="Réduisent la probabilité"; fontname="Inter"; fontsize=14; color="#B8791F"; style="rounded,dashed";
+    node [fillcolor="#FDF6E8", color="#B8791F"]; c [label="Consigne, cadre"]; g [label="Garde-fou par modèle"]; {rank=same; c -> g;} }
+  subgraph cluster_b { label="Limitent les dégâts, même si le modèle obéit à l'attaquant"; fontname="Inter"; fontsize=14; color="#3C7D4E"; style="rounded,dashed";
+    i [label="Identité,\nrôle"]; p [label="Politique,\nportée"]; h [label="Personne"]; r [label="Réseau\nfermé"]; j [label="Journal"]; {rank=same; i -> p -> h -> r -> j;} }
+  x -> c [lhead=cluster_a]; g -> h [lhead=cluster_b, label=" passe parfois"];
+}

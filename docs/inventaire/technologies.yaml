@@ -3784,7 +3784,7 @@
   alternatives: [Guardrails AI, LLM Guard, Lakera Guard, Rebuff]
   architecture: Règles d'entrée, de dialogue et de sortie autour de l'appel au modèle
   cas_usage: Encadrer un assistant
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-25'
   source: https://github.com/NVIDIA-NeMo/Guardrails
 - nom: Guardrails AI
   categorie: Sécurité et gouvernance
@@ -3799,7 +3799,7 @@
   documentation: null
   maintenance: {etat: actif, dernier_commit: '2026-08-26'}
   alternatives: [NeMo Guardrails, LLM Guard, Lakera Guard, Rebuff]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-25'
   source: https://github.com/guardrails-ai/guardrails
 - nom: LLM Guard
   categorie: Sécurité et gouvernance
@@ -3876,7 +3876,7 @@
   alternatives: [Cedar, Kyverno]
   architecture: Moteur de décision séparé, règles Rego, données JSON
   cas_usage: Autoriser ou refuser une action d'agent
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-25'
   source: https://github.com/open-policy-agent/opa
 - nom: Cedar
   categorie: Sécurité et gouvernance
@@ -3908,7 +3908,7 @@
   alternatives: [OAuth 2.0, OpenID Connect, JWT, SPIRE et SPIFFE, Authentik]
   architecture: Serveur OIDC et SAML, royaumes, clients et rôles
   cas_usage: Authentifier utilisateurs et services
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-25'
   source: https://github.com/keycloak/keycloak
 - nom: HashiCorp Vault
   categorie: Sécurité et gouvernance
@@ -3923,7 +3923,7 @@
   documentation: https://developer.hashicorp.com/vault/docs
   maintenance: {etat: actif, dernier_commit: '2026-12-21'}
   alternatives: [OpenBao, Infisical]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-25'
   source: https://github.com/hashicorp/vault
 - nom: OpenBao
   categorie: Sécurité et gouvernance
@@ -3938,7 +3938,7 @@
   documentation: https://openbao.org/docs/
   maintenance: {etat: actif, dernier_commit: '2026-12-22'}
   alternatives: [HashiCorp Vault, Infisical]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-25'
   source: https://github.com/openbao/openbao
 - nom: Infisical
   categorie: Sécurité et gouvernance
@@ -3983,7 +3983,7 @@
   documentation: https://falco.org/docs/
   maintenance: {etat: actif, dernier_commit: '2026-12-09'}
   alternatives: []
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-25'
   source: https://github.com/falcosecurity/falco
 - nom: Kyverno
   categorie: Sécurité et gouvernance

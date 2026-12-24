@@ -238,3 +238,20 @@ Un seul fichier ajouté, `api/assistant/traces.py`. Il se place aux deux portes 
 - Un seul programme écrit les jetons : la gateway de l'incrément 09. Les compter aussi ici les doublerait.
 
 **À vous.** La réponse au fil de l'eau n'a pas de mesure du premier mot. Où la prendriez-vous sans toucher au domaine ?
+
+## Incrément 23 : supposer le modèle trompé
+
+L'assistant lit des journaux et des documents. N'importe qui peut y écrire une phrase pour lui. Un seul fichier ajouté, `api/assistant/sorties.py`, se place des **deux** côtés du modèle :
+
+- **avant** : ce qu'un outil rapporte est masqué. Le modèle ne peut pas répéter un secret qu'il n'a jamais lu ;
+- **après** : aucune image, et seulement les liens de vos sites, sans leurs paramètres.
+
+```bash
+SECRETS=sk-…,motdepasse-base HOTES_PERMIS=aide.exemple.org python3 -m assistant.web
+```
+
+**Le prix.** Au fil de l'eau, un lien peut arriver en trois morceaux. Le filtre retient donc la ligne en cours, et livre des lignes entières. Le premier mot attend la fin de la première ligne.
+
+**Un piège évité de peu.** La première version laissait passer les méthodes qu'elle ne connaissait pas. L'une d'elles, `structurer`, contournait tout. Un test compare maintenant la liste des méthodes du modèle à celle du filtre.
+
+Les outils de l'assistant restent en lecture seule. Le jour où il agira, placez devant eux la garde du chapitre 23.

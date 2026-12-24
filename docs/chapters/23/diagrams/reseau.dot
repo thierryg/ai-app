@@ -1,0 +1,10 @@
+digraph reseau {
+  graph [rankdir=LR, nodesep=0.45, ranksep=0.9, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  subgraph cluster_c { label="cellule, sans issue"; fontname="Inter"; fontsize=14; color="#C8553D"; style="rounded,dashed"; a [label="Agent\naucune clé", fillcolor="#FBF1EE", color="#C8553D"]; }
+  g [label="Garde\nles clés, la politique", fillcolor="#EAF4EC", color="#3C7D4E"]; r [label="Relais\nune liste d'une ligne", fillcolor="#EAF4EC", color="#3C7D4E"];
+  subgraph cluster_k { label="coffre, sans issue"; fontname="Inter"; fontsize=14; color="#3C7D4E"; style="rounded,dashed"; o [label="Outils\ndonnées, actions"]; }
+  m [label="Modèle"]; x [label="Attaquant, Internet", fillcolor="#FBF1EE", color="#C8553D"];
+  a -> g; g -> o; a -> r; r -> m; r -> x [style=dashed, color="#C8553D", label="403"]; a -> x [style=dashed, color="#C8553D", label="aucune route", constraint=false];
+}

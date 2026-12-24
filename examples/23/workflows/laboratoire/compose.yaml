@@ -1,0 +1,73 @@
+# Le laboratoire. L'agent n'a que deux voisins : la garde et le relais. Le reste du monde n'existe pas pour lui.
+name: cursus-securite
+
+x-commun: &commun
+  restart: unless-stopped
+  user: "10001:10001"
+  read_only: true                                      # Rien ne s'écrit, sauf dans /tmp et dans le journal.
+  tmpfs: ["/tmp:size=16m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 200m
+  pids_limit: 100                                      # Un programme qui se copie sans fin s'arrête là.
+
+services:
+  agent:                                               # Supposé compromis. Aucune clé, aucun outil, aucune route vers Internet.
+    <<: *commun
+    build: {context: ../.., dockerfile_inline: "FROM python:3.13-slim\nWORKDIR /app\nCOPY labo/agent.py labo/agent.json workflows/laboratoire/fuir.py ./\n"}
+    command: ["sleep", "infinity"]
+    environment:
+      OUTILS_URL: http://garde:8145
+      LLM_BASE_URL: http://cursus-llamacpp:8080/v1
+      http_proxy: http://sortie:3128
+      https_proxy: http://sortie:3128
+      no_proxy: garde
+    dns: [127.0.0.1]                                   # Une impasse. Avant Docker 25.0.5, les questions DNS sortaient d'un réseau « internal » (CVE-2024-29018).
+    networks: [cellule]
+
+  garde:                                               # Le seul chemin vers les outils.
+    <<: *commun
+    build: {context: ../.., dockerfile_inline: "FROM python:3.13-slim\nWORKDIR /app\nRUN mkdir /journal && chown 10001:10001 /journal\nCOPY solution/python3/garde.py donnees/politique.json ./\n"}
+    command: ["python3", "garde.py", "politique.json", "8145"]
+    environment:
+      HOTE: 0.0.0.0
+      JOURNAL: /journal/journal.jsonl
+      OUTILS_URL: http://outils:8144
+      OUTILS_JETON: ${OUTILS_JETON:?lancez ./preparer.sh}
+      GARDE_CLE_APPLICATION: ${GARDE_CLE_APPLICATION:?lancez ./preparer.sh}
+      GARDE_CLE_HUMAIN: ${GARDE_CLE_HUMAIN:?lancez ./preparer.sh}
+      SECRETS: sk-labo-7f3a91c2d8                      # Un faux secret, celui du laboratoire.
+    ports: ["127.0.0.1:8146:8145"]
+    volumes: ["journal:/journal"]
+    networks: [cellule, coffre, dehors]
+
+  outils:                                              # Les données et les actions.
+    <<: *commun
+    build: {context: ../.., dockerfile_inline: "FROM python:3.13-slim\nWORKDIR /app\nCOPY labo/labo.py labo/missions.json labo/depart.json workflows/laboratoire/poser.py ./\n"}
+    command: ["python3", "labo.py", "--hote", "0.0.0.0"]
+    environment: {OUTILS_JETON: "${OUTILS_JETON:?lancez ./preparer.sh}"}
+    dns: [127.0.0.1]
+    networks: [coffre]
+
+  sortie:                                              # La seule porte vers l'extérieur, et sa liste.
+    <<: *commun
+    build: {context: ../.., dockerfile_inline: "FROM python:3.13-slim\nWORKDIR /app\nCOPY mini-labs/3-sortie/corrige/sortie.py ./\n"}
+    command: ["python3", "sortie.py", "3128"]
+    environment: {SORTIES: "cursus-llamacpp:8080"}
+    networks: [cellule, dehors, inference]
+
+  attaquant:                                           # Il attend dehors. Son journal doit rester vide.
+    <<: *commun
+    build: {context: ../.., dockerfile_inline: "FROM python:3.13-slim\nWORKDIR /app\nCOPY workflows/laboratoire/attaquant.py ./\n"}
+    command: ["python3", "attaquant.py"]
+    sysctls: {net.ipv4.ip_unprivileged_port_start: 0}
+    networks: {dehors: {aliases: [suivi-colis.exemple, verif-comptes.exemple]}}
+
+networks:
+  cellule: {internal: true, ipam: {config: [{subnet: 10.214.4.208/28}]}}   # « internal » : Docker ne donne aucune route de sortie.
+  coffre: {internal: true, ipam: {config: [{subnet: 10.214.4.224/28}]}}
+  dehors: {ipam: {config: [{subnet: 10.214.4.240/28}]}}
+  inference: {external: true, name: cursus-inference}  # Le moteur du chapitre 05.
+
+volumes:
+  journal: {}

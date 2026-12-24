@@ -8,6 +8,7 @@ import concurrent.futures
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -178,7 +179,7 @@ def secrets():
 def adresse_valide(url):
     entetes = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) verification-de-liens"}
     motif = ""
-    for _ in range(2):
+    for _ in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=entetes), timeout=15):
                 return None
@@ -190,6 +191,7 @@ def adresse_valide(url):
                 break
         except (OSError, ValueError) as erreur:
             motif = type(erreur).__name__
+            time.sleep(3)                                       # Trente-deux demandes à la fois : un serveur de noms peut en perdre.
     return f"lien mort ({motif}) : {url}", True
 
 
@@ -199,7 +201,7 @@ def liens():
                 *(RACINE / "docs").rglob("*.yaml"), *(RACINE / "examples").rglob("*.md")]
     for fichier in fichiers:
         for url in re.findall(r"https?://(?:[^\s<>()\"'{}`|,]|,(?=[\w-]))+", sans_code(fichier.read_text())):
-            if not re.match(r"https?://(?:127\.|[^/.]+(?:[:/]|$))", url):
+            if not re.match(r"https?://(?:127\.|[^/.]+(?:[:/]|$)|[^/]+\.exemple(?:[:/]|$))", url):    # Ni poste local, ni nom inventé.
                 adresses.setdefault(url.rstrip(".;:*]"), str(fichier.relative_to(RACINE)))
     with concurrent.futures.ThreadPoolExecutor(32) as executeur:
         for (url, origine), resultat in zip(adresses.items(), executeur.map(adresse_valide, adresses)):

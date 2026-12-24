@@ -7,7 +7,7 @@ import re
 import signal
 import threading
 
-from . import adaptateurs, agent, documents, domaine, equipe, outils, souvenirs, traces
+from . import adaptateurs, agent, documents, domaine, equipe, outils, sorties, souvenirs, traces
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
          domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
@@ -139,6 +139,9 @@ def principal():
     env = os.environ
     modele = adaptateurs.ModeleHttp(env["LLM_BASE_URL"], env.get("LLM_MODEL", "faux-llm-1"),
                                     env.get("LLM_API_KEY"), env.get("LLM_REASONING_EFFORT"))
+    secrets = [*env.get("SECRETS", "").split(","), *(env.get(n, "") for n in ("LLM_API_KEY", "RECHERCHE_JETON"))]
+    filtre = sorties.Filtre(secrets, env.get("HOTES_PERMIS", "").split(","))
+    modele = sorties.ModeleSansSecret(modele, filtre)
     recherche = systeme = None
     if env.get("RECHERCHE_URL"):
         recherche = documents.Recherche(env["RECHERCHE_URL"], env["RECHERCHE_JETON"])
@@ -157,6 +160,7 @@ def principal():
     carnet = souvenirs.Souvenirs(env["SOUVENIRS"]) if env.get("SOUVENIRS") else None
     if carnet:
         modele = souvenirs.ModeleAvecSouvenirs(modele, carnet)
+    modele = sorties.ReponseSure(modele, filtre)  # En dernier : rien ne peut sortir sans passer ici.
     adresse = env.get("DATABASE_URL")
     depot = adaptateurs.DepotPostgres(adresse) if adresse else adaptateurs.DepotMemoire()
     collecteur = env.get("OTEL_EXPORTER_OTLP_ENDPOINT")  # Sans ce réglage, rien n'est mesuré ni envoyé.

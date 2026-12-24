@@ -1,0 +1,11 @@
+digraph garde {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.35, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=19, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=16];
+  o [label="1. Application\nouvre la session"]; a [label="2. Agent\nsupposé trompé", fillcolor="#FBF1EE", color="#C8553D"];
+  subgraph cluster_g { label="La garde"; fontname="Inter"; fontsize=14; color="#3C7D4E"; style="rounded,dashed";
+    d [label="3. Décider\nrôle, portée, quota", fillcolor="#EAF4EC", color="#3C7D4E"]; j [label="5. Écrire\nau journal", fillcolor="#EAF4EC", color="#3C7D4E"];
+    m [label="7. Masquer\nles secrets", fillcolor="#EAF4EC", color="#3C7D4E"]; }
+  h [label="4. Personne\naccorde ou refuse", fillcolor="#FDF6E8", color="#B8791F"]; t [label="6. Outil\navec son jeton"]; s [label="8. Nettoyer\nla réponse", fillcolor="#EAF4EC", color="#3C7D4E"]; n [label="9. Nadia"];
+  o -> a [label="jeton de session"]; a -> d [label="demande"]; d -> j [label="permis"]; d -> h [label="texte extérieur\ndéjà lu"]; h -> j [label="accordé"]; j -> t; t -> m; m -> a [label="résultat"]; a -> s [label="texte final"]; s -> n;
+}

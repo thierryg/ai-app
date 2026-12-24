@@ -1,0 +1,11 @@
+models:
+  - type: main
+    engine: openai
+    model: 4b-q4_k_m
+    parameters:
+      base_url: http://cursus-llamacpp:8080/v1
+      api_key: EMPTY
+rails:
+  input:
+    flows:
+      - self check input

@@ -1,0 +1,19 @@
+# L'annuaire : il dit qui est la personne, et quel est son rôle. L'agent n'en sait rien, et ne peut rien y changer.
+name: cursus-identite
+services:
+  annuaire:
+    build: {context: ., dockerfile_inline: "FROM quay.io/keycloak/keycloak:26.8.4\nCOPY royaume.json /opt/keycloak/data/import/\n"}
+    command: ["start-dev", "--import-realm"]           # « start-dev » : pour un poste seulement. Aucune donnée n'est gardée.
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${ADMIN_MDP:?lancez ./preparer.sh}
+      NADIA_MDP: ${NADIA_MDP:?lancez ./preparer.sh}
+      CONSOLE_SECRET: ${CONSOLE_SECRET:?lancez ./preparer.sh}
+      JAVA_OPTS_KC_HEAP: -Xms64m -Xmx512m
+    ports: ["127.0.0.1:8147:8080"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 900m
+    networks: [identite]
+networks:
+  identite: {ipam: {config: [{subnet: 10.214.5.0/28}]}}

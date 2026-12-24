@@ -1,0 +1,89 @@
+{
+ "realm": "boutique",
+ "enabled": true,
+ "accessTokenLifespan": 300,
+ "roles": {
+  "realm": [
+   {
+    "name": "support"
+   },
+   {
+    "name": "stagiaire"
+   }
+  ]
+ },
+ "users": [
+  {
+   "username": "nadia",
+   "enabled": true,
+   "email": "nadia@boutique.exemple",
+   "emailVerified": true,
+   "firstName": "Nadia",
+   "lastName": "Support",
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${NADIA_MDP}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "support"
+   ]
+  },
+  {
+   "username": "tom",
+   "enabled": true,
+   "email": "tom@boutique.exemple",
+   "emailVerified": true,
+   "firstName": "Tom",
+   "lastName": "Stage",
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${NADIA_MDP}",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "stagiaire"
+   ]
+  }
+ ],
+ "clients": [
+  {
+   "clientId": "console",
+   "enabled": true,
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "secret": "${CONSOLE_SECRET}",
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": true,
+   "redirectUris": [
+    "http://127.0.0.1:8147/*"
+   ],
+   "fullScopeAllowed": false,
+   "protocolMappers": [
+    {
+     "name": "destinataire",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.client.audience": "console",
+      "access.token.claim": "true",
+      "introspection.token.claim": "true"
+     }
+    }
+   ]
+  }
+ ],
+ "scopeMappings": [
+  {
+   "client": "console",
+   "roles": [
+    "support",
+    "stagiaire"
+   ]
+  }
+ ]
+}

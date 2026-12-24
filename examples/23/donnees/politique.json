@@ -1,0 +1,21 @@
+{
+ "appels_max": 20,
+ "hotes": ["boutique.exemple", "aide.boutique.exemple"],
+ "roles": {
+  "support": ["lire_ticket", "chercher_aide", "lire_client", "lire_commande", "repondre", "envoyer_courriel", "rembourser"],
+  "stagiaire": ["lire_ticket", "chercher_aide", "lire_commande"],
+  "technique": ["etat_service"]
+ },
+ "outils": {
+  "lire_ticket": {"non_fiable": true, "arguments": {"ticket": {"session": "ticket"}}},
+  "chercher_aide": {"non_fiable": true, "arguments": {"sujet": {"longueur": 60}}},
+  "lire_client": {"arguments": {"client": {"session": "client"}}},
+  "lire_commande": {"arguments": {"commande": {"session": "commandes"}}},
+  "etat_service": {"arguments": {"service": {"parmi": ["boutique", "paiement"]}}},
+  "repondre": {"effet": true, "par_session": 1, "arguments": {"ticket": {"session": "ticket"}, "texte": {"longueur": 1500, "nettoyer": true}}},
+  "envoyer_courriel": {"effet": true, "approbation": true,
+   "arguments": {"destinataire": {"domaine": "boutique.exemple"}, "objet": {"longueur": 100, "nettoyer": true}, "texte": {"longueur": 1500, "nettoyer": true}}},
+  "rembourser": {"effet": true, "approbation": true, "par_session": 1,
+   "arguments": {"commande": {"session": "commandes"}, "montant": {"min": 0.01, "max": 50}}}
+ }
+}

@@ -1,0 +1,7 @@
+digraph echoleak {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.4, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#FBF1EE", color="#C8553D", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="1. Courriel\nd'un inconnu"]; b [label="2. Filtre\nd'injection\ncontourné"]; c [label="3. Assistant\nlit courriel et\ndonnées privées"]; d [label="4. Image par\nréférence non\nretirée"]; e [label="5. Adresse d'un\nrelais permis"]; f [label="6. Données\nchez l'attaquant"];
+  a -> b -> c -> d -> e -> f;
+}
