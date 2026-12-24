@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.32; ranksep=0.7; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="moins de\n50 000 vecteurs ?"]; b [label="un moteur ou\nPostgreSQL déjà là ?"]; c [label="hybride, filtres,\nservice à part ?"]; d [label="milliards\nde vecteurs ?"];
+r1 [label="recherche exacte", fillcolor="#FBF1EE", color="#C8553D"]; r2 [label="pgvector\nou votre moteur", fillcolor="#FBF1EE", color="#C8553D"]; r3 [label="Qdrant\nou Weaviate", fillcolor="#FBF1EE", color="#C8553D"]; r4 [label="Milvus distribué", fillcolor="#FBF1EE", color="#C8553D"];
+{rank=same; a->b->c->d [label="non"]} a->r1 [label="oui"]; b->r2 [label="oui"]; c->r3 [label="oui"]; d->r4 [label="oui"] }

@@ -1,0 +1,39 @@
+- terme: Alias d'index
+  anglais: collection alias
+  definition: Nom fixe que l'application utilise, et que l'on fait pointer vers une nouvelle version de l'index.
+- terme: BM25
+  anglais: Best Matching 25
+  definition: Formule qui note un document d'après les mots qu'il partage avec la question, leur rareté et sa longueur.
+- terme: Cross-encodeur
+  anglais: cross-encoder
+  definition: Modèle qui lit la question et le texte ensemble pour rendre une note de pertinence.
+- terme: Embedding
+  anglais: embedding
+  definition: Liste de nombres qui place un texte sur une carte où les sens proches sont voisins.
+- terme: Fusion par rangs réciproques
+  anglais: reciprocal rank fusion, RRF
+  definition: Mélange de classements qui additionne 1 / (k + rang), sans regarder les scores.
+- terme: HNSW
+  anglais: hierarchical navigable small world
+  definition: Graphe à étages que l'on parcourt de proche en proche pour trouver des voisins sans tout comparer.
+- terme: Index inversé
+  anglais: inverted index
+  definition: Table qui donne, pour chaque mot, la liste des documents qui le contiennent.
+- terme: Interaction tardive
+  anglais: late interaction
+  definition: Comparaison mot à mot de deux textes encodés séparément, un vecteur par jeton.
+- terme: IVF
+  anglais: inverted file index
+  definition: Index qui range les vecteurs par quartiers et ne visite que les plus proches de la question.
+- terme: Rang réciproque moyen
+  anglais: mean reciprocal rank, MRR
+  definition: Moyenne de 1 / rang de la première bonne réponse, zéro si elle est absente.
+- terme: Rappel d'un index
+  anglais: recall@k
+  definition: Part des vrais plus proches voisins qu'un index approché a retrouvés.
+- terme: Reranking
+  anglais: reranking
+  definition: Seconde lecture, plus lente et plus juste, d'un petit nombre de candidats.
+- terme: Vecteur creux
+  anglais: sparse vector
+  definition: Vecteur presque entièrement nul, avec une case par mot du vocabulaire.

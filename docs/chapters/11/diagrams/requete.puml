@@ -1,0 +1,17 @@
+@startuml
+participant "Appelant" as A
+participant "Recherche" as R
+participant "Encodeur" as E
+database "Qdrant" as Q
+A -> R : question, jeton
+note over R : jeton vers équipes
+R -> E : encoder la question
+E --> R : 1 024 nombres
+R -> Q : mots + vecteur + filtre
+Q --> R : 10 fragments, 4 ms
+opt si demandé
+  R -> E : question et 10 textes
+  E --> R : 10 notes, 5 s
+end
+R --> A : 5 fragments, durées
+@enduml

@@ -1,0 +1,66 @@
+# Recherche hybride : Qdrant, un encodeur local et une API. Les modèles viennent du volume, rien n'est téléchargé.
+name: cursus-recherche
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0-unprivileged@sha256:fb311b3c104360680119824dd722ba596c89a9bea94abb05bbad6f00aaa261da
+    environment:
+      QDRANT__SERVICE__API_KEY: ${CLE_QDRANT:?voir .env.example}
+      QDRANT__SERVICE__READ_ONLY_API_KEY: ${CLE_QDRANT_LECTURE:?voir .env.example}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: ["vecteurs:/qdrant/storage"]
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:6333:6333"]          # Pour le tableau de bord et l'atelier. À retirer en production.
+    networks: [interne, facade]
+    healthcheck: {test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"], interval: 2s, retries: 30}
+
+  encodeur:
+    build: &image
+      context: ../..
+      dockerfile_inline: |
+        FROM cursus-ia/recherche:1
+        COPY donnees/corpus.jsonl /corpus/
+        COPY workflows/recherche/*.py /app/
+        WORKDIR /app
+        USER 65534:65534
+    command: ["python3", "-u", "encodeur.py"]
+    environment: {OMP_NUM_THREADS: "${FILS:-8}"}
+    volumes: ["modeles:/modeles:ro"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    mem_limit: 8g
+    init: true
+    networks: [interne]
+    healthcheck: {test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/sante')"], interval: 3s, retries: 60}
+
+  indexeur:
+    build: *image
+    profiles: [taches]
+    command: ["python3", "-u", "indexeur.py"]
+    environment: {CLE_QDRANT: "${CLE_QDRANT}"}
+    depends_on: {qdrant: {condition: service_healthy}, encodeur: {condition: service_healthy}}
+    read_only: true
+    cap_drop: [ALL]
+    networks: [interne]
+
+  recherche:
+    build: *image
+    command: ["python3", "-u", "recherche.py"]
+    environment:
+      CLE_QDRANT: ${CLE_QDRANT_LECTURE}     # Cette clé ne peut que lire.
+      JETONS: '{"${JETON_SUPPORT:?voir .env.example}": ["support", "réseau"], "${JETON_ACHATS:?voir .env.example}": ["achats"]}'
+    depends_on: {qdrant: {condition: service_healthy}}
+    read_only: true
+    cap_drop: [ALL]
+    init: true
+    ports: ["127.0.0.1:8111:8000"]
+    networks: [interne, facade]
+
+volumes:
+  vecteurs: {}
+  modeles: {name: cursus-modeles, external: true}
+
+networks:
+  interne: {internal: true, ipam: {config: [{subnet: "${RESEAU_RECHERCHE:-10.214.4.64/28}"}]}}
+  facade: {ipam: {config: [{subnet: "${RESEAU_FACADE_RECHERCHE:-10.214.4.80/28}"}]}}

@@ -1,0 +1,5 @@
+digraph { rankdir=LR; nodesep=0.22; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="un vecteur\npar texte"]; a1 [label="question → 1 vecteur\ntexte → 1 vecteur, à l'avance"]; a2 [label="un cosinus\ndes millions de textes"];
+b [label="un vecteur\npar mot"]; b1 [label="question → n vecteurs\ntexte → m vecteurs, à l'avance"]; b2 [label="meilleurs couples\nquelques centaines"];
+c [label="lecture\nconjointe", fillcolor="#FBF1EE", color="#C8553D"]; c1 [label="question et texte\ndans le même modèle", fillcolor="#FBF1EE", color="#C8553D"]; c2 [label="une note\nquelques dizaines", fillcolor="#FBF1EE", color="#C8553D"];
+{rank=same; a->b->c [style=invis]} a->a1->a2; b->b1->b2; c->c1->c2 }

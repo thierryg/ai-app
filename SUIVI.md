@@ -15,7 +15,8 @@
 | 8 | Chapitre 08 | Terminé, relu en image |
 | 9 | Chapitre 09 | Terminé, relu en image |
 | 10 | Chapitre 10 | Terminé, relu en image |
-| 11 à 32 | Chapitres 11 à 32 | En attente |
+| 11 | Chapitre 11 | Terminé, relu en image |
+| 12 à 32 | Chapitres 12 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -143,6 +144,13 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Problème rencontré** : le moteur RapidOCR, choisi par défaut par Docling 2.159.2, ne charge pas son modèle dans notre image (`torch.load`, `weights_only`). Cause non établie. Nous utilisons Tesseract, sans désactiver ce contrôle.
 - **Non exécuté** : Kafka, RabbitMQ, Airbyte, dlt, Debezium, Unstructured, Marker et Tika, comparés d'après leur documentation. Les mesures d'extraction portent sur deux pages seulement.
 - **À noter** : la page de FinePDFs affiche la date du 6 janvier 2025, mais cite des faits d'avril 2025. Seule l'année est reprise dans la bibliographie.
+
+## Chapitre 11, terminé le 24 décembre 2026
+
+- **Fait** : cours (23 pages), 33 slides de contenu avec notes, 7 exemples, 3 mini-labs, corpus jugé (108 fragments, 60 questions, vecteurs BGE-M3 fournis), workflow Qdrant et encodeur local en neuf nœuds, incident sur relevé réel, atelier en sept langages (16 tests communs), vérification, démonstration, incrément 11 du fil rouge. Nouvelle image `cursus-ia/recherche:1` (2 Go, `make images`) et volume `cursus-modeles` (4,8 Go, `examples/11/mesures/telecharger.py`).
+- **Vérifié** : les 240 réponses des sept solutions sont identiques, et le vrai Qdrant donne les cinq premiers de la recherche exacte 60 fois sur 60. Rappel et latence mesurés sur 100 000 phrases de Tatoeba avec FAISS, filtres mesurés dans Qdrant.
+- **Résultat contraire à l'usage** : sur nos questions reformulées, l'hybride RRF fait moins bien que les vecteurs seuls ; le reranking rattrape. Le cours le montre et l'explique.
+- **Limites** : 60 questions écrites pour le cours, trop peu pour classer des modèles. Reranking mesuré sur processeur seulement. Interaction tardive montrée avec des vecteurs inventés : ColBERT n'a pas été exécuté. Milvus, Weaviate, Chroma, OpenSearch, Elasticsearch et pgvector sont comparés d'après leur documentation, sans exécution. L'étude de cas ne publie aucune mesure ; une étude indienne chiffrée la complète.
 
 ## Vérifications complétées le 23 décembre 2026
 

@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.3; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="1 comparer\nles empreintes"]; b [label="2 encoder\nles fragments"]; c [label="3 écrire\nles points"]; d [label="4 publier\nl'alias"];
+i [label="Qdrant\nvecteurs, mots, filtres", shape=cylinder];
+e [label="5 vérifier\nle jeton"]; f [label="6 encoder\nla question"]; g [label="7 chercher\net fusionner"]; h [label="8 reclasser\nsi demandé"]; k [label="9 répondre"];
+{rank=same; a->b->c->d} c->i; d->i; i->g [dir=back]; {rank=same; e->f->g->h->k}
+x [label="encodeur absent :\nmots seulement", fillcolor="#FBF1EE", color="#C8553D"]; f->x; x->g [constraint=false]; a->e [style=invis] }

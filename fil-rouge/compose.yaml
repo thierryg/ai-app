@@ -76,10 +76,72 @@ services:
     network_mode: none
     volumes: ["connaissances:/base"]
 
+  # Incrément 11 : la recherche hybride sur ces fragments. Qdrant n'est pas publié sur le poste.
+  qdrant:
+    profiles: [connaissances]
+    image: qdrant/qdrant:v1.21.0-unprivileged@sha256:fb311b3c104360680119824dd722ba596c89a9bea94abb05bbad6f00aaa261da
+    environment: &cle {QDRANT__SERVICE__API_KEY: "${CLE_QDRANT:-cle-fil-rouge-locale}", CLE_QDRANT: "${CLE_QDRANT:-cle-fil-rouge-locale}", QDRANT__TELEMETRY_DISABLED: "true"}
+    volumes: ["vecteurs:/qdrant/storage"]
+    cap_drop: [ALL]
+    networks: [connaissances]
+    healthcheck: {test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"], interval: 2s, retries: 30}
+
+  encodeur:
+    profiles: [connaissances]
+    build: &recherche
+      context: ../examples/11
+      dockerfile_inline: |
+        FROM cursus-ia/recherche:1
+        COPY workflows/recherche/*.py /app/
+        WORKDIR /app
+        USER 65534:65534
+    command: ["python3", "-u", "encodeur.py"]
+    volumes: ["encodeurs:/modeles:ro"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    init: true
+    networks: [connaissances]
+    healthcheck: {test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/sante')"], interval: 3s, retries: 60}
+
+  indexeur:
+    profiles: [connaissances]
+    build: *recherche
+    command: ["python3", "-u", "indexeur.py"]
+    environment: {<<: *cle, CORPUS: /base/fragments.jsonl}
+    volumes: ["connaissances:/base:ro"]
+    depends_on:
+      ingestion: {condition: service_completed_successfully}
+      qdrant: {condition: service_healthy}
+      encodeur: {condition: service_healthy}
+    read_only: true
+    cap_drop: [ALL]
+    networks: [connaissances]
+
+  recherche:
+    profiles: [connaissances]
+    build: *recherche
+    command: ["python3", "-u", "recherche.py"]
+    environment:
+      <<: *cle
+      JETONS: '{"cle-fil-rouge-locale": ["support", "réseau", "exploitation", "développement"]}'
+    depends_on:
+      indexeur: {condition: service_completed_successfully}
+    read_only: true
+    cap_drop: [ALL]
+    init: true
+    ports: ["127.0.0.1:8111:8000"]
+    networks: [connaissances, socle]
+
 volumes:
   modeles: {}
   connaissances: {}
+  vecteurs: {}
+  encodeurs: {name: cursus-modeles, external: true}
 
 networks:
   socle:
     ipam: {config: [{subnet: "${RESEAU_SOCLE:-10.214.2.0/28}"}]}
+  connaissances:
+    internal: true
+    ipam: {config: [{subnet: "${RESEAU_CONNAISSANCES:-10.214.4.96/28}"}]}

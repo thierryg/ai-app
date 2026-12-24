@@ -1214,7 +1214,7 @@
   alternatives: [Milvus, Weaviate, Chroma, FAISS, pgvector]
   architecture: Segments, index HNSW filtrable, vecteurs denses et creux
   cas_usage: Recherche sémantique et hybride
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/qdrant/qdrant
 - nom: Milvus
   categorie: RAG et bases vectorielles
@@ -1229,7 +1229,7 @@
   documentation: https://milvus.io/docs
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [Qdrant, Weaviate, Chroma, FAISS, pgvector]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/milvus-io/milvus
 - nom: Weaviate
   categorie: RAG et bases vectorielles
@@ -1244,7 +1244,7 @@
   documentation: https://docs.weaviate.io
   maintenance: {etat: actif, dernier_commit: '2026-12-22'}
   alternatives: [Qdrant, Milvus, Chroma, FAISS, pgvector]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/weaviate/weaviate
 - nom: Chroma
   categorie: RAG et bases vectorielles
@@ -1259,7 +1259,7 @@
   documentation: https://docs.trychroma.com
   maintenance: {etat: actif, dernier_commit: '2026-11-28'}
   alternatives: [Qdrant, Milvus, Weaviate, FAISS, pgvector]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/chroma-core/chroma
 - nom: Pinecone
   categorie: RAG et bases vectorielles
@@ -1289,7 +1289,7 @@
   documentation: https://faiss.ai
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [Qdrant, Milvus, Weaviate, Chroma, pgvector]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/facebookresearch/faiss
 - nom: LanceDB
   categorie: RAG et bases vectorielles
@@ -1334,7 +1334,7 @@
   documentation: https://www.elastic.co/docs
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [OpenSearch]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/elastic/elasticsearch
 - nom: OpenSearch
   categorie: RAG et bases vectorielles
@@ -1349,7 +1349,7 @@
   documentation: https://docs.opensearch.org
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [Elasticsearch]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/opensearch-project/OpenSearch
 - nom: pgvector
   categorie: RAG et bases vectorielles
@@ -1364,7 +1364,7 @@
   documentation: null
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [Qdrant, Milvus, Weaviate, Chroma, FAISS]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/pgvector/pgvector
 - nom: Sentence Transformers
   categorie: Embeddings et reranking
@@ -1381,7 +1381,7 @@
   alternatives: [BGE et BGE-M3, E5, Nomic Embed, Jina Embeddings et Reranker, GTE]
   architecture: Encodeurs Transformer avec agrégation, bi-encodeurs et cross-encodeurs
   cas_usage: Calculer des embeddings localement
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/huggingface/sentence-transformers
 - nom: BGE et BGE-M3
   categorie: Embeddings et reranking
@@ -1398,7 +1398,7 @@
   alternatives: [Sentence Transformers, E5, Nomic Embed, Jina Embeddings et Reranker, GTE]
   architecture: Encodeur multilingue produisant vecteurs denses, creux et multi-vecteurs
   cas_usage: Recherche multilingue
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/FlagOpen/FlagEmbedding
 - nom: E5
   categorie: Embeddings et reranking

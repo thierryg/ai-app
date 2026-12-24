@@ -18,3 +18,4 @@ examples/07/workflows/publication/registre/
 examples/*/solution/*/agent
 examples/08/workflows/approbation/guichet.db
 examples/*/solution/*/gateway
+examples/*/solution/*/recherche

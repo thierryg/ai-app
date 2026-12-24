@@ -85,4 +85,17 @@ docker compose --profile connaissances run --rm --build ingestion
 docker compose --profile connaissances run --rm ingestion python3 -c "print(open('/base/quarantaine.jsonl').read())"
 ```
 
-Relancez la première commande : le résultat est le même, octet pour octet. L'assistant ne lit pas encore ces fragments : la recherche arrive au chapitre 11.
+Relancez la première commande : le résultat est le même, octet pour octet. L'assistant ne lit pas encore ces fragments.
+
+## Incrément 11 : la recherche hybride
+
+Le service `recherche` interroge les fragments par les mots et par le sens. Le profil enchaîne tout seul l'ingestion, l'indexation et le service. Il faut l'image `cursus-ia/recherche:1` et les modèles du volume `cursus-modeles` (chapitre 11).
+
+```bash
+cd fil-rouge
+docker compose --profile connaissances up -d --build
+curl -sG http://127.0.0.1:8111/recherche -H "Authorization: Bearer cle-fil-rouge-locale" \
+  --data-urlencode "q=On m'a volé mon ordinateur"
+```
+
+Le jeton fixe les équipes dont on voit les documents. Ceux des ressources humaines n'apparaissent pas ici : c'est voulu. L'assistant utilisera ce service au chapitre 12.

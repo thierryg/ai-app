@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 11 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 12 sur 34.
 
 ## Sommaire
 
@@ -48,7 +48,7 @@ make -j4 check                 # lance tous les contrôles
 | 08 | [Tool calling et exécution d'outils](#chapitre-08) | Ingénierie | 11 h | 6 h | rédigé |
 | 09 | [Gateway LLM, routage et FinOps](#chapitre-09) | Ingénierie | 10 h | 5 h | rédigé |
 | 10 | [Pipelines de données et ingestion documentaire](#chapitre-10) | Ingénierie | 11 h | 6 h | rédigé |
-| 11 | [Embeddings, recherche vectorielle et reranking](#chapitre-11) | Ingénierie | 13 h | 6 h | à venir |
+| 11 | [Embeddings, recherche vectorielle et reranking](#chapitre-11) | Ingénierie | 13 h | 6 h | rédigé |
 | 12 | [RAG, du naïf à l'agentique, et GraphRAG](#chapitre-12) | Ingénierie | 15 h | 8 h | à venir |
 | 13 | [Architectures d'agents, codées sans framework](#chapitre-13) | Ingénierie | 15 h | 8 h | à venir |
 | 14 | [Frameworks d'agents : comparaison et choix](#chapitre-14) | Ingénierie | 14 h | 8 h | à venir |
@@ -428,6 +428,7 @@ Prérequis : Chapitre 10, algèbre linéaire.
   - 11.4.2 Questions ouvertes (15 min)
   - 11.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Le passage à la recherche hybride d'un site public
+- **Documents** : [cours](docs/chapters/11/cours.md), [slides](docs/chapters/11/slides.md), [atelier](examples/11/enonce.md), [solution](examples/11/solution/README.md), [vérification](docs/chapters/11/verification.md), [démonstration](docs/chapters/11/demo.md)
 
 <a id="chapitre-12"></a>
 

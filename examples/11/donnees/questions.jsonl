@@ -1,0 +1,60 @@
+{"genre": "mots", "question": "En combien de temps répondre à une alerte P1 ?", "bons": ["ce175c8cf118250f"]}
+{"genre": "mots", "question": "Quel délai pour une priorité P3 ?", "bons": ["ce175c8cf118250f"]}
+{"genre": "mots", "question": "Combien de temps gardons-nous les sauvegardes complètes de PostgreSQL ?", "bons": ["c325e4f41eccc643"]}
+{"genre": "mots", "question": "À quelle heure sont sauvegardés les fichiers partagés ?", "bons": ["c325e4f41eccc643"]}
+{"genre": "mots", "question": "Où part la copie chiffrée des sauvegardes ?", "bons": ["013e664f2a9ee8fe"]}
+{"genre": "mots", "question": "Quelle commande restaure la base ventes ?", "bons": ["fc3fbb104fb1f6fe"]}
+{"genre": "mots", "question": "Combien de temps prend la restauration de ventes ?", "bons": ["fc3fbb104fb1f6fe"]}
+{"genre": "mots", "question": "Sur quel port écoute PgBouncer ?", "bons": ["bc9c5f03e51d49f2"]}
+{"genre": "mots", "question": "Que signifie too many clients already ?", "bons": ["bc9c5f03e51d49f2"]}
+{"genre": "mots", "question": "À quel seuil de disque appelle-t-on l'astreinte ?", "bons": ["1448d9aa2f828e93"]}
+{"genre": "mots", "question": "Quelles requêtes PostgreSQL sont enregistrées comme lentes ?", "bons": ["7fbee3849f0754e3"]}
+{"genre": "mots", "question": "Combien de temps coupe la bascule vers le réplica ?", "bons": ["b173c8519524ec35"]}
+{"genre": "mots", "question": "Mon VPN est connecté mais aucune page ne s'ouvre", "bons": ["dab0a865c3805178"]}
+{"genre": "mots", "question": "Le VPN ne marche pas depuis mon hôtel", "bons": ["dab0a865c3805178"]}
+{"genre": "mots", "question": "Combien d'appareils puis-je enregistrer pour le VPN ?", "bons": ["cfe9df47ab879131"]}
+{"genre": "mots", "question": "Quelle est la durée du profil VPN d'un prestataire ?", "bons": ["d32aa02055c796ce"]}
+{"genre": "mots", "question": "Quelle longueur minimale pour un mot de passe ?", "bons": ["16845a80bba201fa"]}
+{"genre": "mots", "question": "Combien de temps un compte reste-t-il verrouillé ?", "bons": ["3680201f6fe68b79"]}
+{"genre": "mots", "question": "J'ai perdu mon téléphone, qui appeler ?", "bons": ["0417b0a87e27cad9"]}
+{"genre": "mots", "question": "Que deviennent les courriels après un départ ?", "bons": ["8bacb95700193562"]}
+{"genre": "sens", "question": "Je me suis trompé plusieurs fois de code et je ne peux plus entrer", "bons": ["3680201f6fe68b79"]}
+{"genre": "sens", "question": "On m'a dérobé mon ordinateur portable", "bons": ["d942dd68b747df93"]}
+{"genre": "sens", "question": "Mon téléphone a disparu, je ne reçois plus les codes", "bons": ["0417b0a87e27cad9"]}
+{"genre": "sens", "question": "Quelqu'un m'écrit pour obtenir mes identifiants", "bons": ["0417b0a87e27cad9"]}
+{"genre": "sens", "question": "Combien gagne-t-on en plus quand on est de garde ?", "bons": ["614d97dbbe99eea4"]}
+{"genre": "sens", "question": "Mes documents sont-ils perdus si mon PC tombe en panne ?", "bons": ["532d1bb37bb01604"]}
+{"genre": "sens", "question": "Le navigateur dit que le site interne n'est pas sûr", "bons": ["03403a94b212b55a"]}
+{"genre": "sens", "question": "Pourquoi la boutique a-t-elle été coupée au printemps ?", "bons": ["d90d273c472967ae"]}
+{"genre": "sens", "question": "Combien d'argent a coûté la panne en ventes manquées ?", "bons": ["30d59dd9b8917c08"]}
+{"genre": "sens", "question": "Annuler une livraison de logiciel qui se passe mal", "bons": ["c776e176f2bb5a5a"]}
+{"genre": "sens", "question": "Est-il permis de publier du code juste avant le week-end ?", "bons": ["1f83495eeb31f02a"]}
+{"genre": "sens", "question": "Que deviennent les mails d'un salarié qui quitte l'entreprise ?", "bons": ["8bacb95700193562"]}
+{"genre": "sens", "question": "Travailler depuis chez soi, combien de fois par semaine ?", "bons": ["805dc4e5b2f900b9"]}
+{"genre": "sens", "question": "La feuille est coincée dans la machine à imprimer", "bons": ["6a9eba15bbdc5bcd"]}
+{"genre": "sens", "question": "Bloquer un créneau pour se retrouver à plusieurs", "bons": ["00c710264977a624"]}
+{"genre": "sens", "question": "L'application affiche trop de clients déjà connectés", "bons": ["bc9c5f03e51d49f2"]}
+{"genre": "sens", "question": "Retrouver les données telles qu'elles étaient hier soir", "bons": ["fc3fbb104fb1f6fe"]}
+{"genre": "sens", "question": "Où sont rangées les copies de secours hors du site ?", "bons": ["013e664f2a9ee8fe"]}
+{"genre": "sens", "question": "Couper les notifications pendant une maintenance", "bons": ["67ac94a8a9a8e3e5"]}
+{"genre": "sens", "question": "Un consultant externe doit accéder au réseau", "bons": ["d32aa02055c796ce"]}
+{"genre": "reference", "question": "AX-4411-A", "bons": ["piece-ax-4411-a"]}
+{"genre": "reference", "question": "Délai de livraison de SW-4632-C", "bons": ["piece-sw-4632-c"]}
+{"genre": "reference", "question": "Avez-vous la pièce KB-4740-D ?", "bons": ["piece-kb-4740-d"]}
+{"genre": "reference", "question": "commande SD-4521-B urgente", "bons": ["piece-sd-4521-b"]}
+{"genre": "reference", "question": "AX-4850-E", "bons": ["piece-ax-4850-e"]}
+{"genre": "reference", "question": "Délai de livraison de SW-4410-A", "bons": ["piece-sw-4410-a"]}
+{"genre": "reference", "question": "Avez-vous la pièce KB-4522-B ?", "bons": ["piece-kb-4522-b"]}
+{"genre": "reference", "question": "commande SD-4742-D urgente", "bons": ["piece-sd-4742-d"]}
+{"genre": "reference", "question": "AX-4631-C", "bons": ["piece-ax-4631-c"]}
+{"genre": "reference", "question": "Délai de livraison de SW-4851-E", "bons": ["piece-sw-4851-e"]}
+{"genre": "reference", "question": "Avez-vous la pièce KB-4410-A ?", "bons": ["piece-kb-4410-a"]}
+{"genre": "reference", "question": "commande SD-4630-C urgente", "bons": ["piece-sd-4630-c"]}
+{"genre": "reference", "question": "AX-4520-B", "bons": ["piece-ax-4520-b"]}
+{"genre": "reference", "question": "Délai de livraison de SW-4741-D", "bons": ["piece-sw-4741-d"]}
+{"genre": "reference", "question": "Avez-vous la pièce KB-4852-E ?", "bons": ["piece-kb-4852-e"]}
+{"genre": "reference", "question": "commande SD-4412-A urgente", "bons": ["piece-sd-4412-a"]}
+{"genre": "reference", "question": "AX-4742-D", "bons": ["piece-ax-4742-d"]}
+{"genre": "reference", "question": "Délai de livraison de SW-4521-B", "bons": ["piece-sw-4521-b"]}
+{"genre": "reference", "question": "Avez-vous la pièce KB-4631-C ?", "bons": ["piece-kb-4631-c"]}
+{"genre": "reference", "question": "commande SD-4850-E urgente", "bons": ["piece-sd-4850-e"]}
