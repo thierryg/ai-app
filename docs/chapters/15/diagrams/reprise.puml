@@ -1,0 +1,15 @@
+@startuml
+participant "Programme" as P
+database "Base" as B
+participant "Outil" as O
+P -> B : étape 2, COMMENCÉE
+P -> O : redémarrer, clé m1/2
+O -> O : agit
+note over P #FBF1EE : coupure
+== redémarrage du programme ==
+P -> B : où en étais-je ?
+B --> P : étape 1 faite, étape 2 douteuse
+P -> O : redémarrer, clé m1/2
+O --> P : déjà fait, voici le résultat
+P -> B : étape 2, FAITE
+@enduml

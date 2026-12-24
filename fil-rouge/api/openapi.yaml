@@ -53,6 +53,34 @@ paths:
         "413": {$ref: "#/components/responses/Probleme"}
         "422": {$ref: "#/components/responses/Probleme"}
         "503": {$ref: "#/components/responses/Probleme"}
+  /v1/souvenirs:
+    get:
+      operationId: lireSouvenirs
+      summary: Montre tout ce que l'assistant a retenu
+      responses:
+        "200": {description: Les faits, passés et présents}
+        "404": {description: Mémoire non activée}
+    post:
+      operationId: ajouterSouvenir
+      summary: Retient un fait. L'ancien fait du même sujet reçoit une date de fin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sujet, valeur]
+              properties:
+                sujet: {type: string, minLength: 1, maxLength: 60}
+                valeur: {type: string, minLength: 1, maxLength: 200}
+      responses:
+        "201": {description: Fait retenu}
+        "400": {description: Corps invalide}
+    delete:
+      operationId: effacerSouvenirs
+      summary: Efface tous les souvenirs
+      responses:
+        "200": {description: Nombre de faits effacés}
   /v1/questions/{id}:
     get:
       operationId: lireQuestion

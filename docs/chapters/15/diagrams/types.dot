@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.22; ranksep=0.6; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  m [label="mémoire"]; ep [label="épisodique\nce qui s'est passé"]; se [label="sémantique\nce qui est vrai"]; pr [label="procédurale\ncomment faire"];
+  a [label="« Le 12 mars, la purge a échoué. »", fillcolor="white"]; b [label="« Son serveur est vega. »", fillcolor="white"]; c [label="« Toujours sauvegarder avant de purger. »", fillcolor="white"];
+  m -> ep -> a; m -> se -> b; m -> pr -> c; }

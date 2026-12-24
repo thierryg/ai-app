@@ -127,3 +127,16 @@ python3 -m assistant.web
 ```
 
 Chaque étape s'écrit sur la sortie d'erreur, une ligne JSON par étape, sans le contenu lu. Tous les outils sont en lecture seule : cet agent explique, il ne répare pas. Les tests sont dans `api/test_agent.py`.
+
+## Incrément 15 : des souvenirs, sur demande
+
+Avec `SOUVENIRS=fichier.sqlite`, l'assistant retient ce qu'on lui **demande** de retenir. Il ne devine rien : au chapitre 15, l'extraction automatique a perdu dix faits sur trente-cinq.
+
+```bash
+export SOUVENIRS=/tmp/souvenirs.sqlite              # avant de lancer l'API
+curl -s http://127.0.0.1:8000/v1/souvenirs -d '{"sujet": "serveur principal", "valeur": "vega"}'
+curl -s http://127.0.0.1:8000/v1/souvenirs          # tout ce qu'il sait, avec les dates
+curl -s -X DELETE http://127.0.0.1:8000/v1/souvenirs
+```
+
+Une nouvelle valeur ferme l'ancienne, sans la détruire. L'effacement remplit les octets de zéros. Il n'y a qu'un carnet par installation : la séparation entre personnes viendra avec les comptes. Les tests sont dans `api/test_souvenirs.py`.

@@ -1,0 +1,30 @@
+# L'assistant et sa mémoire. Le modèle est celui du chapitre 5, sur le réseau que moteur.sh a créé.
+name: cursus-souvenirs
+
+services:
+  assistant:
+    build:
+      context: ../../..
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY 15/solution/python3/memoire.py 15/workflows/souvenirs /ex/
+        RUN mkdir /memoire && chown 65534:65534 /memoire
+        USER 65534:65534
+        CMD ["python3", "-u", "/ex/serveur.py", "/memoire/souvenirs.sqlite"]
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://cursus-llamacpp:8080/v1}
+      LLM_MODEL: ${LLM_MODEL:-4b-q4_k_m}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: [/tmp]
+    volumes: ["memoire:/memoire"]
+    ports: ["127.0.0.1:8116:8000"]
+    healthcheck: {test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/sante')"], interval: 2s, retries: 15}
+
+volumes:
+  memoire:
+
+networks:
+  default: {name: cursus-inference, external: true}

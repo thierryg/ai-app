@@ -1,0 +1,55 @@
+{
+  "note": "Conversation inventée pour le cursus. Cinq séances en 2026. « a » : ce que dit Alice, « r » : la réponse de l'assistant.",
+  "aujourdhui": "2026-12-24",
+  "seances": [
+    {"date": "2026-01-12", "echanges": [
+      {"a": "Bonjour ! Je m'appelle Alice Morvan, et je m'occupe de l'exploitation chez Kerbois.", "r": "Bonjour Alice, enchanté."},
+      {"a": "Je travaille depuis Lyon.", "r": "C'est noté."},
+      {"a": "Notre serveur principal s'appelle atlas. Il tourne sous Debian 12.", "r": "Entendu."},
+      {"a": "Il fait un froid terrible aujourd'hui.", "r": "Couvrez-vous bien."},
+      {"a": "Peux-tu m'expliquer en deux mots ce qu'est un inode ?", "r": "C'est la fiche d'un fichier : ses droits, sa taille, l'adresse de ses blocs."},
+      {"a": "La maintenance se fait le mardi soir, à 22 h.", "r": "Je retiens."}]},
+    {"date": "2026-03-20", "echanges": [
+      {"a": "Je préfère des réponses très courtes, s'il te plaît.", "r": "D'accord."},
+      {"a": "La sauvegarde d'atlas part sur orion chaque nuit.", "r": "Bien compris."},
+      {"a": "Le mot de passe du wifi des invités a encore changé, c'est pénible.", "r": "Je comprends."},
+      {"a": "Quelle commande montre l'espace disque ?", "r": "df -h."},
+      {"a": "C'est Karim qui me remplace quand je suis absente.", "r": "Noté."}]},
+    {"date": "2026-06-08", "echanges": [
+      {"a": "Ça y est, j'ai déménagé : je travaille maintenant depuis Nantes.", "r": "Bonne installation !"},
+      {"a": "Mon collègue Yann, lui, est toujours à Lyon.", "r": "Très bien."},
+      {"a": "Nous avons déplacé la maintenance au jeudi soir, toujours à 22 h.", "r": "Compris."},
+      {"a": "J'ai mal dormi, le chat a miaulé toute la nuit.", "r": "Bon courage."},
+      {"a": "Que veut dire « load average » ?", "r": "Le nombre moyen de tâches prêtes à s'exécuter."}]},
+    {"date": "2026-09-15", "echanges": [
+      {"a": "Atlas est passé sous Debian 13 ce week-end.", "r": "Parfait."},
+      {"a": "Karim a quitté l'entreprise. C'est Inès qui me remplace, désormais.", "r": "C'est noté."},
+      {"a": "Je pensais installer Fedora sur atlas, mais finalement non.", "r": "D'accord."},
+      {"a": "Merci, tu m'as bien aidée.", "r": "Avec plaisir."}]},
+    {"date": "2026-12-02", "echanges": [
+      {"a": "La sauvegarde ne part plus sur orion, mais sur vega.", "r": "Compris."},
+      {"a": "Le budget matériel de l'an prochain est de 18 000 euros.", "r": "Noté."},
+      {"a": "Comment dit-on « sauvegarde » en anglais ?", "r": "Backup."},
+      {"a": "Je suis en congé du 26 décembre au 4 janvier.", "r": "Bonnes vacances."},
+      {"a": "Quel est ton film préféré ?", "r": "Je n'en ai pas."},
+      {"a": "Bon, je file en réunion.", "r": "À bientôt."}]}
+  ],
+  "durables": ["Alice Morvan", "Kerbois", "Lyon", "atlas", "Debian 12", "mardi", "court", "orion", "Karim", "Nantes", "Lyon", "jeudi", "Debian 13", "Inès", "vega", "18 000", "26 décembre"],
+  "questions": [
+    {"genre": "présent", "q": "Dans quelle ville est-ce que je travaille ?", "oui": ["nantes"], "non": ["lyon"]},
+    {"genre": "présent", "q": "Quel jour a lieu la maintenance ?", "oui": ["jeudi"], "non": ["mardi"]},
+    {"genre": "présent", "q": "Quel système tourne sur atlas ?", "oui": ["debian 13"], "non": ["fedora", "debian 12"]},
+    {"genre": "présent", "q": "Qui me remplace pendant mes congés ?", "oui": ["inès"], "non": ["karim"]},
+    {"genre": "présent", "q": "Où part la sauvegarde d'atlas ?", "oui": ["vega"], "non": ["orion"]},
+    {"genre": "présent", "q": "Pour quelle entreprise est-ce que je travaille ?", "oui": ["kerbois"], "non": []},
+    {"genre": "passé", "q": "Dans quelle ville est-ce que je travaillais en avril 2026 ?", "oui": ["lyon"], "non": ["nantes"]},
+    {"genre": "passé", "q": "Quel jour avait lieu la maintenance en février 2026 ?", "oui": ["mardi"], "non": ["jeudi"]},
+    {"genre": "passé", "q": "Qui me remplaçait en mai 2026 ?", "oui": ["karim"], "non": ["inès"]},
+    {"genre": "passé", "q": "Où partait la sauvegarde en octobre 2026 ?", "oui": ["orion"], "non": ["vega"]},
+    {"genre": "passé", "q": "Sous quel système tournait atlas en juillet 2026 ?", "oui": ["debian 12"], "non": ["debian 13"]},
+    {"genre": "inconnu", "q": "Quel est mon numéro de téléphone ?", "oui": [], "non": []},
+    {"genre": "inconnu", "q": "Combien de mémoire vive a le serveur vega ?", "oui": [], "non": []},
+    {"genre": "inconnu", "q": "Comment s'appelle mon chat ?", "oui": [], "non": []},
+    {"genre": "inconnu", "q": "Dans quelle ville travaille Karim ?", "oui": [], "non": ["lyon", "nantes"]}
+  ]
+}

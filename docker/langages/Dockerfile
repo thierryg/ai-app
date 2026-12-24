@@ -38,4 +38,6 @@ ENV JAVA_HOME=/opt/java/openjdk \
 
 COPY rust-cache /opt/rust-cache
 RUN cd /opt/rust-cache && CARGO_NET_OFFLINE=false cargo fetch && chmod -R a+rwX /opt/cargo /opt/rust-cache
+# SQLite pour C et C++ (chapitre 15). Couche à part, pour ne pas reconstruire les précédentes.
+RUN apt-get update && apt-get install -y --no-install-recommends libsqlite3-dev python3-jsonschema && rm -rf /var/lib/apt/lists/*
 WORKDIR /work

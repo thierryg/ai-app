@@ -7,7 +7,7 @@ import re
 import signal
 import threading
 
-from . import adaptateurs, agent, documents, domaine, outils
+from . import adaptateurs, agent, documents, domaine, outils, souvenirs
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
          domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
@@ -19,6 +19,7 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     timeout = 10  # Un client trop lent ne garde pas un thread indéfiniment.
     assistant = None
+    souvenirs = None  # Sans ce réglage, l'assistant n'a aucune mémoire, et la route n'existe pas.
 
     def repondre(self, code, objet, genre="application/json", entetes=()):
         corps = json.dumps(objet, ensure_ascii=False).encode()
@@ -36,11 +37,28 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/sante":
             return self.repondre(200, {"etat": "ok"})
+        if self.path == "/v1/souvenirs" and self.souvenirs:
+            return self.repondre(200, {"souvenirs": self.souvenirs.lister()})
         trouve = re.fullmatch(r"/v1/questions/([A-Za-z0-9_-]{8,64})", self.path)
         echange = trouve and self.assistant.depot.lire(trouve[1])
         if not echange:
             return self.probleme(404, "introuvable", "ressource inconnue")
         self.repondre(200, vue(echange))
+
+    def do_DELETE(self):
+        if self.path == "/v1/souvenirs" and self.souvenirs:
+            return self.repondre(200, {"effaces": self.souvenirs.effacer()})
+        self.probleme(404, "introuvable", "ressource inconnue")
+
+    def noter(self, corps):
+        try:
+            sujet, valeur = (json.loads(corps)[champ].strip() for champ in ("sujet", "valeur"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            sujet = valeur = ""
+        if not (0 < len(sujet) <= 60 and 0 < len(valeur) <= 200):
+            return self.probleme(400, "corps-invalide", 'corps attendu : {"sujet": "60 caractères", "valeur": "200 caractères"}')
+        self.souvenirs.retenir(sujet.lower(), valeur)
+        self.repondre(201, {"sujet": sujet.lower(), "valeur": valeur})
 
     def do_POST(self):
         longueur = self.headers.get("Content-Length", "")
@@ -48,6 +66,8 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
             self.close_connection = True  # Le corps n'est pas lu : la connexion n'est plus réutilisable.
             return self.probleme(413, "corps-refuse", f"corps absent ou supérieur à {TAILLE_MAXIMALE} octets")
         corps = self.rfile.read(int(longueur))
+        if self.path == "/v1/souvenirs" and self.souvenirs:
+            return self.noter(corps)
         if self.path != "/v1/questions":
             return self.probleme(404, "introuvable", "ressource inconnue")
         cle = self.headers.get("Idempotency-Key", "")
@@ -110,8 +130,8 @@ class Serveur(http.server.ThreadingHTTPServer):
     request_queue_size = 128  # 5 par défaut : au-delà, une connexion est rejetée et retentée une seconde plus tard.
 
 
-def creer(assistant, hote="127.0.0.1", port=0):
-    classe = type("GestionnaireLie", (Gestionnaire,), {"assistant": assistant})
+def creer(assistant, hote="127.0.0.1", port=0, souvenirs=None):
+    classe = type("GestionnaireLie", (Gestionnaire,), {"assistant": assistant, "souvenirs": souvenirs})
     return Serveur((hote, port), classe)
 
 
@@ -131,9 +151,12 @@ def principal():
         modele = documents.ModeleAvecDocuments(modele, recherche)
     elif systeme:
         modele = outils.ModeleAvecOutils(modele, systeme)
+    carnet = souvenirs.Souvenirs(env["SOUVENIRS"]) if env.get("SOUVENIRS") else None
+    if carnet:
+        modele = souvenirs.ModeleAvecSouvenirs(modele, carnet)
     adresse = env.get("DATABASE_URL")
     depot = adaptateurs.DepotPostgres(adresse) if adresse else adaptateurs.DepotMemoire()
-    serveur = creer(domaine.Assistant(modele, depot), "0.0.0.0", int(env.get("PORT", "8000")))
+    serveur = creer(domaine.Assistant(modele, depot), "0.0.0.0", int(env.get("PORT", "8000")), carnet)
     # SIGTERM : on cesse d'accepter, puis les réponses en cours se terminent.
     serveur.daemon_threads = False
     signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=serveur.shutdown).start())

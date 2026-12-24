@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.55; ranksep=0.75; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  r [label="1 RECEVOIR"]; x [label="2 EXTRAIRE\nmodèle, puis règles", fillcolor="#FDF6E8", color="#B8791F"]; k [label="confirmer\nle programme répond"]; p [label="3 RAPPELER\nfaits de la date voulue"]; c [label="4 COMPOSER\nfaits, résumé, messages"]; m [label="5 RÉPONDRE\nmodèle", fillcolor="#FDF6E8", color="#B8791F"]; z [label="6 COMPACTER\nsi trop long", fillcolor="#FDF6E8", color="#B8791F"];
+  b [label="SQLite\nmessages, faits, résumés", shape=cylinder, fillcolor="#EAF4EC", color="#3C7D4E"];
+  {rank=same; r; x; p; c; m} {rank=same; k; b; z}
+  r -> x; x -> p [label="sinon"]; p -> c -> m; x -> k [label="un fait,\nsans question"]; m -> z; k -> b -> z [style=invis];
+  r -> b [style=dashed, constraint=false]; x -> b [style=dashed]; b -> p [style=dashed, constraint=false]; b -> c [style=dashed, constraint=false]; m -> b [style=dashed, constraint=false]; z -> b [style=dashed, constraint=false]; }

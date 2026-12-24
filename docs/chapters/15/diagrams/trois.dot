@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.7; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  e [label="ÉTAT\nla mission en cours\nminutes, heures"]; m [label="MÉMOIRE\nce qui reste après\nmois, années", shape=cylinder, fillcolor="#EAF4EC", color="#3C7D4E"]; q [label="la question", fillcolor="white"];
+  c [label="CONTEXTE\nle texte envoyé\nun seul appel", fillcolor="#FDF6E8", color="#B8791F"]; l [label="modèle\nn'a rien retenu"];
+  e -> c [label="un extrait"]; m -> c [label="un rappel"]; q -> c; c -> l; l -> m [label="le programme décide d'écrire", style=dashed, constraint=false]; }

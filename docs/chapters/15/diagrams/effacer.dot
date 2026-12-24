@@ -1,0 +1,5 @@
+digraph { rankdir=LR; nodesep=0.18; ranksep=0.7; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  d [label="« Effacez-moi »", fillcolor="#FBF1EE", color="#C8553D"]; i [label="retrouver\nl'identité"];
+  a [label="messages, faits, états"]; v [label="index vectoriel"]; c [label="caches"]; r [label="résumés partagés\nà refaire"]; j [label="journaux, traces\nà anonymiser"]; s [label="sauvegardes\nà laisser expirer", fillcolor="#FDF6E8", color="#B8791F"]; t [label="tiers\nfournisseur du modèle", fillcolor="#FDF6E8", color="#B8791F"];
+  p [label="prouver\nchercher dans les octets", fillcolor="#EAF4EC", color="#3C7D4E"];
+  d -> i; i -> {a v c r j s t}; {a v c r j} -> p; }

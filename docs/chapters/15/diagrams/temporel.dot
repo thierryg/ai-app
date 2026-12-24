@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.35; ranksep=1.5; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  alice [label="Alice"]; karim [label="Karim"]; ines [label="Inès"]; lyon [label="Lyon"]; nantes [label="Nantes"]; atlas [label="atlas"]; orion [label="orion"]; vega [label="vega"];
+  alice -> lyon [label="travaille à\njanv. → juin", style=dashed]; alice -> nantes [label="travaille à\ndepuis juin", color="#3C7D4E", penwidth=2]; alice -> karim [label="remplacée par\nmars → sept.", style=dashed]; alice -> ines [label="remplacée par\ndepuis sept.", color="#3C7D4E", penwidth=2];
+  atlas -> orion [label="sauvegardé sur\nmars → déc.", style=dashed]; atlas -> vega [label="sauvegardé sur\ndepuis déc.", color="#3C7D4E", penwidth=2]; alice -> atlas [label="administre"]; }

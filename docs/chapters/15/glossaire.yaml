@@ -1,0 +1,45 @@
+- terme: Contexte
+  anglais: context
+  definition: Texte envoyé au modèle pour un appel. Il est fabriqué à chaque fois, puis oublié par le modèle.
+- terme: Droit à l'effacement
+  anglais: right to erasure
+  definition: Droit d'une personne, article 17 du RGPD, d'obtenir la suppression de ses données, sauf exceptions prévues par la loi.
+- terme: Durée de conservation
+  anglais: retention period
+  definition: Temps au bout duquel une donnée personnelle doit être supprimée, anonymisée ou archivée.
+- terme: Empoisonnement de la mémoire
+  anglais: memory poisoning
+  definition: Attaque qui fait écrire un faux souvenir, relu plus tard comme une vérité.
+- terme: État
+  anglais: state
+  definition: Ce qu'il faut garder pour continuer une mission en cours. Il perd son intérêt quand elle finit.
+- terme: Étape douteuse
+  anglais: in-doubt step
+  definition: Étape commencée dont on ignore si l'effet a eu lieu, parce qu'une coupure a tout interrompu.
+- terme: Fenêtre glissante
+  anglais: sliding window
+  definition: Les derniers messages, gardés entiers. Les plus anciens sortent.
+- terme: Graphe temporel
+  anglais: temporal knowledge graph
+  definition: Graphe dont chaque relation porte une date de début et une date de fin.
+- terme: Mémoire épisodique
+  anglais: episodic memory
+  definition: Souvenir d'événements datés. « Ce jour-là, la purge a échoué. »
+- terme: Mémoire procédurale
+  anglais: procedural memory
+  definition: Savoir-faire réutilisable. Règles, consignes, procédures.
+- terme: Mémoire sémantique
+  anglais: semantic memory
+  definition: Faits tenus pour vrais. « Son serveur principal est vega. »
+- terme: Point de reprise
+  anglais: checkpoint
+  definition: État enregistré à un moment sûr, d'où un programme peut repartir.
+- terme: Provenance
+  anglais: provenance
+  definition: Origine d'une information. Qui l'a dite, où et quand.
+- terme: Validité temporelle
+  anglais: validity interval
+  definition: Période pendant laquelle un fait est vrai.
+- terme: WAL
+  anglais: write-ahead log
+  definition: Journal où une base écrit ses changements avant de les reporter dans le fichier principal.

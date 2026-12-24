@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>L'assistant qui se souvient</title>
+<style>
+  body { font: 16px/1.45 Inter, system-ui, sans-serif; max-width: 72rem; margin: 1.2rem auto; padding: 0 1rem; color: #1c2733; }
+  h1 { font-size: 1.25rem; color: #1D4E89; margin: 0 0 .8rem; } h2 { font-size: 1rem; color: #1D4E89; margin: 0 0 .5rem; }
+  .barre { display: flex; gap: .5rem; margin-bottom: 1rem; align-items: center; }
+  select, input, button { font: inherit; padding: .4rem .6rem; border: 1px solid #9fb0c3; border-radius: 6px; background: #fff; }
+  #texte { flex: 1; min-width: 0; } button { border: 0; background: #1D4E89; color: #fff; } button.non { background: #C8553D; } button:disabled { background: #9fb0c3; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .bulle { padding: .45rem .7rem; border-radius: 8px; margin: 0 0 .4rem; background: #F4F7FB; width: fit-content; max-width: 90%; } .user { background: #EAF4EC; margin-left: auto; }
+  small { color: #5F6C7B; } #fil { max-height: 24rem; overflow: auto; }
+  table { border-collapse: collapse; width: 100%; } td { padding: .25rem .5rem .25rem 0; border-bottom: 1px solid #dfe6ee; vertical-align: top; } .fini td { color: #8a96a3; } .fini td:nth-child(2) { text-decoration: line-through; }
+  pre { font: .8rem/1.4 "JetBrains Mono", monospace; white-space: pre-wrap; background: #F4F7FB; border-left: 4px solid #1D4E89; padding: .6rem; margin: 0; max-height: 16rem; overflow: auto; }
+  section + section { margin-top: 1.2rem; } #etat { min-height: 1.5rem; font-weight: 600; }
+</style>
+<h1>L'assistant qui se souvient</h1>
+<div class="barre"><select id="qui" aria-label="Personne"><option>alice</option><option>bob</option></select><input id="jour" type="date" value="2026-12-24" aria-label="Date du message">
+<input id="mot" placeholder="un mot à chercher dans les fichiers" size="30"><button id="chercher">Chercher ses traces</button><button id="effacer" class="non">Tout effacer</button></div>
+<main><div><section><h2>Conversation</h2><div id="fil"></div></section>
+<form class="barre" style="margin-top:.8rem"><input id="texte" placeholder="Votre message" autocomplete="off" autofocus><button id="envoyer">Envoyer</button></form><div id="etat"></div></div>
+<div><section><h2>Ce qu'il a retenu</h2><table id="faits"></table></section><section><h2>Ce que le modèle a reçu <small id="jetons"></small></h2><pre id="envoye">Envoyez un message.</pre></section></div></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const element = (nom, texte, classe = "") => Object.assign(document.createElement(nom), { textContent: texte, className: classe });
+async function demander(chemin, corps = {}) {
+  const r = await fetch(chemin, { method: "POST", body: JSON.stringify({ qui: $("#qui").value, ...corps }) });
+  const objet = await r.json();
+  if (!r.ok) throw new Error(objet.erreur ?? r.status);
+  return objet;
+}
+async function voir() {
+  const v = await demander("/voir");
+  $("#fil").replaceChildren(...(v.resume ? [element("p", `Résumé : ${v.resume}`, "bulle")] : []), ...v.messages.map((m) => element("p", m.texte, `bulle ${m.role}`)));
+  $("#fil").scrollTop = 1e6;
+  $("#faits").replaceChildren(...v.faits.map((f) => {
+    const ligne = element("tr", "", f.fin ? "fini" : "");
+    ligne.append(element("td", f.sujet), element("td", f.valeur), element("td", f.fin ? `${f.debut} → ${f.fin}` : `depuis ${f.debut}`));
+    return ligne;
+  }));
+}
+const essayer = (action) => async (evenement) => {
+  evenement?.preventDefault();
+  try { await action(); } catch (e) { $("#etat").textContent = e.message; }
+};
+$("form").addEventListener("submit", essayer(async () => {
+  const texte = $("#texte").value.trim();
+  if (!texte) return;
+  $("#envoyer").disabled = true; $("#etat").textContent = "Il réfléchit, puis il note…";
+  $("#fil").append(element("p", texte, "bulle user")); $("#texte").value = "";
+  try {
+    const t = await demander("/dire", { texte, jour: $("#jour").value });
+    $("#envoye").textContent = t.envoye[0]?.content ?? "Rien : le programme a confirmé lui-même."; $("#jetons").textContent = `(${t.jetons} jetons)`;
+    $("#etat").textContent = t.faits.length ? "Retenu : " + t.faits.map((f) => `${f.sujet} = ${f.valeur} (${f.effet})`).join(" ; ") : "Rien à retenir.";
+    await voir();
+  } finally { $("#envoyer").disabled = false; }
+}));
+$("#chercher").addEventListener("click", essayer(async () => {
+  const t = await demander("/traces", { mot: $("#mot").value });
+  $("#etat").textContent = `« ${$("#mot").value} » : ` + Object.entries(t).map(([f, n]) => `${n} dans ${f}`).join(", ");
+}));
+$("#effacer").addEventListener("click", essayer(async () => {
+  const r = await demander("/effacer");
+  $("#etat").textContent = "Effacé : " + Object.entries(r.effaces).map(([t, n]) => `${n} ${t}`).join(", ") + (r.complet ? "." : ". Attention : un autre programme retient encore le journal.");
+  $("#envoye").textContent = ""; $("#jetons").textContent = ""; await voir();
+}));
+$("#qui").addEventListener("change", essayer(async () => { $("#envoye").textContent = ""; await voir(); }));
+if (location.hash) $("#qui").value = location.hash.slice(1);
+essayer(voir)();
+</script>
+</html>

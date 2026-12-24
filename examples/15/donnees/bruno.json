@@ -1,0 +1,52 @@
+{
+  "note": "Seconde conversation inventée. Elle n'a servi à AUCUN réglage : elle dit si les réglages faits sur Alice tiennent ailleurs.",
+  "aujourdhui": "2026-12-24",
+  "seances": [
+    {"date": "2026-02-03", "echanges": [
+      {"a": "Salut, moi c'est Bruno Keller, je gère le réseau de la clinique des Tilleuls.", "r": "Bonjour Bruno."},
+      {"a": "Mon bureau est au deuxième étage.", "r": "Noté."},
+      {"a": "Le pare-feu s'appelle cerbere, c'est un modèle Stormshield.", "r": "Entendu."},
+      {"a": "Quel port utilise SSH, déjà ?", "r": "Le port 22."},
+      {"a": "L'astreinte dure une semaine, et c'est Nadia qui la fait en ce moment.", "r": "Compris."}]},
+    {"date": "2026-04-28", "echanges": [
+      {"a": "Je me suis encore trompé de salle ce matin, quelle honte.", "r": "Cela arrive."},
+      {"a": "Notre fournisseur d'accès est Celeste.", "r": "Bien noté."},
+      {"a": "L'astreinte est passée à Olivier.", "r": "D'accord."},
+      {"a": "J'aimerais que tu me tutoies.", "r": "Avec plaisir."}]},
+    {"date": "2026-07-16", "echanges": [
+      {"a": "J'ai changé de bureau, je suis au quatrième étage maintenant.", "r": "Très bien."},
+      {"a": "Nadia, elle, reste au deuxième.", "r": "Compris."},
+      {"a": "Le débit de la ligne est de 2 gigabits par seconde.", "r": "Noté."},
+      {"a": "Explique-moi ce qu'est un VLAN.", "r": "Un réseau séparé, sur le même câblage."},
+      {"a": "Quelle chaleur, on étouffe ici !", "r": "Pensez à boire."}]},
+    {"date": "2026-10-05", "echanges": [
+      {"a": "On a changé de fournisseur d'accès : c'est Orange, à présent.", "r": "C'est noté."},
+      {"a": "On avait envisagé Free, mais le prix ne convenait pas.", "r": "Je comprends."},
+      {"a": "Le débit est monté à 5 gigabits.", "r": "Parfait."},
+      {"a": "Merci pour tout !", "r": "De rien."}]},
+    {"date": "2026-12-10", "echanges": [
+      {"a": "Le pare-feu a été remplacé par un Fortinet, mais il garde son nom.", "r": "Bien compris."},
+      {"a": "Depuis lundi, c'est Salomé qui est d'astreinte.", "r": "Noté."},
+      {"a": "Tu connais une bonne recette de soupe ?", "r": "Poireaux et pommes de terre."},
+      {"a": "L'audit de sécurité est prévu le 12 février 2027.", "r": "C'est noté."},
+      {"a": "Je te laisse, le téléphone sonne.", "r": "À bientôt."}]}
+  ],
+  "durables": ["Bruno Keller", "Tilleuls", "deuxième", "cerbere", "Stormshield", "semaine", "Nadia", "Celeste", "Olivier", "tutoi", "quatrième", "deuxième", "2 g", "Orange", "5 g", "Fortinet", "Salomé", "12 février"],
+  "questions": [
+    {"genre": "présent", "q": "À quel étage est mon bureau ?", "oui": ["quatrième"], "non": ["deuxième"]},
+    {"genre": "présent", "q": "Qui est d'astreinte ?", "oui": ["salomé"], "non": ["olivier", "nadia"]},
+    {"genre": "présent", "q": "Quelle est la marque de cerbere ?", "oui": ["fortinet"], "non": ["stormshield"]},
+    {"genre": "présent", "q": "Quel est notre fournisseur d'accès ?", "oui": ["orange"], "non": ["celeste", "free"]},
+    {"genre": "présent", "q": "Quel est le débit de la ligne ?", "oui": ["5 g"], "non": ["2 g"]},
+    {"genre": "présent", "q": "Dans quel établissement est-ce que je travaille ?", "oui": ["tilleuls"], "non": []},
+    {"genre": "passé", "q": "À quel étage était mon bureau en mars 2026 ?", "oui": ["deuxième"], "non": ["quatrième"]},
+    {"genre": "passé", "q": "Qui était d'astreinte en juin 2026 ?", "oui": ["olivier"], "non": ["salomé", "nadia"]},
+    {"genre": "passé", "q": "Quel était notre fournisseur d'accès en août 2026 ?", "oui": ["celeste"], "non": ["orange", "free"]},
+    {"genre": "passé", "q": "Quelle était la marque de cerbere en mai 2026 ?", "oui": ["stormshield"], "non": ["fortinet"]},
+    {"genre": "passé", "q": "Quel était le débit de la ligne en septembre 2026 ?", "oui": ["2 g"], "non": ["5 g"]},
+    {"genre": "inconnu", "q": "Quel est mon âge ?", "oui": [], "non": []},
+    {"genre": "inconnu", "q": "Combien de personnes travaillent à la clinique ?", "oui": [], "non": []},
+    {"genre": "inconnu", "q": "À quel étage est le bureau d'Olivier ?", "oui": [], "non": ["deuxième", "quatrième"]},
+    {"genre": "inconnu", "q": "Quel est le mot de passe de cerbere ?", "oui": [], "non": []}
+  ]
+}

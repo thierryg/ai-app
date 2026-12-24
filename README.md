@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 15 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 16 sur 34.
 
 ## Sommaire
 
@@ -52,7 +52,7 @@ make -j4 check                 # lance tous les contrôles
 | 12 | [RAG, du naïf à l'agentique, et GraphRAG](#chapitre-12) | Ingénierie | 15 h | 8 h | rédigé |
 | 13 | [Architectures d'agents, codées sans framework](#chapitre-13) | Ingénierie | 15 h | 8 h | rédigé |
 | 14 | [Frameworks d'agents : comparaison et choix](#chapitre-14) | Ingénierie | 14 h | 8 h | rédigé |
-| 15 | [Mémoire, état et contexte des agents](#chapitre-15) | Ingénierie | 10 h | 5 h | à venir |
+| 15 | [Mémoire, état et contexte des agents](#chapitre-15) | Ingénierie | 10 h | 5 h | rédigé |
 | 16 | [MCP : serveurs, clients et autorisation](#chapitre-16) | Ingénierie | 15 h | 8 h | à venir |
 | 17 | [Systèmes multi-agents et A2A](#chapitre-17) | Expert | 14 h | 7 h | à venir |
 | 18 | [Interfaces agentiques et validation humaine](#chapitre-18) | Ingénierie | 10 h | 5 h | à venir |
@@ -566,6 +566,7 @@ Prérequis : Chapitre 13, SQL.
   - 15.4.2 Questions ouvertes (15 min)
   - 15.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Une mémoire d'agent en production
+- **Documents** : [cours](docs/chapters/15/cours.md), [slides](docs/chapters/15/slides.md), [atelier](examples/15/enonce.md), [solution](examples/15/solution/README.md), [vérification](docs/chapters/15/verification.md), [démonstration](docs/chapters/15/demo.md)
 
 <a id="chapitre-16"></a>
 

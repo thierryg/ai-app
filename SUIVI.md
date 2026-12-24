@@ -19,7 +19,7 @@
 | 12 | Chapitre 12 | Terminé, relu en image |
 | 13 | Chapitre 13 | Terminé, relu en image |
 | 14 | Chapitre 14 | Terminé, relu en image |
-| 15 | Chapitre 15 | En cours : solutions, exemples, mini-labs et incident testés |
+| 15 | Chapitre 15 | Terminé, relu en image |
 | 16 à 32 | Chapitres 16 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
@@ -180,6 +180,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Corrigé en route** : un nœud LangGraph modifiait l'état reçu, ce qui faussait parfois l'état enregistré après une coupure. L'erreur est racontée dans le cours. Les dix missions LangGraph ont été mesurées avant cette correction, qui ne change pas les requêtes.
 - **Tests du chapitre 02** : deux tests du disjoncteur échouaient sur une machine chargée. Ils ont maintenant trois secondes de marge, et passent dans les sept langages.
 - **Limites** : un seul passage par mission. L'article de l'étude de cas est lu dans l'archive web.archive.org : le site d'origine ne répond plus.
+
+## Chapitre 15, terminé le 24 décembre 2026
+
+- **Fait** : cours (20 pages), 30 slides de contenu avec notes, 6 exemples, 3 mini-labs, atelier en Python, Node.js et C++23 (18 tests communs), assistant avec mémoire datée, incident sur relevé réel, vérification, démonstration, incrément 15 du fil rouge.
+- **Vérifié** : huit mémoires comparées sur deux conversations et trente questions, avec Qwen3.5 4B ; reprise après un vrai `SIGKILL` ; effacement contrôlé dans les octets des fichiers.
+- **Résultats à retenir** : envoyer toute la conversation gagne (24 sur 30), mais se trompe une fois sur deux sur le passé. L'extraction automatique a perdu 10 faits durables sur 35. Les réglages faits sur la première conversation n'ont rien apporté à la seconde.
+- **Corrigé en route** : notre correcteur trouvait « vega » dans « sauvegarde » ; le modèle imitait ses propres réponses, puis celles du programme. Les deux erreurs sont racontées dans le cours.
+- **Image `langages`** : bibliothèque SQLite ajoutée pour C et C++.
+- **Limites** : un petit modèle, un seul passage, deux conversations inventées. Mem0, Graphiti, Letta et Zep sont décrits, pas exécutés.
 
 ## Vérifications complétées le 23 décembre 2026
 
