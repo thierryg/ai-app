@@ -634,7 +634,7 @@
   alternatives: [Kestra, Apache Airflow, Prefect, Dagster, Argo Workflows]
   architecture: Serveur qui journalise l'historique ; workers qui rejouent un code déterministe
   cas_usage: Opérations longues et fiables
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/temporalio/temporal
 - nom: Apache Airflow
   categorie: Moteurs d'orchestration et d'exécution
@@ -784,7 +784,7 @@
   documentation: https://docs.dbos.dev
   maintenance: {etat: actif, dernier_commit: '2026-12-21'}
   alternatives: [Temporal, Kestra, Apache Airflow, Prefect, Dagster]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/dbos-inc/dbos-transact-py
 - nom: Restate
   categorie: Moteurs d'orchestration et d'exécution

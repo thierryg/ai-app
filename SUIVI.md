@@ -24,7 +24,8 @@
 | 17 | Chapitre 17 | Terminé, relu en image |
 | 18 | Chapitre 18 | Terminé, relu en image |
 | 19 | Chapitre 19 | Terminé, relu en image |
-| 20 à 32 | Chapitres 20 à 32 | En attente |
+| 20 | Chapitre 20 | Terminé, relu en image |
+| 21 à 32 | Chapitres 21 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -230,6 +231,23 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Défauts trouvés en essayant** : dossier classé sans demande (n8n), document perdu si la corbeille tombe (Activepieces), consigne cachée suivie par le modèle. Les deux premiers sont corrigés, le troisième est l'exercice d'approfondissement.
 - **Corrigé au chapitre 18** : dans `fil-rouge/compose.yaml`, la variable des jetons ne pouvait pas être remplacée. Les jetons sont maintenant dans `jetons.env`.
 - **Non exécuté** : les modes répartis (files Redis, ouvriers séparés), l'éditeur de Dify, de Langflow et d'Activepieces dans un navigateur, l'incrément 19 avec le profil `reel`, la démonstration minutée.
+
+## Chapitre 20, terminé le 24 décembre 2026
+
+- **Fait** : cours (23 pages), 36 slides de contenu avec notes, 6 exemples, 3 mini-labs, incident, atelier en six langages (13 tests communs, avec un vrai serveur Temporal et de vrais `kill -9`), variante DBOS, essai de trois jours en temps accéléré, étude de cas Netflix, vérification, démonstration. Fil rouge : incrément 20, des opérations qui survivent à l'arrêt.
+- **C et C++23** : Temporal n'a pas de SDK pour ces langages. Les deux versions parlent son protocole gRPC et rejouent l'histoire avec un moteur écrit pour le cours. Limites dites dans le cours : histoires d'une seule page, pas de branches parallèles, pas de signes de vie.
+- **Rust** : SDK officiel 1.4.0. Il ne relit pas le JSON de `temporal workflow show` ; la version Rust a une commande `garder`.
+- **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
+- **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
+- **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Six langages dans tous les ateliers, le 24 décembre 2026
+
+- **Demande du commanditaire** : C, C++23, Go, Rust, Node.js et Python 3. Règle dans `PROMPT.md` et `CLAUDE.md`, contrôle dans `make check`, dette dans `docs/langages.yaml` (vide).
+- **Portée** : la solution des ateliers. Les exemples courts du cours restent en Python. Java reste là où il existait (01, 02, 06, 07, 08, 10, 11, 13, 16, 18). Exceptions : 14 et 19.
+- **Porté** : 39 versions, pour les chapitres 03, 04, 05, 07, 09, 10, 12, 15, 17, 18, 20 et 34. Chacune passe les tests communs de son chapitre. C et C++ sont compilés avec AddressSanitizer et UBSan.
+- **Accès concurrents** : la console C et C++ (18), l'équipe C (17) et la gateway C (09) ont été relues par Helgrind, tests réussis. Ses alertes viennent des bibliothèques (cJSON et sa dernière erreur globale, que nous ne lisons pas, curl, OpenSSL) ou de mécanismes C++ qu'il ne suit pas (compteur de `shared_ptr`, initialisation des variables statiques). ThreadSanitizer ne démarre pas dans notre image. Les versions C++ de 09 et de 17 n'ont pas été relues ainsi.
+- **Défauts trouvés en portant** : un espace Unicode mal reconnu par la version Java du chapitre 10 (corrigé) ; un en-tête HTTP comparé à la casse près dans le faux serveur du chapitre 07 (corrigé).
 
 ## Vérifications complétées le 23 décembre 2026
 

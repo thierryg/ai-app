@@ -1,0 +1,45 @@
+- terme: Activité
+  anglais: activity
+  definition: Dans Temporal, fonction qui agit sur le monde extérieur, et que le moteur peut relancer.
+- terme: BPMN
+  anglais: Business Process Model and Notation
+  definition: Notation graphique normalisée pour décrire un processus d'entreprise, lisible par le métier et exécutable par certains moteurs.
+- terme: Compensation
+  anglais: compensation
+  definition: Action qui défait l'effet d'une action précédente, par exemple annuler une réservation.
+- terme: DAG
+  anglais: directed acyclic graph
+  definition: Graphe orienté sans cycle. Il décrit des tâches et leurs dépendances, sans retour en arrière.
+- terme: Déterministe
+  anglais: deterministic
+  definition: Se dit d'un programme qui, avec les mêmes entrées, prend toujours les mêmes décisions dans le même ordre.
+- terme: Exécution durable
+  anglais: durable execution
+  definition: Garantie qu'un programme ira au bout malgré les pannes, parce que le résultat de chaque étape est enregistré.
+- terme: File attitrée
+  anglais: sticky queue
+  definition: File réservée à l'ouvrier qui a déjà une exécution en mémoire, pour éviter de la rejouer.
+- terme: Histoire
+  anglais: event history
+  definition: Journal complet et ordonné d'une exécution. Il suffit à la reconstruire.
+- terme: Machine à états
+  anglais: state machine
+  definition: Modèle qui liste les états possibles d'un objet et les passages permis entre eux.
+- terme: Ouvrier
+  anglais: worker
+  definition: Programme qui demande du travail au serveur, l'exécute et rend compte.
+- terme: Politique de reprise
+  anglais: retry policy
+  definition: Règle qui fixe combien de fois, et à quel rythme, on réessaie une action.
+- terme: Rejeu
+  anglais: replay
+  definition: Nouvelle exécution du workflow depuis le début, où les étapes déjà notées rendent leur résultat sans agir.
+- terme: Rustine
+  anglais: patch
+  definition: Test placé dans un workflow pour que les exécutions déjà commencées gardent l'ancien chemin.
+- terme: Saga
+  anglais: saga
+  definition: Suite d'actions indépendantes, chacune avec sa compensation, exécutée à la place d'une grande transaction.
+- terme: Signal
+  anglais: signal
+  definition: Message envoyé à un workflow en cours, sans attendre de réponse.

@@ -1,0 +1,6 @@
+digraph { rankdir=LR; nodesep=0.5; ranksep=0.6; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+ D [label="commencer", fillcolor=white]; T [label="1. réserver le train"]; H [label="2. réserver l'hôtel"]; P [label="3. payer"]; F [label="réservé", fillcolor="#EAF4EC", color="#3C7D4E"];
+ X [label="annulé", fillcolor="#FBF1EE", color="#C8553D"]; At [label="annuler le train", fillcolor="#FDF6E8", color="#B8791F"]; Ah [label="annuler l'hôtel", fillcolor="#FDF6E8", color="#B8791F"]; Ap [label="annuler le paiement", fillcolor="#FDF6E8", color="#B8791F"];
+ D -> T -> H -> P -> F; X -> At [dir=back]; At -> Ah [dir=back]; Ah -> Ap [dir=back];
+ {rank=same; D; X} {rank=same; T; At} {rank=same; H; Ah} {rank=same; P; Ap}
+ T -> At [color="#C8553D", style=dashed]; H -> Ah [color="#C8553D", style=dashed]; P -> Ap [color="#C8553D", style=dashed, label=" échec"]; }

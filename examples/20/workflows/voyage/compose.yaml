@@ -1,0 +1,38 @@
+# Le voyage durable : serveur Temporal de développement (avec son interface), agence simulée, deux ouvriers.
+# Serveur d'APPRENTISSAGE : un seul processus, SQLite, aucun mot de passe. En production : grappe, PostgreSQL, TLS, comptes.
+name: cursus-voyage
+services:
+  temporal:
+    image: temporalio/temporal:1.11.0
+    command: [server, start-dev, --ip, 0.0.0.0, --db-filename, /home/temporal/journal.db, --log-level, error]
+    ports: ["127.0.0.1:7233:7233", "127.0.0.1:8132:8233"]
+    volumes: [journal:/home/temporal]              # Dossier personnel de l'image : le volume en reprend le propriétaire.
+    healthcheck:
+      test: [CMD, temporal, operator, cluster, health]
+      interval: 3s
+      retries: 20
+  agence:
+    build: {context: ../.., dockerfile: workflows/voyage/Dockerfile}
+    command: [python3, -u, /ex/agence/agence.py, "8131"]
+    ports: ["127.0.0.1:8131:8131"]
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8131/etat')"]
+      interval: 3s
+  ouvrier:
+    build: {context: ../.., dockerfile: workflows/voyage/Dockerfile}
+    command: [python3, -u, ouvrier.py]
+    deploy: {replicas: 2}
+    restart: on-failure
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      AGENCE: http://agence:8131
+      MODELE_URL: ${MODELE_URL:-http://agence:8131/v1}
+      MODELE: ${MODELE:-factice}
+    depends_on:
+      temporal: {condition: service_healthy}
+      agence: {condition: service_healthy}
+volumes:
+  journal: {}
+networks:
+  default:
+    ipam: {config: [{subnet: 10.214.4.160/28}]}

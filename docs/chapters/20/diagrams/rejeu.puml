@@ -1,0 +1,18 @@
+@startuml
+participant "Ouvrier 1" as A
+database "Histoire" as H
+participant "Agence" as G
+participant "Ouvrier 2" as B
+A -> G : réserver le train
+G --> A : T-1
+A -> H : note « train : T-1 »
+A -> G : réserver l'hôtel
+note over A : **kill -9**
+G -> G : chambre réservée
+note over H : délai de l'activité dépassé :\non redonne la tâche
+B -> H : lit l'histoire
+note over B : rejoue depuis la première ligne\ntrain ? déjà noté : T-1\nhôtel ? pas noté
+B -> G : réserver l'hôtel, même clé
+G --> B : déjà fait : H-1
+B -> H : note « hôtel : H-1 »
+@enduml

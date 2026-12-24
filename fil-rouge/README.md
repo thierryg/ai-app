@@ -187,3 +187,19 @@ xdg-open "http://127.0.0.1:8122/#alerte-42"         # la conversation est déjà
 Trois choix à retenir. L'automate a le droit de **demander**, jamais d'approuver : une personne décide toujours dans la console. Le numéro de l'alerte sert de numéro d'exécution : la même alerte reçue deux fois ne lance qu'un agent. Enfin, le texte de l'alerte n'entre pas dans la question : seul le nom du service passe, choisi dans une liste.
 
 Le workflow est dans `automate/alerte.json`, sans secret. Les jetons d'exercice sont dans `jetons.env` ; mettez les vôtres dans `jetons.local.env`, que Git ignore. Comptez une minute au premier démarrage, le temps que n8n crée sa clé. Les tests sont dans `automate/test_alerte.py`.
+
+## Incrément 20 : une action donnée est une action faite
+
+Que se passait-il si la console mourait juste après votre accord ? Rien : ni action, ni trace. Entre la console et la salle, un service `operations` transforme maintenant chaque action en exécution Temporal. Il a la même interface que la salle, la console n'a donc pas changé.
+
+```bash
+docker compose --profile reel --profile console up -d --build --wait
+xdg-open http://127.0.0.1:8133                      # l'interface de Temporal : chaque action, étape par étape
+docker compose stop salle                            # demandez une action, approuvez-la : « résultat inconnu »
+docker compose kill -s KILL operations && docker compose up -d operations salle
+```
+
+L'action approuvée est alors exécutée, une seule fois : l'identifiant de l'exécution est la clé d'idempotence. Un service redémarré est surveillé trente secondes. S'il retombe, l'astreinte reçoit un message.
+
+**Un choix à discuter en équipe** : l'action est réessayée pendant deux heures. Pour un redémarrage, est-ce encore souhaitable au bout d'une heure ?
+

@@ -6,7 +6,7 @@
 Convention : chaque dossier examples/NN/solution/<langage>/ contient un Makefile avec les
 cibles « construire » et « executer ». Les tests de examples/NN/tests/ s'appliquent à tous
 les langages. Tout autre dossier contenant un fichier test_*.py (exemples du cours, outils,
-workflows) est testé aussi. Un dossier marqué « .image-ia » ou « .image-agents » l'est dans cette image. Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
+workflows) est testé aussi. Un dossier marqué « .image-ia », « .image-agents » ou « .image-durable » l'est dans cette image. Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
 """
 import argparse
 import concurrent.futures
@@ -22,7 +22,7 @@ import conteneur  # noqa: E402
 RACINE = conteneur.RACINE
 LANGAGES = ("c", "cpp23", "golang", "python3", "rust", "nodejs", "java")
 FRAMEWORKS = ("langgraph", "pydantic_ai", "crewai")               # Chapitre 14 : trois solutions en Python.
-PARTICULIERES = ("ia", "agents")                                 # Images demandées par un fichier « .image-NOM ».
+PARTICULIERES = ("ia", "agents", "durable")                            # Images demandées par un fichier « .image-NOM ».
 
 
 def tester(dossier):
@@ -36,13 +36,13 @@ def tester(dossier):
         commandes = [(["make", "-s", "construire"], dossier),
                      ([sys.executable, "-m", "unittest", "discover", "-s", str(dossier.parents[1] / "tests")], RACINE)]
     else:  # Exemples du cours, outils et workflows : ils portent leurs propres tests.
-        marque = dossier / ".image-agents"                       # Son contenu, facultatif, nomme l'environnement du framework.
-        nom = marque.read_text(encoding="utf-8").strip() if marque.exists() else ""
+        marques = [m for m in (dossier / ".image-agents", dossier / ".image-durable") if m.exists()]
+        nom = marques[0].read_text(encoding="utf-8").strip() if marques else ""     # Son contenu, facultatif, nomme l'environnement.
         python = f"/venv/{nom}/bin/python" if nom else sys.executable
         commandes = [([python, "-m", "unittest", "discover", "-s", str(dossier)], RACINE)]
     try:
         for commande, cwd in commandes:
-            retour = subprocess.run(commande, cwd=cwd, env=environnement, capture_output=True, text=True, timeout=300)
+            retour = subprocess.run(commande, cwd=cwd, env=environnement, capture_output=True, text=True, timeout=600)
             if retour.returncode:
                 return retour.stdout + retour.stderr
         return None
@@ -60,9 +60,14 @@ def principal():
     ici = next((nom for nom in PARTICULIERES if conteneur.dans_conteneur(nom)), None)
     if not ici and not conteneur.dans_conteneur("langages"):
         commande = ["python3", "scripts/tester_exemples.py", *sys.argv[1:]]
-        images = [] if options.langage in FRAMEWORKS else ["langages"]
-        images += [nom for nom in PARTICULIERES if options.langage not in LANGAGES
-                   and any(RACINE.glob(f"examples/{options.chapitre}/**/.image-{nom}"))]
+        if options.langage in LANGAGES:  # L'image de chaque solution demandée, et aucune autre.
+            demandes = RACINE.glob(f"examples/{options.chapitre}/solution/{options.langage}")
+            images = sorted({next((nom for nom in PARTICULIERES if (d / f".image-{nom}").exists()), "langages") for d in demandes})
+        else:
+            images = [] if options.langage else ["langages"]
+            images += [nom for nom in PARTICULIERES if any(RACINE.glob(f"examples/{options.chapitre}/**/.image-{nom}"))]
+        if not images:
+            sys.exit("Aucune solution trouvée.")
         codes = [conteneur.executer(image, commande) for image in images]
         sys.exit(max(codes))
     dossiers = [d for d in sorted(RACINE.glob(f"examples/{options.chapitre}/solution/*/"))

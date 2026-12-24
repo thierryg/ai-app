@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.7; ranksep=0.55; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=17, margin="0.18,0.09"]; edge [color="#5F6C7B", fontname="Inter", fontsize=15];
+ c [label="votre application, ou la ligne de commande"];
+ subgraph cluster_s { label="serveur Temporal"; labeljust=l; fontsize=15; fontname="Inter"; color="#3C7D4E"; style="rounded,dashed"; node [fillcolor="#EAF4EC", color="#3C7D4E"]; h [label="histoires\nun journal par exécution"]; f [label="files de tâches"]; t [label="minuteries"]; {rank=same; h; f; t} }
+ subgraph cluster_o { label="vos ouvriers, sans mémoire"; labeljust=l; fontsize=15; fontname="Inter"; color="#B8791F"; style="rounded,dashed"; node [fillcolor="#FDF6E8", color="#B8791F"]; w [label="workflow\nles décisions"]; a [label="activités\nles actions"]; {rank=same; w; a} }
+ m [label="modèle, agence, banque"];
+ c -> h [label="  démarrer, envoyer un message"]; h -> w [style=invis]; f -> w [dir=both, label="tâche, décision   "]; f -> a [dir=both, label="   tâche, résultat"]; w -> m [style=invis]; a -> m; }
