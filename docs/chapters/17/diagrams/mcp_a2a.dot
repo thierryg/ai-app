@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.35; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  p [label="la personne", fillcolor="white"]; s [label="superviseur\n(votre équipe)", fillcolor="#FDF6E8", color="#B8791F"]; l [label="agent lecteur\n(autre équipe)"]; e [label="agent juridique\n(autre entreprise)"];
+  j [label="journaux", fillcolor="#EAF4EC", color="#3C7D4E"]; b [label="base", fillcolor="#EAF4EC", color="#3C7D4E"]; i [label="outils inconnus\nde vous", fillcolor="#EAF4EC", color="#3C7D4E"];
+  p -> s; s -> l [label="A2A : enquête", color="#1D4E89", penwidth=2]; s -> e [label="A2A : relis ceci", color="#1D4E89", penwidth=2]; l -> j [label="MCP"]; l -> b [label="MCP"]; e -> i [label="?", style=dashed]; }

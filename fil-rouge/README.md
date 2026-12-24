@@ -150,3 +150,13 @@ JOURNAUX=/var/log/demo SERVICES=web,base python3 -m assistant.mcp     # depuis f
 ```
 
 Le programme parle par l'entrée standard. Aucun port ne s'ouvre. Il n'y a que de la lecture, et les limites du chapitre 8 s'appliquent sans changement : l'outil ne sait pas qui l'appelle, et n'a pas à le savoir. Les actions, elles, attendront la confirmation humaine et les comptes. Les tests sont dans `api/test_mcp.py`.
+
+## Incrément 17 : deux spécialistes au lieu d'un
+
+Avec `AGENT=equipe`, deux agents travaillent en même temps. L'un n'a que les documents, l'autre n'a que les outils système. Les variables sont celles de l'incrément 13.
+
+```bash
+AGENT=equipe python3 -m assistant.web               # depuis fil-rouge/api
+```
+
+Rassembler ne coûte aucun appel : le programme place les deux réponses côte à côte, avec leurs preuves. Si un agent échoue, la réponse le dit. `AGENT=1` garde l'agent unique : mesurez les deux sur vos questions avant de choisir. Les tests sont dans `api/test_equipe.py`.

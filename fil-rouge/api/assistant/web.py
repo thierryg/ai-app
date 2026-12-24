@@ -7,7 +7,7 @@ import re
 import signal
 import threading
 
-from . import adaptateurs, agent, documents, domaine, outils, souvenirs
+from . import adaptateurs, agent, documents, domaine, equipe, outils, souvenirs
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
          domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
@@ -146,7 +146,10 @@ def principal():
         services = [s for s in env.get("SERVICES", "").split(",") if s]
         systeme = outils.OutilsSysteme(env["JOURNAUX"], services, env.get("SONDE", "systemctl is-active").split())
     if env.get("AGENT") and (recherche or systeme):  # Il choisit lui-même entre documents et outils.
-        modele = agent.Agent(modele, systeme, recherche)
+        if env["AGENT"] == "equipe" and recherche and systeme:  # Deux spécialistes, un par famille d'outils.
+            modele = equipe.Equipe(modele, systeme, recherche)
+        else:
+            modele = agent.Agent(modele, systeme, recherche)
     elif recherche:  # Il répond alors à partir des documents, et d'eux seuls.
         modele = documents.ModeleAvecDocuments(modele, recherche)
     elif systeme:

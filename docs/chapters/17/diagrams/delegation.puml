@@ -1,0 +1,17 @@
+@startuml
+participant "Superviseur" as S
+participant "Agent lecteur" as L
+participant "Modèle" as M
+S -> L : GET /.well-known/agent-card.json
+L --> S : la carte : adresse, version, services
+S -> L : SendMessage {service: base}\nreturnImmediately
+L --> S : tâche t-1, SUBMITTED
+L -> M : lecture du journal
+S -> L : GetTask t-1
+L --> S : WORKING
+note over S : le délai est écoulé
+S -> L : CancelTask t-1
+L -[#C8553D]x M : la connexion est coupée
+L --> S : CANCELED
+S -> S : « Sans rapport : base. »
+@enduml

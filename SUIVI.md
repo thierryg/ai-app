@@ -21,7 +21,8 @@
 | 14 | Chapitre 14 | Terminé, relu en image |
 | 15 | Chapitre 15 | Terminé, relu en image |
 | 16 | Chapitre 16 | Terminé, relu en image |
-| 17 à 32 | Chapitres 17 à 32 | En attente |
+| 17 | Chapitre 17 | Terminé, relu en image |
+| 18 à 32 | Chapitres 18 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -199,6 +200,14 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Rejoué** : CVE-2025-53109 et 53110 sur trois versions publiées. La version 2025.3.28 est vulnérable, malgré une formulation ambiguë de l'avis.
 - **Problème rencontré** : avec Compose 2.24.6 et Docker 25, un conteneur relié à deux réseaux n'en a reçu qu'un. Tout le TP est sur `cursus-inference`.
 - **Non exécuté** : MCP Inspector (interface graphique), et une connexion OAuth complète avec navigateur. Le serveur de jetons du TP est une simplification, le cours le dit.
+
+## Chapitre 17, terminé le 24 décembre 2026
+
+- **Fait** : cours (23 pages), 34 slides de contenu avec notes, 6 exemples, 3 mini-labs, atelier en Python, Node.js et Go (23 tests communs, réponses validées par le schéma officiel A2A 1.0), équipe de trois agents en trois langages avec page de suivi, incident, étude de cas, vérification, démonstration, incrément 17 du fil rouge.
+- **Mesuré** : cinq organisations sur quatre nuits, Qwen3.5 4B, un passage. Causes justes sur 24 : un appel 15, agent 20, équipe 22, débat 20. Sans l'heure dans les rapports, « première panne » tombe de 3/4 à 0/4. Petit échantillon, consignes réglées sur quatre autres nuits, durées sensibles à la charge.
+- **Vérifié** : SDK officiel `a2a-sdk` 1.4.1 avec la solution Python, dans les deux sens. Kit de conformité, agent Python en JSON-RPC, à travers un relais qui ajoute le jeton : 64 réussis, 5 échoués (contenus propres à l'agent du kit), 194 sautés.
+- **Non exécuté** : le SDK officiel et le kit de conformité contre les versions Node.js et Go ; les liaisons gRPC et HTTP+JSON ; les cartes signées.
+- **Défaut laissé visible** : dans la capture, un lecteur manque une panne et la synthèse affirme qu'il n'y en a pas d'autre. Le cours s'en sert.
 
 ## Vérifications complétées le 23 décembre 2026
 

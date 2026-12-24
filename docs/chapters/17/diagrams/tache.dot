@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.6; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  S [label="SUBMITTED\nreçue"]; W [label="WORKING\nen cours"]; I [label="INPUT_REQUIRED\nune question", fillcolor="#FDF6E8", color="#B8791F"]; H [label="AUTH_REQUIRED\nun accès manque", fillcolor="#FDF6E8", color="#B8791F"];
+  C [label="COMPLETED\nvoir les artefacts", fillcolor="#EAF4EC", color="#3C7D4E"]; F [label="FAILED\nl'agent a échoué", fillcolor="#FBF1EE", color="#C8553D"]; X [label="CANCELED\nvous avez arrêté", fillcolor="#FBF1EE", color="#C8553D"]; R [label="REJECTED\nl'agent refuse", fillcolor="#FBF1EE", color="#C8553D"];
+  S -> W; S -> R; W -> C; W -> F; W -> X; W -> I; I -> W [label="votre réponse"]; W -> H; H -> W; }

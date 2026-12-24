@@ -1,0 +1,39 @@
+- terme: A2A
+  anglais: Agent2Agent
+  definition: Protocole ouvert par lequel un agent confie une tâche à un autre, la suit et peut l'annuler.
+- terme: Agent Card
+  anglais: agent card
+  definition: Document JSON public où un agent dit qui il est, ce qu'il sait faire, où et comment lui parler.
+- terme: Artefact
+  anglais: artifact
+  definition: Résultat produit par une tâche A2A, distinct des messages échangés.
+- terme: Concurrence optimiste
+  anglais: optimistic concurrency
+  definition: Écriture acceptée seulement si la donnée n'a pas changé depuis sa lecture.
+- terme: Contexte A2A
+  anglais: context
+  definition: Identifiant qui réunit les tâches et les messages d'une même conversation.
+- terme: Débat
+  anglais: debate
+  definition: Organisation où plusieurs agents répondent à la même question, puis un juge tranche.
+- terme: Délégation
+  anglais: delegation
+  definition: Fait de confier une tâche à un autre agent en restant responsable du résultat.
+- terme: Essaim
+  anglais: swarm
+  definition: Organisation sans chef, où chaque agent échange avec ses voisins.
+- terme: Passage de relais
+  anglais: handoff
+  definition: Organisation où un agent transmet la demande entière à un autre, et s'efface.
+- terme: Superviseur
+  anglais: supervisor
+  definition: Agent ou programme qui répartit le travail, attend les réponses et les rassemble.
+- terme: Tableau noir
+  anglais: blackboard
+  definition: Organisation où les agents lisent et écrivent dans un état partagé, sans se parler.
+- terme: Tâche A2A
+  anglais: task
+  definition: Travail suivi par l'agent qui l'a reçu, avec un identifiant, un état et des artefacts.
+- terme: Trajet
+  anglais: visited path
+  definition: Liste des agents déjà passés par une demande. Elle sert à reconnaître une boucle.

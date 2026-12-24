@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Une équipe d'agents</title>
+<style>
+ body{font:16px/1.45 Inter,system-ui,sans-serif;margin:24px;color:#1b2733}h1,h2{color:#1D4E89;margin:0 0 10px}h1{font-size:22px}h2{font-size:17px;margin-top:22px}
+ input,button{font:inherit;padding:7px 9px;border:1px solid #9db0c5;border-radius:6px}button{background:#1D4E89;color:#fff;border:0;cursor:pointer}button:disabled{background:#9db0c5}
+ #stop:enabled{background:#C8553D}form{display:flex;gap:8px}form input{flex:1}#a{display:flex;gap:14px}.a{flex:1;border:1px solid #9db0c5;border-radius:8px;padding:10px 12px;background:#F3F6FB}.a.mort{background:#FBF1EE;border-color:#C8553D}
+ .a small{color:#5F6C7B}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #dde4ec}th{color:#5F6C7B;font-weight:500}
+ .e{padding:2px 9px;border-radius:10px;font-size:14px;background:#EEF1F5}.WORKING{background:#FDF6E8}.COMPLETED{background:#EAF4EC}.FAILED,.REJECTED,.CANCELED{background:#FBF1EE}
+ #r{border-left:4px solid #3C7D4E;background:#EAF4EC;padding:12px;margin-top:18px}#r[hidden]{display:none}code{font:13px monospace}
+</style>
+<h1>Une équipe d'agents, trois langages</h1>
+<form id="f"><input id="d" value="Quel service est tombé en premier cette nuit, et pourquoi ?" autofocus><button id="go">Enquêter</button><button id="stop" type="button" disabled>Annuler</button></form>
+<h2>Les cartes trouvées</h2><div id="a"></div>
+<h2>Les tâches confiées <span id="t"></span></h2><table><thead><tr><th>Service<th>Agent<th>État A2A<th>Rapport<th>Preuve</thead><tbody id="l"></tbody></table>
+<div id="r" hidden></div>
+<script>
+ const $=i=>document.getElementById(i),elt=(n,t="",c="")=>{const e=document.createElement(n);e.textContent=t;e.className=c;return e},dormir=ms=>new Promise(r=>setTimeout(r,ms));
+ const poster=(u,o={})=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});let noms={},id;
+ async function cartes(){const e=await(await fetch("/equipe")).json();$("a").replaceChildren(...e.map(x=>{noms[x.adresse]=x.nom;const d=elt("div","","a"+(x.nom?"":" mort"));
+   d.append(elt("b",x.nom??"agent absent"),elt("br"),elt("span",x.nom?x.services.join(", "):x.raison),elt("br"),elt("small",x.adresse));return d}))}
+ function montrer(v){$("t").textContent=`— ${v.taches.length} tâches, ${v.duree} s`;$("l").replaceChildren(...v.taches.map(t=>{const l=elt("tr"),e=elt("td"),p=t.etat==="COMPLETED"?v.resultat?.rapports[t.service]:null;
+   e.append(elt("span",t.etat,"e "+t.etat));const c=elt("td");c.append(elt("code",p?.preuve??""));l.append(elt("td",t.service??""),elt("td",noms[t.agent]??t.agent),e,elt("td",p?.cause??""),c);return l}));
+   if(v.resultat){const r=v.resultat;$("r").replaceChildren(elt("b",`${r.etat} — première panne : ${r.premiere??"inconnue"} — ${r.jetons} jetons`),elt("br"),elt("span",r.reponse));$("r").hidden=false}}
+ $("f").onsubmit=async e=>{e.preventDefault();$("go").disabled=true;$("r").hidden=true;$("l").replaceChildren();try{await cartes();const r=await poster("/enquetes",{demande:$("d").value}),d=await r.json();if(!r.ok)throw Error(d.erreur);
+   id=d.id;$("stop").disabled=false;for(let v={};!v.resultat;await dormir(400)){v=await(await fetch("/enquetes/"+id)).json();montrer(v)}}catch(x){$("t").textContent="— "+x.message}finally{$("go").disabled=false;$("stop").disabled=true}};
+ $("stop").onclick=()=>{$("stop").disabled=true;poster(`/enquetes/${id}/annuler`)};cartes();
+</script></html>

@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.25; ranksep=0.5; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  subgraph cluster_a { label="Superviseur"; fontname="Inter"; fontsize=15; color="#C5CED8"; s [label="chef", fillcolor="#FDF6E8", color="#B8791F"]; a1 [label="A"]; a2 [label="B"]; a3 [label="C"]; s -> a1 [dir=both]; s -> a2 [dir=both]; s -> a3 [dir=both]; }
+  subgraph cluster_b { label="Passage de relais"; fontname="Inter"; fontsize=15; color="#C5CED8"; r1 [label="A"]; r2 [label="B", fillcolor="#FDF6E8", color="#B8791F"]; r1 -> r2 [label="tout le dossier"]; }
+  subgraph cluster_c { label="Débat"; fontname="Inter"; fontsize=15; color="#C5CED8"; d1 [label="pour"]; d2 [label="contre"]; j [label="juge", fillcolor="#FDF6E8", color="#B8791F"]; d1 -> j; d2 -> j; }
+  subgraph cluster_d { label="Tableau noir"; fontname="Inter"; fontsize=15; color="#C5CED8"; t1 [label="A"]; t2 [label="B"]; t3 [label="C"]; t [label="tableau partagé", fillcolor="#EAF4EC", color="#3C7D4E"]; t1 -> t [dir=both]; t2 -> t [dir=both]; t3 -> t [dir=both]; }
+  subgraph cluster_e { label="Essaim"; fontname="Inter"; fontsize=15; color="#C5CED8"; e1 [label="A"]; e2 [label="B"]; e3 [label="C"]; e1 -> e2 [dir=both]; e2 -> e3 [dir=both]; e1 -> e3 [dir=both]; } }

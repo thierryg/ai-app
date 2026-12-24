@@ -1,0 +1,90 @@
+# Un superviseur et trois lecteurs, écrits en trois langages. Ils ne partagent que le protocole. Le modèle est celui du chapitre 5.
+# Les jetons ci-dessous ne protègent que ce TP, sur un réseau fermé. Un vrai déploiement les reçoit d'un coffre (chapitre 23).
+name: cursus-a2a
+
+x-commun: &commun
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  tmpfs: ["/tmp:mode=1777"]
+
+x-agent: &agent
+  ADRESSE: 0.0.0.0
+  CONSIGNES: /ex/consignes.json
+  JOURNAUX: /journaux
+  JETONS: '{"tp-superviseur": "superviseur"}'
+  PLACES: "3"
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://cursus-llamacpp:8080/v1}
+  LLM_MODEL: ${LLM_MODEL:-4b-q4_k_m}
+
+services:
+  lecteur-python:                                      # Il ne détient que trois journaux.
+    <<: *commun
+    build: &python
+      context: ../..
+      args: {NUIT: "${NUIT:-4}", SERVICES: "api,base,cache"}
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        ARG NUIT SERVICES
+        COPY donnees/consignes.json donnees/nuits.json solution/python3/equipe.py workflows/equipe /ex/
+        RUN python3 /ex/nuit.py $$NUIT /journaux $$SERVICES
+        ENV SOLUTION_PYTHON=/ex PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+        USER 65534:65534
+    command: ["python3", "/ex/equipe.py", "agent", "8000"]
+    environment: {<<: *agent, NOM: lecteur-python, URL_PUBLIQUE: "http://lecteur-python:8000/a2a"}
+
+  lecteur-node:                                        # Les trois autres.
+    <<: *commun
+    build:
+      context: ../..
+      args: {NUIT: "${NUIT:-4}"}
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie AS journaux
+        ARG NUIT
+        COPY donnees/nuits.json workflows/equipe/nuit.py /ex/
+        RUN python3 /ex/nuit.py $$NUIT /journaux boutique,courriel,paie
+        FROM node:lts-trixie-slim
+        COPY --from=journaux /journaux /journaux
+        COPY donnees/consignes.json solution/nodejs/equipe.mjs /ex/
+        USER 65534:65534
+    command: ["node", "/ex/equipe.mjs", "agent", "8000"]
+    environment: {<<: *agent, NOM: lecteur-node, URL_PUBLIQUE: "http://lecteur-node:8000/a2a"}
+
+  secours-go:                                          # Il connaît tous les journaux, et n'est appelé que si un autre manque.
+    <<: *commun
+    build:
+      context: ../..
+      args: {NUIT: "${NUIT:-4}"}
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie AS journaux
+        ARG NUIT
+        COPY donnees/nuits.json workflows/equipe/nuit.py /ex/
+        RUN python3 /ex/nuit.py $$NUIT /journaux api,base,boutique,cache,courriel,paie
+        FROM golang:1.27-trixie AS atelier
+        COPY solution/golang /src
+        RUN cd /src && CGO_ENABLED=0 go build -o /equipe .
+        FROM scratch
+        COPY --from=journaux /journaux /journaux
+        COPY --from=atelier /equipe /equipe
+        COPY donnees/consignes.json /ex/
+        USER 65534:65534
+    command: ["/equipe", "agent", "8000"]
+    environment: {<<: *agent, NOM: secours-go, URL_PUBLIQUE: "http://secours-go:8000/a2a"}
+
+  console:
+    <<: *commun
+    build: *python
+    command: ["python3", "/ex/console.py", "8000"]
+    environment:
+      ADRESSE: 0.0.0.0
+      CONSIGNES: /ex/consignes.json
+      AGENTS: '["http://lecteur-python:8000", "http://lecteur-node:8000", "http://secours-go:8000"]'
+      JETON: tp-superviseur
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://cursus-llamacpp:8080/v1}
+      LLM_MODEL: ${LLM_MODEL:-4b-q4_k_m}
+    ports: ["127.0.0.1:8119:8000"]
+    depends_on: [lecteur-python, lecteur-node, secours-go]
+
+networks:
+  default: {name: cursus-inference, external: true}

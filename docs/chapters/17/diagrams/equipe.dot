@@ -1,0 +1,5 @@
+digraph { rankdir=TB; nodesep=0.5; ranksep=0.32; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  d [label="1. demande", fillcolor="white"]; c [label="2. lire les\ncartes"]; p [label="3. plan\n(modèle)", fillcolor="#FDF6E8", color="#B8791F"];
+  y [label="4a. lecteur-python\napi, base, cache"]; n [label="4b. lecteur-node\nboutique, courriel, paie"]; g [label="4c. secours-go\ntous les services", style="rounded,filled,dashed"];
+  r [label="5. rassembler\n(programme)", fillcolor="#EAF4EC", color="#3C7D4E"]; s [label="6. rédiger\n(modèle)", fillcolor="#FDF6E8", color="#B8791F"]; f [label="7. réponse\n+ manques", fillcolor="white"];
+  {rank=same; d; c; p} d -> c -> p; p -> y [label="A2A"]; p -> n [label="A2A"]; {rank=same; y; n; g} n -> g [label="en panne ?", style=dashed, color="#C8553D"]; y -> r; n -> r; g -> r [style=dashed]; {rank=same; r; s; f} r -> s -> f; }
