@@ -1,0 +1,6 @@
+digraph { rankdir=LR; nodesep=0.35; ranksep=0.75; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  subgraph cluster_a { label="plateforme visuelle"; fontname="Inter"; color="#B8791F"; style="rounded,dashed"; a [label="déclencheurs\nmessagerie, horaire", fillcolor="#FDF6E8", color="#B8791F"]; }
+  subgraph cluster_b { label="votre code : le cœur"; fontname="Inter"; color="#3C7D4E"; style="rounded,dashed"; m [label="extraire, vérifier,\ndécider", fillcolor="#EAF4EC", color="#3C7D4E"]; t [label="tests communs", fillcolor="#EAF4EC", color="#3C7D4E"]; {rank=same; m; t} }
+  subgraph cluster_c { label="plateforme visuelle"; fontname="Inter"; color="#B8791F"; style="rounded,dashed"; z [label="notifications\ntableur, courriel", fillcolor="#FDF6E8", color="#B8791F"]; }
+  d [label="vos données"]; g [label="gateway\nmodèles"];
+  a -> m [label="un contrat\nJSON"]; m -> z [label="un état,\nun motif"]; m -> d; m -> g; t -> m [style=dashed]; }

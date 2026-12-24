@@ -1,0 +1,4 @@
+digraph { rankdir=LR; nodesep=0.25; ranksep=0.7; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  W [label="webhook\non vous appelle", fillcolor="#FDF6E8", color="#B8791F"]; H [label="horaire\nvous passez voir", fillcolor="#FDF6E8", color="#B8791F"]; F [label="fichier déposé\nou message dans une file", fillcolor="#FDF6E8", color="#B8791F"]; P [label="une personne\nun formulaire", fillcolor="#FDF6E8", color="#B8791F"];
+  C [label="contrôler\nqui ? forme ? déjà vu ?", fillcolor="#EAF4EC", color="#3C7D4E"]; R [label="ranger\net répondre"]; T [label="traiter"];
+  W -> C; H -> C; F -> C; P -> C; C -> R -> T; C -> X [style=dashed]; X [label="refuser", fillcolor="#FBF1EE", color="#C8553D"]; }

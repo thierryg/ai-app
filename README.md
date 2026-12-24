@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 19 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 20 sur 34.
 
 ## Sommaire
 
@@ -56,7 +56,7 @@ make -j4 check                 # lance tous les contrôles
 | 16 | [MCP : serveurs, clients et autorisation](#chapitre-16) | Ingénierie | 15 h | 8 h | rédigé |
 | 17 | [Systèmes multi-agents et A2A](#chapitre-17) | Expert | 14 h | 7 h | rédigé |
 | 18 | [Interfaces agentiques et validation humaine](#chapitre-18) | Ingénierie | 10 h | 5 h | rédigé |
-| 19 | [Workflows No-Code et Low-Code](#chapitre-19) | Ingénierie | 16 h | 10 h | à venir |
+| 19 | [Workflows No-Code et Low-Code](#chapitre-19) | Ingénierie | 16 h | 10 h | rédigé |
 | 20 | [Exécution durable et orchestration distribuée](#chapitre-20) | Expert | 15 h | 8 h | à venir |
 | 21 | [Évaluation et tests des systèmes IA](#chapitre-21) | Expert | 11 h | 6 h | à venir |
 | 22 | [Observabilité des LLM et des agents](#chapitre-22) | Expert | 11 h | 6 h | à venir |
@@ -705,6 +705,7 @@ Prérequis : Chapitres 08 et 12.
   - 19.4.2 Questions ouvertes (15 min)
   - 19.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : L'arrêt de Flowise en 2026 : que deviennent les workflows ?
+- **Documents** : [cours](docs/chapters/19/cours.md), [slides](docs/chapters/19/slides.md), [atelier](examples/19/enonce.md), [solution](examples/19/solution/README.md), [vérification](docs/chapters/19/verification.md), [démonstration](docs/chapters/19/demo.md)
 
 <a id="chapitre-20"></a>
 

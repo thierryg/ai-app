@@ -172,3 +172,18 @@ docker compose exec console cat /donnees/audit.jsonl
 ```
 
 La console est celle de l'atelier du chapitre 18. Elle passe par la gateway : ses jetons sont comptés avec les autres. Les services qu'elle redémarre sont **simulés** (`salle`). Le chapitre 20 donnera à ces actions une reprise sur panne, le chapitre 23 de vrais comptes.
+
+## Incrément 19 : une alerte pose la question
+
+Jusqu'ici, il fallait une personne devant l'écran pour que l'assistant travaille. Un workflow n8n le réveille maintenant, par deux portes : une **alerte** de la supervision, ou l'**horloge**, à 7 h les jours ouvrés.
+
+```bash
+docker compose --profile reel --profile console up -d --build --wait
+curl -s http://127.0.0.1:8129/webhook/alerte -H "X-Alerte-Cle: alerte-locale" \
+  -H "Content-Type: application/json" -d '{"id": "42", "service": "cache"}'
+xdg-open "http://127.0.0.1:8122/#alerte-42"         # la conversation est déjà commencée
+```
+
+Trois choix à retenir. L'automate a le droit de **demander**, jamais d'approuver : une personne décide toujours dans la console. Le numéro de l'alerte sert de numéro d'exécution : la même alerte reçue deux fois ne lance qu'un agent. Enfin, le texte de l'alerte n'entre pas dans la question : seul le nom du service passe, choisi dans une liste.
+
+Le workflow est dans `automate/alerte.json`, sans secret. Les jetons d'exercice sont dans `jetons.env` ; mettez les vôtres dans `jetons.local.env`, que Git ignore. Comptez une minute au premier démarrage, le temps que n8n crée sa clé. Les tests sont dans `automate/test_alerte.py`.

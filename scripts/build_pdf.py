@@ -119,15 +119,22 @@ def acteurs(familles, legende):
     return "\n".join(lignes) + f"\n\n: {legende} {{#tbl:acteurs-{familles[0]}}}"
 
 
-def controler_pdf(pdf, formation, chapitre):
-    """Chaque page doit porter son numéro, le nom de la formation et celui du chapitre."""
+def references(texte):
+    """Les entrées de bibliographie citées par ce texte : ajouter une source ailleurs n'oblige pas à le recompiler."""
+    entrees = re.split(r"^(?=@)", (RACINE / "docs/bibliography/references.bib").read_text(), flags=re.M)
+    citees = set(re.findall(r"@([\w:.-]+)", texte))
+    return [e for e in entrees if (m := re.match(r"@\w+\{([^,\s]+),", e)) and m[1] in citees]
+
+
+def controler_pdf(pdf, formation, chapitre, premiere=None):
+    """Chaque page doit porter son numéro (seul dans le PDF complet, « page / total » ailleurs), le nom de la formation et celui du chapitre."""
     pages = lancer(["pdftotext", "-layout", str(pdf), "-"], f"Lecture impossible : {pdf}").stdout.split("\f")[:-1]
     def normaliser(texte):
         return re.sub(r"\s+", " ", texte.replace("’", "'")).lower()
     for numero, page in enumerate(pages, 1):
         texte = normaliser(page)
         manque = [nom for nom, present in [
-            ("le numéro de page", re.search(r"\d+ ?/ ?\d+", texte)),
+            ("le numéro de page", re.search(r"\d+ ?/ ?\d+" if premiere is None else rf"(?<!\d){premiere + numero}(?!\d)", texte)),
             ("le nom de la formation", normaliser(formation) in texte),
             ("le nom du chapitre", normaliser(chapitre) in texte)] if not present]
         if manque:
@@ -138,7 +145,7 @@ def controler_pdf(pdf, formation, chapitre):
 def construire(genre, source, pdf, titre, numero, cursus, forcer, etat, complet=None):
     """Construit un PDF. Renvoie le nombre de pages, ou None s'il est déjà à jour.
 
-    « complet » = (pages précédentes, total) numérote le document comme une partie du PDF complet.
+    « complet » = nombre de pages précédentes : le document est numéroté comme une partie du PDF complet.
     """
     dossier = source.parent
     texte = source.read_text()
@@ -162,8 +169,8 @@ def construire(genre, source, pdf, titre, numero, cursus, forcer, etat, complet=
             raise Echec(f"{source.relative_to(RACINE)} : fichier introuvable « {fichier.relative_to(RACINE)} »")
     communs = [*sorted((RACINE / "templates/latex").iterdir()), RACINE / "templates/pandoc/filtre.lua",
                *sorted((RACINE / "templates/diagrammes").iterdir()),
-               RACINE / "docs/bibliography/references.bib", pathlib.Path(__file__)]
-    valeur = empreinte(texte, titre, complet, json.dumps(cursus, default=str), *dependances, *communs)
+               pathlib.Path(__file__)]
+    valeur = empreinte(texte, titre, complet, json.dumps(cursus, default=str), *references(texte), *dependances, *communs)
     cle = str(pdf.relative_to(RACINE))
     if not forcer and etat.get(cle) == valeur:
         return None
@@ -184,7 +191,7 @@ def construire(genre, source, pdf, titre, numero, cursus, forcer, etat, complet=
                       + ("\\setbeameroption{show notes}\n" if genre == "notes" else "")
                       + ("" if slides or numero is None else
                          f"\\renewcommand{{\\thesection}}{{{numero}.\\arabic{{section}}}}\n")
-                      + (pagination(slides, pdf.stem, *complet) if complet else ""))
+                      + (pagination(slides, pdf.stem, complet) if complet is not None else ""))
     markdown = travail / "document.md"
     markdown.write_text(texte)
     commande = ["pandoc", str(markdown), "--from=markdown+lists_without_preceding_blankline",
@@ -224,22 +231,25 @@ def construire(genre, source, pdf, titre, numero, cursus, forcer, etat, complet=
     debords = [float(x) for x in re.findall(r"Overfull \\[hv]box \(([\d.]+)pt too (?:wide|high)", journal)]
     if max(debords, default=0) > 12:
         print(f"  attention, {pdf.name} : débordement de {max(debords):.0f} pt, à vérifier à l'œil", file=sys.stderr)
-    pages = controler_pdf(latex.with_suffix(".pdf"), cursus["formation"], titre)
+    pages = controler_pdf(latex.with_suffix(".pdf"), cursus["formation"], titre, complet)
     pdf.parent.mkdir(parents=True, exist_ok=True)
     pdf.write_bytes(latex.with_suffix(".pdf").read_bytes())
     etat[cle] = valeur
     return pages
 
 
-def pagination(slides, prefixe, precedentes, total):
-    """Numérotation continue et noms de liens uniques, pour assembler les documents sans conflit."""
+def pagination(slides, prefixe, precedentes):
+    """Numérotation continue et noms de liens uniques, pour assembler les documents sans conflit.
+
+    Le total n'est pas imprimé : un chapitre de plus obligerait à recompiler tous les autres.
+    """
     lignes = [f"\\AddToHook{{begindocument/before}}{{\\renewcommand*{{\\HyperDestNameFilter}}[1]{{{prefixe}.#1}}}}"]
     if slides:
         lignes.append("\\setbeamertemplate{footline}{\\piedformation{\\textbf{"
-                      f"\\number\\numexpr\\value{{page}}+{precedentes}\\relax\\,/\\,{total}}}}}}}")
+                      f"\\number\\numexpr\\value{{page}}+{precedentes}\\relax}}}}}}")
     else:
         lignes += [f"\\AtBeginDocument{{\\setcounter{{page}}{{{precedentes + 1}}}}}",
-                   f"\\ofoot*{{\\thepage\\,/\\,{total}}}"]
+                   "\\ofoot*{\\thepage}"]
     return "\n".join(lignes) + "\n"
 
 

@@ -198,7 +198,7 @@ def liens():
     fichiers = [RACINE / "PROMPT.md", *(RACINE / "docs").rglob("*.md"), *(RACINE / "docs").rglob("*.bib"),
                 *(RACINE / "docs").rglob("*.yaml"), *(RACINE / "examples").rglob("*.md")]
     for fichier in fichiers:
-        for url in re.findall(r"https?://[^\s<>()\"'{}`|,]+", sans_code(fichier.read_text())):
+        for url in re.findall(r"https?://(?:[^\s<>()\"'{}`|,]|,(?=[\w-]))+", sans_code(fichier.read_text())):
             if not re.match(r"https?://(?:127\.|localhost)", url):
                 adresses.setdefault(url.rstrip(".;:*]"), str(fichier.relative_to(RACINE)))
     with concurrent.futures.ThreadPoolExecutor(32) as executeur:

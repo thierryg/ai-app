@@ -1,0 +1,39 @@
+# Activepieces dans un seul conteneur : base et file intégrées. Assez pour apprendre, pas pour servir. Éditeur : http://127.0.0.1:8125
+name: cursus-activepieces
+
+services:
+  bureau:
+    build:
+      context: ../../bureau
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY bureau.py /bureau.py
+        USER 65534:65534
+        CMD ["python3", "-u", "/bureau.py", "--port", "8019", "--hote", "0.0.0.0"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:8130:8019"]
+    healthcheck: {test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8019/sante', timeout=2)"], interval: 2s, retries: 15}
+
+  activepieces:
+    image: ghcr.io/activepieces/activepieces:0.95.0
+    environment:
+      AP_FRONTEND_URL: http://127.0.0.1:8125
+      AP_DB_TYPE: PGLITE
+      AP_REDIS_TYPE: MEMORY
+      AP_EXECUTION_MODE: UNSANDBOXED                   # Le code des flux s'exécute avec les droits du serveur. Acceptable seul, sur ce poste.
+      AP_ENCRYPTION_KEY: ${AP_ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef}
+      AP_JWT_SECRET: ${AP_JWT_SECRET:-fedcba9876543210fedcba9876543210}
+      AP_TELEMETRY_ENABLED: "false"
+      AP_WEBHOOK_TIMEOUT_SECONDS: "60"
+    volumes: ["donnees:/root/.activepieces", "cache:/usr/src/app/cache"]
+    ports: ["127.0.0.1:8125:80"]
+    depends_on: {bureau: {condition: service_healthy}}
+
+networks:
+  default: {name: cursus-inference, external: true}
+
+volumes:
+  donnees: {}
+  cache: {}

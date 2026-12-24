@@ -1,0 +1,17 @@
+@startuml
+participant "Messagerie" as M
+participant "Workflow" as W
+participant "Modèle" as L
+database "Dossiers" as D
+M -> W : envoi e-1, facture d-114
+W -> L : lire
+note over M : une seconde\nsans réponse
+M -> W : envoi e-2, facture d-114
+note over W : « e-2 ? jamais vu »
+W -> L : lire
+L --> W : 84,50 €
+W -> D : créer d-114
+L --> W : 84,50 €
+W -> D : créer d-114, encore
+note over D : deux dossiers,\naucune erreur
+@enduml

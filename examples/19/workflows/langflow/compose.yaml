@@ -1,0 +1,38 @@
+# Langflow sans éditeur, et le bureau. Le flux est chargé au démarrage. Pour l'éditeur, prenez l'image langflowai/langflow:1.14.1.
+name: cursus-langflow
+
+services:
+  bureau:
+    build:
+      context: ../../bureau
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY bureau.py /bureau.py
+        USER 65534:65534
+        CMD ["python3", "-u", "/bureau.py", "--port", "8019", "--hote", "0.0.0.0"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:8130:8019"]
+    healthcheck: {test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8019/sante', timeout=2)"], interval: 2s, retries: 15}
+
+  langflow:
+    build:
+      context: .
+      args: {IMAGE: "${LANGFLOW_IMAGE:-langflowai/langflow-backend:1.14.1}"}
+      dockerfile_inline: |
+        ARG IMAGE
+        FROM $$IMAGE
+        COPY flux /flux
+    environment:
+      LANGFLOW_LOAD_FLOWS_PATH: /flux
+      LANGFLOW_AUTO_LOGIN: "true"                      # Exigé pour charger un dossier de flux. L'éditeur est alors ouvert à tous : 127.0.0.1 seulement.
+      LANGFLOW_API_KEY_SOURCE: env
+      LANGFLOW_API_KEY: ${CLE_LANGFLOW:-cle-de-tp}
+      LANGFLOW_SECRET_KEY: ${LANGFLOW_SECRET_KEY:-cle-de-tp-a-changer-0123456789abcdef}
+      DO_NOT_TRACK: "true"
+    ports: ["127.0.0.1:8126:7860"]
+    depends_on: {bureau: {condition: service_healthy}}
+
+networks:
+  default: {name: cursus-inference, external: true}

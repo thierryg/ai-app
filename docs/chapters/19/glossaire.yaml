@@ -1,0 +1,39 @@
+- terme: Bac à sable
+  anglais: sandbox
+  definition: Environnement isolé où s'exécute du code auquel on ne fait pas confiance.
+- terme: Corbeille
+  anglais: dead letter queue
+  definition: Endroit où l'on range un élément qui n'a pas pu être traité, avec la raison, pour qu'une personne le reprenne.
+- terme: Cron
+  anglais: cron
+  definition: Notation en cinq champs (minute, heure, jour, mois, jour de la semaine) qui décrit un horaire répété.
+- terme: Déclencheur
+  anglais: trigger
+  definition: Ce qui lance une exécution, par exemple un appel reçu, une heure, un fichier ou un message.
+- terme: Dépendance à une plateforme
+  anglais: vendor lock-in
+  definition: Situation où quitter un outil oblige à refaire une grande partie du travail.
+- terme: Élément
+  anglais: item
+  definition: Unité de données qui circule dans un workflow, par exemple une facture parmi cinquante.
+- terme: Export
+  anglais: workflow export
+  definition: Fichier JSON ou YAML qui décrit un workflow visuel, et que l'on peut garder dans git.
+- terme: Idempotence
+  anglais: idempotency
+  definition: Propriété d'une opération qui, répétée, donne le même résultat qu'une seule fois.
+- terme: Low-Code
+  anglais: low-code
+  definition: Construction visuelle où l'on ajoute du code pour ce que les cases ne savent pas faire.
+- terme: No-Code
+  anglais: no-code
+  definition: Construction d'une application par assemblage de cases et de formulaires, sans écrire de code.
+- terme: Nœud
+  anglais: node
+  definition: Case d'un workflow visuel, qui reçoit des données, fait une chose et transmet un résultat.
+- terme: Rejouer
+  anglais: replay, retry
+  definition: Relancer un élément en échec, à partir de l'étape fautive, sans refaire les autres.
+- terme: Webhook
+  anglais: webhook
+  definition: Adresse HTTP que l'on donne à un autre logiciel pour qu'il nous prévienne lui-même d'un événement.

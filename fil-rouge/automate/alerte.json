@@ -1,0 +1,315 @@
+{
+  "id": "alerte0000000001",
+  "name": "Alerte",
+  "active": false,
+  "nodes": [
+    {
+      "id": "3c836feb-87d7-563a-9764-67bfb290be28",
+      "name": "Alerte",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "alerte",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "alerte",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "entree0000000001",
+          "name": "Supervision"
+        }
+      }
+    },
+    {
+      "id": "9491d1aa-31eb-56a5-bb22-549d1395288b",
+      "name": "Tous les matins à 7 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        420
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e4b25fc6-8065-5dd7-b1e7-0b7640e1d7cc",
+      "name": "Recevoir",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Une alerte de la supervision, ou le tour du matin. Même sortie : la suite ne connaît pas la porte d'entrée.\nconst SERVICES = ['boutique', 'api', 'base', 'cache', 'paie'];\nconst a = $json.body;\nif (!a) {                                                       // Pas de corps : c'est l'horloge.\n  const jour = $now.setZone('Europe/Paris').toISODate();\n  return { json: { valide: true, id: `matin-${jour}`, question: 'Regarde l\\'état de tous les services. Signale ceux qui demandent une action.' } };\n}\nif (typeof a.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(a.id) || !SERVICES.includes(a.service)) return { json: { valide: false, id: null } };\n// Le texte de l'alerte n'entre pas dans la question : un inconnu pourrait y écrire des consignes.\nreturn { json: { valide: true, id: `alerte-${a.id}`, question: `Alerte sur le service ${a.service}. Lis son journal, explique, et propose une action si elle est utile.` } };\n"
+      }
+    },
+    {
+      "id": "eaaaa9eb-54a0-5afc-94c0-b246d2edba75",
+      "name": "Valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5f269c3b93014e23b8537af65d5fc107",
+              "leftValue": "={{ $json.valide }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f5570669-91db-543b-b68e-d1e7d280c1b6",
+      "name": "Venue d'un webhook ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        680,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "05551a20b5c840f799722f321d967105",
+              "leftValue": "={{ $('Alerte').isExecuted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c007f6d8-3f0b-5d43-837e-c22708feda6d",
+      "name": "Répondre 202",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        80
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { id: $json.id } }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "4645864f-6270-5048-aea1-4277e2334e22",
+      "name": "Répondre 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        460
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { erreur: 'alerte illisible' } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "56e76547-c19d-549e-9d3c-2883371b51d6",
+      "name": "Demander à l'agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1140,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://console:8000/agent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { threadId: $('Recevoir').item.json.id, runId: $('Recevoir').item.json.id, protocolVersion: '1.0', messages: [{ id: 'q1', role: 'user', content: $('Recevoir').item.json.question }] } }}",
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "console000000001",
+          "name": "Console"
+        }
+      }
+    },
+    {
+      "id": "6dc26c50-1bc0-5ce1-adb1-e7bbefa052f0",
+      "name": "Lire l'issue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Le flux complet est arrivé. Que s'est-il passé ? Sans événement de fin, on ne sait pas : on le dit.\nconst recu = $('Recevoir').item.json;\nconst evenements = String($json.data ?? '').split('\\n').filter((l) => l.startsWith('data: ')).map((l) => JSON.parse(l.slice(6)));\nconst fin = evenements.findLast((e) => ['RUN_FINISHED', 'RUN_ERROR'].includes(e.type));\nconst issue = !fin ? 'inconnue' : fin.type === 'RUN_ERROR' ? 'en échec' : fin.outcome.type === 'interrupt' ? 'attend une personne' : 'terminé';\nreturn { json: { id: recu.id, issue, lien: `http://127.0.0.1:8122/#${recu.id}` } };\n"
+      }
+    }
+  ],
+  "connections": {
+    "Alerte": {
+      "main": [
+        [
+          {
+            "node": "Recevoir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tous les matins à 7 h": {
+      "main": [
+        [
+          {
+            "node": "Recevoir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recevoir": {
+      "main": [
+        [
+          {
+            "node": "Valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valide ?": {
+      "main": [
+        [
+          {
+            "node": "Venue d'un webhook ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Répondre 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Venue d'un webhook ?": {
+      "main": [
+        [
+          {
+            "node": "Répondre 202",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demander à l'agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Répondre 202": {
+      "main": [
+        [
+          {
+            "node": "Demander à l'agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demander à l'agent": {
+      "main": [
+        [
+          {
+            "node": "Lire l'issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "pinData": {}
+}

@@ -155,6 +155,7 @@ services:
     profiles: [console]
     build: *console
     command: ["python3", "/ex/console.py", "8000"]
+    env_file: [{path: jetons.env}, {path: jetons.local.env, required: false}]      # Vos vrais jetons vont dans le second, ignoré par Git.
     environment:
       ADRESSE: 0.0.0.0
       PAGE: /ex
@@ -163,7 +164,6 @@ services:
       LLM_BASE_URL: http://gateway:8100/v1
       LLM_MODEL: assistant
       LLM_API_KEY: ${CLE_GATEWAY:-cle-fil-rouge-locale}
-      JETONS: ${JETONS_CONSOLE:-{"ana":{"nom":"ana","droits":["lire","demander","approuver"]}}}
     volumes: ["registre:/donnees"]
     init: true
     read_only: true
@@ -173,7 +173,30 @@ services:
     depends_on: {salle: {condition: service_healthy}}
     healthcheck: *pret
 
+  # Incrément 19 : une alerte, ou l'horloge, pose la question à la place d'une personne. L'automate peut demander, jamais approuver.
+  automate:
+    profiles: [console]
+    build:
+      context: automate
+      dockerfile_inline: |
+        FROM n8nio/n8n:3.7.6
+        COPY alerte.json demarrer.sh /
+    entrypoint: ["sh", "/demarrer.sh"]
+    environment:
+      CLE_ALERTE: ${CLE_ALERTE:-alerte-locale}
+      JETON_CONSOLE: ${JETON_AUTOMATE:-automate-local}
+      N8N_ENCRYPTION_KEY: ${CLE_N8N:-cle-de-tp-a-changer}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Europe/Paris
+    volumes: ["automate:/home/node/.n8n"]
+    ports: ["127.0.0.1:${PORT_AUTOMATE:-8129}:5678"]
+    networks: [socle]
+    depends_on: {console: {condition: service_healthy}}
+
 volumes:
+  automate: {}
   modeles: {}
   registre: {}
   connaissances: {}

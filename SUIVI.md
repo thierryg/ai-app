@@ -23,7 +23,8 @@
 | 16 | Chapitre 16 | Terminé, relu en image |
 | 17 | Chapitre 17 | Terminé, relu en image |
 | 18 | Chapitre 18 | Terminé, relu en image |
-| 19 à 32 | Chapitres 19 à 32 | En attente |
+| 19 | Chapitre 19 | Terminé, relu en image |
+| 20 à 32 | Chapitres 20 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -219,6 +220,16 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Étude de cas** : deux publications d'Anthropic sur son propre produit et un communiqué d'Uber. Le cours signale le conflit d'intérêts.
 - **Non exécuté** : l'incrément 18 avec le profil `reel` (essayé avec le faux modèle, à travers la gateway) ; les intégrations AG-UI des frameworks, dont l'option LangGraph citée d'après sa documentation ; la page dans un lecteur d'écran.
 - **Changé** : Chainlit n'est plus proposé, son dépôt est archivé.
+
+## Chapitre 19, terminé le 24 décembre 2026
+
+- **Fait** : cours, slides avec notes, 6 exemples, 3 mini-labs, incident, atelier en six versions (n8n, Node-RED, Activepieces, Langflow, Dify, LangGraph) avec 15 tests communs, vérification, démonstration. Fil rouge : incrément 19, une alerte ou l'horloge réveille l'agent.
+- **Exécuté** : les 15 tests sur les six versions, les mesures, l'arrêt brutal de chaque plateforme, douze documents devant un vrai modèle (9 justes sur 12).
+- **Tests automatiques** : la version LangGraph, les exemples, les mini-labs, l'incident et la relecture des exports. Les cinq plateformes se testent à la main (Docker, 0,4 à 4 Go chacune).
+- **Flowise** : histoire et étude de cas seulement, d'après l'annonce des mainteneurs. Il n'a pas été installé.
+- **Défauts trouvés en essayant** : dossier classé sans demande (n8n), document perdu si la corbeille tombe (Activepieces), consigne cachée suivie par le modèle. Les deux premiers sont corrigés, le troisième est l'exercice d'approfondissement.
+- **Corrigé au chapitre 18** : dans `fil-rouge/compose.yaml`, la variable des jetons ne pouvait pas être remplacée. Les jetons sont maintenant dans `jetons.env`.
+- **Non exécuté** : les modes répartis (files Redis, ouvriers séparés), l'éditeur de Dify, de Langflow et d'Activepieces dans un navigateur, l'incrément 19 avec le profil `reel`, la démonstration minutée.
 
 ## Vérifications complétées le 23 décembre 2026
 

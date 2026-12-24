@@ -1,0 +1,36 @@
+# Node-RED, et le bureau. Le flux est un fichier, copié dans l'image. Éditeur : http://127.0.0.1:8124
+name: cursus-node-red
+
+services:
+  bureau:
+    build:
+      context: ../../bureau
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY bureau.py /bureau.py
+        USER 65534:65534
+        CMD ["python3", "-u", "/bureau.py", "--port", "8019", "--hote", "0.0.0.0"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:8130:8019"]
+    healthcheck: {test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8019/sante', timeout=2)"], interval: 2s, retries: 15}
+
+  node-red:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM nodered/node-red:5.0.12-minimal
+        COPY flows.json /data/flows.json
+    environment:
+      BUREAU: http://bureau:8019
+      MODELE: ${LLM_BASE_URL:-http://bureau:8019/v1}
+      LLM_MODEL: ${LLM_MODEL:-4b-q4_k_m}
+      NODE_RED_CREDENTIAL_SECRET: ${NODE_RED_CREDENTIAL_SECRET:-cle-de-tp-a-changer}
+      TZ: Europe/Paris
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:8124:1880"]                     # L'éditeur n'a pas de mot de passe d'origine : jamais sur une adresse publique.
+    depends_on: {bureau: {condition: service_healthy}}
+
+networks:
+  default: {name: cursus-inference, external: true}

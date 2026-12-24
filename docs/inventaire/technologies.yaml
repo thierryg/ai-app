@@ -368,7 +368,7 @@
   alternatives: [Node-RED, Langflow, Dify, Activepieces, Flowise]
   architecture: Serveur Node.js, base relationnelle, files Redis en mode réparti
   cas_usage: Intégrer des services et des agents
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/n8n-io/n8n
 - nom: Node-RED
   categorie: Plateformes No-Code et Low-Code
@@ -385,7 +385,7 @@
   alternatives: [n8n, Langflow, Dify, Activepieces, Flowise]
   architecture: Moteur Node.js événementiel, messages qui circulent entre nœuds
   cas_usage: IoT, protocoles et événements
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/node-red/node-red
 - nom: Flowise
   editeur: FlowiseAI
@@ -401,7 +401,7 @@
   documentation: null
   maintenance: {etat: archivé, dernier_commit: '2026-08-13', archive_le: 'Aug 13, 2026'}
   alternatives: [n8n, Node-RED, Langflow, Dify, Activepieces]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/FlowiseAI/Flowise
 - nom: Langflow
   categorie: Plateformes No-Code et Low-Code
@@ -418,7 +418,7 @@
   alternatives: [n8n, Node-RED, Dify, Activepieces, Flowise]
   architecture: Serveur Python, composants reliés en graphe et exposés en API
   cas_usage: Prototyper des chaînes LLM
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/langflow-ai/langflow
 - nom: Dify
   categorie: Plateformes No-Code et Low-Code
@@ -435,7 +435,7 @@
   alternatives: [n8n, Node-RED, Langflow, Activepieces, Flowise]
   architecture: API, workers, base relationnelle, base vectorielle et bac à sable de code
   cas_usage: Applications IA complètes pour équipes
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/langgenius/dify
 - nom: Activepieces
   categorie: Plateformes No-Code et Low-Code
@@ -452,7 +452,7 @@
   alternatives: [n8n, Node-RED, Langflow, Dify, Flowise]
   architecture: Serveur et workers TypeScript, connecteurs publiés en paquets npm
   cas_usage: Automatisation auto-hébergée extensible
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/activepieces/activepieces
 - nom: Make
   categorie: Plateformes No-Code et Low-Code

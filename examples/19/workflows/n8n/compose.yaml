@@ -1,0 +1,40 @@
+# n8n, et le bureau. Le workflow est importé, publié, puis servi. Adresse de l'éditeur : http://127.0.0.1:8123
+name: cursus-n8n
+
+services:
+  bureau: &bureau
+    build:
+      context: ../../bureau
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY bureau.py /bureau.py
+        USER 65534:65534
+        CMD ["python3", "-u", "/bureau.py", "--port", "8019", "--hote", "0.0.0.0"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:8130:8019"]
+    healthcheck: {test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8019/sante', timeout=2)"], interval: 2s, retries: 15}
+
+  n8n:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM n8nio/n8n:3.7.6
+        COPY documents.json /documents.json
+    entrypoint: ["sh", "-c", "n8n import:workflow --input=/documents.json && n8n publish:workflow --id=documents000001 && exec n8n start"]
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-cle-de-tp-a-changer}      # Elle chiffre les secrets de n8n. Perdue, ils le sont aussi.
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"                                         # Seulement parce que ce TP est en HTTP, sur 127.0.0.1.
+      GENERIC_TIMEZONE: Europe/Paris
+    volumes: ["n8n:/home/node/.n8n"]
+    ports: ["127.0.0.1:8123:5678"]
+    depends_on: {bureau: {condition: service_healthy}}
+
+networks:
+  default: {name: cursus-inference, external: true}
+
+volumes:
+  n8n: {}

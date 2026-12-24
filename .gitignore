@@ -21,3 +21,4 @@ examples/08/workflows/approbation/guichet.db
 examples/*/solution/*/gateway
 examples/*/solution/*/recherche
 examples/*/solution/*/rag
+fil-rouge/jetons.local.env

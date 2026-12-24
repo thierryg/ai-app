@@ -1,7 +1,8 @@
 """Assemble tous les documents Markdown des chapitres rédigés dans un seul PDF.
 
-Appelé par « build_pdf.py --complet ». Chaque document est compilé deux fois : la première donne
-son nombre de pages, la seconde lui attribue sa place dans une numérotation continue.
+Appelé par « build_pdf.py --complet ». Un document nouveau est compilé deux fois : la première donne
+son nombre de pages, la seconde lui attribue sa place dans une numérotation continue. Les autres ne le sont
+que si leur contenu ou leur première page a changé.
 """
 import concurrent.futures
 import json
@@ -13,18 +14,20 @@ from build_pdf import RACINE, TYPES
 
 # Ordre de lecture dans un chapitre. « notes » est omis : il reprend les slides.
 ORDRE = ("cours", "slides", "atelier", "solution", "verification", "corrige", "demo")
+COURT = {"cours": "Cours", "slides": "Slides", "atelier": "Atelier", "solution": "Solution", "verification": "Vérif.", "corrige": "Corrigé", "demo": "Démo"}
 
 
-def sommaire(cursus, documents, debuts, total):
-    lignes = [f"Ce document réunit les {len({d['numero'] for d in documents})} chapitres rédigés du cursus. "
-              "Les numéros de page sont continus et les signets du lecteur PDF mènent à chaque section.\n"]
-    lignes += ["| Document | Page |", "|--------------------------------|----|"]
-    chapitre = None
+def sommaire(cursus, documents, debuts):
+    """Une ligne par chapitre : la longueur du sommaire ne change pas quand on ajoute un chapitre."""
+    chapitres = {}
     for document, debut in zip(documents, debuts):
-        if document["titre"] != chapitre:
-            chapitre = document["titre"]
-            lignes.append(f"| **{chapitre}** | |")
-        lignes.append(f"| {TYPES[document['genre']][2]} | [{debut + 1}](https://sommaire.invalid/{document['cle']}) |")
+        chapitres.setdefault(document["titre"], {})[document["genre"]] = f"[{debut + 1}](https://sommaire.invalid/{document['cle']})"
+    genres = [g for g in ORDRE if any(g in c for c in chapitres.values())]
+    lignes = [f"Ce document réunit les {len(chapitres)} chapitres rédigés du cursus. "
+              "Les numéros de page sont continus et les signets du lecteur PDF mènent à chaque section.\n",
+              "| Chapitre | " + " | ".join(COURT[g] for g in genres) + " |",
+              "|" + "|".join(["--------------------"] + ["----"] * len(genres)) + "|"]
+    lignes += [f"| {titre.removeprefix('Chapitre ')} | " + " | ".join(c.get(g, "") for g in genres) + " |" for titre, c in chapitres.items()]
     return "\n".join(lignes) + "\n"
 
 
@@ -62,18 +65,21 @@ def assembler(cursus, chapitres, public, forcer):
     pages = [pages_connues.get(d["cle"]) for d in documents]
     liminaires = pages_connues.get("sommaire", 2)
     if None in pages:
-        pages = tous([(0, 1)] * len(documents))
+        pages = tous([0] * len(documents))
     source = travail / "sommaire.md"
-    for _ in range(4):  # Le sommaire et la numérotation se stabilisent en une ou deux passes.
+    for _ in range(6):  # Le sommaire et la numérotation se stabilisent en une ou deux passes.
         debuts, total = positions(liminaires, pages)
-        nouvelles = tous([(debut, total) for debut in debuts])
-        source.write_text(sommaire(cursus, documents, debuts, total))
+        source.write_text(sommaire(cursus, documents, debuts))
         build_pdf.construire("sommaire", source, travail / "sommaire.pdf", "Cursus complet", None, cursus, forcer,
-                             etat, (0, total))
+                             etat, 0)
         nouveau = len(pypdf.PdfReader(travail / "sommaire.pdf").pages)
-        if (nouvelles, nouveau) == (pages, liminaires):
+        if nouveau != liminaires:  # D'abord le sommaire : sa longueur décale tout le reste.
+            liminaires = nouveau
+            continue
+        nouvelles = tous(debuts)
+        if nouvelles == pages:
             break
-        pages, liminaires = nouvelles, nouveau
+        pages = nouvelles
     else:
         print("ÉCHEC    la pagination ne se stabilise pas", file=sys.stderr)
         return 1
@@ -126,7 +132,7 @@ def controler(pdf, total):
     if len(textes) != total:
         yield f"{len(textes)} pages au lieu de {total}"
     for numero, texte in enumerate(textes, 1):
-        if not re.search(rf"(?<!\d){numero}\s*/\s*{total}(?!\d)", texte):
+        if not re.search(rf"(?<!\d){numero}(?!\d)", "\n".join(texte.strip().splitlines()[-3:])):
             yield f"page {numero} : numéro absent ou faux"
     lecteur = pypdf.PdfReader(pdf)
     connues = lecteur.named_destinations
