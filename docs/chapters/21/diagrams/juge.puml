@@ -1,0 +1,25 @@
+@startuml
+participant "Barrière" as B
+participant "Application" as A
+database "Cache" as C
+participant "Juge" as J
+B -> A : question, essai 1
+A --> B : réponse, citations, appels d'outils
+B -> B : règles : contient, absent, cite, appelle, jamais
+alt une règle échoue
+  B -> B : échec noté, le juge n'est pas appelé
+else toutes les règles passent
+  B -> C : empreinte (modèle, consigne, critère, réponse)
+  alt déjà jugé
+    C --> B : oui ou non
+  else
+    B -> J : critère, question, référence, <reponse>…</reponse>
+    J --> B : un mot
+    alt « oui » ou « non »
+      B -> C : garder l'avis
+    else autre chose
+      B -> B : illisible : compté, jamais deviné
+    end
+  end
+end
+@enduml

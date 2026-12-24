@@ -1,0 +1,5 @@
+digraph { rankdir=LR; nodesep=0.3; ranksep=0.6; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+t [label="Trafic réel\n(masqué)"]; i [label="Incidents\npassés"]; m [label="Experts\ndu métier"]; tri [label="Trier, étiqueter,\ndocumenter"];
+a [label="Mise au point\non regarde, on corrige", fillcolor="#EAF4EC", color="#3C7D4E"]; b [label="Barrière\nla CI la joue, on lit les échecs", fillcolor="#FDF6E8", color="#B8791F"]; c [label="Réserve\nune fois par trimestre", fillcolor="#FBF1EE", color="#C8553D"];
+p [label="Consigne, exemples,\nréglages"];
+{t i m} -> tri -> {a b c}; a -> p; b -> p [label="jamais", color="#C8553D", fontcolor="#C8553D", style=dashed]; c -> p [label="jamais", color="#C8553D", fontcolor="#C8553D", style=dashed]; }

@@ -1,0 +1,45 @@
+- terme: Apparié
+  anglais: paired
+  definition: "Se dit d'une comparaison faite cas par cas, sur les mêmes cas, plutôt qu'entre deux moyennes."
+- terme: Barrière de qualité
+  anglais: quality gate
+  definition: "Contrôle automatique qui empêche une modification d'avancer tant qu'un critère n'est pas rempli."
+- terme: Biais du juge
+  anglais: judge bias
+  definition: "Erreur d'un juge qui penche toujours du même côté : place de la réponse, longueur, style."
+- terme: Cas critique
+  anglais: critical case
+  definition: "Cas dont un seul échec suffit à refuser une version, quel que soit le score moyen."
+- terme: Contamination
+  anglais: data contamination, leakage
+  definition: "Présence de cas d'évaluation dans la consigne, les exemples ou les données d'entraînement. Le score monte sans progrès réel."
+- terme: Erreur type
+  anglais: standard error
+  definition: "Imprécision d'une moyenne calculée sur un échantillon. Elle diminue avec la racine du nombre de cas."
+- terme: Fidélité
+  anglais: faithfulness, groundedness
+  definition: "Part des affirmations d'une réponse soutenues par les extraits fournis. Une réponse fidèle peut être fausse si l'extrait est faux."
+- terme: Intervalle de confiance
+  anglais: confidence interval
+  definition: "Fourchette calculée par un procédé qui contient la vraie valeur 95 fois sur 100."
+- terme: Jeu d'évaluation
+  anglais: evaluation set, golden set
+  definition: "Ensemble de cas étiquetés, séparé de ceux qui servent à régler le système."
+- terme: Kappa de Cohen
+  anglais: Cohen's kappa
+  definition: "Accord entre deux personnes ou deux juges, une fois retirée la part due au hasard. 1 : parfait, 0 : hasard."
+- terme: LLM-juge
+  anglais: LLM-as-a-judge
+  definition: "Modèle à qui l'on demande de noter les réponses d'un autre modèle."
+- terme: Marge
+  anglais: non-inferiority margin
+  definition: "Baisse de qualité que l'on accepte d'avance pour une version plus simple, plus rapide ou moins chère."
+- terme: Puissance
+  anglais: statistical power
+  definition: "Probabilité de voir un écart qui existe vraiment. On vise souvent 80 %."
+- terme: Régression
+  anglais: regression
+  definition: "Ce qui marchait et ne marche plus après une modification."
+- terme: Segment
+  anglais: slice, segment
+  definition: "Sous-ensemble de cas de même nature, noté à part pour que la moyenne ne cache pas une chute."

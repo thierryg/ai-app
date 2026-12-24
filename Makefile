@@ -23,6 +23,7 @@ images:
 	docker build -t cursus-ia/recherche:1 docker/recherche
 	docker build -t cursus-ia/agents:1 docker/agents
 	docker build -t cursus-ia/durable:1 docker/durable
+	docker build -t cursus-ia/evaluation:1 docker/evaluation
 
 modele:
 	docker compose -f docker/ollama/compose.yaml up -d --wait

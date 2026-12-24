@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 21 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 22 sur 34.
 
 ## Sommaire
 
@@ -58,7 +58,7 @@ make -j4 check                 # lance tous les contrôles
 | 18 | [Interfaces agentiques et validation humaine](#chapitre-18) | Ingénierie | 10 h | 5 h | rédigé |
 | 19 | [Workflows No-Code et Low-Code](#chapitre-19) | Ingénierie | 16 h | 10 h | rédigé |
 | 20 | [Exécution durable et orchestration distribuée](#chapitre-20) | Expert | 15 h | 8 h | rédigé |
-| 21 | [Évaluation et tests des systèmes IA](#chapitre-21) | Expert | 11 h | 6 h | à venir |
+| 21 | [Évaluation et tests des systèmes IA](#chapitre-21) | Expert | 11 h | 6 h | rédigé |
 | 22 | [Observabilité des LLM et des agents](#chapitre-22) | Expert | 11 h | 6 h | à venir |
 | 23 | [Sécurité des applications agentiques](#chapitre-23) | Expert | 15 h | 8 h | à venir |
 | 24 | [Gouvernance, conformité et gestion des risques](#chapitre-24) | Expert | 8 h | 3 h | à venir |
@@ -775,6 +775,7 @@ Prérequis : Statistiques de base.
   - 21.4.2 Questions ouvertes (15 min)
   - 21.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Une évaluation qui a changé une décision
+- **Documents** : [cours](docs/chapters/21/cours.md), [slides](docs/chapters/21/slides.md), [atelier](examples/21/enonce.md), [solution](examples/21/solution/README.md), [vérification](docs/chapters/21/verification.md), [démonstration](docs/chapters/21/demo.md)
 
 <a id="chapitre-22"></a>
 

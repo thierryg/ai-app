@@ -1,0 +1,6 @@
+digraph { rankdir=TB; nodesep=0.15; ranksep=0.18; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13]; edge [style=invis];
+prod [label="Production : l'avis des personnes, le métier\nquelques jours, de vrais utilisateurs", fillcolor="#FBF1EE", color="#C8553D", width=3.6];
+eval [label="Évaluations : un score, un intervalle\nminutes à heures, appelle le modèle", fillcolor="#FDF6E8", color="#B8791F", width=5.2];
+bout [label="Bout en bout et contrats : l'application répond, au bon format\nsecondes, faux modèle", width=6.8];
+unit [label="Tests unitaires : le code autour du modèle\nmillisecondes, aucun modèle, résultat toujours identique", fillcolor="#EAF4EC", color="#3C7D4E", width=8.4];
+prod -> eval -> bout -> unit; }

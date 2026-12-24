@@ -1,0 +1,16 @@
+# À placer dans .github/workflows/ ou .gitea/workflows/. Le travail se résume à une commande : celle que vous lancez sur votre poste.
+name: qualité de l'IA
+on:
+  pull_request:
+    paths: ["consignes/**", "application/**", "donnees/**"]      # Une faute de frappe dans la documentation ne coûte rien.
+permissions: {contents: read}
+concurrency: {group: "qualite-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  barriere:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30                                          # Un modèle bloqué ne doit pas occuper la machine toute la nuit.
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 examples/21/workflows/barriere/qualite.py --rapport rapport.md
+      - if: always()
+        run: cat rapport.md >> "$GITHUB_STEP_SUMMARY"

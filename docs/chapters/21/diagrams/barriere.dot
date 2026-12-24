@@ -1,0 +1,14 @@
+digraph barriere {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.5, bgcolor="transparent"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"];
+  edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  { rank=same; a [label="1. Changement\nproposé"]; b [label="2. Tests\ndu code", fillcolor="#EAF4EC", color="#3C7D4E"]; c [label="3. Démarrer\nles deux versions"]; d [label="4. Jouer\nles mêmes cas"]; }
+  { rank=same; h [label="8. Avis d'une\npersonne", fillcolor="#FDF6E8", color="#B8791F"]; g [label="7. Rapport"]; f [label="6. Décider"]; e [label="5. Noter\nrègles, puis juge", fillcolor="#FDF6E8", color="#B8791F"]; }
+  { rank=same; k [label="Fusion", fillcolor="#EAF4EC", color="#3C7D4E"]; r [label="Refus", fillcolor="#FBF1EE", color="#C8553D"]; }
+  a -> b -> c -> d;
+  d -> e;
+  e -> f [constraint=false]; f -> g [constraint=false, label="toujours"]; g -> h [constraint=false, label="indécis"];
+  h -> g -> f -> e [style=invis];
+  a -> h [style=invis]; b -> g [style=invis]; c -> f [style=invis];
+  h -> k [label="d'accord"]; g -> k [label="accepté"]; g -> r [label="refusé"];
+}

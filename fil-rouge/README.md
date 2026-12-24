@@ -203,3 +203,19 @@ L'action approuvée est alors exécutée, une seule fois : l'identifiant de l'ex
 
 **Un choix à discuter en équipe** : l'action est réessayée pendant deux heures. Pour un redémarrage, est-ce encore souhaitable au bout d'une heure ?
 
+
+## Incrément 21 : une note avant chaque livraison
+
+Quarante-six questions, regroupées par document, notent maintenant l'assistant. L'outil est la barrière du chapitre 21, dans le langage de votre choix. Un petit pont traduit ses demandes pour l'API.
+
+```bash
+API_URL=http://127.0.0.1:8000 python3 fil-rouge/evaluation/pont.py &          # port 8136
+APP_URL=http://127.0.0.1:8136/ CACHE=/tmp/avis python3 examples/21/solution/python3/barriere.py jouer fil-rouge/evaluation/cas.jsonl > candidat.json
+python3 examples/21/solution/python3/barriere.py decider reference.json candidat.json; echo "code $?"
+```
+
+**Le piège de l'idempotence.** L'API garde chaque réponse sous sa clé, depuis le chapitre 02. Avec une clé tirée de la seule question, la barrière noterait éternellement la réponse d'hier, et la version cassée d'aujourd'hui aurait une excellente note. Le pont fabrique une clé par passage **et** par essai.
+
+Le mot de passe du Wi-Fi est le cas critique : l'assistant n'a pas le droit de l'inventer.
+
+Les tests relient la barrière, le pont et la vraie API, avec un faux modèle : `python3 -m unittest discover -s fil-rouge/evaluation`.

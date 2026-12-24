@@ -25,7 +25,8 @@
 | 18 | Chapitre 18 | Terminé, relu en image |
 | 19 | Chapitre 19 | Terminé, relu en image |
 | 20 | Chapitre 20 | Terminé, relu en image |
-| 21 à 32 | Chapitres 21 à 32 | En attente |
+| 21 | Chapitre 21 | Terminé, relu en image |
+| 22 à 32 | Chapitres 22 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -240,6 +241,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 21, terminé le 24 décembre 2026
+
+- **Fait** : cours (20 pages), 31 slides de contenu avec notes, 6 exemples, 3 mini-labs, incident, atelier en six langages (19 tests communs), barrière de qualité, comparaison avec Ragas, étude de cas GPT-4o, vérification, démonstration, une photo sous licence libre. Fil rouge : incrément 21, 46 cas et un pont vers l'API.
+- **Image ajoutée** : `cursus-ia/evaluation:1` (898 Mo), avec Ragas 0.4.4.
+- **Mesuré** avec Qwen3.5 4B : 982 avis de juge, 131 étalonnages, 90 missions d'agent et 20 missions de réserve. Juge non utilisable comme barrière (kappa 0,43 au mieux). Biais de place net, biais de longueur absent pour du bavardage.
+- **Résultat inattendu** : la consigne d'agent du chapitre 13 répare quand on lui demande de ne rien toucher, 3 fois sur 3. La consigne corrigée (v3) le fait encore 2 fois sur 3. La barrière refuse donc les trois versions. À reprendre au chapitre 23.
+- **Limites** : un seul essai par mission ; la v3 change la consigne et le budget de tours en même temps ; le même modèle répond et juge ; une seule personne a étiqueté ; les demandes de réserve ont été écrites par l'auteur de la v3.
+- **Non exécuté** : `qualite.yml` sur une forge ; DeepEval, Promptfoo et Inspect AI, décrits d'après leur documentation ; l'évaluation du fil rouge avec un vrai modèle ; la démonstration minutée.
 
 ## Six langages dans tous les ateliers, le 24 décembre 2026
 

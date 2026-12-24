@@ -1,0 +1,4 @@
+digraph { rankdir=TB; nodesep=0.35; ranksep=0.32; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+q1 [label="Un cas critique échoue ?"]; q2 [label="Un segment baisse à coup sûr ?"]; q3 [label="L'intervalle est entièrement sous zéro ?"]; q4 [label="Assez de cas, et borne basse au-dessus de la marge ?"];
+r [label="Refuser", fillcolor="#FBF1EE", color="#C8553D"]; a [label="Accepter", fillcolor="#EAF4EC", color="#3C7D4E"]; i [label="Indécis : une personne,\nou davantage de cas", fillcolor="#FDF6E8", color="#B8791F"];
+q1 -> q2 [label="non"]; q2 -> q3 [label="non"]; q3 -> q4 [label="non"]; q1 -> r [label="oui"]; q2 -> r [label="oui"]; q3 -> r [label="oui"]; q4 -> a [label="oui"]; q4 -> i [label="non"]; {rank=same; q2; r} }

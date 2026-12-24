@@ -3600,7 +3600,7 @@
   alternatives: [DeepEval, Promptfoo, Inspect AI, TruLens, Giskard]
   architecture: Bibliothèque de métriques, dont certaines utilisent un LLM-juge
   cas_usage: Mesurer un RAG
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/vibrantlabsai/ragas
 - nom: DeepEval
   categorie: Évaluation, tests et observabilité
@@ -3615,7 +3615,7 @@
   documentation: https://deepeval.com/docs/getting-started
   maintenance: {etat: actif, dernier_commit: '2026-12-21'}
   alternatives: [Ragas, Promptfoo, Inspect AI, TruLens, Giskard]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/confident-ai/deepeval
 - nom: Promptfoo
   categorie: Évaluation, tests et observabilité
@@ -3630,7 +3630,7 @@
   documentation: https://www.promptfoo.dev/docs/
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [Ragas, DeepEval, Inspect AI, TruLens, Giskard]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/promptfoo/promptfoo
 - nom: Giskard
   categorie: Évaluation, tests et observabilité
@@ -3722,7 +3722,7 @@
   documentation: https://inspect.aisi.org.uk
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [Ragas, DeepEval, Promptfoo, TruLens, Giskard]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/UKGovernmentBEIS/inspect_ai
 - nom: AgentBench
   categorie: Évaluation, tests et observabilité
