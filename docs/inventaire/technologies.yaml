@@ -52,7 +52,7 @@
   alternatives: [Haystack, RAGFlow, GraphRAG, LightRAG, txtai]
   architecture: Chargeurs, index, récupérateurs et moteurs de requête composables
   cas_usage: RAG sur documents hétérogènes
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/run-llama/llama_index
 - nom: Haystack
   categorie: Frameworks d'orchestration LLM et d'agents
@@ -67,7 +67,7 @@
   documentation: https://docs.haystack.deepset.ai
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [LlamaIndex, RAGFlow, GraphRAG, LightRAG, txtai]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/deepset-ai/haystack
 - nom: Semantic Kernel
   editeur: Microsoft
@@ -1092,7 +1092,7 @@
   documentation: null
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [LlamaIndex, Haystack, RAGFlow, GraphRAG, LightRAG]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/neuml/txtai
 - nom: RAGFlow
   categorie: RAG et bases vectorielles
@@ -1107,7 +1107,7 @@
   documentation: https://ragflow.io/docs/
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [LlamaIndex, Haystack, GraphRAG, LightRAG, txtai]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/infiniflow/ragflow
 - nom: Kotaemon
   categorie: RAG et bases vectorielles
@@ -1122,7 +1122,7 @@
   documentation: null
   maintenance: {etat: peu actif, dernier_commit: '2026-05-30'}
   alternatives: [LlamaIndex, Haystack, RAGFlow, GraphRAG, LightRAG]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/Cinnamon/kotaemon
 - nom: Verba
   categorie: RAG et bases vectorielles
@@ -1137,7 +1137,7 @@
   documentation: null
   maintenance: {etat: archivé, dernier_commit: '2026-06-08', archive_le: 'Jun 8, 2026'}
   alternatives: [LlamaIndex, Haystack, RAGFlow, GraphRAG, LightRAG]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/weaviate/Verba
 - nom: Quivr
   categorie: RAG et bases vectorielles
@@ -1152,12 +1152,12 @@
   documentation: null
   maintenance: {etat: actif, dernier_commit: '2026-12-12'}
   alternatives: [LlamaIndex, Haystack, RAGFlow, GraphRAG, LightRAG]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/The-Vibe-Company/quivr
 - nom: GraphRAG
   categorie: RAG et bases vectorielles
   famille: rag
-  description: RAG fondé sur un graphe extrait du corpus
+  description: RAG fondé sur un graphe extrait du corpus, en simple maintenance
   langages: [Python]
   chapitre: 12
   traitement: comparé
@@ -1165,9 +1165,9 @@
   type_licence: libre
   depot: https://github.com/microsoft/graphrag
   documentation: https://microsoft.github.io/graphrag/
-  maintenance: {etat: actif, dernier_commit: '2026-12-14'}
+  maintenance: {etat: peu actif, dernier_commit: '2026-12-14'}
   alternatives: [LlamaIndex, Haystack, RAGFlow, LightRAG, txtai]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/microsoft/graphrag
 - nom: LightRAG
   categorie: RAG et bases vectorielles
@@ -1182,7 +1182,7 @@
   documentation: null
   maintenance: {etat: actif, dernier_commit: '2026-12-22'}
   alternatives: [LlamaIndex, Haystack, RAGFlow, GraphRAG, txtai]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/HKUDS/LightRAG
 - nom: fastRAG
   categorie: RAG et bases vectorielles
@@ -1197,7 +1197,7 @@
   documentation: null
   maintenance: {etat: archivé, dernier_commit: '2026-01-12', archive_le: 'Jan 12, 2026'}
   alternatives: [LlamaIndex, Haystack, RAGFlow, GraphRAG, LightRAG]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/IntelLabs/fastRAG
 - nom: Qdrant
   categorie: RAG et bases vectorielles
@@ -2124,7 +2124,7 @@
   documentation: https://neo4j.com/docs/
   maintenance: {etat: actif, dernier_commit: '2026-12-08'}
   alternatives: [FalkorDB, Kuzu, LadybugDB, Memgraph]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/neo4j/neo4j
 - nom: FalkorDB
   categorie: Mémoire et connaissances
@@ -2139,7 +2139,7 @@
   documentation: https://docs.falkordb.com
   maintenance: {etat: actif, dernier_commit: '2026-12-23'}
   alternatives: [Neo4j, Kuzu, LadybugDB, Memgraph]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/FalkorDB/FalkorDB
 - nom: Kuzu
   categorie: Mémoire et connaissances
@@ -2154,7 +2154,7 @@
   documentation: null
   maintenance: {etat: archivé, dernier_commit: '2025-10-10', archive_le: 'Oct 10, 2025'}
   alternatives: [Neo4j, FalkorDB, LadybugDB, Memgraph]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/kuzudb/kuzu
 - nom: LadybugDB
   categorie: Mémoire et connaissances
@@ -2169,7 +2169,7 @@
   documentation: null
   maintenance: {etat: actif, dernier_commit: '2026-12-22'}
   alternatives: [Neo4j, FalkorDB, Kuzu, Memgraph]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/LadybugDB/ladybug
 - nom: Memgraph
   categorie: Mémoire et connaissances
@@ -2184,7 +2184,7 @@
   documentation: https://memgraph.com/docs
   maintenance: {etat: actif, dernier_commit: '2026-12-22'}
   alternatives: [Neo4j, FalkorDB, Kuzu, LadybugDB]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/memgraph/memgraph
 - nom: Git
   categorie: Outils et capacités des agents
@@ -5727,7 +5727,7 @@
   documentation: https://networkx.org
   maintenance: {etat: actif, dernier_commit: '2026-12-22'}
   alternatives: [GraphFrames]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/networkx/networkx
 - nom: GraphFrames
   categorie: Technologies complémentaires
@@ -5742,7 +5742,7 @@
   documentation: null
   maintenance: {etat: actif, dernier_commit: '2026-11-24'}
   alternatives: [NetworkX]
-  verifie_le: '2026-12-23'
+  verifie_le: '2026-12-24'
   source: https://github.com/graphframes/graphframes
 - nom: Drools
   categorie: Technologies complémentaires

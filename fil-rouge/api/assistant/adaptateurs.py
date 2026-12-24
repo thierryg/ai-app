@@ -41,6 +41,16 @@ class ModeleHttp:
         except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError, TypeError) as erreur:
             raise ModeleIndisponible(f"le modèle n'a pas répondu correctement ({type(erreur).__name__})") from erreur
 
+    def structurer(self, messages, schema):
+        """Une réponse JSON conforme au schéma."""
+        format_attendu = {"type": "json_schema", "json_schema": {"name": "reponse", "strict": True, "schema": schema}}
+        try:
+            requete = self._requete(messages, response_format=format_attendu, temperature=0, max_tokens=700)
+            with urllib.request.urlopen(requete, timeout=self.delai) as reponse:
+                return json.loads(json.load(reponse)["choices"][0]["message"]["content"])
+        except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError, TypeError) as erreur:
+            raise ModeleIndisponible(f"le modèle n'a pas répondu correctement ({type(erreur).__name__})") from erreur
+
     def diffuser(self, question):
         recu = False
         try:

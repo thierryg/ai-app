@@ -1,0 +1,22 @@
+@startuml
+participant "Personne" as P
+participant "Assistant" as A
+participant "Recherche" as R
+participant "Modèle" as M
+P -> A : question, jeton
+A -> M : réécrire
+M --> A : 1 à 3 recherches
+loop chaque recherche
+  A -> R : recherche, jeton
+  R --> A : 5 passages permis
+end
+A -> M : passages numérotés, question
+M --> A : extraits, puis réponse
+note over A : vérifier\nles extraits
+opt réponse incomplète, ou sans preuve
+  A -> M : autre recherche ?
+  M --> A : une recherche
+  note over A : un second essai,\npas davantage
+end
+A --> P : réponse et sources, ou « absent »
+@enduml

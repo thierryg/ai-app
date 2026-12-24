@@ -16,7 +16,8 @@
 | 9 | Chapitre 09 | Terminé, relu en image |
 | 10 | Chapitre 10 | Terminé, relu en image |
 | 11 | Chapitre 11 | Terminé, relu en image |
-| 12 à 32 | Chapitres 12 à 32 | En attente |
+| 12 | Chapitre 12 | Terminé, relu en image |
+| 13 à 32 | Chapitres 13 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -151,6 +152,13 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Vérifié** : les 240 réponses des sept solutions sont identiques, et le vrai Qdrant donne les cinq premiers de la recherche exacte 60 fois sur 60. Rappel et latence mesurés sur 100 000 phrases de Tatoeba avec FAISS, filtres mesurés dans Qdrant.
 - **Résultat contraire à l'usage** : sur nos questions reformulées, l'hybride RRF fait moins bien que les vecteurs seuls ; le reranking rattrape. Le cours le montre et l'explique.
 - **Limites** : 60 questions écrites pour le cours, trop peu pour classer des modèles. Reranking mesuré sur processeur seulement. Interaction tardive montrée avec des vecteurs inventés : ColBERT n'a pas été exécuté. Milvus, Weaviate, Chroma, OpenSearch, Elasticsearch et pgvector sont comparés d'après leur documentation, sans exécution. L'étude de cas ne publie aucune mesure ; une étude indienne chiffrée la complète.
+
+## Chapitre 12, terminé le 24 décembre 2026
+
+- **Fait** : cours (22 pages), 37 slides de contenu avec notes, 6 exemples, 3 mini-labs, jeu de 54 questions jugées et 20 en réserve, workflow de l'assistant en huit nœuds, chaîne LlamaIndex, incident sur relevé réel, atelier en Python, Node.js et Go (21 tests communs), vérification, démonstration, incrément 12 du fil rouge.
+- **Vérifié** : les six étapes mesurées avec deux modèles (Qwen3.5 2B et 4B) ; durées remesurées sans cache ; LlamaIndex exécuté avec la même recherche ; petit graphe et petit arbre de résumés réellement extraits par le modèle local.
+- **Résultats à retenir** : 36 puis 48 réponses justes sur 54 avec le 4B. Avec le 2B, le gain est presque nul : le goulot est la génération.
+- **Limites** : le jeu est petit, et les consignes ont été réglées en le lisant ; la réserve de 20 questions corrige en partie ce biais. GraphRAG de Microsoft, LightRAG, Neo4j, RAGFlow et Haystack n'ont pas été exécutés. Le graphe du cours est une version réduite. L'incrément du fil rouge est testé avec des serveurs simulés, pas avec tous les conteneurs ensemble.
 
 ## Vérifications complétées le 23 décembre 2026
 

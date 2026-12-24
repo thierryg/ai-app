@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Assistant de l'Atelier Numérique</title>
+<style>
+  body { font: 17px/1.5 Inter, system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1c2733; }
+  h1 { font-size: 1.3rem; color: #1D4E89; }
+  form { display: flex; gap: .5rem; }
+  input { flex: 1; font: inherit; padding: .5rem .7rem; border: 1px solid #9fb0c3; border-radius: 6px; }
+  button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: 6px; background: #1D4E89; color: #fff; }
+  button:disabled { background: #9fb0c3; }
+  article { margin-top: 1.5rem; }
+  .question { color: #5F6C7B; }
+  .statut { display: inline-block; padding: 0 .6rem; border-radius: 1rem; font-size: .85rem; }
+  .complet { background: #EAF4EC; color: #25613a; } .partiel { background: #FFF4DC; color: #7a5200; } .absent, .erreur { background: #FBF1EE; color: #a33d23; }
+  blockquote { margin: .6rem 0; padding: .5rem .9rem; border-left: 4px solid #1D4E89; background: #F4F7FB; font-size: .95rem; }
+  cite { display: block; font-style: normal; font-size: .8rem; color: #5F6C7B; }
+</style>
+<h1>Assistant de l'Atelier Numérique</h1>
+<form><input id="question" autofocus maxlength="500" autocomplete="off" aria-label="Votre question" placeholder="Votre question…"><button>Demander</button></form>
+<main></main>
+<script>
+const historique = [], LIBELLES = { complet: "réponse sourcée", partiel: "incomplète, à vérifier", absent: "pas trouvé", erreur: "indisponible" };
+// textContent partout : la réponse et les documents restent du texte, jamais du HTML.
+const element = (nom, texte, classe = "") => Object.assign(document.createElement(nom), { textContent: texte, className: classe });
+
+document.querySelector("form").addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  const champ = document.querySelector("#question"), bouton = document.querySelector("button"), question = champ.value.trim();
+  if (!question) return;
+  const article = document.createElement("article");
+  article.append(element("div", question, "question"), element("p", "Recherche en cours…"));
+  document.querySelector("main").prepend(article);
+  bouton.disabled = true;
+  let r;
+  try {
+    // Le jeton vient de l'adresse, après le « # » : cette partie n'est jamais envoyée au serveur. Exercice seulement.
+    const reponse = await fetch("/questions", { method: "POST", body: JSON.stringify({ question, historique }),
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${location.hash.slice(1)}` } });
+    r = await reponse.json();
+  } catch { r = { erreur: "connexion perdue" }; }
+  const statut = r.statut ?? "erreur";
+  article.lastChild.remove();
+  article.append(element("span", LIBELLES[statut], `statut ${statut}`));
+  article.append(element("p", r.reponse || r.erreur || "Je n'ai pas trouvé cette information dans les documents que vous pouvez lire."));
+  for (const c of r.citations ?? []) {
+    const bloc = element("blockquote", `« ${c.extrait} »`);
+    bloc.append(element("cite", c.titre ?? c.source));
+    article.append(bloc);
+  }
+  if (statut !== "erreur") { historique.push(question); champ.value = ""; }
+  bouton.disabled = false;
+});
+</script>
+</html>

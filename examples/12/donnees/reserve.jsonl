@@ -1,0 +1,20 @@
+{"genre": "simple", "question": "Quel port ouvrir pour le profil VPN de secours ?", "preuves": ["passe par le port 443"], "attendus": ["\\b443\\b"]}
+{"genre": "simple", "question": "Combien de temps un silence d'alerte peut-il durer ?", "preuves": ["quatre heures au plus"], "attendus": ["(quatre|4) ?h"]}
+{"genre": "simple", "question": "Combien de connexions PgBouncer accepte-t-il par application ?", "preuves": ["200 connexions par application"], "attendus": ["\\b200\\b"]}
+{"genre": "simple", "question": "Sous quel délai rédiger le compte rendu d'un incident ?", "preuves": ["cinq jours ouvrés"], "attendus": ["(cinq|5) jours"]}
+{"genre": "simple", "question": "Combien de commandes l'incident du 3 mars 2026 a-t-il touchées ?", "preuves": ["640 commandes"], "attendus": ["\\b640\\b"]}
+{"genre": "simple", "question": "Une salle réservée mais vide, elle est rendue au bout de combien de temps ?", "preuves": ["après dix minutes"], "attendus": ["(dix|10) min"]}
+{"genre": "simple", "question": "Pourquoi le renouvellement d'un certificat échoue-t-il le plus souvent ?", "preuves": ["port 80 fermé"], "attendus": ["\\b80\\b|pare-feu"]}
+{"genre": "simple", "question": "Quel est le délai de livraison du KB-4631-C ?", "preuves": ["référence KB-4631-C"], "attendus": ["\\b2 jours"]}
+{"genre": "plusieurs", "question": "Combien de temps durent les tests de bout en bout, et le palier à 10 % des serveurs ?", "preuves": ["durent 12 minutes", "10 % des serveurs pendant 20 minutes"], "attendus": ["\\b12\\b", "\\b20\\b"]}
+{"genre": "plusieurs", "question": "Combien de temps garde-t-on la sauvegarde complète de PostgreSQL, et les courriels d'une personne partie ?", "preuves": ["1 h 30 | 8 semaines", "conservés 90 jours"], "attendus": ["(8|huit) semaines", "\\b90\\b"]}
+{"genre": "plusieurs", "question": "Sous combien de temps remplace-t-on un poste en panne au siège, et quand la pièce d'une imprimante est-elle changée ?", "preuves": ["remplacé sous quatre heures", "changée sous trois jours"], "attendus": ["(quatre|4) ?h", "(trois|3) jours"]}
+{"genre": "plusieurs", "question": "Quelle version de PostgreSQL utilise la production, et quel outil affiche les mesures ?", "preuves": ["PostgreSQL 18", "Grafana les affiche"], "attendus": ["\\b18\\b", "grafana"]}
+{"genre": "suite", "historique": ["Combien de temps faut-il pour recevoir un poste ?"], "question": "Et pour un écran ?", "preuves": ["arrive en trois jours"], "attendus": ["(trois|3) jours"]}
+{"genre": "suite", "historique": ["Qui l'outil d'astreinte appelle-t-il en premier ?"], "question": "Et si elle ne répond pas ?", "preuves": ["personne de secours, puis le responsable"], "attendus": ["secours"]}
+{"genre": "absente", "question": "Combien de temps garde-t-on les enregistrements des visioconférences ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Quel est le prix d'un poste de création ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Qui a rédigé le compte rendu de l'incident du 3 mars 2026 ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Quel est le numéro de téléphone du service achats ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Combien de temps dure la prime de déménagement ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Quelle est la distance entre la Terre et la Lune ?", "preuves": [], "attendus": []}

@@ -1,0 +1,2505 @@
+[
+ {
+  "fragment": "b9aa2a732010e90d",
+  "entites": [
+   {
+    "nom": "Accès distant",
+    "type": "événement"
+   },
+   {
+    "nom": "VPN",
+    "type": "service"
+   },
+   {
+    "nom": "Applications internes",
+    "type": "service"
+   },
+   {
+    "nom": "WireGuard",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Accès distant",
+    "lien": "par",
+    "vers": "VPN"
+   },
+   {
+    "de": "VPN",
+    "lien": "donne accès aux",
+    "vers": "Applications internes"
+   },
+   {
+    "de": "VPN",
+    "lien": "utilise",
+    "vers": "WireGuard"
+   }
+  ]
+ },
+ {
+  "fragment": "cfe9df47ab879131",
+  "entites": [
+   {
+    "nom": "portail",
+    "type": "lieu"
+   },
+   {
+    "nom": "acces",
+    "type": "service"
+   },
+   {
+    "nom": "wireguard",
+    "type": "service"
+   },
+   {
+    "nom": "profil",
+    "type": "service"
+   },
+   {
+    "nom": "appareil",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "portail",
+    "lien": "demande un profil",
+    "vers": "acces"
+   },
+   {
+    "de": "wireguard",
+    "lien": "installe depuis le catalogue logiciel",
+    "vers": "portail"
+   },
+   {
+    "de": "profil",
+    "lien": "importé personnel et valable pour un seul appareil",
+    "vers": "wireguard"
+   },
+   {
+    "de": "personne",
+    "lien": "enregistre trois appareils",
+    "vers": "profil"
+   },
+   {
+    "de": "profil",
+    "lien": "supprimé après 60 jours d'inactivité",
+    "vers": "appareil"
+   }
+  ]
+ },
+ {
+  "fragment": "dab0a865c3805178",
+  "entites": [
+   {
+    "nom": "Accès distant par VPN",
+    "type": "événement"
+   },
+   {
+    "nom": "Problèmes fréquents",
+    "type": "événement"
+   },
+   {
+    "nom": "DNS interne",
+    "type": "service"
+   },
+   {
+    "nom": "Profil",
+    "type": "service"
+   },
+   {
+    "nom": "Hôtel",
+    "type": "lieu"
+   },
+   {
+    "nom": "Port UDP 51820",
+    "type": "service"
+   },
+   {
+    "nom": "Port 443",
+    "type": "service"
+   },
+   {
+    "nom": "Port 443",
+    "type": "service"
+   },
+   {
+    "nom": "Profil de secours",
+    "type": "service"
+   },
+   {
+    "nom": "PersistentKeepalive",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Accès distant par VPN",
+    "lien": "problèmes fréquents",
+    "vers": "DNS interne"
+   },
+   {
+    "de": "DNS interne",
+    "lien": "profil",
+    "vers": "10.20.0.53"
+   },
+   {
+    "de": "Accès distant par VPN",
+    "lien": "échoue depuis un hôtel",
+    "vers": "Port UDP 51820"
+   },
+   {
+    "de": "Port UDP 51820",
+    "lien": "bloqué",
+    "vers": "Port 443"
+   },
+   {
+    "de": "Port 443",
+    "lien": "profil de secours",
+    "vers": "Accès distant par VPN"
+   },
+   {
+    "de": "Accès distant par VPN",
+    "lien": "coupe toutes les deux minutes",
+    "vers": "PersistentKeepalive"
+   },
+   {
+    "de": "PersistentKeepalive",
+    "lien": "25",
+    "vers": "profil"
+   }
+  ]
+ },
+ {
+  "fragment": "d32aa02055c796ce",
+  "entites": [
+   {
+    "nom": "Prestataire",
+    "type": "service"
+   },
+   {
+    "nom": "Responsable",
+    "type": "service"
+   },
+   {
+    "nom": "Serveur",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Prestataire",
+    "lien": "reçoit un profil limité à 30 jours",
+    "vers": "Responsable"
+   },
+   {
+    "de": "Responsable",
+    "lien": "demande l'accès aux serveurs",
+    "vers": "Serveur"
+   },
+   {
+    "de": "Serveur",
+    "lien": "l'accès se limite aux serveurs nommés",
+    "vers": "Prestataire"
+   }
+  ]
+ },
+ {
+  "fragment": "061bf8a64526ad7e",
+  "entites": [
+   {
+    "nom": "astreinte",
+    "type": "événement"
+   },
+   {
+    "nom": "semaine",
+    "type": "lieu"
+   },
+   {
+    "nom": "lundi",
+    "type": "événement"
+   },
+   {
+    "nom": "personne",
+    "type": "service"
+   },
+   {
+    "nom": "personne principale",
+    "type": "service"
+   },
+   {
+    "nom": "personne de secours",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "astreinte",
+    "lien": "semaine",
+    "vers": "durée d'une semaine"
+   },
+   {
+    "de": "astreinte",
+    "lien": "lundi",
+    "vers": "de 9 h au lundi suivant 9 h"
+   },
+   {
+    "de": "astreinte",
+    "lien": "personne",
+    "vers": "deux personnes désignées"
+   },
+   {
+    "de": "personne",
+    "lien": "personne principale",
+    "vers": "une personne principale"
+   },
+   {
+    "de": "personne",
+    "lien": "personne de secours",
+    "vers": "une personne de secours"
+   }
+  ]
+ },
+ {
+  "fragment": "3b56025cb2690b66",
+  "entites": [
+   {
+    "nom": "astreinte",
+    "type": "événement"
+   },
+   {
+    "nom": "appels",
+    "type": "événement"
+   },
+   {
+    "nom": "personne principale",
+    "type": "service"
+   },
+   {
+    "nom": "personne de secours",
+    "type": "service"
+   },
+   {
+    "nom": "responsable",
+    "type": "service"
+   },
+   {
+    "nom": "outil",
+    "type": "service"
+   },
+   {
+    "nom": "lundi",
+    "type": "événement"
+   },
+   {
+    "nom": "10 heures",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "astreinte",
+    "lien": "appels",
+    "vers": "personne principale"
+   },
+   {
+    "de": "outil",
+    "lien": "appelle",
+    "vers": "personne principale"
+   },
+   {
+    "de": "outil",
+    "lien": "appelle",
+    "vers": "personne de secours"
+   },
+   {
+    "de": "outil",
+    "lien": "appelle",
+    "vers": "responsable"
+   },
+   {
+    "de": "outil",
+    "lien": "appelle",
+    "vers": "personne principale"
+   },
+   {
+    "de": "outil",
+    "lien": "appelle",
+    "vers": "personne de secours"
+   },
+   {
+    "de": "outil",
+    "lien": "appelle",
+    "vers": "responsable"
+   },
+   {
+    "de": "astreinte",
+    "lien": "appels",
+    "vers": "lundi"
+   },
+   {
+    "de": "astreinte",
+    "lien": "appels",
+    "vers": "10 heures"
+   }
+  ]
+ },
+ {
+  "fragment": "614d97dbbe99eea4",
+  "entites": [
+   {
+    "nom": "Astreinte",
+    "type": "événement"
+   },
+   {
+    "nom": "Prime",
+    "type": "service"
+   },
+   {
+    "nom": "Intervention",
+    "type": "événement"
+   },
+   {
+    "nom": "Repos",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Astreinte",
+    "lien": "donne droit à une prime de 280 euros",
+    "vers": "Prime"
+   },
+   {
+    "de": "Intervention",
+    "lien": "donne une demi-journée de repos",
+    "vers": "Repos"
+   }
+  ]
+ },
+ {
+  "fragment": "5270a99e27b3edce",
+  "entites": [
+   {
+    "nom": "astreinte",
+    "type": "service"
+   },
+   {
+    "nom": "incident",
+    "type": "événement"
+   },
+   {
+    "nom": "canal",
+    "type": "lieu"
+   },
+   {
+    "nom": "service",
+    "type": "service"
+   },
+   {
+    "nom": "compte rendu",
+    "type": "document ou procédure"
+   },
+   {
+    "nom": "personne",
+    "type": "service"
+   },
+   {
+    "nom": "cause",
+    "type": "événement"
+   },
+   {
+    "nom": "coupable",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "accuse réception"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "ouvre le canal"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "cherche à rétablir le service"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "appelle une seconde personne"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "rédige le compte rendu"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "note l'heure de chaque action"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "attend la cause"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "ne cherche pas le coupable"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "décrit des faits et des causes"
+   },
+   {
+    "de": "astreinte",
+    "lien": "pendant un incident",
+    "vers": "ne cherche pas de coupable"
+   }
+  ]
+ },
+ {
+  "fragment": "440e1b0c996a2daa",
+  "entites": [
+   {
+    "nom": "PostgreSQL",
+    "type": "service"
+   },
+   {
+    "nom": "base-1",
+    "type": "service"
+   },
+   {
+    "nom": "base-2",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "PostgreSQL",
+    "lien": "est utilisé sur",
+    "vers": "base-1"
+   },
+   {
+    "de": "PostgreSQL",
+    "lien": "est installé sur",
+    "vers": "base-2"
+   }
+  ]
+ },
+ {
+  "fragment": "bc9c5f03e51d49f2",
+  "entites": [
+   {
+    "nom": "PostgreSQL",
+    "type": "service"
+   },
+   {
+    "nom": "PgBouncer",
+    "type": "service"
+   },
+   {
+    "nom": "Applications",
+    "type": "service"
+   },
+   {
+    "nom": "Port 6432",
+    "type": "service"
+   },
+   {
+    "nom": "Erreur too many clients already",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Applications",
+    "lien": "PostgreSQL",
+    "vers": "PgBouncer"
+   },
+   {
+    "de": "PgBouncer",
+    "lien": "Port 6432",
+    "vers": "PostgreSQL"
+   },
+   {
+    "de": "Applications",
+    "lien": "PgBouncer",
+    "vers": "Port 6432"
+   },
+   {
+    "de": "Erreur too many clients already",
+    "lien": "Applications",
+    "vers": "PgBouncer"
+   }
+  ]
+ },
+ {
+  "fragment": "1448d9aa2f828e93",
+  "entites": [
+   {
+    "nom": "PostgreSQL",
+    "type": "service"
+   },
+   {
+    "nom": "Espace disque",
+    "type": "lieu"
+   },
+   {
+    "nom": "Volume",
+    "type": "lieu"
+   },
+   {
+    "nom": "Canal",
+    "type": "lieu"
+   },
+   {
+    "nom": "Astreinte",
+    "type": "service"
+   },
+   {
+    "nom": "Ticket",
+    "type": "service"
+   },
+   {
+    "nom": "Journaux",
+    "type": "service"
+   },
+   {
+    "nom": "Pg_wal",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "PostgreSQL",
+    "lien": "Espace disque",
+    "vers": "500 Go"
+   },
+   {
+    "de": "Espace disque",
+    "lien": "Volume",
+    "vers": "75 %"
+   },
+   {
+    "de": "Volume",
+    "lien": "Canal",
+    "vers": "Exploitation"
+   },
+   {
+    "de": "Volume",
+    "lien": "Ticket",
+    "vers": "85 %"
+   },
+   {
+    "de": "Volume",
+    "lien": "Astreinte",
+    "vers": "92 %"
+   },
+   {
+    "de": "Espace disque",
+    "lien": "PostgreSQL",
+    "vers": "Arrête"
+   },
+   {
+    "de": "PostgreSQL",
+    "lien": "Journaux",
+    "vers": "Ne peut plus écrire"
+   },
+   {
+    "de": "PostgreSQL",
+    "lien": "Pg_wal",
+    "vers": "Ne jamais supprimer"
+   }
+  ]
+ },
+ {
+  "fragment": "7fbee3849f0754e3",
+  "entites": [
+   {
+    "nom": "Base PostgreSQL",
+    "type": "service"
+   },
+   {
+    "nom": "Requêtes lentes",
+    "type": "événement"
+   },
+   {
+    "nom": "Rapport",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Base PostgreSQL",
+    "lien": "enregistre les requêtes de plus de 500 millisecondes",
+    "vers": "Requêtes lentes"
+   },
+   {
+    "de": "Requêtes lentes",
+    "lien": "génère le rapport chaque lundi à 8 h",
+    "vers": "Rapport"
+   }
+  ]
+ },
+ {
+  "fragment": "b173c8519524ec35",
+  "entites": [
+   {
+    "nom": "Base PostgreSQL",
+    "type": "service"
+   },
+   {
+    "nom": "Réplica",
+    "type": "service"
+   },
+   {
+    "nom": "Exploitation",
+    "type": "équipe ou rôle"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Base PostgreSQL",
+    "lien": "Basculer vers le réplica",
+    "vers": "Réplica"
+   },
+   {
+    "de": "Bascule",
+    "lien": "Demande l'accord de deux personnes de l'exploitation",
+    "vers": "Exploitation"
+   },
+   {
+    "de": "Bascule",
+    "lien": "Coupe le service pendant 2 à 3 minutes",
+    "vers": "Base PostgreSQL"
+   }
+  ]
+ },
+ {
+  "fragment": "0295aa8a78b2690a",
+  "entites": [
+   {
+    "nom": "Certificats TLS",
+    "type": "service"
+   },
+   {
+    "nom": "Let's Encrypt",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Certificats TLS",
+    "lien": "viennent de",
+    "vers": "Let's Encrypt"
+   },
+   {
+    "de": "Certificats TLS",
+    "lien": "renouvelés automatiquement",
+    "vers": "30 jours avant expiration"
+   }
+  ]
+ },
+ {
+  "fragment": "30109e899467384a",
+  "entites": [
+   {
+    "nom": "certificat",
+    "type": "document ou procédure"
+   },
+   {
+    "nom": "serveur",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "boutique",
+    "type": "lieu"
+   },
+   {
+    "nom": "atelier",
+    "type": "lieu"
+   },
+   {
+    "nom": "exemple",
+    "type": "lieu"
+   },
+   {
+    "nom": "openssl",
+    "type": "service"
+   },
+   {
+    "nom": "date",
+    "type": "événement"
+   },
+   {
+    "nom": "expiration",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "certificat",
+    "lien": "serveur",
+    "vers": "boutique"
+   },
+   {
+    "de": "serveur",
+    "lien": "serveur",
+    "vers": "atelier"
+   },
+   {
+    "de": "serveur",
+    "lien": "serveur",
+    "vers": "exemple"
+   },
+   {
+    "de": "serveur",
+    "lien": "serveur",
+    "vers": "443"
+   },
+   {
+    "de": "serveur",
+    "lien": "serveur",
+    "vers": "openssl"
+   },
+   {
+    "de": "serveur",
+    "lien": "serveur",
+    "vers": "date"
+   },
+   {
+    "de": "serveur",
+    "lien": "serveur",
+    "vers": "expiration"
+   }
+  ]
+ },
+ {
+  "fragment": "d89a6febbc83fb40",
+  "entites": [
+   {
+    "nom": "certificat tls",
+    "type": "événement"
+   },
+   {
+    "nom": "pare-feu",
+    "type": "service"
+   },
+   {
+    "nom": "serveur",
+    "type": "lieu"
+   },
+   {
+    "nom": "alerte",
+    "type": "événement"
+   },
+   {
+    "nom": "incident",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "certificat tls",
+    "lien": "cause",
+    "vers": "pare-feu"
+   },
+   {
+    "de": "pare-feu",
+    "lien": "ferme",
+    "vers": "port 80"
+   },
+   {
+    "de": "certificat tls",
+    "lien": "pointe",
+    "vers": "serveur"
+   },
+   {
+    "de": "certificat tls",
+    "lien": "part",
+    "vers": "alerte"
+   },
+   {
+    "de": "alerte",
+    "lien": "part",
+    "vers": "20 jours"
+   },
+   {
+    "de": "alerte",
+    "lien": "part",
+    "vers": "10 jours"
+   },
+   {
+    "de": "certificat tls",
+    "lien": "est",
+    "vers": "incident"
+   },
+   {
+    "de": "incident",
+    "lien": "de",
+    "vers": "priorité 1"
+   }
+  ]
+ },
+ {
+  "fragment": "03403a94b212b55a",
+  "entites": [
+   {
+    "nom": "Certificats TLS",
+    "type": "service"
+   },
+   {
+    "nom": "Certificats internes",
+    "type": "service"
+   },
+   {
+    "nom": "Autorité",
+    "type": "service"
+   },
+   {
+    "nom": "Postes gérés",
+    "type": "lieu"
+   },
+   {
+    "nom": "Postes personnels",
+    "type": "lieu"
+   },
+   {
+    "nom": "Navigateur",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Certificats TLS",
+    "lien": "vers",
+    "vers": "Certificats internes"
+   },
+   {
+    "de": "Certificats internes",
+    "lien": "vers",
+    "vers": "Autorité"
+   },
+   {
+    "de": "Autorité",
+    "lien": "vers",
+    "vers": "Postes gérés"
+   },
+   {
+    "de": "Certificats internes",
+    "lien": "vers",
+    "vers": "Postes personnels"
+   },
+   {
+    "de": "Postes personnels",
+    "lien": "vers",
+    "vers": "Navigateur"
+   },
+   {
+    "de": "Navigateur",
+    "lien": "vers",
+    "vers": "Postes personnels"
+   }
+  ]
+ },
+ {
+  "fragment": "16845a80bba201fa",
+  "entites": [
+   {
+    "nom": "mot de passe",
+    "type": "service"
+   },
+   {
+    "nom": "double authentification",
+    "type": "service"
+   },
+   {
+    "nom": "janvier 2026",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "mot de passe",
+    "lien": "compte au moins 14 caractères",
+    "vers": "mot de passe"
+   },
+   {
+    "de": "double authentification",
+    "lien": "obligatoire depuis janvier 2026",
+    "vers": "tout le monde"
+   }
+  ]
+ },
+ {
+  "fragment": "3680201f6fe68b79",
+  "entites": [
+   {
+    "nom": "Compte",
+    "type": "service"
+   },
+   {
+    "nom": "Support",
+    "type": "service"
+   },
+   {
+    "nom": "Annuaire",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Compte",
+    "lien": "verrouillé pendant 15 minutes",
+    "vers": "Compte"
+   },
+   {
+    "de": "Support",
+    "lien": "débloquer après avoir rappelé la personne",
+    "vers": "Annuaire"
+   }
+  ]
+ },
+ {
+  "fragment": "0417b0a87e27cad9",
+  "entites": [
+   {
+    "nom": "support",
+    "type": "service"
+   },
+   {
+    "nom": "téléphone",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "portail",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "poste",
+    "type": "lieu"
+   },
+   {
+    "nom": "mot de passe",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "alerte@atelier.example",
+    "type": "matériel ou logiciel"
+   }
+  ],
+  "relations": [
+   {
+    "de": "support",
+    "lien": "appelle",
+    "vers": "poste"
+   },
+   {
+    "de": "support",
+    "lien": "vérifie",
+    "vers": "téléphone"
+   },
+   {
+    "de": "support",
+    "lien": "supprime",
+    "vers": "téléphone"
+   },
+   {
+    "de": "support",
+    "lien": "donne",
+    "vers": "téléphone"
+   },
+   {
+    "de": "support",
+    "lien": "enregistre",
+    "vers": "portail"
+   },
+   {
+    "de": "support",
+    "lien": "ne demande pas",
+    "vers": "mot de passe"
+   },
+   {
+    "de": "mot de passe",
+    "lien": "transfère",
+    "vers": "alerte@atelier.example"
+   }
+  ]
+ },
+ {
+  "fragment": "8bacb95700193562",
+  "entites": [
+   {
+    "nom": "compte",
+    "type": "service"
+   },
+   {
+    "nom": "courriel",
+    "type": "service"
+   },
+   {
+    "nom": "dossier partagé",
+    "type": "service"
+   },
+   {
+    "nom": "boîte personnelle",
+    "type": "service"
+   },
+   {
+    "nom": "responsable",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "compte",
+    "lien": "désactivé le soir du dernier jour",
+    "vers": "départ d'une personne"
+   },
+   {
+    "de": "courriel",
+    "lien": "conservé 90 jours puis effacé",
+    "vers": "départ d'une personne"
+   },
+   {
+    "de": "responsable",
+    "lien": "demande accès aux dossiers partagés",
+    "vers": "départ d'une personne"
+   },
+   {
+    "de": "responsable",
+    "lien": "jamais accès à la boîte personnelle",
+    "vers": "départ d'une personne"
+   }
+  ]
+ },
+ {
+  "fragment": "1f83495eeb31f02a",
+  "entites": [
+   {
+    "nom": "étiquette Git",
+    "type": "événement"
+   },
+   {
+    "nom": "déploiement",
+    "type": "événement"
+   },
+   {
+    "nom": "vendredi",
+    "type": "événement"
+   },
+   {
+    "nom": "15 h",
+    "type": "événement"
+   },
+   {
+    "nom": "veille",
+    "type": "événement"
+   },
+   {
+    "nom": "jour férié",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "mise en production",
+    "lien": "part d'une étiquette Git",
+    "vers": "étiquette Git"
+   },
+   {
+    "de": "déploiement",
+    "lien": "n'a lieu le vendredi après 15 h",
+    "vers": "vendredi"
+   },
+   {
+    "de": "déploiement",
+    "lien": "n'a lieu la veille d'un jour férié",
+    "vers": "veille"
+   }
+  ]
+ },
+ {
+  "fragment": "a2d20fe8a6ae254f",
+  "entites": [
+   {
+    "nom": "chaîne d'intégration",
+    "type": "service"
+   },
+   {
+    "nom": "image",
+    "type": "service"
+   },
+   {
+    "nom": "préproduction",
+    "type": "lieu"
+   },
+   {
+    "nom": "tests de bout en bout",
+    "type": "service"
+   },
+   {
+    "nom": "personne",
+    "type": "service"
+   },
+   {
+    "nom": "déploiement",
+    "type": "service"
+   },
+   {
+    "nom": "serveurs",
+    "type": "service"
+   },
+   {
+    "nom": "taux d'erreur",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "chaîne d'intégration",
+    "lien": "construit et signe",
+    "vers": "image"
+   },
+   {
+    "de": "image",
+    "lien": "part en",
+    "vers": "préproduction"
+   },
+   {
+    "de": "tests de bout en bout",
+    "lien": "durent 12",
+    "vers": "minutes"
+   },
+   {
+    "de": "personne",
+    "lien": "approuve",
+    "vers": "image"
+   },
+   {
+    "de": "déploiement",
+    "lien": "touche 10 %",
+    "vers": "serveurs"
+   },
+   {
+    "de": "déploiement",
+    "lien": "dure 20",
+    "vers": "minutes"
+   },
+   {
+    "de": "taux d'erreur",
+    "lien": "reste sous 1",
+    "vers": "%"
+   },
+   {
+    "de": "taux d'erreur",
+    "lien": "permet",
+    "vers": "déploiement"
+   }
+  ]
+ },
+ {
+  "fragment": "c776e176f2bb5a5a",
+  "entites": [
+   {
+    "nom": "Mise en production",
+    "type": "événement"
+   },
+   {
+    "nom": "Revenir en arrière",
+    "type": "événement"
+   },
+   {
+    "nom": "Boutique",
+    "type": "service"
+   },
+   {
+    "nom": "Migration de base",
+    "type": "événement"
+   },
+   {
+    "nom": "Version précédente",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Mise en production",
+    "lien": "permet",
+    "vers": "Revenir en arrière"
+   },
+   {
+    "de": "Revenir en arrière",
+    "lien": "prend",
+    "vers": "3 minutes"
+   },
+   {
+    "de": "Revenir en arrière",
+    "lien": "ne demande pas",
+    "vers": "approbation"
+   },
+   {
+    "de": "Revenir en arrière",
+    "lien": "ne annule pas",
+    "vers": "Migration de base"
+   },
+   {
+    "de": "Migration de base",
+    "lien": "doit rester",
+    "vers": "Version précédente"
+   }
+  ]
+ },
+ {
+  "fragment": "daceecda558c1e11",
+  "entites": [
+   {
+    "nom": "Mise en production",
+    "type": "événement"
+   },
+   {
+    "nom": "Correctif urgent",
+    "type": "événement"
+   },
+   {
+    "nom": "Astreinte",
+    "type": "équipe ou rôle"
+   },
+   {
+    "nom": "Revue écrite",
+    "type": "document ou procédure"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Mise en production",
+    "lien": "Correctif urgent",
+    "vers": "saute l'étape des 10 %"
+   },
+   {
+    "de": "Correctif urgent",
+    "lien": "Astreinte",
+    "vers": "demande l'accord"
+   },
+   {
+    "de": "Correctif urgent",
+    "lien": "Revue écrite",
+    "vers": "demande le lendemain"
+   }
+  ]
+ },
+ {
+  "fragment": "8df6609f3a82c857",
+  "entites": [
+   {
+    "nom": "imprimante",
+    "type": "service"
+   },
+   {
+    "nom": "catalogue logiciel",
+    "type": "service"
+   },
+   {
+    "nom": "étage",
+    "type": "lieu"
+   },
+   {
+    "nom": "étiquette",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "imprimante",
+    "lien": "apparaît dans",
+    "vers": "catalogue logiciel"
+   },
+   {
+    "de": "imprimante",
+    "lien": "choisie par étage",
+    "vers": "étiquette"
+   }
+  ]
+ },
+ {
+  "fragment": "6a9eba15bbdc5bcd",
+  "entites": [
+   {
+    "nom": "Imprimante",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Bac",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Rouleau",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Support",
+    "type": "service"
+   },
+   {
+    "nom": "Pièce",
+    "type": "matériel ou logiciel"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Imprimante",
+    "lien": "Bourrage répété",
+    "vers": "Éteindre l'appareil"
+   },
+   {
+    "de": "Imprimante",
+    "lien": "Bourrage répété",
+    "vers": "Retirer le bac"
+   },
+   {
+    "de": "Imprimante",
+    "lien": "Bourrage répété",
+    "vers": "Vérifier le rouleau"
+   },
+   {
+    "de": "Imprimante",
+    "lien": "Bourrage répété",
+    "vers": "Prévenir le support"
+   },
+   {
+    "de": "Support",
+    "lien": "Bourrage répété",
+    "vers": "Changer la pièce"
+   },
+   {
+    "de": "Support",
+    "lien": "Bourrage répété",
+    "vers": "Trois jours"
+   }
+  ]
+ },
+ {
+  "fragment": "30d59dd9b8917c08",
+  "entites": [
+   {
+    "nom": "boutique",
+    "type": "lieu"
+   },
+   {
+    "nom": "incident",
+    "type": "événement"
+   },
+   {
+    "nom": "commandes",
+    "type": "service"
+   },
+   {
+    "nom": "données",
+    "type": "service"
+   },
+   {
+    "nom": "serveur",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "boutique",
+    "lien": "inaccessible pendant 1 h 52",
+    "vers": "incident"
+   },
+   {
+    "de": "incident",
+    "lien": "640 commandes perdues ou retardées",
+    "vers": "commandes"
+   },
+   {
+    "de": "incident",
+    "lien": "aucune donnée corrompue",
+    "vers": "données"
+   },
+   {
+    "de": "incident",
+    "lien": "affecté le serveur",
+    "vers": "serveur"
+   }
+  ]
+ },
+ {
+  "fragment": "a8b4b4ebd9f55dd3",
+  "entites": [
+   {
+    "nom": "sauvegarde",
+    "type": "événement"
+   },
+   {
+    "nom": "erreur",
+    "type": "événement"
+   },
+   {
+    "nom": "disque",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "alerte",
+    "type": "événement"
+   },
+   {
+    "nom": "numéro",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "PostgreSQL",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "support",
+    "type": "équipe ou rôle"
+   },
+   {
+    "nom": "cause",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "base",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "sauvegardes",
+    "type": "matériel ou logiciel"
+   }
+  ],
+  "relations": [
+   {
+    "de": "sauvegarde",
+    "lien": "erreur",
+    "vers": "disque"
+   },
+   {
+    "de": "disque",
+    "lien": "alerte",
+    "vers": "numéro"
+   },
+   {
+    "de": "disque",
+    "lien": "plein",
+    "vers": "PostgreSQL"
+   },
+   {
+    "de": "PostgreSQL",
+    "lien": "arrête",
+    "vers": "support"
+   },
+   {
+    "de": "support",
+    "lien": "reçoit",
+    "vers": "cause"
+   },
+   {
+    "de": "cause",
+    "lien": "trouvée",
+    "vers": "base"
+   },
+   {
+    "de": "base",
+    "lien": "redémarre",
+    "vers": "sauvegardes"
+   }
+  ]
+ },
+ {
+  "fragment": "d90d273c472967ae",
+  "entites": [
+   {
+    "nom": "incident",
+    "type": "événement"
+   },
+   {
+    "nom": "chemin de sauvegarde",
+    "type": "service"
+   },
+   {
+    "nom": "numéro d'astreinte",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "incident",
+    "lien": "cause directe",
+    "vers": "chemin de sauvegarde"
+   },
+   {
+    "de": "incident",
+    "lien": "cause profonde",
+    "vers": "numéro d'astreinte"
+   }
+  ]
+ },
+ {
+  "fragment": "1c36efc63112fb27",
+  "entites": [
+   {
+    "nom": "Incident",
+    "type": "événement"
+   },
+   {
+    "nom": "Astreinte",
+    "type": "équipe ou rôle"
+   },
+   {
+    "nom": "Volume",
+    "type": "service"
+   },
+   {
+    "nom": "Base",
+    "type": "service"
+   },
+   {
+    "nom": "Seuil",
+    "type": "service"
+   },
+   {
+    "nom": "Alerte",
+    "type": "service"
+   },
+   {
+    "nom": "Lundi",
+    "type": "lieu"
+   },
+   {
+    "nom": "10 h",
+    "type": "lieu"
+   },
+   {
+    "nom": "5 mars",
+    "type": "lieu"
+   },
+   {
+    "nom": "9 mars",
+    "type": "lieu"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Incident",
+    "lien": "Interdire",
+    "vers": "Astreinte"
+   },
+   {
+    "de": "Incident",
+    "lien": "Tester",
+    "vers": "Astreinte"
+   },
+   {
+    "de": "Incident",
+    "lien": "Ajouter",
+    "vers": "Seuil"
+   },
+   {
+    "de": "Seuil",
+    "lien": "à",
+    "vers": "75 %"
+   },
+   {
+    "de": "Incident",
+    "lien": "Fait",
+    "vers": "5 mars"
+   },
+   {
+    "de": "Incident",
+    "lien": "Fait",
+    "vers": "9 mars"
+   },
+   {
+    "de": "Incident",
+    "lien": "Fait",
+    "vers": "12 mars"
+   }
+  ]
+ },
+ {
+  "fragment": "63e508515de003ea",
+  "entites": [
+   {
+    "nom": "Bureautique",
+    "type": "service"
+   },
+   {
+    "nom": "Développement",
+    "type": "service"
+   },
+   {
+    "nom": "Création",
+    "type": "service"
+   },
+   {
+    "nom": "Portable 14 pouces",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Portable 16 pouces",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Poste fixe",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "16 Go",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "512 Go",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "64 Go",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "128 Go",
+    "type": "matériel ou logiciel"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Bureautique",
+    "lien": "utilise",
+    "vers": "Portable 14 pouces"
+   },
+   {
+    "de": "Développement",
+    "lien": "utilise",
+    "vers": "Portable 16 pouces"
+   },
+   {
+    "de": "Création",
+    "lien": "utilise",
+    "vers": "Poste fixe"
+   },
+   {
+    "de": "Portable 14 pouces",
+    "lien": "contient",
+    "vers": "16 Go"
+   },
+   {
+    "de": "Portable 16 pouces",
+    "lien": "contient",
+    "vers": "64 Go"
+   },
+   {
+    "de": "Poste fixe",
+    "lien": "contient",
+    "vers": "128 Go"
+   }
+  ]
+ },
+ {
+  "fragment": "b63cd3fca20a21bf",
+  "entites": [
+   {
+    "nom": "portail",
+    "type": "lieu"
+   },
+   {
+    "nom": "responsable",
+    "type": "service"
+   },
+   {
+    "nom": "matériel",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "poste de travail",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "écran",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "clavier",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "casque",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "dix jours ouvrés",
+    "type": "document ou procédure"
+   },
+   {
+    "nom": "trois jours",
+    "type": "document ou procédure"
+   }
+  ],
+  "relations": [
+   {
+    "de": "portail",
+    "lien": "demande passe par",
+    "vers": "responsable"
+   },
+   {
+    "de": "responsable",
+    "lien": "accord requis",
+    "vers": "portail"
+   },
+   {
+    "de": "portail",
+    "lien": "dix jours ouvrés",
+    "vers": "matériel"
+   },
+   {
+    "de": "portail",
+    "lien": "trois jours",
+    "vers": "écran"
+   },
+   {
+    "de": "portail",
+    "lien": "trois jours",
+    "vers": "clavier"
+   },
+   {
+    "de": "portail",
+    "lien": "trois jours",
+    "vers": "casque"
+   }
+  ]
+ },
+ {
+  "fragment": "532d1bb37bb01604",
+  "entites": [
+   {
+    "nom": "poste",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "siège",
+    "type": "lieu"
+   },
+   {
+    "nom": "site",
+    "type": "lieu"
+   },
+   {
+    "nom": "fichier",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "dossier",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "heure",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "bureau",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "téléchargement",
+    "type": "matériel ou logiciel"
+   }
+  ],
+  "relations": [
+   {
+    "de": "poste",
+    "lien": "remplacé sous quatre heures",
+    "vers": "siège"
+   },
+   {
+    "de": "poste",
+    "lien": "remplacé le lendemain",
+    "vers": "site"
+   },
+   {
+    "de": "fichier",
+    "lien": "copié chaque heure",
+    "vers": "dossier"
+   },
+   {
+    "de": "bureau",
+    "lien": "ne pas copier",
+    "vers": "fichier"
+   },
+   {
+    "de": "téléchargement",
+    "lien": "ne pas copier",
+    "vers": "fichier"
+   }
+  ]
+ },
+ {
+  "fragment": "d942dd68b747df93",
+  "entites": [
+   {
+    "nom": "support",
+    "type": "service"
+   },
+   {
+    "nom": "poste",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "disque",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "assurance",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "poste",
+    "lien": "vol",
+    "vers": "support"
+   },
+   {
+    "de": "poste",
+    "lien": "vol",
+    "vers": "disque"
+   },
+   {
+    "de": "poste",
+    "lien": "vol",
+    "vers": "assurance"
+   },
+   {
+    "de": "poste",
+    "lien": "vol",
+    "vers": "support"
+   }
+  ]
+ },
+ {
+  "fragment": "00c710264977a624",
+  "entites": [
+   {
+    "nom": "Salle de réunion",
+    "type": "lieu"
+   },
+   {
+    "nom": "Agenda",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Salle de réunion",
+    "lien": "Réserver",
+    "vers": "Agenda"
+   },
+   {
+    "de": "Salle de réunion",
+    "lien": "Libérée automatiquement",
+    "vers": "Agenda"
+   }
+  ]
+ },
+ {
+  "fragment": "766284a2e2eaabc3",
+  "entites": [
+   {
+    "nom": "Salle de réunion",
+    "type": "lieu"
+   },
+   {
+    "nom": "Visioconférence",
+    "type": "événement"
+   },
+   {
+    "nom": "Câble de la table",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Micro du plafond",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Porte",
+    "type": "matériel ou logiciel"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Salle de réunion",
+    "lien": "Visioconférence",
+    "vers": "Branchez le câble de la table"
+   },
+   {
+    "de": "Visioconférence",
+    "lien": "Micro du plafond",
+    "vers": "Suffit pour douze personnes"
+   }
+  ]
+ },
+ {
+  "fragment": "3e3c673360f7abd2",
+  "entites": [
+   {
+    "nom": "serveurs",
+    "type": "lieu"
+   },
+   {
+    "nom": "Atelier Numérique",
+    "type": "service"
+   },
+   {
+    "nom": "bases de données",
+    "type": "service"
+   },
+   {
+    "nom": "fichiers partagés",
+    "type": "service"
+   },
+   {
+    "nom": "configurations",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "serveurs",
+    "lien": "Atelier Numérique",
+    "vers": "serveurs de l'Atelier Numérique"
+   },
+   {
+    "de": "serveurs",
+    "lien": "bases de données",
+    "vers": "serveurs de bases de données"
+   },
+   {
+    "de": "serveurs",
+    "lien": "fichiers partagés",
+    "vers": "serveurs de fichiers partagés"
+   },
+   {
+    "de": "serveurs",
+    "lien": "configurations",
+    "vers": "serveurs de configurations"
+   }
+  ]
+ },
+ {
+  "fragment": "c325e4f41eccc643",
+  "entites": [
+   {
+    "nom": "sauvegarde",
+    "type": "événement"
+   },
+   {
+    "nom": "base postgresql",
+    "type": "service"
+   },
+   {
+    "nom": "fichiers partagés",
+    "type": "service"
+   },
+   {
+    "nom": "configurations",
+    "type": "service"
+   },
+   {
+    "nom": "astreinte",
+    "type": "équipe ou rôle"
+   },
+   {
+    "nom": "serveur",
+    "type": "lieu"
+   }
+  ],
+  "relations": [
+   {
+    "de": "sauvegarde",
+    "lien": "dure environ 50 minutes",
+    "vers": "serveur"
+   },
+   {
+    "de": "sauvegarde",
+    "lien": "déclenche alerte vers",
+    "vers": "astreinte"
+   },
+   {
+    "de": "base postgresql",
+    "lien": "sauvegardée chaque dimanche",
+    "vers": "serveur"
+   },
+   {
+    "de": "fichiers partagés",
+    "lien": "sauvegardés chaque nuit",
+    "vers": "serveur"
+   },
+   {
+    "de": "configurations",
+    "lien": "sauvegardées à chaque changement",
+    "vers": "serveur"
+   }
+  ]
+ },
+ {
+  "fragment": "013e664f2a9ee8fe",
+  "entites": [
+   {
+    "nom": "sauvegarde",
+    "type": "service"
+   },
+   {
+    "nom": "serveur",
+    "type": "lieu"
+   },
+   {
+    "nom": "stockage-1",
+    "type": "lieu"
+   },
+   {
+    "nom": "site",
+    "type": "lieu"
+   },
+   {
+    "nom": "Lyon",
+    "type": "lieu"
+   },
+   {
+    "nom": "disque",
+    "type": "service"
+   },
+   {
+    "nom": "base",
+    "type": "service"
+   },
+   {
+    "nom": "incident",
+    "type": "événement"
+   },
+   {
+    "nom": "mars",
+    "type": "événement"
+   },
+   {
+    "nom": "2026",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "sauvegarde",
+    "lien": "serveur",
+    "vers": "stockage-1"
+   },
+   {
+    "de": "sauvegarde",
+    "lien": "site",
+    "vers": "Lyon"
+   },
+   {
+    "de": "sauvegarde",
+    "lien": "disque",
+    "vers": "base"
+   },
+   {
+    "de": "incident",
+    "lien": "mars",
+    "vers": "2026"
+   }
+  ]
+ },
+ {
+  "fragment": "fc3fbb104fb1f6fe",
+  "entites": [
+   {
+    "nom": "astreinte",
+    "type": "service"
+   },
+   {
+    "nom": "ticket",
+    "type": "document ou procédure"
+   },
+   {
+    "nom": "base",
+    "type": "document ou procédure"
+   },
+   {
+    "nom": "serveur",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "application",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "équipe",
+    "type": "service"
+   },
+   {
+    "nom": "ventes",
+    "type": "document ou procédure"
+   },
+   {
+    "nom": "restauration-1",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "production",
+    "type": "lieu"
+   },
+   {
+    "nom": "commandes",
+    "type": "document ou procédure"
+   }
+  ],
+  "relations": [
+   {
+    "de": "astreinte",
+    "lien": "prévenir avant",
+    "vers": "ticket"
+   },
+   {
+    "de": "ticket",
+    "lien": "priorité 1",
+    "vers": "base"
+   },
+   {
+    "de": "base",
+    "lien": "choisir instant",
+    "vers": "serveur"
+   },
+   {
+    "de": "serveur",
+    "lien": "restauration jamais sur",
+    "vers": "production"
+   },
+   {
+    "de": "base",
+    "lien": "restauration prend environ",
+    "vers": "40 minutes"
+   },
+   {
+    "de": "base",
+    "lien": "restauration sur",
+    "vers": "serveur vide"
+   },
+   {
+    "de": "base",
+    "lien": "vérifier nombre de",
+    "vers": "commandes"
+   },
+   {
+    "de": "commandes",
+    "lien": "avec",
+    "vers": "équipe"
+   },
+   {
+    "de": "application",
+    "lien": "bascule vers",
+    "vers": "serveur restauré"
+   },
+   {
+    "de": "base",
+    "lien": "essai complet le premier mardi",
+    "vers": "trimestre"
+   }
+  ]
+ },
+ {
+  "fragment": "7564658f310335bc",
+  "entites": [
+   {
+    "nom": "Prometheus",
+    "type": "service"
+   },
+   {
+    "nom": "Grafana",
+    "type": "service"
+   },
+   {
+    "nom": "Alertmanager",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Prometheus",
+    "lien": "relève les mesures toutes les 15 secondes",
+    "vers": "Grafana"
+   },
+   {
+    "de": "Grafana",
+    "lien": "affiche les mesures",
+    "vers": "Alertmanager"
+   },
+   {
+    "de": "Alertmanager",
+    "lien": "gère les alertes",
+    "vers": "Prometheus"
+   }
+  ]
+ },
+ {
+  "fragment": "ce175c8cf118250f",
+  "entites": [
+   {
+    "nom": "priorité",
+    "type": "service"
+   },
+   {
+    "nom": "boutique",
+    "type": "service"
+   },
+   {
+    "nom": "astreinte",
+    "type": "service"
+   },
+   {
+    "nom": "équipe",
+    "type": "service"
+   },
+   {
+    "nom": "fonction",
+    "type": "service"
+   },
+   {
+    "nom": "disque",
+    "type": "service"
+   },
+   {
+    "nom": "planning",
+    "type": "service"
+   },
+   {
+    "nom": "lenteur",
+    "type": "service"
+   },
+   {
+    "nom": "15 minutes",
+    "type": "service"
+   },
+   {
+    "nom": "2 heures",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "priorité",
+    "lien": "boutique inaccessible",
+    "vers": "astreinte"
+   },
+   {
+    "de": "priorité",
+    "lien": "lenteur forte",
+    "vers": "équipe"
+   },
+   {
+    "de": "priorité",
+    "lien": "fonction en panne",
+    "vers": "équipe"
+   },
+   {
+    "de": "priorité",
+    "lien": "disque à 85 %",
+    "vers": "équipe"
+   },
+   {
+    "de": "priorité",
+    "lien": "amélioration",
+    "vers": "planning"
+   },
+   {
+    "de": "priorité",
+    "lien": "boutique inaccessible",
+    "vers": "15 minutes"
+   },
+   {
+    "de": "priorité",
+    "lien": "lenteur forte",
+    "vers": "2 heures"
+   },
+   {
+    "de": "priorité",
+    "lien": "disque à 85 %",
+    "vers": "2 jours"
+   }
+  ]
+ },
+ {
+  "fragment": "67ac94a8a9a8e3e5",
+  "entites": [
+   {
+    "nom": "alerte",
+    "type": "événement"
+   },
+   {
+    "nom": "intervention",
+    "type": "événement"
+   },
+   {
+    "nom": "ticket",
+    "type": "événement"
+   },
+   {
+    "nom": "silence",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "alerte",
+    "lien": "intervention",
+    "vers": "silence"
+   },
+   {
+    "de": "silence",
+    "lien": "ticket",
+    "vers": "suppression"
+   },
+   {
+    "de": "silence",
+    "lien": "intervention",
+    "vers": "durée"
+   }
+  ]
+ },
+ {
+  "fragment": "70e6b09a5206e0d2",
+  "entites": [
+   {
+    "nom": "alerte",
+    "type": "service"
+   },
+   {
+    "nom": "tableau de bord",
+    "type": "service"
+   },
+   {
+    "nom": "mesure",
+    "type": "service"
+   },
+   {
+    "nom": "journal",
+    "type": "service"
+   },
+   {
+    "nom": "procedure",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "alerte",
+    "lien": "demande une action",
+    "vers": "tableau de bord"
+   },
+   {
+    "de": "alerte",
+    "lien": "contient un lien vers",
+    "vers": "procedure"
+   },
+   {
+    "de": "mesure",
+    "lien": "gardée pendant",
+    "vers": "13 mois"
+   },
+   {
+    "de": "journal",
+    "lien": "gardé pendant",
+    "vers": "30 jours"
+   }
+  ]
+ },
+ {
+  "fragment": "805dc4e5b2f900b9",
+  "entites": [
+   {
+    "nom": "télétravail",
+    "type": "service"
+   },
+   {
+    "nom": "présence",
+    "type": "événement"
+   }
+  ],
+  "relations": [
+   {
+    "de": "télétravail",
+    "lien": "possible deux jours par semaine après trois mois de",
+    "vers": "présence"
+   }
+  ]
+ },
+ {
+  "fragment": "363a661fdafafecf",
+  "entites": [
+   {
+    "nom": "jour supplémentaire",
+    "type": "événement"
+   },
+   {
+    "nom": "responsable",
+    "type": "service"
+   },
+   {
+    "nom": "portail",
+    "type": "service"
+   }
+  ],
+  "relations": [
+   {
+    "de": "jour supplémentaire",
+    "lien": "prévenir responsable cinq jours avant",
+    "vers": "portail"
+   }
+  ]
+ },
+ {
+  "fragment": "65d29c755bcc3afd",
+  "entites": [
+   {
+    "nom": "Télétravail",
+    "type": "événement"
+   },
+   {
+    "nom": "Équipement prêté",
+    "type": "service"
+   },
+   {
+    "nom": "Écran",
+    "type": "matériel ou logiciel"
+   },
+   {
+    "nom": "Siège",
+    "type": "matériel ou logiciel"
+   }
+  ],
+  "relations": [
+   {
+    "de": "Télétravail",
+    "lien": "Équipement prêté",
+    "vers": "Écran"
+   },
+   {
+    "de": "Équipement prêté",
+    "lien": "Durée",
+    "vers": "Écran"
+   },
+   {
+    "de": "Équipement prêté",
+    "lien": "Durée",
+    "vers": "Siège"
+   }
+  ]
+ }
+]

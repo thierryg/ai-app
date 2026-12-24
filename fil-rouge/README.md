@@ -98,4 +98,19 @@ curl -sG http://127.0.0.1:8111/recherche -H "Authorization: Bearer cle-fil-rouge
   --data-urlencode "q=On m'a volé mon ordinateur"
 ```
 
-Le jeton fixe les équipes dont on voit les documents. Ceux des ressources humaines n'apparaissent pas ici : c'est voulu. L'assistant utilisera ce service au chapitre 12.
+Le jeton fixe les équipes dont on voit les documents. Ceux des ressources humaines n'apparaissent pas ici : c'est voulu. L'assistant utilise ce service depuis l'incrément 12.
+
+## Incrément 12 : des réponses avec leurs preuves
+
+L'assistant cherche d'abord dans les documents, puis répond. Chaque extrait cité est vérifié mot pour mot par un programme. Sans preuve, il dit qu'il n'a pas trouvé.
+
+```bash
+cd fil-rouge
+docker compose --profile reel --profile connaissances up -d --build
+cd api
+export LLM_BASE_URL=http://127.0.0.1:8100/v1 LLM_MODEL=assistant LLM_API_KEY=cle-fil-rouge-locale
+export RECHERCHE_URL=http://127.0.0.1:8111 RECHERCHE_JETON=cle-fil-rouge-locale
+python3 -m assistant.web
+```
+
+Sans `RECHERCHE_URL`, l'assistant répond comme avant. Le domaine n'a pas changé : `ModeleAvecDocuments` a la même interface qu'un modèle simple. Les tests sont dans `api/test_documents.py`.

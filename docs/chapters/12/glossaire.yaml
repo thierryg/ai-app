@@ -1,0 +1,42 @@
+- terme: Abstention
+  anglais: abstention
+  definition: Choix de ne pas répondre quand les passages ne contiennent pas l'information.
+- terme: Ancrage
+  anglais: groundedness
+  definition: Part des affirmations d'une réponse qui sont soutenues par les passages transmis.
+- terme: Citation vérifiable
+  anglais: verifiable citation
+  definition: Extrait recopié mot pour mot, accompagné du passage d'où il vient, qu'un programme peut contrôler.
+- terme: Communauté
+  anglais: community
+  definition: Groupe d'éléments d'un graphe plus reliés entre eux qu'avec le reste.
+- terme: Contexte suffisant
+  anglais: sufficient context
+  definition: Passages qui contiennent tout ce qu'il faut pour répondre à la question.
+- terme: CRAG
+  anglais: corrective retrieval-augmented generation
+  definition: RAG qui juge ses passages avant de répondre, et cherche autrement s'ils sont mauvais.
+- terme: Décomposition
+  anglais: query decomposition
+  definition: Transformation d'une question en plusieurs recherches, une par information demandée.
+- terme: GraphRAG
+  anglais: graph retrieval-augmented generation
+  definition: RAG qui s'appuie sur un graphe d'entités et de relations extrait des documents.
+- terme: Parent-enfant
+  anglais: parent-child retrieval
+  definition: Méthode qui cherche de petits morceaux, puis transmet au modèle la section qui les entoure.
+- terme: RAG
+  anglais: retrieval-augmented generation
+  definition: Méthode qui cherche des passages, puis demande à un modèle de répondre à partir d'eux.
+- terme: RAG agentique
+  anglais: agentic RAG
+  definition: RAG où le modèle décide lui-même quand chercher, quoi chercher et quand s'arrêter.
+- terme: RAPTOR
+  anglais: recursive abstractive processing for tree-organized retrieval
+  definition: Arbre de résumés de plus en plus généraux, où l'on cherche à tous les niveaux.
+- terme: Réécriture
+  anglais: query rewriting
+  definition: Reformulation d'une question pour qu'elle se comprenne seule et se cherche bien.
+- terme: Self-RAG
+  anglais: self-reflective retrieval-augmented generation
+  definition: Modèle entraîné à décider quand chercher et à noter ses propres passages et réponses.

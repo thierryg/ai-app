@@ -1,0 +1,5 @@
+digraph { rankdir=TB; nodesep=0.5; ranksep=0.35; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  node [width=2.9]; a [label="Tout tient dans le contexte ?"]; b [label="Est-ce un calcul\nou un filtre ?"]; c [label="La réponse est-elle\ndans un passage ou deux ?"]; d [label="Faut-il suivre des liens\nentre documents ?"]; 
+  node [fillcolor="#FBF1EE", color="#C8553D"]; a1 [label="pas de RAG :\ntout transmettre, avec cache"]; b1 [label="requête SQL\nou API métier"]; c1 [label="RAG hybride\net reranking"]; d1 [label="graphe, ou agent\nqui cherche en plusieurs tours"]; e1 [label="résumés hiérarchiques,\ntype RAPTOR"];
+  a -> b -> c -> d [label="  non"]; d -> e1 [label="  non : vue d'ensemble"];
+  {rank=same; a -> a1 [label="oui"]} {rank=same; b -> b1 [label="oui"]} {rank=same; c -> c1 [label="oui"]} {rank=same; d -> d1 [label="oui"]} }

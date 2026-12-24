@@ -1,0 +1,7 @@
+digraph { rankdir=TB; nodesep=0.5; ranksep=0.35; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  node [width=2.7];
+  a [label="L'information est-elle\ndans les documents ?"]; b [label="Est-elle entière dans\nun fragment ?"]; c [label="Le fragment est-il parmi\nles passages transmis ?"]; d [label="La réponse dit-elle\nce que dit le passage ?"]; e [label="réponse juste", fillcolor="#EAF4EC", color="#3C7D4E"];
+  node [fillcolor="#FBF1EE", color="#C8553D"];
+  a1 [label="CORPUS\nécrire, ou dire « absent »"]; b1 [label="DÉCOUPAGE\nchapitre 10"]; c1 [label="RECHERCHE\nchapitre 11, réécriture"]; d1 [label="GÉNÉRATION\nconsigne, modèle, contrôle"];
+  a -> b -> c -> d -> e [label="  oui"]; 
+  {rank=same; a -> a1 [label="non"]} {rank=same; b -> b1 [label="non"]} {rank=same; c -> c1 [label="non"]} {rank=same; d -> d1 [label="non"]} }

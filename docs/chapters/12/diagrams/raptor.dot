@@ -1,0 +1,5 @@
+digraph { rankdir=TB; nodesep=0.25; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  R [label="résumé général", fillcolor="#FBF1EE", color="#C8553D"];
+  node [fillcolor="#FBF1EE", color="#C8553D"]; S1 [label="résumé\nastreinte"]; S2 [label="résumé\nsauvegardes"]; S3 [label="résumé\nincident"];
+  node [fillcolor="#E8EEF5", color="#1D4E89"]; f1 [label="appels"]; f2 [label="prime"]; f3 [label="calendrier"]; f4 [label="emplacement"]; f5 [label="chronologie"]; f6 [label="actions"];
+  R -> {S1 S2 S3} [dir=back]; S1 -> {f1 f2} [dir=back]; S2 -> {f3 f4} [dir=back]; S3 -> {f5 f6} [dir=back]; }

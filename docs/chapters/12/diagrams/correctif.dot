@@ -1,0 +1,4 @@
+digraph { rankdir=TB; nodesep=0.45; ranksep=0.32; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+  q [label="1  recevoir la question"]; r [label="2  réécrire\nune à trois recherches"]; s [label="3  chercher, fusionner\nmots, sens, reranking"]; g [label="4  répondre\ncitations d'abord"]; v [label="5  vérifier\nchaque extrait"]; ok [label="8  répondre avec sources", fillcolor="#EAF4EC", color="#3C7D4E"];
+  node [fillcolor="#FBF1EE", color="#C8553D"]; c [label="6  corriger\nune autre recherche"]; n [label="7  dire « je n'ai pas trouvé »"];
+  q -> r -> s -> g -> v; v -> ok [label="  complet et prouvé"]; v -> c [label=" incomplet, 1er essai   "]; c -> s [constraint=false]; v -> n [label="   aucune preuve, 2e essai"]; }

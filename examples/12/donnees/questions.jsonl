@@ -1,0 +1,54 @@
+{"genre": "simple", "question": "Combien de caractères doit compter un mot de passe ?", "preuves": ["au moins 14 caractères"], "attendus": ["\\b14\\b|quatorze"]}
+{"genre": "simple", "question": "Je me suis trompé plusieurs fois de code, combien de temps dois-je attendre ?", "preuves": ["verrouillé pendant 15 minutes"], "attendus": ["(15|quinze) min"]}
+{"genre": "simple", "question": "Sur quel port les applications joignent-elles PgBouncer ?", "preuves": ["port 6432"], "attendus": ["6432"]}
+{"genre": "simple", "question": "Combien de temps prend le retour à la version précédente ?", "preuves": ["retour arrière prend 3 minutes"], "attendus": ["(3|trois) min"]}
+{"genre": "simple", "question": "Quel est le montant de la prime d'astreinte ?", "preuves": ["prime de 280 euros"], "attendus": ["280"]}
+{"genre": "simple", "question": "Combien d'appareils une personne peut-elle enregistrer sur le VPN ?", "preuves": ["enregistrer trois appareils"], "attendus": ["trois|\\b3\\b"]}
+{"genre": "simple", "question": "Que deviennent les courriels d'une personne qui quitte l'entreprise ?", "preuves": ["conservés 90 jours, puis effacés"], "attendus": ["\\b90\\b"]}
+{"genre": "simple", "question": "Quelle est la cause profonde de l'incident du 3 mars 2026 ?", "preuves": ["absence de contrôle du numéro d'astreinte"], "attendus": ["num[ée]ro"]}
+{"genre": "simple", "question": "Quel est le délai de livraison du SW-4632-C ?", "preuves": ["référence SW-4632-C. Ce modèle relie les appareils d'un étage en gigabit. Délai de livraison : 3 jours"], "attendus": ["(3|trois) jours"]}
+{"genre": "simple", "question": "Pendant combien de temps l'écran du télétravail est-il prêté ?", "preuves": ["Écran", "un an"], "attendus": ["(un|1) an"]}
+{"genre": "simple", "question": "Dans quelle ville part la seconde copie des sauvegardes ?", "preuves": ["vers le site de Lyon"], "attendus": ["lyon"]}
+{"genre": "simple", "question": "Mon VPN coupe toutes les deux minutes, que faire ?", "preuves": ["PersistentKeepalive"], "attendus": ["persistentkeepalive"]}
+{"genre": "simple", "question": "Quand a lieu l'essai complet de restauration ?", "preuves": ["premier mardi de chaque trimestre"], "attendus": ["premier mardi"]}
+{"genre": "simple", "question": "À partir de quelle durée une requête PostgreSQL est-elle enregistrée ?", "preuves": ["plus de 500 millisecondes"], "attendus": ["\\b500\\b"]}
+{"genre": "simple", "question": "Quelle est la mémoire du poste proposé pour la création ?", "preuves": ["128 Go"], "attendus": ["\\b128\\b"]}
+{"genre": "simple", "question": "Combien de temps les mesures de Prometheus sont-elles gardées ?", "preuves": ["gardées 13 mois"], "attendus": ["(13|treize) mois"]}
+{"genre": "plusieurs", "question": "Un certificat public a expiré : en combien de temps faut-il répondre ?", "preuves": ["certificat expiré est un incident de priorité 1", "boutique inaccessible | astreinte"], "attendus": ["(15|quinze) min"]}
+{"genre": "plusieurs", "question": "Combien de temps garde-t-on les sauvegardes qui ont rempli le disque le 3 mars 2026 ?", "preuves": ["la sauvegarde des fichiers démarre", "Fichiers partagés | chaque nuit"], "attendus": ["\\b30 jours|trente jours"]}
+{"genre": "plusieurs", "question": "Le disque de la base atteint 85 % : que se passe-t-il, et sous quel délai faut-il réagir ?", "preuves": ["85 % : ticket automatique", "P3 | disque à 85 %"], "attendus": ["ticket", "(2|deux) jours"]}
+{"genre": "plusieurs", "question": "Combien de temps garde-t-on les journaux applicatifs, et ceux de PostgreSQL ?", "preuves": ["journaux applicatifs, 30 jours", "Base PostgreSQL, journaux"], "attendus": ["\\b30\\b|trente", "\\b14\\b|quatorze"]}
+{"genre": "plusieurs", "question": "À quels moments ont lieu la sauvegarde complète de PostgreSQL et l'appel d'essai de l'astreinte ?", "preuves": ["chaque dimanche | 1 h 30", "appel d'essai a lieu chaque lundi à 10 h"], "attendus": ["dimanche", "lundi"]}
+{"genre": "plusieurs", "question": "Compare la durée d'une bascule vers le réplica et celle d'un retour arrière de déploiement.", "preuves": ["pendant 2 à 3 minutes", "retour arrière prend 3 minutes"], "attendus": ["(2|deux) (à|et|-) ?(3|trois) min", "(?<!à )(?<!-)(3|trois) min"]}
+{"genre": "plusieurs", "question": "De qui faut-il l'accord pour basculer vers le réplica, et pour un correctif urgent ?", "preuves": ["accord de deux personnes de l'exploitation", "demande l'accord de l'astreinte"], "attendus": ["deux personnes|2 personnes", "astreinte"]}
+{"genre": "plusieurs", "question": "Dans quel délai déclarer le vol d'un poste, et quel numéro appeler si je perds mon téléphone ?", "preuves": ["Déclarez le vol au support dans l'heure", "support au poste 4000"], "attendus": ["l.heure|1 ?h|une heure", "4000"]}
+{"genre": "plusieurs", "question": "Combien de temps faut-il pour recevoir un poste, et au bout de combien d'années un poste de développement est-il renouvelé ?", "preuves": ["Comptez dix jours ouvrés", "64 Go | 2 To | 4 ans"], "attendus": ["dix jours|10 jours", "(4|quatre) ans"]}
+{"genre": "plusieurs", "question": "Combien de temps un prestataire garde-t-il son profil VPN, et quand un profil inutilisé est-il supprimé ?", "preuves": ["profil limité à 30 jours", "inutilisé pendant 60 jours"], "attendus": ["\\b30\\b|trente", "\\b60\\b|soixante"]}
+{"genre": "plusieurs", "question": "Combien de temps dure la restauration de la base ventes, et combien de temps a duré la panne du 3 mars 2026 ?", "preuves": ["environ 40 minutes", "pendant 1 h 52"], "attendus": ["\\b40\\b|quarante", "1 ?h(eures?)? ?(et )?52|112 min"]}
+{"genre": "plusieurs", "question": "Combien de mois de présence faut-il pour télétravailler, et combien de jours avant demander un jour de plus ?", "preuves": ["après trois mois de présence", "cinq jours avant"], "attendus": ["trois mois|3 mois", "cinq jours|5 jours"]}
+{"genre": "synthèse", "question": "Dans quelles situations l'astreinte est-elle appelée ou consultée ?", "preuves": ["92 % : appel de l'astreinte", "Au-delà de 90 minutes, une alerte part vers l'astreinte", "Il demande l'accord de l'astreinte", "Prévenez l'astreinte et ouvrez un ticket", "boutique inaccessible | astreinte"], "attendus": ["92", "90 min|sauvegarde", "correctif", "restaur", "p1|inaccessible|priorité 1"]}
+{"genre": "synthèse", "question": "Quelles règles actuelles viennent de l'incident du 3 mars 2026 ?", "preuves": ["Aucune sauvegarde n'est écrite sur le disque de la base", "Un appel d'essai a lieu chaque lundi", "75 % : message"], "attendus": ["sauvegarde", "lundi|appel", "75"]}
+{"genre": "synthèse", "question": "Que se passe-t-il chaque lundi ?", "preuves": ["Le rapport part chaque lundi", "Un appel d'essai a lieu chaque lundi", "du lundi 9 h au lundi suivant"], "attendus": ["rapport|requêtes", "essai|appel", "astreinte"]}
+{"genre": "synthèse", "question": "Quelles opérations exigent l'accord ou l'approbation d'une autre personne ?", "preuves": ["accord de deux personnes de l'exploitation", "Une personne différente de l'auteur approuve", "Il demande l'accord de l'astreinte", "avec l'accord du responsable"], "attendus": ["bascul|réplica", "production|déploiement|auteur", "correctif", "poste|matériel|command|achat"]}
+{"genre": "suite", "historique": ["Comment installer le client VPN ?"], "question": "Et je peux en mettre sur combien d'appareils ?", "preuves": ["enregistrer trois appareils"], "attendus": ["trois|\\b3\\b"]}
+{"genre": "suite", "historique": ["Que faire quand mon compte est verrouillé ?"], "question": "Et si c'est urgent ?", "preuves": ["En cas d'urgence, le support peut le débloquer"], "attendus": ["support"]}
+{"genre": "suite", "historique": ["Combien de temps dure une astreinte ?"], "question": "Et c'est payé combien ?", "preuves": ["prime de 280 euros"], "attendus": ["280"]}
+{"genre": "suite", "historique": ["Quelles sont les étapes d'une mise en production ?"], "question": "Et quand il y a urgence, qui doit être d'accord ?", "preuves": ["demande l'accord de l'astreinte"], "attendus": ["astreinte"]}
+{"genre": "suite", "historique": ["Quel est le délai de réponse d'une alerte P1 ?"], "question": "Et la P3 ?", "preuves": ["P3 | disque à 85 %"], "attendus": ["(2|deux) jours"]}
+{"genre": "suite", "historique": ["Comment sont renouvelés les certificats publics ?"], "question": "Et les internes, ils durent combien de temps ?", "preuves": ["certificats durent 90 jours"], "attendus": ["\\b90\\b"]}
+{"genre": "suite", "historique": ["Quelle est la mémoire d'un poste bureautique ?"], "question": "Et en développement ?", "preuves": ["64 Go"], "attendus": ["\\b64\\b"]}
+{"genre": "suite", "historique": ["À quelle heure sont sauvegardés les fichiers partagés ?"], "question": "Et on les garde longtemps ?", "preuves": ["Fichiers partagés | chaque nuit"], "attendus": ["\\b30\\b|trente"]}
+{"genre": "absente", "question": "Quel est le montant de la prime de télétravail ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Combien de jours de congés payés a-t-on par an ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Quel est le mot de passe du Wi-Fi des invités ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Combien coûte l'onduleur AX-4411-A ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Quel est le délai de livraison du AX-9999-Z ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Quelle est la cause de l'incident du 12 juin 2026 ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Combien de temps dure la restauration de la base clients ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Combien de personnes travaillent sur le site de Lyon ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Qui dirige l'équipe réseau ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "À quel seuil de mémoire la base PostgreSQL déclenche-t-elle une alerte ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Quelle est la capitale de l'Australie ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Qui a gagné la Coupe du monde de football en 2018 ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "En quelle année a été créé le langage Python ?", "preuves": [], "attendus": []}
+{"genre": "absente", "question": "Combien de litres de lait faut-il pour des crêpes ?", "preuves": [], "attendus": []}

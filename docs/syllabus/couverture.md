@@ -67,7 +67,7 @@ Un état autre que « actif » est signalé entre parenthèses.
 ## Chapitre 12. RAG, du naïf à l'agentique, et GraphRAG
 
 - **Pratiqué** : LlamaIndex.
-- **Comparé** : Haystack, RAGFlow, GraphRAG, LightRAG, Neo4j, NetworkX.
+- **Comparé** : Haystack, RAGFlow, GraphRAG (peu actif), LightRAG, Neo4j, NetworkX.
 - **Cité** : txtai, Kotaemon (peu actif), Verba (archivé), Quivr, fastRAG (archivé), FalkorDB, Kuzu (archivé), LadybugDB, Memgraph, GraphFrames.
 
 ## Chapitre 14. Frameworks d'agents : comparaison et choix

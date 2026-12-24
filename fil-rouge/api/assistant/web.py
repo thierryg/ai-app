@@ -7,7 +7,7 @@ import re
 import signal
 import threading
 
-from . import adaptateurs, domaine, outils
+from . import adaptateurs, documents, domaine, outils
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
          domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
@@ -119,7 +119,9 @@ def principal():
     env = os.environ
     modele = adaptateurs.ModeleHttp(env["LLM_BASE_URL"], env.get("LLM_MODEL", "faux-llm-1"),
                                     env.get("LLM_API_KEY"), env.get("LLM_REASONING_EFFORT"))
-    if env.get("JOURNAUX"):  # Sans ce réglage, l'assistant n'a aucun outil.
+    if env.get("RECHERCHE_URL"):  # Il répond alors à partir des documents, et d'eux seuls.
+        modele = documents.ModeleAvecDocuments(modele, documents.Recherche(env["RECHERCHE_URL"], env["RECHERCHE_JETON"]))
+    elif env.get("JOURNAUX"):  # Sans ce réglage, l'assistant n'a aucun outil.
         services = [s for s in env.get("SERVICES", "").split(",") if s]
         sonde = env.get("SONDE", "systemctl is-active").split()
         modele = outils.ModeleAvecOutils(modele, outils.OutilsSysteme(env["JOURNAUX"], services, sonde))
