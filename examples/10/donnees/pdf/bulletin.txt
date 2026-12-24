@@ -1,0 +1,15 @@
+Bulletin technique n° 14 · diffusion interne
+Rénovation du réseau
+Pourquoi changer
+Les commutateurs du siège datent de 2017. Ils ne reçoivent plus de correctifs depuis juin 2026. Deux pannes ont coupé un étage entier cet automne.
+Le débit des liaisons passera de 1 à 10 gigabits par seconde. Les câbles actuels sont conservés.
+Calendrier
+Les travaux commencent le 11 janvier 2027 et durent quatre semaines. Chaque étage est traité un samedi, entre 7 h et 13 h.
+Pendant cette période, le Wi-Fi de l'étage concerné est coupé. Les bureaux des autres étages restent disponibles.
+Coupures prévues
+Étage Coupure Contact Date Durée
+1 16 janvier 4 h poste 4101
+2 23 janvier 6 h poste 4102
+3 30 janvier 4 h poste 4103
+Sous-sol 6 février 2 h 30 poste 4110
+Service réseau · page 1 sur 1

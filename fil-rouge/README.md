@@ -74,3 +74,15 @@ curl -s http://127.0.0.1:8100/couts -H "Authorization: Bearer cle-fil-rouge-loca
 ```
 
 `cle-fil-rouge-locale` est une clé d'exercice, valable sur votre poste seulement. Pour la changer, remplacez son empreinte SHA-256 dans `gateway/config.json`. Les prix du modèle local y sont une **estimation** : ils servent à suivre l'usage, pas à payer.
+
+## Incrément 10 : la base documentaire
+
+Les documents de l'entreprise deviennent des fragments datés, contrôlés et reliés à leur source. Le programme est celui de l'atelier 10.
+
+```bash
+cd fil-rouge
+docker compose --profile connaissances run --rm --build ingestion
+docker compose --profile connaissances run --rm ingestion python3 -c "print(open('/base/quarantaine.jsonl').read())"
+```
+
+Relancez la première commande : le résultat est le même, octet pour octet. L'assistant ne lit pas encore ces fragments : la recherche arrive au chapitre 11.

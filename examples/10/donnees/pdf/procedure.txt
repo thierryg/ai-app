@@ -1,0 +1,11 @@
+Coupure électrique du site
+Cette procédure s'applique dès que l'alimentation générale est perdue. Les onduleurs tiennent environ 25 minutes.
+Ordre d'arrêt
+Ordre Équipement Délai maximal
+1 Serveurs de test 2 minutes
+2 Serveurs d'applications 8 minutes
+3 Base de données 15 minutes
+4 Stockage 20 minutes
+Au retour du courant
+Attendez dix minutes de courant stable. Rallumez dans l'ordre inverse : le stockage, puis la base, puis les applications.
+Appelez le poste 4000 avant de rouvrir le service. Notez l'heure de chaque étape.

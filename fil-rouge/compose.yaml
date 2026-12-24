@@ -59,8 +59,26 @@ services:
       interval: 2s
       retries: 10
 
+  # Incrément 10 : les documents deviennent des fragments, rangés dans un volume. Le service s'arrête ensuite.
+  ingestion:
+    profiles: [connaissances]
+    build:
+      context: ../examples/10
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY solution/python3/ingerer.py /ingerer.py
+        COPY donnees/propres donnees/imparfaits /documents/
+        RUN install -d -o 65534 -g 65534 /base
+        USER 65534:65534
+        CMD ["python3", "/ingerer.py", "dossier", "/base", "/documents"]
+    read_only: true
+    cap_drop: [ALL]
+    network_mode: none
+    volumes: ["connaissances:/base"]
+
 volumes:
   modeles: {}
+  connaissances: {}
 
 networks:
   socle:

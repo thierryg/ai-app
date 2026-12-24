@@ -1,0 +1,282 @@
+{"source": "doc-00.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Quand le disque est plein, PostgreSQL ne peut plus Ã©crire ses journaux et s'arrÃªte."}
+{"source": "doc-00.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "La cause la plus frÃ©quente est un port 80 fermÃ© par une nouvelle rÃ¨gle de pare-feu."}
+{"source": "doc-00.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Une alerte peut Ãªtre mise en silence pendant une intervention, quatre heures au plus."}
+{"source": "doc-00.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "L'accÃ¨s se limite aux serveurs nommÃ©s dans la demande."}
+{"source": "doc-00.md", "rang": 4, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Chaque semaine d'astreinte donne droit Ã  une prime de 280 euros."}
+{"source": "doc-00.md", "rang": 5, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Quand le disque est plein, PostgreSQL ne peut plus Ã©crire ses journaux et s'arrÃªte."}
+{"source": "doc-01.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Le déploiement touche 10 % des serveurs pendant 20 minutes."}
+{"source": "doc-01.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Aucune sauvegarde n'est écrite sur le disque de la base : c'est la leçon de l'incident du 3 mars 2026."}
+{"source": "doc-01.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "La connexion s'établit, mais aucune page ne s'ouvre."}
+{"source": "doc-01.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "La boutique a été inaccessible pendant 1 h 52, de 8 h 15 à 10 h 07."}
+{"source": "doc-02.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-08", "texte": "La cause profonde est l'absence de contrôle du numéro d'astreinte."}
+{"source": "doc-02.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-02.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-08", "texte": "La cause la plus fréquente est un port 80 fermé par une nouvelle règle de pare-feu."}
+{"source": "doc-02.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Le déploiement touche 10 % des serveurs pendant 20 minutes."}
+{"source": "doc-02.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Chaque semaine d'astreinte donne droit à une prime de 280 euros."}
+{"source": "doc-02.pdf", "rang": 5, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-08", "texte": "La cause profonde est l'absence de contrôle du numéro d'astreinte."}
+{"source": "doc-03.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Un Ã©cran, un clavier ou un casque arrive en trois jours."}
+{"source": "doc-03.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Si le taux d'erreur reste sous 1 %, il s'Ã©tend Ã  tous."}
+{"source": "doc-03.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-14", "texte": "L'alerte part vers un numÃ©ro qui n'est plus utilisÃ©."}
+{"source": "doc-03.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Aucun dÃ©ploiement n'a lieu le vendredi aprÃ¨s 15 h, ni la veille d'un jour fÃ©riÃ©."}
+{"source": "doc-03.md", "rang": 4, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Chaque alerte contient un lien vers la procÃ©dure Ã  suivre."}
+{"source": "doc-04.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Une intervention de nuit de plus d'une heure donne une demi-journée de repos."}
+{"source": "doc-04.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Sans réponse après 5 minutes, il appelle la personne de secours, puis le responsable après 15 minutes."}
+{"source": "doc-04.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Aucun déploiement n'a lieu le vendredi après 15 h, ni la veille d'un jour férié."}
+{"source": "doc-04.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Au-delà de 90 minutes, une alerte part vers l'astreinte."}
+{"source": "doc-04.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Aucun déploiement n'a lieu le vendredi après 15 h, ni la veille d'un jour férié."}
+{"source": "doc-05.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Le compte est désactivé le soir du dernier jour, à 19 h."}
+{"source": "doc-05.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Les services internes utilisent notre propre autorité."}
+{"source": "doc-05.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-11", "texte": "Prometheus relève les mesures toutes les 15 secondes."}
+{"source": "doc-06.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Ce document dÃ©crit les sauvegardes des serveurs de l'Atelier NumÃ©rique."}
+{"source": "doc-06.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Toute requÃªte de plus de 500 millisecondes est enregistrÃ©e."}
+{"source": "doc-06.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Il concerne les bases de donnÃ©es, les fichiers partagÃ©s et les configurations."}
+{"source": "doc-06.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Sans rÃ©ponse aprÃ¨s 5 minutes, il appelle la personne de secours, puis le responsable aprÃ¨s 15 minutes."}
+{"source": "doc-07.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Prometheus relève les mesures toutes les 15 secondes."}
+{"source": "doc-07.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Chaque semaine d'astreinte donne droit à une prime de 280 euros."}
+{"source": "doc-07.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Après cinq essais ratés, le compte est verrouillé pendant 15 minutes."}
+{"source": "doc-07.pdf", "rang": 3, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Chaque semaine d'astreinte donne droit à une prime de 280 euros."}
+{"source": "doc-07.pdf", "rang": 4, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Le responsable peut demander l'accès aux dossiers partagés, jamais à la boîte personnelle."}
+{"source": "doc-07.pdf", "rang": 5, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Une alerte peut être mise en silence pendant une intervention, quatre heures au plus."}
+{"source": "doc-08.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Une alerte part à 20 jours, puis chaque jour à partir de 10 jours."}
+{"source": "doc-08.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Il n'annule pas une migration de base : celles-ci doivent rester compatibles avec la version précédente."}
+{"source": "doc-08.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Chaque alerte contient un lien vers la procédure à suivre."}
+{"source": "doc-08.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Vérifiez le nombre de commandes du jour avec l'équipe concernée."}
+{"source": "doc-09.pdf", "rang": 0, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Prometheus relÃ¨ve les mesures toutes les 15 secondes."}
+{"source": "doc-09.pdf", "rang": 1, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Prometheus relÃ¨ve les mesures toutes les 15 secondes."}
+{"source": "doc-09.pdf", "rang": 2, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Chaque alerte contient un lien vers la procÃ©dure Ã  suivre."}
+{"source": "doc-09.pdf", "rang": 3, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "L'accÃ¨s se limite aux serveurs nommÃ©s dans la demande."}
+{"source": "doc-09.pdf", "rang": 4, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Un Ã©cran, un clavier ou un casque arrive en trois jours."}
+{"source": "doc-10.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-12", "texte": "La cause profonde est l'absence de contrôle du numéro d'astreinte."}
+{"source": "doc-10.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Une intervention de nuit de plus d'une heure donne une demi-journée de repos."}
+{"source": "doc-10.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Aucun déploiement n'a lieu le vendredi après 15 h, ni la veille d'un jour férié."}
+{"source": "doc-10.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Un écran, un clavier ou un casque arrive en trois jours."}
+{"source": "doc-10.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Le support vérifie votre identité par un appel vidéo."}
+{"source": "doc-10.pdf", "rang": 5, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Il n'annule pas une migration de base : celles-ci doivent rester compatibles avec la version précédente."}
+{"source": "doc-11.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Il concerne les bases de données, les fichiers partagés et les configurations."}
+{"source": "doc-11.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-11.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Deux personnes sont désignées : une principale et une de secours."}
+{"source": "doc-11.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Un poste en panne est remplacé sous quatre heures au siège, et le lendemain sur les autres sites."}
+{"source": "doc-11.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-11.pdf", "rang": 5, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "La cause la plus fréquente est un port 80 fermé par une nouvelle règle de pare-feu."}
+{"source": "doc-12.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Aucun dÃ©ploiement n'a lieu le vendredi aprÃ¨s 15 h, ni la veille d'un jour fÃ©riÃ©."}
+{"source": "doc-12.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Si le taux d'erreur reste sous 1 %, il s'Ã©tend Ã  tous."}
+{"source": "doc-12.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Le support vÃ©rifie votre identitÃ© par un appel vidÃ©o."}
+{"source": "doc-12.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Les services internes utilisent notre propre autoritÃ©."}
+{"source": "doc-13.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Interdire l'écriture de sauvegardes sur le volume de la base."}
+{"source": "doc-13.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Le VPN donne accès aux applications internes depuis l'extérieur."}
+{"source": "doc-13.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "En cas d'urgence, le support peut le débloquer après avoir rappelé la personne au numéro de l'annuaire."}
+{"source": "doc-13.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Les services internes utilisent notre propre autorité."}
+{"source": "doc-13.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Si le taux d'erreur reste sous 1 %, il s'étend à tous."}
+{"source": "doc-14.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "L'alerte part vers un numéro qui n'est plus utilisé."}
+{"source": "doc-14.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Le compte est désactivé le soir du dernier jour, à 19 h."}
+{"source": "doc-14.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Deux personnes sont désignées : une principale et une de secours."}
+{"source": "doc-14.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "La cause profonde est l'absence de contrôle du numéro d'astreinte."}
+{"source": "doc-14.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Au-delà de 90 minutes, une alerte part vers l'astreinte."}
+{"source": "doc-15.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Les courriels sont conservÃ©s 90 jours, puis effacÃ©s."}
+{"source": "doc-15.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Elle demande l'accord de deux personnes de l'exploitation et coupe le service pendant 2 Ã  3 minutes."}
+{"source": "doc-15.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Chaque alerte contient un lien vers la procÃ©dure Ã  suivre."}
+{"source": "doc-15.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Elle demande l'accord de deux personnes de l'exploitation et coupe le service pendant 2 Ã  3 minutes."}
+{"source": "doc-16.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-16.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Aucune sauvegarde n'est écrite sur le disque de la base : c'est la leçon de l'incident du 3 mars 2026."}
+{"source": "doc-16.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Aucun déploiement n'a lieu le vendredi après 15 h, ni la veille d'un jour férié."}
+{"source": "doc-17.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-17.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-09", "texte": "L'alerte part vers un numéro qui n'est plus uti1isé."}
+{"source": "doc-17.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Chaque semaine d'astreinte donne droit à une prime de 280 euros."}
+{"source": "doc-17.pdf", "rang": 3, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-09", "texte": "Chaque semaine d'astreinte donne droit à une prime de 280 euros."}
+{"source": "doc-18.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Ils sont renouvelÃ©s automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-18.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Une seconde copie, chiffrÃ©e, part chaque matin vers le site de Lyon."}
+{"source": "doc-18.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Quand le disque est plein, PostgreSQL ne peut plus Ã©crire ses journaux et s'arrÃªte."}
+{"source": "doc-18.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Une alerte peut Ãªtre mise en silence pendant une intervention, quatre heures au plus."}
+{"source": "doc-18.md", "rang": 4, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Aucun dÃ©ploiement n'a lieu le vendredi aprÃ¨s 15 h, ni la veille d'un jour fÃ©riÃ©."}
+{"source": "doc-18.md", "rang": 5, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Une seconde copie, chiffrÃ©e, part chaque matin vers le site de Lyon."}
+{"source": "doc-19.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Quand le disque est plein, PostgreSQL ne peut plus écrire ses journaux et s'arrête."}
+{"source": "doc-19.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Les courriels sont conservés 90 jours, puis effacés."}
+{"source": "doc-19.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Le responsable peut demander l'accès aux dossiers partagés, jamais à la boîte personnelle."}
+{"source": "doc-19.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "L'accès se limite aux serveurs nommés dans la demande."}
+{"source": "doc-19.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Déclarez le vol au support dans l'heure, même la nuit."}
+{"source": "doc-20.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Ce document décrit les sauvegardes des serveurs de l'Atelier Numérique."}
+{"source": "doc-20.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "L'alerte part vers un numéro qui n'est plus utilisé."}
+{"source": "doc-20.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "La cause profonde est l'absence de contrôle du numéro d'astreinte."}
+{"source": "doc-20.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Le compte est désactivé le soir du dernier jour, à 19 h."}
+{"source": "doc-21.pdf", "rang": 0, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Ce document dÃ©crit les sauvegardes des serveurs de l'Atelier NumÃ©rique."}
+{"source": "doc-21.pdf", "rang": 1, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Une alerte part Ã  20 jours, puis chaque jour Ã  partir de 10 jours."}
+{"source": "doc-21.pdf", "rang": 2, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Le responsable peut demander l'accÃ¨s aux dossiers partagÃ©s, jamais Ã  la boÃ®te personnelle."}
+{"source": "doc-21.pdf", "rang": 3, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "La cause la plus frÃ©quente est un port 80 fermÃ© par une nouvelle rÃ¨gle de pare-feu."}
+{"source": "doc-22.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Le compte est désactivé le soir du dernier jour, à 19 h."}
+{"source": "doc-22.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Le certificat racine est installé sur tous les postes gérés."}
+{"source": "doc-22.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Il concerne les bases de données, les fichiers partagés et les configurations."}
+{"source": "doc-22.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Il demande l'accord de l'astreinte et une revue écrite le lendemain."}
+{"source": "doc-23.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-06", "texte": "Le certificat racine est installé sur tous les postes gérés."}
+{"source": "doc-23.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-06", "texte": "Si le taux d'erreur reste sous 1 %, il s'étend à tous."}
+{"source": "doc-23.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-06", "texte": "Ils sont renouvelés automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-24.pdf", "rang": 0, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-15", "texte": "VÃ©rifiez ensuite que le nom pointe toujours vers le bon serveur."}
+{"source": "doc-24.pdf", "rang": 1, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Ils sont renouvelÃ©s automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-24.pdf", "rang": 2, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Quand le disque est plein, PostgreSQL ne peut plus Ã©crire ses journaux et s'arrÃªte."}
+{"source": "doc-24.pdf", "rang": 3, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-15", "texte": "La connexion s'Ã©tablit, mais aucune page ne s'ouvre."}
+{"source": "doc-24.pdf", "rang": 4, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Une intervention de nuit de plus d'une heure donne une demi-journÃ©e de repos."}
+{"source": "doc-24.pdf", "rang": 5, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-15", "texte": "DÃ©posez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-25.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-03", "texte": "La connexion s'établit, mais aucune page ne s'ouvre."}
+{"source": "doc-25.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Un poste en panne est remplacé sous quatre heures au siège, et le lendemain sur les autres sites."}
+{"source": "doc-25.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-03", "texte": "L'accès se limite aux serveurs nommés dans la demande."}
+{"source": "doc-25.pdf", "rang": 3, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Aucun déploiement n'a 1ieu le vendredi après 15 h, ni la veille d'un jour férié."}
+{"source": "doc-25.pdf", "rang": 4, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Une alerte peut être mise en silence pendant une intervention, quatre heures au plus."}
+{"source": "doc-26.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-26.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Quand le disque est plein, PostgreSQL ne peut plus écrire ses journaux et s'arrête."}
+{"source": "doc-26.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Prometheus relève les mesures toutes les 15 secondes."}
+{"source": "doc-26.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Il concerne les bases de données, les fichiers partagés et les configurations."}
+{"source": "doc-26.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-27.pdf", "rang": 0, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Chaque semaine d'astreinte donne droit Ã  une prime de 280 euros."}
+{"source": "doc-27.pdf", "rang": 1, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "PrÃ©venez l'astreinte et ouvrez un ticket de prioritÃ© 1."}
+{"source": "doc-27.pdf", "rang": 2, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Le compte est dÃ©sactivÃ© le soir du dernier jour, Ã  19 h."}
+{"source": "doc-27.pdf", "rang": 3, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Une alerte part Ã  20 jours, puis chaque jour Ã  partir de 10 jours."}
+{"source": "doc-27.pdf", "rang": 4, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Le compte est dÃ©sactivÃ© le soir du dernier jour, Ã  19 h."}
+{"source": "doc-28.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Prometheus relève les mesures toutes les 15 secondes."}
+{"source": "doc-28.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-28.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Aucune sauvegarde n'est écrite sur le disque de la base : c'est la leçon de l'incident du 3 mars 2026."}
+{"source": "doc-28.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Aucun déploiement n'a lieu le vendredi après 15 h, ni la veille d'un jour férié."}
+{"source": "doc-29.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Le responsable peut demander l'accès aux dossiers partagés, jamais à la boîte personnelle."}
+{"source": "doc-29.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Le déploiement touche 10 % des serveurs pendant 20 minutes."}
+{"source": "doc-29.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Elle demande l'accord de deux personnes de l'exploitation et coupe le service pendant 2 à 3 minutes."}
+{"source": "doc-29.pdf", "rang": 3, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Les services internes utilisent notre propre autorité."}
+{"source": "doc-30.pdf", "rang": 0, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "DÃ©posez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-30.pdf", "rang": 1, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "En cas d'urgence, le support peut le dÃ©bloquer aprÃ¨s avoir rappelÃ© la personne au numÃ©ro de l'annuaire."}
+{"source": "doc-30.pdf", "rang": 2, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "DÃ©posez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-30.pdf", "rang": 3, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "En cas d'urgence, le support peut le dÃ©bloquer aprÃ¨s avoir rappelÃ© la personne au numÃ©ro de l'annuaire."}
+{"source": "doc-30.pdf", "rang": 4, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Toute requÃªte de plus de 500 millisecondes est enregistrÃ©e."}
+{"source": "doc-30.pdf", "rang": 5, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Deux personnes sont dÃ©signÃ©es : une principale et une de secours."}
+{"source": "doc-31.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Déclarez le vol au support dans l'heure, même la nuit."}
+{"source": "doc-31.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Interdire l'écriture de sauvegardes sur le volume de la base."}
+{"source": "doc-31.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Chaque alerte contient un lien vers la procédure à suivre."}
+{"source": "doc-31.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Il demande l'accord de l'astreinte et une revue écrite le lendemain."}
+{"source": "doc-31.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Une seconde copie, chiffrée, part chaque matin vers le site de Lyon."}
+{"source": "doc-32.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Ils sont renouvelés automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-32.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-32.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-02", "texte": "L'accès se limite aux serveurs nommés dans la demande."}
+{"source": "doc-32.pdf", "rang": 3, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Chaque semaine d'astreinte donne droit à une prime de 280 euros."}
+{"source": "doc-32.pdf", "rang": 4, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Le certificat racine est installé sur tous les postes gérés."}
+{"source": "doc-32.pdf", "rang": 5, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Prometheus relève les mesures toutes les 15 secondes."}
+{"source": "doc-33.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Quand le disque est plein, PostgreSQL ne peut plus Ã©crire ses journaux et s'arrÃªte."}
+{"source": "doc-33.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "AprÃ¨s cinq essais ratÃ©s, le compte est verrouillÃ© pendant 15 minutes."}
+{"source": "doc-33.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "DÃ©posez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-33.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "VÃ©rifiez le nombre de commandes du jour avec l'Ã©quipe concernÃ©e."}
+{"source": "doc-33.md", "rang": 4, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Elle demande l'accord de deux personnes de l'exploitation et coupe le service pendant 2 Ã  3 minutes."}
+{"source": "doc-33.md", "rang": 5, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "L'alerte part vers un numÃ©ro qui n'est plus utilisÃ©."}
+{"source": "doc-34.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Un écran, un clavier ou un casque arrive en trois jours."}
+{"source": "doc-34.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Il n'annule pas une migration de base : celles-ci doivent rester compatibles avec la version précédente."}
+{"source": "doc-34.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Au-delà de 90 minutes, une alerte part vers l'astreinte."}
+{"source": "doc-34.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Si le taux d'erreur reste sous 1 %, il s'étend à tous."}
+{"source": "doc-35.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Il demande l'accord de l'astreinte et une revue écrite le lendemain."}
+{"source": "doc-35.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Chaque semaine d'astreinte donne droit à une prime de 280 euros."}
+{"source": "doc-35.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "La cause profonde est l'absence de contrôle du numéro d'astreinte."}
+{"source": "doc-36.pdf", "rang": 0, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "DÃ©posez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-36.pdf", "rang": 1, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Chaque alerte contient un lien vers la procÃ©dure Ã  suivre."}
+{"source": "doc-36.pdf", "rang": 2, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Un poste en panne est remplacÃ© sous quatre heures au siÃ¨ge, et 1e lendemain sur les autres sites."}
+{"source": "doc-37.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Vérifiez le nombre de commandes du jour avec l'équipe concernée."}
+{"source": "doc-37.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Le compte est désactivé le soir du dernier jour, à 19 h."}
+{"source": "doc-37.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-13", "texte": "Deux personnes sont désignées : une principale et une de secours."}
+{"source": "doc-38.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "L'alerte part vers un numéro qui n'est plus utilisé."}
+{"source": "doc-38.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Ils sont renouvelés automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-38.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Chaque alerte contient un lien vers la procédure à suivre."}
+{"source": "doc-38.pdf", "rang": 3, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-39.pdf", "rang": 0, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Le support vÃ©rifie votre identitÃ© par un appel vidÃ©o."}
+{"source": "doc-39.pdf", "rang": 1, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Il n'annule pas une migration de base : celles-ci doivent rester compatibles avec la version prÃ©cÃ©dente."}
+{"source": "doc-39.pdf", "rang": 2, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-17", "texte": "La cause la plus frÃ©quente est un port 80 fermÃ© par une nouvelle rÃ¨gle de pare-feu."}
+{"source": "doc-39.pdf", "rang": 3, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Une seconde copie, chiffrÃ©e, part chaque matin vers le site de Lyon."}
+{"source": "doc-39.pdf", "rang": 4, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Quand le disque est plein, PostgreSQL ne peut plus Ã©crire ses journaux et s'arrÃªte."}
+{"source": "doc-39.pdf", "rang": 5, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-17", "texte": "Une alerte peut Ãªtre mise en silence pendant une intervention, quatre heures au plus."}
+{"source": "doc-40.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-12", "texte": "L'alerte part vers un numéro qui n'est plus utilisé."}
+{"source": "doc-40.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Le déploiement touche 10 % des serveurs pendant 20 minutes."}
+{"source": "doc-40.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Ils sont renouvelés automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-40.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-40.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-12", "texte": "Au-delà de 30 minutes, appelez une seconde personne."}
+{"source": "doc-41.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "La connexion s'établit, mais aucune page ne s'ouvre."}
+{"source": "doc-41.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Au-delà de 30 minutes, appelez une seconde personne."}
+{"source": "doc-41.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Si le taux d'erreur reste sous 1 %, il s'étend à tous."}
+{"source": "doc-42.pdf", "rang": 0, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-14", "texte": "La connexion s'Ã©tablit, mais aucune page ne s'ouvre."}
+{"source": "doc-42.pdf", "rang": 1, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Le responsable peut demander l'accÃ¨s aux dossiers partagÃ©s, jamais Ã  la boÃ®te personnelle."}
+{"source": "doc-42.pdf", "rang": 2, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Il demande 1'accord de l'astreinte et une revue Ã©crite le lendemain."}
+{"source": "doc-42.pdf", "rang": 3, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Ce document dÃ©crit les sauvegardes des serveurs de l'Atelier NumÃ©rique."}
+{"source": "doc-42.pdf", "rang": 4, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Le support vÃ©rifie votre identitÃ© par un appel vidÃ©o."}
+{"source": "doc-42.pdf", "rang": 5, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-14", "texte": "Une alerte part Ã  20 jours, puis chaque jour Ã  partir de 10 jours."}
+{"source": "doc-43.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Vérifiez le nombre de commandes du jour avec l'équipe concernée."}
+{"source": "doc-43.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Ce document décrit les sauvegardes des serveurs de l'Atelier Numérique."}
+{"source": "doc-43.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Les courriels sont conservés 90 jours, puis effacés."}
+{"source": "doc-43.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Il demande l'accord de l'astreinte et une revue écrite le lendemain."}
+{"source": "doc-43.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Une intervention de nuit de plus d'une heure donne une demi-journée de repos."}
+{"source": "doc-44.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Une seconde copie, chiffrée, part chaque matin vers le site de Lyon."}
+{"source": "doc-44.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Le support vérifie votre identité par un appel vidéo."}
+{"source": "doc-44.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Le responsable peut demander l'accès aux dossiers partagés, jamais à la boîte personnelle."}
+{"source": "doc-44.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Une seconde copie, chiffrée, part chaque matin vers le site de Lyon."}
+{"source": "doc-44.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-02", "texte": "Une seconde copie, chiffrée, part chaque matin vers le site de Lyon."}
+{"source": "doc-45.pdf", "rang": 0, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Ils sont renouvelÃ©s automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-45.pdf", "rang": 1, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-18", "texte": "La connexion s'Ã©tablit, mais aucune page ne s'ouvre."}
+{"source": "doc-45.pdf", "rang": 2, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-18", "texte": "DÃ©posez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-45.pdf", "rang": 3, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Le dÃ©ploiement touche 10 % des serveurs pendant 20 minutes."}
+{"source": "doc-46.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-46.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Une intervention de nuit de plus d'une heure donne une demi-journée de repos."}
+{"source": "doc-46.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Une alerte peut être mise en silence pendant une intervention, quatre heures au plus."}
+{"source": "doc-46.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Le responsable peut demander l'accès aux dossiers partagés, jamais à la boîte personnelle."}
+{"source": "doc-46.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Les services internes utilisent notre propre autorité."}
+{"source": "doc-46.md", "rang": 5, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-08", "texte": "Chaque alerte contient un lien vers la procédure à suivre."}
+{"source": "doc-47.pdf", "rang": 0, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-47.pdf", "rang": 1, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Les services internes utilisent notre propre autorité."}
+{"source": "doc-47.pdf", "rang": 2, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "La connexion s'établit, mais aucune page ne s'ouvre."}
+{"source": "doc-47.pdf", "rang": 3, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Quand le disque est plein, PostgreSQL ne peut plus écrire ses journaux et s'arrête."}
+{"source": "doc-47.pdf", "rang": 4, "extracteur": "ocr", "chaine": "7", "ingere_le": "2026-12-05", "texte": "Au-delà de 90 minutes, une alerte part vers l'astreinte."}
+{"source": "doc-48.pdf", "rang": 0, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "La cause la plus frÃ©quente est un port 80 fermÃ© par une nouve1le rÃ¨gle de pare-feu."}
+{"source": "doc-48.pdf", "rang": 1, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "Un Ã©cran, un clavier ou un casque arrive en trois jours."}
+{"source": "doc-48.pdf", "rang": 2, "extracteur": "ocr", "chaine": "8", "ingere_le": "2026-12-15", "texte": "DÃ©clarez le vol au support dans l'heure, mÃªme la nuit."}
+{"source": "doc-49.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Un écran, un clavier ou un casque arrive en trois jours."}
+{"source": "doc-49.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Une alerte part à 20 jours, puis chaque jour à partir de 10 jours."}
+{"source": "doc-49.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Deux personnes sont désignées : une principale et une de secours."}
+{"source": "doc-49.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Le VPN donne accès aux applications internes depuis l'extérieur."}
+{"source": "doc-49.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Deux personnes sont désignées : une principale et une de secours."}
+{"source": "doc-49.md", "rang": 5, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-03", "texte": "Sur un poste personnel, le navigateur affichera donc un avertissement : c'est normal, et ces services ne doivent pas être ouverts depuis un poste personnel."}
+{"source": "doc-50.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Elle demande l'accord de deux personnes de l'exploitation et coupe le service pendant 2 à 3 minutes."}
+{"source": "doc-50.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Ils sont renouvelés automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-50.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Au-delà de 30 minutes, appelez une seconde personne."}
+{"source": "doc-50.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "En cas d'urgence, le support peut le débloquer après avoir rappelé la personne au numéro de l'annuaire."}
+{"source": "doc-50.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-04", "texte": "Sur un poste personnel, le navigateur affichera donc un avertissement : c'est normal, et ces services ne doivent pas être ouverts depuis un poste personnel."}
+{"source": "doc-51.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Le certificat racine est installÃ© sur tous les postes gÃ©rÃ©s."}
+{"source": "doc-51.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "VÃ©rifiez le nombre de commandes du jour avec l'Ã©quipe concernÃ©e."}
+{"source": "doc-51.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Le compte est dÃ©sactivÃ© le soir du dernier jour, Ã  19 h."}
+{"source": "doc-51.md", "rang": 3, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "Ils sont renouvelÃ©s automatiquement, 30 jours avant leur expiration."}
+{"source": "doc-51.md", "rang": 4, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-18", "texte": "VÃ©rifiez ensuite que le nom pointe toujours vers le bon serveur."}
+{"source": "doc-52.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Déclarez le vol au support dans l'heure, même la nuit."}
+{"source": "doc-52.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Interdire l'écriture de sauvegardes sur le volume de la base."}
+{"source": "doc-52.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Une intervention de nuit de plus d'une heure donne une demi-journée de repos."}
+{"source": "doc-52.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-07", "texte": "La connexion s'établit, mais aucune page ne s'ouvre."}
+{"source": "doc-52.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Le déploiement touche 10 % des serveurs pendant 20 minutes."}
+{"source": "doc-53.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-10", "texte": "L'alerte part vers un numéro qui n'est plus utilisé."}
+{"source": "doc-53.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-10", "texte": "L'alerte part vers un numéro qui n'est plus utilisé."}
+{"source": "doc-53.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-10", "texte": "Chaque alerte contient un lien vers la procédure à suivre."}
+{"source": "doc-53.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-10", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-53.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-10", "texte": "Vérifiez ensuite que le nom pointe toujours vers le bon serveur."}
+{"source": "doc-53.md", "rang": 5, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-10", "texte": "Prometheus relève les mesures toutes les 15 secondes."}
+{"source": "doc-54.md", "rang": 0, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Les courriels sont conservÃ©s 90 jours, puis effacÃ©s."}
+{"source": "doc-54.md", "rang": 1, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Les courriels sont conservÃ©s 90 jours, puis effacÃ©s."}
+{"source": "doc-54.md", "rang": 2, "extracteur": "texte", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Si le taux d'erreur reste sous 1 %, il s'Ã©tend Ã  tous."}
+{"source": "doc-55.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-07", "texte": "La connexion s'établit, mais aucune page ne s'ouvre."}
+{"source": "doc-55.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Aucune sauvegarde n'est écrite sur le disque de la base : c'est la leçon de l'incident du 3 mars 2026."}
+{"source": "doc-55.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Le support vérifie votre identité par un appel vidéo."}
+{"source": "doc-55.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Deux personnes sont désignées : une principale et une de secours."}
+{"source": "doc-55.md", "rang": 4, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-07", "texte": "Une intervention de nuit de plus d'une heure donne une demi-journée de repos."}
+{"source": "doc-56.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-56.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Ce document décrit les sauvegardes des serveurs de l'Atelier Numérique."}
+{"source": "doc-56.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Le certificat racine est installé sur tous les postes gérés."}
+{"source": "doc-56.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Sur un poste personnel, le navigateur affichera donc un avertissement : c'est normal, et ces services ne doivent pas être ouverts depuis un poste personnel."}
+{"source": "doc-56.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Au-delà de 30 minutes, appelez une seconde personne."}
+{"source": "doc-56.pdf", "rang": 5, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Sans réponse après 5 minutes, il appelle la personne de secours, puis le responsable après 15 minutes."}
+{"source": "doc-57.pdf", "rang": 0, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "VÃ©rifiez le nombre de commandes du jour avec l'Ã©quipe concernÃ©e."}
+{"source": "doc-57.pdf", "rang": 1, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "Toute requÃªte de plus de 500 millisecondes est enregistrÃ©e."}
+{"source": "doc-57.pdf", "rang": 2, "extracteur": "pdf", "chaine": "8", "ingere_le": "2026-12-16", "texte": "La cause profonde est l'absence de contrÃ´le du numÃ©ro d'astreinte."}
+{"source": "doc-58.pdf", "rang": 0, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Deux personnes sont désignées : une principale et une de secours."}
+{"source": "doc-58.pdf", "rang": 1, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Déposez plainte sous 48 heures : l'assurance le demande."}
+{"source": "doc-58.pdf", "rang": 2, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Une seconde copie, chiffrée, part chaque matin vers le site de Lyon."}
+{"source": "doc-58.pdf", "rang": 3, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Vérifiez ensuite que le nom pointe toujours vers le bon serveur."}
+{"source": "doc-58.pdf", "rang": 4, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Aucun déploiement n'a lieu le vendredi après 15 h, ni la veille d'un jour férié."}
+{"source": "doc-58.pdf", "rang": 5, "extracteur": "pdf", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Le VPN donne accès aux applications internes depuis l'extérieur."}
+{"source": "doc-59.md", "rang": 0, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Si le taux d'erreur reste sous 1 %, il s'étend à tous."}
+{"source": "doc-59.md", "rang": 1, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Le VPN donne accès aux applications internes depuis l'extérieur."}
+{"source": "doc-59.md", "rang": 2, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Prévenez l'astreinte et ouvrez un ticket de priorité 1."}
+{"source": "doc-59.md", "rang": 3, "extracteur": "texte", "chaine": "7", "ingere_le": "2026-12-01", "texte": "Le responsable peut demander l'accès aux dossiers partagés, jamais à la boîte personnelle."}

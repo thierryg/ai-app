@@ -1,0 +1,48 @@
+- terme: Bardeaux
+  anglais: shingles
+  definition: Suites de mots qui se chevauchent, utilisées pour comparer deux textes.
+- terme: Capture de changements
+  anglais: change data capture, CDC
+  definition: Lecture du journal d'une base pour connaître chaque ajout, modification et suppression.
+- terme: Courtier de messages
+  anglais: message broker
+  definition: Service qui garde des messages jusqu'à ce que leur destinataire confirme les avoir traités.
+- terme: Encodage
+  anglais: character encoding
+  definition: Table qui associe des octets à des lettres, comme UTF-8 ou Windows-1252.
+- terme: ETL et ELT
+  anglais: extract, transform, load
+  definition: Transformer les données avant de les charger, ou les charger brutes puis les transformer.
+- terme: Fragment
+  anglais: chunk
+  definition: Morceau de document assez court pour être retrouvé et donné à un modèle.
+- terme: Idempotent
+  anglais: idempotent
+  definition: Se dit d'une opération qu'on peut répéter sans changer le résultat.
+- terme: Indice de Jaccard
+  anglais: Jaccard index
+  definition: Part des éléments communs à deux ensembles, rapportée à tous leurs éléments.
+- terme: Ingestion
+  anglais: ingestion
+  definition: Suite d'étapes qui transforme des fichiers bruts en fragments utilisables.
+- terme: Lignage
+  anglais: data lineage
+  definition: Trace qui relie une donnée à sa source et aux traitements qui l'ont produite.
+- terme: Message empoisonné
+  anglais: poison message
+  definition: Message qui échoue à chaque essai et revient sans fin si rien ne l'arrête.
+- terme: MinHash
+  anglais: MinHash
+  definition: Signature courte d'un texte, qui permet d'estimer l'indice de Jaccard.
+- terme: Parsing
+  anglais: parsing
+  definition: Analyse d'un fichier pour en retrouver le texte et la structure.
+- terme: Pierre tombale
+  anglais: tombstone
+  definition: Trace gardée après une suppression, pour refuser les messages en retard.
+- terme: Quarantaine
+  anglais: dead letter, quarantine
+  definition: Lieu où l'on isole un document refusé, avec le motif du refus.
+- terme: Reconnaissance optique de caractères
+  anglais: optical character recognition, OCR
+  definition: Lecture du texte contenu dans une image.

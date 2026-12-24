@@ -1,0 +1,3 @@
+digraph { rankdir=LR; nodesep=0.25; ranksep=0.5; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+r [label="réponse\nde l'assistant"]; f [label="fragment\nid, titre, lignes 7 à 12"]; d [label="document\nempreinte des octets"]; s [label="fichier d'origine\nsurveillance.md"]; v [label="chaîne\nversion 1", fillcolor="#FBF1EE", color="#C8553D"];
+r->f->d->s; f->v; d->v }

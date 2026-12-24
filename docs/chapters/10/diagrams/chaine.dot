@@ -1,0 +1,3 @@
+digraph { rankdir=TB; nodesep=0.25; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+a [label="1 collecter\nles octets"]; b [label="2 extraire\nle texte"]; c [label="3 nettoyer\nencodage, bruit"]; d [label="4 contrôler\nqualité, secrets"]; e [label="5 dédoublonner"]; f [label="6 découper"]; g [label="7 écrire\navec lignage"]; q [label="quarantaine\nun motif, une source", fillcolor="#FBF1EE", color="#C8553D"];
+{rank=same; a->b->c->d} {rank=same; g->f->e [dir=back]; q} d->e; d->q; b->q; b->g [style=invis]; c->f [style=invis]; a->q [style=invis] }

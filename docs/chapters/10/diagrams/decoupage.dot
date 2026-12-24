@@ -1,0 +1,3 @@
+digraph { rankdir=LR; nodesep=0.2; ranksep=0.7; node [shape=box, style="rounded,filled", fillcolor="#E8EEF5", color="#1D4E89", fontname="Inter", fontsize=14, margin="0.12,0.07"]; edge [color="#5F6C7B", fontname="Inter", fontsize=12];
+p [label="page\n« Surveillance »"]; a [label="40 mots : P1 | boutique inaccessible |", fillcolor="#FBF1EE", color="#C8553D"]; b [label="40 mots : astreinte | 15 minutes | P2…", fillcolor="#FBF1EE", color="#C8553D"]; c [label="section : Surveillance > Priorités\ntableau entier, P1 et 15 minutes"];
+p->a [label="tous les 40 mots"]; p->b; p->c [label="par titre"] }

@@ -1,0 +1,15 @@
+@startuml
+participant "Courtier" as C
+participant "Ouvrier" as O
+database "Base" as B
+C -> O : message, essai 1
+O -> B : écrire, version 2
+B --> O : validé
+note over O #FBF1EE : arrêt brutal
+note over C : 30 s sans accusé
+C -> O : message, essai 2
+O -> B : écrire, version 2
+B --> O : version déjà connue
+O -> C : accusé
+note over C : terminé
+@enduml

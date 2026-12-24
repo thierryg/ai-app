@@ -14,7 +14,8 @@
 | 7 | Chapitre 07 | Terminé, relu en image |
 | 8 | Chapitre 08 | Terminé, relu en image |
 | 9 | Chapitre 09 | Terminé, relu en image |
-| 10 à 32 | Chapitres 10 à 32 | En attente |
+| 10 | Chapitre 10 | Terminé, relu en image |
+| 11 à 32 | Chapitres 11 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -133,6 +134,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Non expliqué** : avec 16 places sur le serveur, 8 clients obtiennent un débit très inférieur à celui de 8 places. Signalé dans le cours.
 - **Non exécuté** : tout fournisseur payant ; Kong, Portkey, Bifrost et les services hébergés, comparés d'après leur documentation.
 - **Hypothèses** : 400 $ d'exploitation mensuelle supposés ; débit mesuré sur une RTX A500, loyer relevé pour une RTX 4090. Prix du 24 décembre 2026.
+
+## Chapitre 10, terminé le 24 décembre 2026
+
+- **Fait** : cours (22 pages), 30 slides de contenu avec notes, 6 exemples, 3 mini-labs, corpus fabriqué (10 documents propres, 10 imparfaits, 2 PDF) réutilisable aux chapitres 11 à 13, workflow NATS, Docling et PostgreSQL en huit nœuds, incident, atelier en Python, Java et Node.js (27 tests communs), vérification, démonstration, incrément 10 du fil rouge. Nouvelle image `cursus-ia/extraction:1` (3 Go, `make images`).
+- **Exécuté** : arrêt brutal entre écriture et accusé, message empoisonné, décodage logique de PostgreSQL 18. Trois extracteurs sur deux pages. Sept découpages sur 30 questions. Sorties des trois langages comparées champ par champ : identiques.
+- **Résultats inattendus, gardés dans le cours** : Tesseract lit « ah » pour « 4 h », Docling « EE » pour « 2 » ; Docling lit la seconde colonne après le tableau ; l'erreur d'OCR traverse tout le workflow sans être arrêtée.
+- **Problème rencontré** : le moteur RapidOCR, choisi par défaut par Docling 2.159.2, ne charge pas son modèle dans notre image (`torch.load`, `weights_only`). Cause non établie. Nous utilisons Tesseract, sans désactiver ce contrôle.
+- **Non exécuté** : Kafka, RabbitMQ, Airbyte, dlt, Debezium, Unstructured, Marker et Tika, comparés d'après leur documentation. Les mesures d'extraction portent sur deux pages seulement.
+- **À noter** : la page de FinePDFs affiche la date du 6 janvier 2025, mais cite des faits d'avril 2025. Seule l'année est reprise dans la bibliographie.
 
 ## Vérifications complétées le 23 décembre 2026
 

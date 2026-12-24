@@ -19,6 +19,7 @@ images:
 	docker build -t cursus-ia/documentation:1 docker/documentation
 	docker build -t cursus-ia/langages:1 docker/langages
 	docker build -t cursus-ia/ia:1 docker/ia
+	docker build -t cursus-ia/extraction:1 docker/extraction
 
 modele:
 	docker compose -f docker/ollama/compose.yaml up -d --wait

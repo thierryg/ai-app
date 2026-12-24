@@ -1,0 +1,13 @@
+@startuml
+state "déposé" as D
+state "indexé" as I
+state "en quarantaine" as Q
+state "supprimé" as X
+[*] --> D
+D --> I : contrôles réussis
+D --> Q : refus motivé
+Q --> D : nouvelle version
+I --> D : nouvelle version
+I --> X : suppression
+X --> D : version plus récente
+@enduml
