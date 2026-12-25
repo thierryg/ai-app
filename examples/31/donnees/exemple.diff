@@ -1,0 +1,11 @@
+diff --git a/remises.py b/remises.py
+--- a/remises.py
++++ b/remises.py
+@@ -1,5 +1,5 @@
+ def moyenne(notes):
+-    if not notes:
+-        return 0
++    """Moyenne des notes."""
+     return sum(notes) / len(notes)
+ 
++API_KEY = "ne-jamais-faire-cela"

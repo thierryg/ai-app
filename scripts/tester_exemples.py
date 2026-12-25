@@ -6,7 +6,7 @@
 Convention : chaque dossier examples/NN/solution/<langage>/ contient un Makefile avec les
 cibles « construire » et « executer ». Les tests de examples/NN/tests/ s'appliquent à tous
 les langages. Tout autre dossier contenant un fichier test_*.py (exemples du cours, outils,
-workflows) est testé aussi. Un dossier marqué « .image-ia », « .image-agents », « .image-durable », « .image-mlops » ou « .image-adaptation » l'est dans cette image. Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
+workflows) est testé aussi. Un dossier marqué « .image-ia », « .image-agents », « .image-durable », « .image-mlops », « .image-adaptation » ou « .image-navigateur » l'est dans cette image. Un faux serveur LLM est fourni par la variable LLM_BASE_URL.
 """
 import argparse
 import concurrent.futures
@@ -22,7 +22,7 @@ import conteneur  # noqa: E402
 RACINE = conteneur.RACINE
 LANGAGES = ("c", "cpp23", "golang", "python3", "rust", "nodejs", "java")
 FRAMEWORKS = ("langgraph", "pydantic_ai", "crewai")               # Chapitre 14 : trois solutions en Python.
-PARTICULIERES = ("ia", "agents", "durable", "mlops", "adaptation")                            # Images demandées par un fichier « .image-NOM ».
+PARTICULIERES = ("ia", "agents", "durable", "mlops", "adaptation", "navigateur")                            # Images demandées par un fichier « .image-NOM ».
 
 
 def tester(dossier):

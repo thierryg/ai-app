@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Compléter\nune ligne"]; b [label="Discuter\ndans l'éditeur"]; c [label="Agir dans\nvotre terminal", fillcolor="#FDF6E8", color="#B8791F"]; d [label="Travailler seul\nà distance", fillcolor="#FDF6E8", color="#B8791F"]; e [label="Relire une\nmodification", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a -> b -> c -> d; 
+ a1 [label="vous validez\nchaque ligne", shape=plaintext, style="", fillcolor=none]; b1 [label="vous validez\nchaque bloc", shape=plaintext, style=""]; c1 [label="vous validez\nles commandes", shape=plaintext, style=""]; d1 [label="vous validez\nle résultat", shape=plaintext, style=""]; e1 [label="il vous\nconseille", shape=plaintext, style=""];
+ {rank=same; a; a1} {rank=same; b; b1} {rank=same; c; c1} {rank=same; d; d1} {rank=same; e; e1}
+ a -> a1 [style=dotted, arrowhead=none]; b -> b1 [style=dotted, arrowhead=none]; c -> c1 [style=dotted, arrowhead=none]; d -> d1 [style=dotted, arrowhead=none]; e -> e1 [style=dotted, arrowhead=none];
+ d -> e [style=invis];
+}

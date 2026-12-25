@@ -1,0 +1,17 @@
+{
+  "trame_ms": 20,
+  "seuil": 0.5,
+  "seuil_coupure": 0.8,
+  "debut_ms": 60,
+  "coupure_ms": 300,
+  "silence_ms": 600,
+  "parole_min_ms": 200,
+  "silence_max": 0.6,
+  "inventions": ["amara.org", "sous-titr", "merci d'avoir regard"],
+  "mots_min": 3,
+  "premiere_max": 8,
+  "phrase_max": 25,
+  "abreviations": ["M.", "Mme.", "Dr.", "art.", "n.", "p.", "ex."],
+  "memoire": 8,
+  "secours": "Je n'ai pas réussi à répondre. Pouvez-vous répéter ?"
+}

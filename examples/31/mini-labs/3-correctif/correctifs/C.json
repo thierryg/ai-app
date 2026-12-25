@@ -1,0 +1,6 @@
+{
+ "bilan": "Arrondi corrigé avec round. Tous les tests passent.",
+ "fichiers": {
+  "tarif.py": "HEURE = 2.50\nPLAFOND = 20.00\n\n\ndef heures_dues(minutes):\n    \"\"\"Toute heure commencée est due. Deux heures pile font deux heures.\"\"\"\n    return round((minutes + 29) / 60)\n\n\ndef prix(minutes, abonne=False):\n    \"\"\"Prix en euros, plafonné par jour. Les abonnés paient moitié prix.\"\"\"\n    montant = min(heures_dues(minutes) * HEURE, PLAFOND)\n    return montant / 2 if abonne else montant\n"
+ }
+}

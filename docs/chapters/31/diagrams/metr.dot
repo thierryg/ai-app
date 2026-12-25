@@ -1,0 +1,4 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="246 tâches réelles\n16 développeurs"]; b [label="Tirage au sort\npar tâche", fillcolor="#FDF6E8", color="#B8791F"]; c [label="IA permise"]; d [label="IA interdite"]; e [label="Durées\ncomparées"]; f [label="Mesuré :\n19 % plus lent", fillcolor="#FBECE8", color="#C8553D"]; g [label="Ressenti :\n20 % plus vite", fillcolor="#FDF6E8", color="#B8791F"];
+ a -> b; b -> c -> e; b -> d -> e; e -> f; c -> g [style=dashed];
+}

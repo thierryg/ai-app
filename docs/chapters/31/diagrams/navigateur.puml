@@ -1,0 +1,25 @@
+@startuml
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+participant "Agent" as A
+participant "Garde" as G
+participant "Navigateur" as N
+participant "Site" as S
+A -> N : que montre la page ?
+N --> A : arbre d'accessibilité
+A -> N : choisir « Durée » = 3
+N --> A : ce n'est pas une liste, utilisez remplir
+A -> N : remplir « Durée » = 3
+A -> G : cliquer « Réserver »
+G -> N : que va-t-il partir ?
+N --> G : plaque, lieu, durée
+alt conforme à la demande
+  G -> N : clic
+  N -> S : envoi
+  S --> A : « Place réservée »
+else différent
+  G --> A : refusé, rien n'est parti
+end
+@enduml

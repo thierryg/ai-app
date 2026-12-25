@@ -33,3 +33,5 @@ examples/*/solution/*/trier
 examples/*/solution/*/relais
 examples/*/solution/*/superviseur
 examples/*/solution/*/veilleur
+examples/*/solution/*/relecteur
+examples/*/solution/*/meneur

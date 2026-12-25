@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ {rank=same; t; r}
+ s [label="Un signalement"]; c [label="Chercher\nle bon endroit"]; l [label="Lire\nle code utile"]; m [label="Modifier\nun extrait exact", fillcolor="#FDF6E8", color="#B8791F"]; t [label="Tester\ndans un bac à sable"]; r [label="Relire l'erreur"]; f [label="Contrôle\nindépendant", fillcolor="#EAF4EC", color="#3C7D4E"];
+ s -> c -> l -> m -> t; t -> r [label="échec"]; r -> l; t -> f [label="réussi"];
+}

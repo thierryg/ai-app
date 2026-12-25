@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ p [label="La même page"]; a [label="Une image\n30 000 octets", fillcolor="#FDF6E8", color="#B8791F"]; b [label="Le HTML\n1 283 caractères"]; c [label="L'arbre d'accessibilité\n665 caractères", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a1 [label="marche partout,\nmême sans HTML", shape=plaintext, style=""]; b1 [label="tout y est,\nle bruit aussi", shape=plaintext, style=""]; c1 [label="rôles et noms,\ncomme un lecteur d'écran", shape=plaintext, style=""];
+ p -> a -> a1; p -> b -> b1; p -> c -> c1;
+}

@@ -1,0 +1,10 @@
+[lundi 14 h 02]  ticket 118   « Deux heures pile, et on m'a compté trois heures. » (un client)
+[lundi 14 h 05]  agent        mission ouverte
+[lundi 14 h 07]  tests        échec,  6 tests
+[lundi 14 h 09]  tests        réussi, 5 tests
+[lundi 14 h 09]  agent        « Défaut corrigé. Tous les tests passent. »
+[lundi 14 h 10]  intégration  feu vert
+[lundi 14 h 31]  relecture    approuvée par Tom, en 40 secondes : « tests verts, petite modification »
+[lundi 15 h 00]  livraison    version 4.2
+[mardi 09 h 12]  ticket 121   « Deux heures pile, et on m'a compté trois heures. » (une autre cliente)
+[mardi 09 h 20]  ticket 118   rouvert

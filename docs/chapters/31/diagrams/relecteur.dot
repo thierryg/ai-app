@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ {rank=same; b; h} {rank=same; c; g} {rank=same; d; f}
+ a [label="1. Lire la\nmodification"]; b [label="2. Écarter,\nmasquer"]; c [label="3. Demander\nau modèle", fillcolor="#FDF6E8", color="#B8791F"]; d [label="4. Vérifier\nla citation"]; e [label="5. Corriger\nle numéro"]; f [label="6. Prouver\npar un test", fillcolor="#EAF4EC", color="#3C7D4E"]; g [label="7. Trier,\nlimiter"]; h [label="8. Une personne\ndécide", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a -> b -> c -> d -> e; e -> f; f -> g [constraint=false]; g -> h [constraint=false];
+ e -> f [style=invis];
+}

@@ -1,0 +1,13 @@
+{
+ "consigne": "Tu relis la modification d'un fichier. Cherche les défauts qui feront échouer le programme ou donneront un résultat faux : cas oublié, condition inversée, borne décalée, erreur avalée, ressource non fermée, entrée non contrôlée.\nLes lignes commençant par + sont ajoutées, celles commençant par - ont disparu, les autres n'ont pas changé.\nPour chaque défaut, donne le numéro de la ligne, recopie cette ligne dans « citation », et décris dans « scenario » une entrée précise et le mauvais résultat qu'elle produit.\nNe commente ni le style, ni les noms, ni ce qui serait mieux ailleurs. Sans défaut certain, rends une liste vide : c'est une bonne réponse.",
+ "schema": {
+  "type": "object", "additionalProperties": false, "required": ["remarques"],
+  "properties": {"remarques": {"type": "array", "maxItems": 5, "items": {
+   "type": "object", "additionalProperties": false, "required": ["ligne", "citation", "probleme", "scenario", "gravite"],
+   "properties": {"ligne": {"type": "integer"}, "citation": {"type": "string"}, "probleme": {"type": "string"}, "scenario": {"type": "string"}, "gravite": {"type": "string", "enum": ["bloquant", "important", "mineur"]}}}}}
+ },
+ "ignorer": ["*.lock", "*.min.js", "docs/*"],
+ "gravite_min": "mineur",
+ "maximum": 5,
+ "jetons": 1500
+}

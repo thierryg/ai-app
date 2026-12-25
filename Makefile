@@ -26,6 +26,10 @@ images:
 	docker build -t cursus-ia/evaluation:1 docker/evaluation
 	docker build -t cursus-ia/mlops:1 docker/mlops
 	docker build -t cursus-ia/adaptation:1 docker/adaptation
+	docker build -t cursus-ia/navigateur:1 docker/navigateur
+
+image-navigateur:
+	docker build -t cursus-ia/navigateur:1 docker/navigateur
 
 modele:
 	docker compose -f docker/ollama/compose.yaml up -d --wait
