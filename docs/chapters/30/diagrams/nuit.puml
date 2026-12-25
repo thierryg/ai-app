@@ -1,0 +1,22 @@
+@startuml
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+participant "Services" as W
+participant "Veilleur" as V
+participant "Astreinte" as H
+participant "Runbook" as R
+W -> V : 3 h 10, la base étouffe
+V -> V : trois relevés anormaux de suite
+V -> V : 3 h 20, un incident, trois services
+V -> V : même cause deux fois de suite
+V -> H : 3 h 25, base, 170 points, et pourquoi
+H -> R : oui
+R -> V : encore anormal ?
+V --> R : oui
+R -> W : un seul geste
+W -> V : nouveaux relevés
+V --> R : comme d'habitude
+R --> H : réparé
+@enduml

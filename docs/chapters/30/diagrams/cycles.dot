@@ -1,0 +1,5 @@
+digraph o { graph [rankdir=LR, nodesep=0.3, ranksep=0.5, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Un logiciel\nen service ?", fillcolor="#FDF6E8", color="#B8791F"]; b [label="Vous entraînez\nun modèle ?", fillcolor="#FDF6E8", color="#B8791F"]; c [label="Un modèle\nde langage ?", fillcolor="#FDF6E8", color="#B8791F"]; d [label="Il agit seul ?", fillcolor="#FDF6E8", color="#B8791F"]; e [label="Plus d'alertes que\nl'équipe n'en lit ?", fillcolor="#FDF6E8", color="#B8791F"];
+ A [label="DevOps\nle socle"]; B [label="+ MLOps\nles données bougent"]; C [label="+ LLMOps\nles réponses varient"]; D [label="+ AgentOps\nles gestes engagent"]; E [label="+ AIOps\nl'IA aide l'équipe", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a->b->c->d->e; {rank=same; a; A} {rank=same; b; B} {rank=same; c; C} {rank=same; d; D} {rank=same; e; E}
+ a->A [label="oui"]; b->B [label="oui"]; c->C [label="oui"]; d->D [label="oui"]; e->E [label="oui"]; }

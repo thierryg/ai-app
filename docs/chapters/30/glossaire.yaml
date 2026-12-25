@@ -1,0 +1,54 @@
+- terme: AIOps
+  anglais: "artificial intelligence for IT operations"
+  definition: "Usage de l'IA pour aider à exploiter un système : détecter, regrouper, chercher la cause, proposer."
+- terme: Anomalie
+  anglais: "anomaly"
+  definition: "Mesure qui s'écarte de l'habitude. Ce n'est pas forcément une panne."
+- terme: Budget d'erreur
+  anglais: "error budget"
+  definition: "Part d'échecs permise par l'objectif, sur une période."
+- terme: Carte des dépendances
+  anglais: "dependency map, topology"
+  definition: "Qui a besoin de qui pour fonctionner."
+- terme: Cause racine
+  anglais: "root cause"
+  definition: "Fait sans lequel l'incident n'aurait pas eu lieu, et sur lequel on peut agir."
+- terme: Corrélation d'alertes
+  anglais: "alert correlation"
+  definition: "Regroupement des alertes qui viennent de la même panne."
+- terme: Écart absolu médian
+  anglais: "median absolute deviation, MAD"
+  definition: "Médiane des écarts à la médiane : une mesure de l'agitation habituelle, que les valeurs folles ne trompent pas."
+- terme: Fatigue d'alerte
+  anglais: "alert fatigue"
+  definition: "Une personne trop souvent dérangée pour rien ne lit plus les alertes."
+- terme: Fenêtre de maintenance
+  anglais: "maintenance window"
+  definition: "Durée annoncée pendant laquelle les alertes d'un service sont tues."
+- terme: Inhibition
+  anglais: "inhibition"
+  definition: "Taire une alerte parce qu'une autre, plus grave, sonne déjà."
+- terme: MTTD
+  anglais: "mean time to detect"
+  definition: "Durée moyenne entre le début d'une panne et sa détection."
+- terme: MTTR
+  anglais: "mean time to restore"
+  definition: "Durée moyenne entre le début d'une panne et le retour du service."
+- terme: Précision
+  anglais: "precision"
+  definition: "Part des alertes qui signalent une vraie panne."
+- terme: Rappel
+  anglais: "recall"
+  definition: "Part des vraies pannes qui ont déclenché une alerte."
+- terme: Runbook
+  anglais: "runbook"
+  definition: "Procédure écrite d'avance pour une panne connue. Exécutable, elle vérifie avant et après le geste."
+- terme: Saisonnalité
+  anglais: "seasonality"
+  definition: "Variation qui revient à la même heure, le même jour ou la même semaine."
+- terme: Télémétrie
+  anglais: "telemetry"
+  definition: "Ce qu'un système dit de lui-même : mesures, journaux, traces, événements."
+- terme: Vitesse de consommation
+  anglais: "burn rate"
+  definition: "Rapport entre les erreurs mesurées et les erreurs permises par l'objectif."

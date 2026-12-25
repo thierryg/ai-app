@@ -1,0 +1,3 @@
+digraph t { graph [rankdir=LR, nodesep=0.3, ranksep=0.5, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Des milliers\nde changements"]; b [label="Règles :\nqui touche à quoi ?", fillcolor="#FDF6E8", color="#B8791F"]; c [label="Quelques\ncentaines"]; d [label="Modèle de langage :\nclasser", fillcolor="#FDF6E8", color="#B8791F"]; e [label="Cinq\npropositions"]; f [label="Une personne\nvérifie", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a->b->c->d->e->f; }

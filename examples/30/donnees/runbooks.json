@@ -1,0 +1,30 @@
+{
+ "RB-12 connexions épuisées": {
+  "si_anormal": ["base", "connexions"],
+  "geste": {"outil": "agrandir_reserve", "cible": "base"},
+  "doit_redevenir_normal": [["base", "connexions"], ["base", "latence"]],
+  "attendre": 900,
+  "echec": "appeler l'astreinte « données », avec ce compte rendu"
+ },
+ "RB-07 disque plein": {
+  "si_anormal": ["stockage", "disque"],
+  "geste": {"outil": "purger", "cible": "stockage"},
+  "doit_redevenir_normal": [["stockage", "disque"], ["stockage", "latence"]],
+  "attendre": 900,
+  "echec": "appeler l'astreinte « données », et ne rien effacer à la main"
+ },
+ "RB-03 file bloquée": {
+  "si_anormal": ["file", "attente"],
+  "geste": {"outil": "redemarrer", "cible": "file"},
+  "doit_redevenir_normal": [["file", "attente"]],
+  "attendre": 900,
+  "echec": "appeler l'astreinte « paiement »"
+ },
+ "RB-05 cache froid": {
+  "si_anormal": ["cache", "erreurs"],
+  "geste": {"outil": "redemarrer", "cible": "cache"},
+  "doit_redevenir_normal": [["cache", "erreurs"]],
+  "attendre": 900,
+  "echec": "appeler l'astreinte « api » : elle sait se passer du cache, plus lentement"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "sante": {"console": "http://127.0.0.1:8122/sante", "prevision": "http://127.0.0.1:8162/sante"},
+ "disques": {"d000": "base"},
+ "previsions": "http://127.0.0.1:8162/previsions",
+ "remediation": "http://127.0.0.1:8165/propositions"
+}

@@ -344,3 +344,53 @@ python3 -m assistant.versions avant.json        # après : « documents.py », e
 - Aucun secret n'entre dans l'empreinte. Un secret court se retrouverait par essais.
 
 **Ce que l'empreinte ne contient pas** : la base documentaire, qui change sans livraison, et le comportement du fournisseur. Pour le second, il faut la sentinelle du chapitre 28.
+
+## Incrément 29 : une proposition devient un geste, ou pas
+
+Dossier `remediation` : le superviseur du chapitre 29, derrière HTTP. Quelqu'un **propose** un geste ; le service juge, agit, vérifie, et défait si la vérification échoue.
+
+```bash
+cd fil-rouge/remediation
+export JETON_AGENT=$(openssl rand -hex 16) JETON_ASTREINTE=$(openssl rand -hex 16)
+PORT=8165 python3 service.py &                       # à blanc : aucune commande n'est lancée
+curl -s http://127.0.0.1:8165/propositions -H "Authorization: Bearer $JETON_AGENT" \
+  -d '{"outil": "redemarrer", "cible": "web-1", "pourquoi": "ne répond plus depuis 3 minutes"}'
+curl -s http://127.0.0.1:8165/accords/1 -H "Authorization: Bearer $JETON_ASTREINTE" -d '{"oui": true, "par": "inès"}'
+curl -s http://127.0.0.1:8165/etat
+```
+
+- **À blanc par défaut.** `A_BLANC=non` lance vraiment les commandes de `commandes.json`, avec les droits du compte qui exécute le service. Ces droits doivent être réglés dans le système, et non ici. Les essais à blanc ont leur propre journal : ils ne comptent pas pour monter d'un niveau.
+- **Deux jetons.** Celui de l'agent propose, celui de l'astreinte approuve, arrête et reprend. Identiques, le service refuse de démarrer.
+- **Niveau 2 au départ** : chaque geste demande un accord. Vingt réussites de suite, puis une personne, pour monter.
+- `superviseur.py` est **copié** du chapitre 29, et un test vérifie qu'il est resté le même.
+- « Arrêter » est classé irréversible : c'est la leçon de l'incident du chapitre.
+
+**Ce que ce service ne sait pas** : qui dépend de la cible. La demande d'accord ne le montre pas encore. Et la vérification ne regarde que le service touché, pas ses voisins.
+
+Le chapitre 30 lui envoie ses propositions.
+
+## Incrément 30 : la plateforme se regarde
+
+Dossier `veille` : le veilleur du chapitre 30, derrière HTTP. Il relève la santé des services, apprend leurs habitudes, regroupe les alertes, cherche la cause, et **propose**. La boucle est fermée : le modèle du chapitre 26 prévoit, la veille relie, le superviseur du chapitre 29 juge, une personne décide.
+
+```bash
+cd fil-rouge/veille
+export JETON_AGENT=…                                 # le même que celui de la remédiation
+export JETON_VEILLE=$(openssl rand -hex 16)
+PORT=8166 PERIODE=300 python3 service.py &
+curl -s http://127.0.0.1:8166/evenements -H "Authorization: Bearer $JETON_VEILLE" \
+  -d '{"changement": "console 5.12 déployée", "service": "console"}'
+curl -s http://127.0.0.1:8166/incidents
+```
+
+| Fichier | Contenu |
+|---|---|
+| `sources.json` | les adresses de santé, le service de prévision, celui de remédiation |
+| `topologie.json` | la carte, les réglages, les maintenances, les gestes connus |
+| `veille.journal` | tous les relevés : relu au démarrage, sinon l'habitude serait perdue |
+
+- **Elle n'exécute rien**, et n'a aucun droit pour le faire. Chaque geste est proposé une fois par incident, avec les raisons pour et contre.
+- **Trois silences de suite** suffisent à donner l'alerte, sans habitude : un service muet n'est normal à aucune heure.
+- **Tout événement extérieur demande un jeton.** Qui invente des alertes finirait par faire redémarrer des services.
+
+**Ce qu'elle ne sait pas** : les jours fériés, et l'heure d'été, qui déplace d'une heure toutes les habitudes. Et personne ne surveille encore la veille elle-même.

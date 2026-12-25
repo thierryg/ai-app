@@ -1,0 +1,14 @@
+UTC       signal                    mesuré   attendu    écart
+02 h 10   boutique latence           200.7     462.3     -7.2
+02 h 10   api latence                 57.6     154.9    -10.2
+02 h 10   recherche latence           91.3     226.6     -9.2
+02 h 10   paiement latence           125.3     303.0    -11.7
+02 h 10   facturation latence        212.1     507.2     -8.1
+02 h 10   base latence                12.4      61.7    -10.9
+02 h 10   stockage latence             4.3      32.2    -17.4
+
+alertes tues par la fenêtre de maintenance : 70
+incident de 03 h 00 à 03 h 55 : 84 alertes, 7 services
+  cause probable : stockage, 130 points
+  action : {'raison': 'aucun runbook pour stockage'}
+astreinte réveillée

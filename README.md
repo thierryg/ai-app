@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 29 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 31 sur 34.
 
 ## Sommaire
 
@@ -66,8 +66,8 @@ make -j4 check                 # lance tous les contrôles
 | 26 | [MLOps : du jeu de données au réentraînement](#chapitre-26) | Expert | 16 h | 9 h | rédigé |
 | 27 | [Fine-tuning et adaptation des modèles](#chapitre-27) | Expert | 14 h | 7 h | rédigé |
 | 28 | [LLMOps : exploiter une application LLM](#chapitre-28) | Expert | 15 h | 9 h | rédigé |
-| 29 | [AgentOps : exploiter des agents autonomes](#chapitre-29) | Expert | 13 h | 7 h | à venir |
-| 30 | [AIOps : l'IA au service de l'exploitation](#chapitre-30) | Expert | 11 h | 6 h | à venir |
+| 29 | [AgentOps : exploiter des agents autonomes](#chapitre-29) | Expert | 13 h | 7 h | rédigé |
+| 30 | [AIOps : l'IA au service de l'exploitation](#chapitre-30) | Expert | 11 h | 6 h | rédigé |
 | 31 | [Agents de développement et pilotage de navigateur](#chapitre-31) | Expert | 10 h | 5 h | à venir |
 | 32 | [IA multimodale : vision, audio, image, vidéo](#chapitre-32) | Expert | 11 h | 6 h | à venir |
 | 33 | [Projet d'ingénierie et soutenance](#chapitre-33) | Expert | 36 h | 16 h | à venir |
@@ -1045,6 +1045,7 @@ Prérequis : Chapitres 13, 18, 20 et 28.
   - 29.4.2 Questions ouvertes (15 min)
   - 29.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Un agent autonome et un incident public
+- **Documents** : [cours](docs/chapters/29/cours.md), [slides](docs/chapters/29/slides.md), [atelier](examples/29/enonce.md), [solution](examples/29/solution/README.md), [vérification](docs/chapters/29/verification.md), [démonstration](docs/chapters/29/demo.md)
 
 <a id="chapitre-30"></a>
 
@@ -1075,6 +1076,7 @@ Prérequis : Chapitres 22, 26 et 29.
   - 30.4.2 Questions ouvertes (15 min)
   - 30.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Un retour d'expérience AIOps, promesses et résultats
+- **Documents** : [cours](docs/chapters/30/cours.md), [slides](docs/chapters/30/slides.md), [atelier](examples/30/enonce.md), [solution](examples/30/solution/README.md), [vérification](docs/chapters/30/verification.md), [démonstration](docs/chapters/30/demo.md)
 
 <a id="partie-8"></a>
 

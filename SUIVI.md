@@ -33,7 +33,9 @@
 | 26 | Chapitre 26 | Terminé, relu en image |
 | 27 | Chapitre 27 | Terminé, relu en image |
 | 28 | Chapitre 28 | Terminé, relu en image |
-| 29 à 32 | Chapitres 29 à 32 | En attente |
+| 29 | Chapitre 29 | Terminé, relu en image |
+| 30 | Chapitre 30 | Terminé, relu en image |
+| 31 et 32 | Chapitres 31 et 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -248,6 +250,24 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 30, terminé le 25 décembre 2026
+
+- **Fait** : cours, slides avec notes, 8 exemples, 3 mini-labs, workflow d'une nuit de panne, incident rejouable (passage à l'heure d'hiver), atelier, veilleur en six langages (28 tests communs), étude du système de Meta (juin 2024). Fil rouge : incrément 30, `fil-rouge/veille`, testé avec les vrais services des incréments 26 et 29.
+- **Mesuré** : 96 semaines simulées. Bonne cause en tête : 14 % en accusant le premier qui crie, 75 % avec la carte, 84 % avec la carte et les changements ; aucun mauvais geste proposé. Avec un vrai modèle de 4 milliards de poids, sur 24 pannes : 20 bonnes causes, autant que nos règles, mais pas les mêmes.
+- **Contrôlé** : 65 défauts semés dans le veilleur, 2 non vus et équivalents.
+- **Simulé** : les onze services, leurs mesures et leurs pannes. Nous avons écrit le parc et le veilleur : les scores disent que la méthode fonctionne, pas ce qu'elle vaudrait ailleurs.
+- **Défaut trouvé en exécutant** : le premier runbook vérifiait un seuil fixe, et ne réparait rien la nuit. Corrigé, et raconté dans le cours.
+- **Non exécuté** : vmanomaly (licence d'entreprise), apprentissage de Grafana Cloud, Ansible, décrits d'après leur documentation ; la démonstration minutée.
+
+## Chapitre 29, terminé le 25 décembre 2026
+
+- **Fait** : cours, slides avec notes, 7 exemples, 3 mini-labs, simulateur de parc et campagnes d'évaluation, incident rejouable, atelier, superviseur d'agent en six langages (21 tests communs), étude de l'incident Replit et SaaStr (juillet 2025). Fil rouge : incrément 29, `fil-rouge/remediation`.
+- **Mesuré avec un vrai modèle de 4 milliards de poids** : 120 missions, deux consignes. Complète 48 sur 60, pressée 32 sur 60. Sur les pannes réparables, égalité (32 sur 40) ; quand il fallait appeler quelqu'un, 16 contre 0 sur 20. Les 120 traces sont dans `examples/29/workflows/simulateur/mesures/`.
+- **Défaut laissé et raconté** : le modèle a baissé la mémoire d'un service sain, et aucune règle du superviseur ne l'interdisait.
+- **Contrôlé** : 54 défauts semés dans le superviseur, tous vus par les tests.
+- **Simulé** : le parc de cinq services, ses pannes, et quatre des cinq agents.
+- **Non exécuté** : Mesa, agentevals, τ-bench et les plateformes d'AgentOps, décrits d'après leur documentation ; la démonstration minutée.
 
 ## Chapitre 28, terminé le 25 décembre 2026
 

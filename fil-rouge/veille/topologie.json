@@ -1,0 +1,10 @@
+{
+ "services": {"web-1": ["console"], "console": ["base", "modele"], "prevision": [], "file": [], "modele": [], "base": []},
+ "reglages": {"seuil": 6, "suite": 3, "minimum": 24, "memoire": 4, "plancher": 0.2, "fenetre": 900, "retard": 900, "marge": 10, "causes": 3},
+ "maintenances": [],
+ "runbooks": [
+  {"nom": "web-1 ne répond plus", "service": "web-1", "alerte": "muet", "outil": "redemarrer"},
+  {"nom": "file ne répond plus", "service": "file", "alerte": "muet", "outil": "redemarrer"},
+  {"nom": "disque de la base bientôt plein", "service": "base", "alerte": "saturation prévue", "outil": "purger"}
+ ]
+}

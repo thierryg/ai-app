@@ -1,0 +1,4 @@
+digraph i { graph [rankdir=LR, nodesep=0.35, ranksep=0.5, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Sauvegarde\ndimanche, 4 h, Paris"]; b [label="En septembre\n= 2 h UTC"]; c [label="Fin octobre\n= 3 h UTC", fillcolor="#FDF6E8", color="#B8791F"];
+ d [label="Fenêtre écrite en UTC :\n2 h, pour toujours", fillcolor="#FBECE8", color="#C8553D"]; e [label="Habitude apprise :\ncharge à 2 h", fillcolor="#FBECE8", color="#C8553D"]; f [label="3 h UTC\n84 alertes", fillcolor="#FBECE8", color="#C8553D"]; g [label="2 h UTC\n« trop calme », 70 alertes", fillcolor="#FBECE8", color="#C8553D"];
+ a->b; a->c; b->d; b->e; c->f; c->g; d->f [label="ne couvre plus"]; e->f; e->g [label="attend encore"]; }

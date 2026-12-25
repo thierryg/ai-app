@@ -1,0 +1,3 @@
+digraph b { graph [rankdir=LR, nodesep=0.4, ranksep=0.7, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ s [label="Services\ndu fil rouge"]; p [label="Prévision\nchapitre 26"]; v [label="Veille\nchapitre 30", fillcolor="#FDF6E8", color="#B8791F"]; r [label="Superviseur\nchapitre 29", fillcolor="#FDF6E8", color="#B8791F"]; h [label="Une personne", fillcolor="#EAF4EC", color="#3C7D4E"];
+ s->v [label="santé"]; s->p [label="disques"]; p->v [label="saturation\nprévue"]; v->r [label="propose,\navec preuves"]; r->h [label="demande"]; h->r [label="oui, non"]; r->s [label="agit, vérifie", constraint=false]; }

@@ -1,0 +1,23 @@
+{
+ "services": {
+  "boutique": ["api", "recherche"],
+  "api": ["paiement", "base", "cache"],
+  "recherche": ["base"],
+  "paiement": ["base", "file"],
+  "facturation": ["file", "base"],
+  "rapports": ["entrepot"],
+  "base": ["stockage"],
+  "file": [],
+  "cache": [],
+  "entrepot": [],
+  "stockage": []
+ },
+ "reglages": {"seuil": 6, "suite": 3, "minimum": 24, "memoire": 4, "plancher": 0.05, "fenetre": 900, "retard": 900, "marge": 10, "causes": 3},
+ "maintenances": [{"nom": "sauvegarde", "services": ["base", "stockage", "recherche", "facturation", "paiement", "api", "boutique"], "debut": 529200, "duree": 3600}],
+ "runbooks": [
+  {"nom": "RB-12 connexions épuisées", "service": "base", "alerte": "connexions", "outil": "agrandir_reserve"},
+  {"nom": "RB-07 disque plein", "service": "stockage", "alerte": "disque", "outil": "purger"},
+  {"nom": "RB-03 file bloquée", "service": "file", "alerte": "attente", "outil": "redemarrer"},
+  {"nom": "RB-05 cache froid", "service": "cache", "alerte": "erreurs", "outil": "redemarrer"}
+ ]
+}
