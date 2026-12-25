@@ -1,0 +1,9 @@
+# Trois pods : web, api, base. Tout le monde peut parler à tout le monde. Fermez, puis n'ouvrez que : dehors → web → api → base.
+# Chacun a aussi besoin du DNS (pods « k8s-app: kube-dns » de l'espace kube-system, port 53). « dehors » est l'espace « entree ».
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: web}
+spec:
+  podSelector: {matchLabels: {app: web}}
+  policyTypes: [Ingress]
+  ingress: [{}]

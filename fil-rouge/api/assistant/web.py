@@ -29,6 +29,10 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(corps)
 
+    def end_headers(self):
+        self.send_header("X-Version", VERSION)                  # Deux versions servent parfois ensemble : qui a répondu ?
+        super().end_headers()
+
     def probleme(self, code, nom, detail, entetes=()):
         """Format d'erreur standard « application/problem+json », RFC 9457."""
         self.repondre(code, {"type": f"/problemes/{nom}", "title": nom, "status": code, "detail": detail},
@@ -36,7 +40,13 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/sante":
-            return self.repondre(200, {"etat": "ok"})
+            return self.repondre(200, {"etat": "ok", "version": VERSION})
+        if self.path == "/pret":                                # « Suis-je utile ? » Sans la base, non. Ce n'est pas une raison de mourir.
+            try:
+                self.assistant.depot.lire("sonde-pret")
+            except Exception:                                   # noqa: BLE001 : quelle que soit la panne, la réponse est la même.
+                return self.probleme(503, "pas-pret", "la base ne répond pas")
+            return self.repondre(200, {"etat": "pret"})
         if self.path == "/v1/souvenirs" and self.souvenirs:
             return self.repondre(200, {"souvenirs": self.souvenirs.lister()})
         trouve = re.fullmatch(r"/v1/questions/([A-Za-z0-9_-]{8,64})", self.path)
@@ -124,6 +134,9 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
 def vue(echange):
     return {"id": echange.cle, "question": echange.question, "reponse": echange.reponse,
             "etat": "en_cours" if echange.reponse is None else "terminee"}
+
+
+VERSION = os.environ.get("VERSION", "dev")
 
 
 class Serveur(http.server.ThreadingHTTPServer):

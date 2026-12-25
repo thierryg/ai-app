@@ -40,4 +40,8 @@ COPY rust-cache /opt/rust-cache
 RUN cd /opt/rust-cache && CARGO_NET_OFFLINE=false cargo fetch && chmod -R a+rwX /opt/cargo /opt/rust-cache
 # SQLite pour C et C++ (chapitre 15). Couche à part, pour ne pas reconstruire les précédentes.
 RUN apt-get update && apt-get install -y --no-install-recommends libsqlite3-dev python3-jsonschema && rm -rf /var/lib/apt/lists/*
+# Helm, pour contrôler le paquet du chapitre 25 sans cluster.
+RUN curl -sSfo /tmp/helm.tgz https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz \
+ && echo "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656  /tmp/helm.tgz" | sha256sum -c - \
+ && tar -xzf /tmp/helm.tgz -C /usr/local/bin --strip-components=1 linux-amd64/helm && rm /tmp/helm.tgz
 WORKDIR /work

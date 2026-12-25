@@ -1,0 +1,2 @@
+digraph i { graph [rankdir=LR, nodesep=0.5, ranksep=1.3, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  a [label="Ancienne copie\nen service, tient la carte", fillcolor="#EAF4EC", color="#3C7D4E"]; n [label="Nouvelle copie\nen attente (Pending)", fillcolor="#FBF1EE", color="#C8553D"]; n->a [label="« j'attends\nta carte »"]; a->n [label="« je pars quand\ntu es prête »"]; }

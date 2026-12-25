@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: service}
+spec:
+  replicas: {{ .Values.copies }}
+  selector: {matchLabels: {app: service}}
+  template:
+    metadata: {labels: {app: service}}
+    spec:
+      containers:
+      - name: service
+        image: "registre.exemple.org/service:{{ .Values.version }}"
+        ports: [{containerPort: 8000}]
+        env: [{name: HOTE, value: {{ .Values.hote | quote }}}]
+        resources: {requests: {cpu: 50m, memory: {{ .Values.memoire }}}, limits: {memory: {{ .Values.memoire }}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: service}
+spec:
+  selector: {app: service}
+  ports: [{port: 80, targetPort: 8000}]

@@ -269,3 +269,22 @@ CONSERVATION_JOURS=7 python3 -m assistant.web        # de 1 à 3650, sinon l'API
 Un oubli de réglage donne trente jours, pas l'éternité. Le code est dans `api/assistant/conservation.py`, les tests dans `api/test_conservation.py`. Ils visent aussi une vraie base, avec `TEST_DATABASE_URL`.
 
 **Ce qui reste ouvert.** Les souvenirs (incrément 15), le journal d'audit de la console (18) et les sauvegardes ont chacun leur durée, à décider. Le dossier complet est dans `examples/24/solution/dossier`.
+
+## Incrément 25 : une plateforme que l'on peut perdre
+
+Compose reste là, pour travailler sur son poste. `deploiement/` ajoute la même plateforme pour Kubernetes :
+
+| Fichier | Rôle |
+|---|---|
+| `plateforme/` | le paquet Helm : API, base, modèle, réseau fermé |
+| `plateforme/versions.json` | les versions servies, écrites par le programme de livraison |
+| `application.yaml` | dit à Argo CD où est le dépôt |
+| `preparer.sh` | l'espace et le secret, jamais dans Git |
+| `lecteur.yaml` | un compte qui regarde sans toucher |
+| `sauver.sh`, `restaurer.sh` | la base, hors du cluster, et le chemin du retour |
+
+L'API gagne une seconde question. `/sante` : « es-tu vivante ? ». `/pret` : « peux-tu travailler ? », donc « ta base répond-elle ? ». Quand la base tombe, on cesse d'envoyer du travail à l'API, on ne la tue pas. Chaque réponse porte aussi `X-Version` : pendant une montée, deux versions servent ensemble, et il faut savoir laquelle a échoué.
+
+**Mesuré** sur le cluster de l'atelier : une montée de version sous trafic, 698 questions servies sur 698 ; un sinistre complet, 151 secondes d'arrêt et 11 secondes de travail perdues.
+
+**Ce qui manque encore.** La base n'a qu'une copie : sept secondes de coupure à chaque redémarrage. Les programmes des incréments 09, 18, 20 et 22 ne sont pas dans le paquet : gateway, console, automate et observation. Le chapitre 33 les y ajoutera.

@@ -1,0 +1,30 @@
+# Les réglages, écrits par des personnes. Aucun secret. Les versions servies sont dans versions.json, qu'une machine peut écrire.
+api:
+  image: cursus.local/fil-rouge-api                            # Toujours nommer le registre : sans lui, le cluster va chercher sur Docker Hub.
+  version: ""                                                   # Vide : appVersion du paquet.
+  copies: 2
+  ressources:
+    requests: {cpu: 50m, memory: 64Mi}                          # Ce que l'on réserve : sert à choisir un nœud.
+    limits: {memory: 256Mi}                                     # Au-delà, le noyau tue le processus.
+  conservationJours: 30
+
+essai:                                                          # Une version nouvelle, sur une petite part du trafic.
+  actif: false
+  version: ""
+  copies: 1
+
+base:
+  image: docker.io/library/postgres:18-alpine
+  secret: base                                                  # Créé hors de Git, voir preparer.sh.
+  taille: 1Gi
+  ressources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {memory: 512Mi}
+
+modele:
+  interne: true                                                 # Un modèle factice dans le cluster. Sinon, une adresse :
+  image: cursus.local/faux-modele:1
+  url: ""
+  nom: faux-llm-1
+
+hote: ""                                                        # Nom de domaine. Vide : tous.

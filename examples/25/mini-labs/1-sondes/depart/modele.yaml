@@ -1,0 +1,21 @@
+# Ce que l'on sait du programme : il charge son modèle en 90 secondes, parfois 110. Il occupe alors 1,2 Gio, et jusqu'à 1,5 en pointe.
+# Il emploie un quart de cœur. Une réponse dure jusqu'à 40 secondes. /vivant répond dès le lancement ; /pret, quand le modèle est chargé.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: modele}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: modele}}
+  template:
+    metadata: {labels: {app: modele}}
+    spec:
+      containers:
+      - name: modele
+        image: cursus.local/modele:3
+        ports: [{name: http, containerPort: 8080}]
+        livenessProbe:
+          httpGet: {path: /pret, port: http}
+          periodSeconds: 10
+          failureThreshold: 3
+        resources:
+          limits: {memory: 1Gi}

@@ -1,0 +1,16 @@
+@startuml
+participant "Clients" as C
+participant "Cluster" as K
+participant "Sauvegardes\n(hors du cluster)" as S
+participant "Git" as G
+C -> K : écritures 1 à 195
+K -> S : sauvegarde (00:54:08)
+C -> K : écritures 196 à 235
+note right : 40 écritures **perdues**\n11 s : la perte réelle (RPO)
+K -[#C8553D]-x K : 00:54:19, la machine est détruite
+K -> G : quel était l'état voulu ?
+G --> K : réseau, API, base vide, modèle
+S -> K : restaurer
+K --> C : 00:56:52, la plateforme répond
+note right : 153 s : l'arrêt réel (RTO)
+@enduml

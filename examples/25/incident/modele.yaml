@@ -1,0 +1,22 @@
+# Le serveur de modèle de la plateforme. Il tourne depuis trois semaines.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: modele-gpu}
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 60
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: modele-gpu}}
+  template:
+    metadata: {labels: {app: modele-gpu}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: modele
+        image: cursus.local/faux-modele:1
+        env: [{name: MODELE, value: qwen-v1}]
+        ports: [{name: http, containerPort: 11434}]
+        readinessProbe: {httpGet: {path: /sante, port: http}, periodSeconds: 1}
+        resources:
+          requests: {cpu: 20m, memory: 32Mi}
+          limits: {memory: 128Mi, nvidia.com/gpu: 1}

@@ -1,0 +1,99 @@
+- terme: Argo CD
+  anglais: "Argo CD"
+  definition: "Programme installé dans un cluster, qui y applique le contenu d'un dépôt Git et corrige les écarts."
+- terme: Canari
+  anglais: "canary release"
+  definition: "Version nouvelle servie à une petite part du trafic, le temps de la juger."
+- terme: Cluster
+  anglais: "cluster"
+  definition: "Ensemble de machines gérées comme une seule par Kubernetes."
+- terme: Deployment
+  anglais: "Deployment"
+  definition: "Objet qui maintient N copies d'une version, et passe d'une version à la suivante."
+- terme: Device plugin
+  anglais: "device plugin"
+  definition: "Programme qui déclare au nœud un matériel particulier, comme une carte graphique."
+- terme: DRA
+  anglais: "dynamic resource allocation"
+  definition: "Façon de demander un matériel en décrivant ses qualités, au lieu de compter des unités."
+- terme: Étiquette
+  anglais: "label"
+  definition: "Couple clé et valeur posé sur un objet. Les objets se retrouvent par leurs étiquettes."
+- terme: Événement
+  anglais: "event"
+  definition: "Message court que Kubernetes attache à un objet : ce qui vient de lui arriver, et pourquoi."
+- terme: GitOps
+  anglais: "GitOps"
+  definition: "Façon d'exploiter où Git décrit l'état voulu, et où un programme l'applique en continu."
+- terme: Helm
+  anglais: "Helm"
+  definition: "Outil qui produit des objets Kubernetes à partir d'un modèle et de valeurs."
+- terme: HorizontalPodAutoscaler
+  anglais: "HorizontalPodAutoscaler"
+  definition: "Objet qui ajuste le nombre de copies selon une mesure."
+- terme: Infrastructure as code
+  anglais: "infrastructure as code"
+  definition: "Description, dans des fichiers versionnés, des machines, réseaux et disques."
+- terme: Ingress
+  anglais: "Ingress"
+  definition: "Objet qui relie une adresse publique à un Service."
+- terme: Interblocage
+  anglais: "deadlock"
+  definition: "Deux programmes attendent chacun que l'autre avance. Aucun n'avancera."
+- terme: K3s
+  anglais: "K3s"
+  definition: "Kubernetes complet et léger, livré en un seul programme."
+- terme: Kubernetes
+  anglais: "Kubernetes"
+  definition: "Système qui maintient des conteneurs dans l'état que l'on a décrit, sur une ou plusieurs machines."
+- terme: Limits
+  anglais: "limits"
+  definition: "Plafond de ressources d'un conteneur. Dépasser la mémoire peut le faire tuer."
+- terme: MIG
+  anglais: "multi-instance GPU"
+  definition: "Découpage d'une carte graphique par le matériel, en parties isolées."
+- terme: NetworkPolicy
+  anglais: "NetworkPolicy"
+  definition: "Objet qui dit quels pods peuvent se parler."
+- terme: Nœud
+  anglais: "node"
+  definition: "Une machine du cluster."
+- terme: Ordonnanceur
+  anglais: "scheduler"
+  definition: "Partie de Kubernetes qui choisit le nœud de chaque pod."
+- terme: Paquet Helm
+  anglais: "chart"
+  definition: "Dossier de modèles et de valeurs, avec une version."
+- terme: Plan de contrôle
+  anglais: "control plane"
+  definition: "Les programmes qui décident dans un cluster : API, ordonnanceur, boucles, mémoire."
+- terme: Pod
+  anglais: "pod"
+  definition: "Plus petit objet lancé par Kubernetes : un ou plusieurs conteneurs, placés ensemble."
+- terme: PodDisruptionBudget
+  anglais: "PodDisruptionBudget"
+  definition: "Nombre de copies à garder debout pendant une maintenance."
+- terme: Réconciliation
+  anglais: "reconciliation"
+  definition: "Comparer sans cesse ce que l'on veut et ce qui est, puis réduire l'écart."
+- terme: Requests
+  anglais: "requests"
+  definition: "Ressources réservées par un conteneur. L'ordonnanceur ne regarde qu'elles."
+- terme: RPO
+  anglais: "recovery point objective"
+  definition: "Quantité de travail, en temps, que l'on accepte de perdre dans un sinistre."
+- terme: RTO
+  anglais: "recovery time objective"
+  definition: "Durée d'arrêt que l'on accepte après un sinistre."
+- terme: Service
+  anglais: "Service"
+  definition: "Nom et adresse fixes devant un ensemble de pods prêts."
+- terme: Sonde
+  anglais: "probe"
+  definition: "Question posée régulièrement à un conteneur : as-tu démarré, es-tu coincé, es-tu prêt ?"
+- terme: StatefulSet
+  anglais: "StatefulSet"
+  definition: "Objet qui maintient des pods numérotés, chacun avec son disque."
+- terme: Teinte
+  anglais: "taint"
+  definition: "Marque d'un nœud qui repousse les pods, sauf ceux qui la tolèrent."

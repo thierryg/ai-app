@@ -1,0 +1,6 @@
+apiVersion: v2
+name: plateforme
+description: La plateforme fil rouge, API, base et modèle
+type: application
+version: 0.25.0                                                 # La version du paquet.
+appVersion: "1.0.0"                                             # La version de l'application, donc de l'image.

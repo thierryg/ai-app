@@ -157,20 +157,21 @@ class Http(Base):
         self.port = self.lancer()
 
     def lancer(self, **env):
-        with socket.socket() as s:
-            s.bind(("127.0.0.1", 0))
-            port = s.getsockname()[1]
-        journal = open(self.donnees / f"audit-{port}", "w")
-        p = subprocess.Popen([*COMMANDE, "http", str(port)], cwd=SOLUTION, env=self.env | env, stderr=journal, stdin=subprocess.DEVNULL)
-        self.addCleanup(journal.close)
-        self.addCleanup(p.wait)
-        self.addCleanup(p.kill)
-        limite = time.time() + 15
+        limite = time.time() + 20
         while time.time() < limite:
-            try:
-                socket.create_connection(("127.0.0.1", port), 1).close()
-                return port
-            except OSError:
+            with socket.socket() as s:
+                s.bind(("127.0.0.1", 0))
+                port = s.getsockname()[1]
+            chemin = self.donnees / f"audit-{port}"
+            journal = open(chemin, "w")
+            p = subprocess.Popen([*COMMANDE, "http", str(port)], cwd=SOLUTION, env=self.env | env, stderr=journal, stdin=subprocess.DEVNULL)
+            self.addCleanup(journal.close)
+            self.addCleanup(p.wait)
+            self.addCleanup(p.kill)
+            # Quelqu'un répond sur ce port, mais est-ce bien nous ? Une suite voisine a pu le prendre avant notre serveur.
+            while time.time() < limite and p.poll() is None:
+                if "prêt" in chemin.read_text(encoding="utf-8", errors="replace"):
+                    return port
                 time.sleep(0.05)
         self.fail("le serveur n'écoute pas")
 

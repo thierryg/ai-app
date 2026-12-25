@@ -1,0 +1,59 @@
+{{- $version := .Values.api.version | default .Chart.AppVersion }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels: {{- include "etiquettes" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.api.copies }}
+  progressDeadlineSeconds: 60
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}      # Jamais moins de copies que prévu.
+  selector: {matchLabels: {app: api, voie: servie}}
+  template:
+    metadata: {labels: {app: api, voie: servie}}
+    spec: {{- include "api" (dict "racine" . "version" $version) | nindent 6 }}
+{{- if .Values.essai.actif }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-essai
+  labels: {{- include "etiquettes" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.essai.copies }}
+  progressDeadlineSeconds: 60
+  selector: {matchLabels: {app: api, voie: essai}}
+  template:
+    metadata: {labels: {app: api, voie: essai}}
+    spec: {{- include "api" (dict "racine" . "version" (required "essai.version est obligatoire" .Values.essai.version)) | nindent 6 }}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  labels: {{- include "etiquettes" . | nindent 4 }}
+spec:
+  selector: {app: api}                                          # Les deux voies : la part de l'essai est sa part des copies.
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  labels: {{- include "etiquettes" . | nindent 4 }}
+spec:
+  rules:
+  - {{ with .Values.hote }}host: {{ . | quote }}
+    {{ end }}http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: api, port: {name: http}}}}]}
+{{- if gt (int .Values.api.copies) 1 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+  labels: {{- include "etiquettes" . | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector: {matchLabels: {app: api, voie: servie}}
+{{- end }}

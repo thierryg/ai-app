@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: modele}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: modele}}
+  template:
+    metadata: {labels: {app: modele}}
+    spec:
+      terminationGracePeriodSeconds: 60                         # Plus long que la plus longue réponse.
+      containers:
+      - name: modele
+        image: cursus.local/modele:3
+        ports: [{name: http, containerPort: 8080}]
+        startupProbe:                                           # Les deux autres sondes se taisent tant que celle-ci n'a pas réussi.
+          httpGet: {path: /pret, port: http}
+          periodSeconds: 5
+          failureThreshold: 36                                  # 5 × 36 = 180 s : le pire démarrage connu, plus une marge.
+        livenessProbe:                                          # « Es-tu coincé ? »
+          httpGet: {path: /vivant, port: http}
+          periodSeconds: 10
+          failureThreshold: 3
+        readinessProbe:                                         # « Puis-je t'envoyer du travail ? »
+          httpGet: {path: /pret, port: http}
+          periodSeconds: 3
+        lifecycle: {preStop: {sleep: {seconds: 5}}}             # Le temps que tous les relais apprennent le départ.
+        resources:
+          requests: {cpu: 250m, memory: 1500Mi}
+          limits: {memory: 2Gi}

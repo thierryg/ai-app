@@ -1,0 +1,3 @@
+digraph b { graph [rankdir=LR, nodesep=0.4, ranksep=0.55, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=15, margin="0.14,0.08"]; edge [color="#5F6C7B", fontname="Inter", fontsize=13];
+  v [label="Ce que je veux\n« 3 copies »", fillcolor="#EAF4EC", color="#3C7D4E"]; c [label="Comparer"]; a [label="Agir\ncréer, retirer, corriger"]; r [label="Ce qui est\n« 2 copies »", fillcolor="#FDF6E8", color="#B8791F"];
+  v->c; r->c [label="regarder", dir=forward]; c->a [label="écart"]; a->r [label="  puis recommencer, sans fin"]; {rank=same; v; r;} }

@@ -1,0 +1,40 @@
+# Tout est fermé. Ensuite, on ouvre un chemin à la fois.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: tout-fermer}
+spec: {podSelector: {}, policyTypes: [Ingress, Egress]}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: api}
+spec:
+  podSelector: {matchLabels: {app: api}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+  - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {app.kubernetes.io/name: traefik}}}]
+    ports: [{port: http}]
+  egress:
+  - to: [{podSelector: {matchLabels: {app: base}}}]
+    ports: [{port: sql}]
+  {{- if .Values.modele.interne }}
+  - to: [{podSelector: {matchLabels: {app: modele}}}]
+    ports: [{port: http}]
+  {{- end }}
+  - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}]
+    ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: base}
+spec:
+  podSelector: {matchLabels: {app: base}}
+  policyTypes: [Ingress]
+  ingress: [{from: [{podSelector: {matchLabels: {app: api}}}], ports: [{port: sql}]}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: modele}
+spec:
+  podSelector: {matchLabels: {app: modele}}
+  policyTypes: [Ingress]
+  ingress: [{from: [{podSelector: {matchLabels: {app: api}}}], ports: [{port: http}]}]

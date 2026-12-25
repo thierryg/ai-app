@@ -1,0 +1,33 @@
+$ kubectl -n incident get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+modele-gpu-64c4477d86-vzcbx   1/1     Running   0          66s
+modele-gpu-7f5d8bfc7c-8qzcw   0/1     Pending   0          61s
+
+$ kubectl -n incident describe pod modele-gpu-…   (la nouvelle copie, fin)
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  60s   default-scheduler  0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+
+$ kubectl -n incident get deployment modele-gpu -o jsonpath=…conditions
+Available=True MinimumReplicasAvailable: Deployment has minimum availability.
+Progressing=False ProgressDeadlineExceeded: ReplicaSet "modele-gpu-7f5d8bfc7c" has timed out progressing.
+
+$ kubectl describe node k3s   (extrait)
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                390m (9%)   0 (0%)
+  memory             460Mi (7%)  1450Mi (24%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+  nvidia.com/gpu     1           1
+
+$ kubectl -n incident get events --sort-by=.lastTimestamp
+62s         Normal    Created             pod/modele-gpu-64c4477d86-vzcbx    Container created
+62s         Normal    Started             pod/modele-gpu-64c4477d86-vzcbx    Container started
+62s         Warning   Unhealthy           pod/modele-gpu-64c4477d86-vzcbx    Readiness probe failed: Get "http://10.42.0.68:11434/sante": dial tcp 10.42.0.68:11434: connect: connection refused
+61s         Normal    SuccessfulCreate    replicaset/modele-gpu-7f5d8bfc7c   Created pod: modele-gpu-7f5d8bfc7c-8qzcw
+61s         Normal    ScalingReplicaSet   deployment/modele-gpu              Scaled up replica set modele-gpu-7f5d8bfc7c from 0 to 1

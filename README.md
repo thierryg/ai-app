@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 25 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 26 sur 34.
 
 ## Sommaire
 
@@ -62,7 +62,7 @@ make -j4 check                 # lance tous les contrôles
 | 22 | [Observabilité des LLM et des agents](#chapitre-22) | Expert | 11 h | 6 h | rédigé |
 | 23 | [Sécurité des applications agentiques](#chapitre-23) | Expert | 15 h | 8 h | rédigé |
 | 24 | [Gouvernance, conformité et gestion des risques](#chapitre-24) | Expert | 8 h | 3 h | rédigé |
-| 25 | [Déploiement, CI/CD, Kubernetes et GPU](#chapitre-25) | Expert | 15 h | 8 h | à venir |
+| 25 | [Déploiement, CI/CD, Kubernetes et GPU](#chapitre-25) | Expert | 15 h | 8 h | rédigé |
 | 26 | [MLOps : du jeu de données au réentraînement](#chapitre-26) | Expert | 16 h | 9 h | à venir |
 | 27 | [Fine-tuning et adaptation des modèles](#chapitre-27) | Expert | 14 h | 7 h | à venir |
 | 28 | [LLMOps : exploiter une application LLM](#chapitre-28) | Expert | 15 h | 9 h | à venir |
@@ -903,6 +903,7 @@ Prérequis : Chapitres 03, 05, 22 et 23.
   - 25.4.2 Questions ouvertes (15 min)
   - 25.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Une panne Kubernetes documentée
+- **Documents** : [cours](docs/chapters/25/cours.md), [slides](docs/chapters/25/slides.md), [atelier](examples/25/enonce.md), [solution](examples/25/solution/README.md), [vérification](docs/chapters/25/verification.md), [démonstration](docs/chapters/25/demo.md)
 
 <a id="partie-7"></a>
 

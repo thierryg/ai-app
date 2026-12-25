@@ -29,7 +29,8 @@
 | 22 | Chapitre 22 | Terminé, relu en image |
 | 23 | Chapitre 23 | Terminé, relu en image |
 | 24 | Chapitre 24 | Terminé, relu en image |
-| 25 à 32 | Chapitres 25 à 32 | En attente |
+| 25 | Chapitre 25 | Terminé, relu en image |
+| 26 à 32 | Chapitres 26 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -244,6 +245,16 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 25, terminé le 25 décembre 2026
+
+- **Fait** : cours (25 pages), 41 slides de contenu avec notes, 6 exemples, 3 mini-labs, workflow de livraison progressive, incident rejouable, atelier, petit opérateur GitOps en six langages (26 tests communs), étude de l'incident d'OpenAI du 11 décembre 2024. Fil rouge : incrément 25, `fil-rouge/deploiement`, sonde `/pret` et en-tête `X-Version`.
+- **Exécuté** sur un vrai K3s 1.37.4 dans une machine virtuelle QEMU, sans conteneur privilégié : Argo CD 3.6.7, Helm 4.3.3, montée sous trafic (698 questions sur 698), retrait automatique d'une version piégée en 19 s, sinistre complet (151 s, puis 124 s), réseau fermé vérifié, droits vérifiés, secrets chiffrés au repos.
+- **Image modifiée** : Helm ajouté à `cursus-ia/langages:1`, avec son empreinte.
+- **Défauts trouvés en exécutant** : image sans nom de registre, cherchée sur Docker Hub ; opérateur qui plantait si l'espace manquait (corrigé) ; quantité `0.02` rangée en `20m`, réparée sans fin (laissée exprès, et expliquée).
+- **Simulé** : la carte graphique, déclarée sur le nœud sans exister. Le comportement de l'ordonnanceur est réel, l'usage de la carte ne l'est pas. Les exemples 03 et 04 sont des simulations.
+- **Test du chapitre 16 rendu fiable** : il pouvait parler au serveur d'une suite voisine, qui avait pris son port. Vu une fois, en Java, pendant un contrôle en parallèle.
+- **Non exécuté** : Flux, Kustomize, Argo Rollouts, Velero, OpenTofu, GPU Operator, MIG, DRA, Gateway API, décrits d'après leur documentation ; plusieurs nœuds et haute disponibilité ; la démonstration minutée.
 
 ## Chapitre 24, terminé le 25 décembre 2026
 

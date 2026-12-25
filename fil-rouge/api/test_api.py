@@ -96,6 +96,29 @@ class Flux(unittest.TestCase):
                           {"Idempotency-Key": "cle-0001", "Accept": "text/event-stream"})
         return connexion.getresponse()
 
+    def test_vivant_mais_pas_pret(self):
+        """La base tombe : on ne redémarre pas l'API, on cesse de lui envoyer du travail."""
+        serveur = web.creer(self.assistant)
+        threading.Thread(target=serveur.serve_forever, args=(0.02,), daemon=True).start()
+        self.addCleanup(serveur.server_close)
+        self.addCleanup(serveur.shutdown)
+
+        def code(chemin):
+            c = http.client.HTTPConnection("127.0.0.1", serveur.server_port, timeout=5)
+            c.request("GET", chemin)
+            try:
+                return c.getresponse().status
+            finally:
+                c.close()
+        self.assertEqual((code("/sante"), code("/pret")), (200, 200))
+        with urllib.request.urlopen(f"http://127.0.0.1:{serveur.server_port}/sante", timeout=5) as r:
+            self.assertEqual(r.headers["X-Version"], "dev")
+
+        def en_panne(_):
+            raise OSError("base absente")
+        self.depot.lire = en_panne
+        self.assertEqual((code("/sante"), code("/pret")), (200, 503))
+
     def test_le_flux_complet_est_enregistre_puis_rejoue(self):
         self.assertEqual(list(self.assistant.demander_en_flux("cle-0001", "Q ?")), ["Réponse ", "à Q ?"])
         self.assertEqual(list(self.assistant.demander_en_flux("cle-0001", "Q ?")), ["Réponse à Q ?"])

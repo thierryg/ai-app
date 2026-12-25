@@ -1,0 +1,4 @@
+version: "2.0.4"
+copies: 3
+hote: www.exemple.org
+memoire: 512Mi

@@ -12,6 +12,13 @@ paths:
       summary: Indique que le processus répond
       responses:
         "200": {description: Le service répond}
+  /pret:
+    get:
+      operationId: lirePret
+      summary: Indique que le service peut travailler, donc que sa base répond
+      responses:
+        "200": {description: Prêt}
+        "503": {description: La base ne répond pas}
   /v1/questions:
     post:
       operationId: poserQuestion

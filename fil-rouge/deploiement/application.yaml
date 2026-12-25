@@ -1,0 +1,16 @@
+# Le seul objet que l'on crée à la main. Il dit à Argo CD où est la vérité.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: plateforme, namespace: argocd}
+spec:
+  project: default
+  source:
+    repoURL: git://10.0.2.2:8153/plateforme                     # Votre dépôt. 10.0.2.2 : votre poste, vu de la machine virtuelle.
+    targetRevision: main
+    path: plateforme
+    helm: {valueFiles: [values.yaml, versions.json]}            # Le second l'emporte. Helm lit le JSON : c'est du YAML.
+  destination: {server: https://kubernetes.default.svc, namespace: plateforme}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}                    # Retirer ce qui n'est plus dans Git, annuler ce qui change ailleurs.
+    syncOptions: [ServerSideApply=true]
+    retry: {limit: 5, backoff: {duration: 5s, factor: 2, maxDuration: 1m}}
