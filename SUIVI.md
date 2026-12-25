@@ -37,7 +37,7 @@
 | 30 | Chapitre 30 | Terminé, relu en image |
 | 31 | Chapitre 31 | Terminé, relu en image |
 | 32 | Chapitre 32 | Terminé, relu en image |
-| 33 | Projet et assemblage | En attente |
+| 33 | Projet et assemblage | Terminé, relu en image |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
 ## Décisions de la phase 0
@@ -251,6 +251,14 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 33 et assemblage, terminés le 25 décembre 2026
+
+- **Fait** : cours, slides avec notes, 6 exemples, huit documents modèles et trois exemples réels, énoncé des 24 ateliers, grille de notation, évaluation en quatre séances, juge de recette en six langages (29 tests communs, 66 défauts semés, tous vus après deux tests ajoutés), recette complète depuis un clone neuf, incident surprise, incident fondé sur nos propres sorties. Fil rouge : incrément 33.
+- **Défauts trouvés dans le fil rouge par la recette, et corrigés** : base arrêtée ou gelée, l'utilisateur ne recevait rien ; modèle très lent, il attendait 25 secondes.
+- **Mesuré** : clone neuf, images en cache, démarrage en 6 s ; la première fois, 1 min 49 ; 95 % des réponses en 0,33 s avec un modèle factice de 300 ms ; six pannes, une réponse en 8,0 s au pire ; verdict « recevable ».
+- **Assemblage** : glossaire général et bibliographie entière à la fin du PDF complet, glossaires rangés sans tenir compte des accents, toutes les adresses vérifiées, reconstruction complète depuis un clone neuf.
+- **Limites** : la recette juge la plateforme avec un modèle factice, pas la qualité des réponses. Le paquet Helm avec gateway est rendu et contrôlé, pas installé sur un cluster ; console, automate et observation n'y sont pas. Si la base tombe pendant une réponse, la clé d'idempotence reste « en cours ». Les images de base des services du fil rouge sont épinglées au correctif près ; celles des outils lourds (`python:3.13-slim`) et de quelques bacs à sable, à la version mineure seulement. Des tests de délai échouent parfois quand le poste est très chargé, et passent relancés seuls (Java des chapitres 02, 06 et 08, passerelle du chapitre 16).
 
 ## Chapitre 32, terminé le 25 décembre 2026
 

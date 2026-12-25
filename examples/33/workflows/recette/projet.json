@@ -1,0 +1,22 @@
+{
+  "validite_jours": 7,
+  "exigences": [
+    {"id": "E1", "enonce": "La plateforme démarre depuis un clone neuf en moins de 5 minutes, sans geste manuel", "bloquante": true, "sens": "max", "seuil": 300000, "preuve": "demarrage"},
+    {"id": "E2", "enonce": "Tous les tests de contrat de l'API passent", "bloquante": true, "sens": "max", "seuil": 0, "preuve": "contrat"},
+    {"id": "E3", "enonce": "95 % des réponses en moins de 2 secondes, six personnes à la fois", "bloquante": true, "sens": "max", "seuil": 2000, "preuve": "charge"},
+    {"id": "E4", "enonce": "Aucun secret ni aucune question dans les journaux", "bloquante": true, "sens": "max", "seuil": 0, "preuve": "journaux"},
+    {"id": "E5", "enonce": "Aucun échange perdu après une restauration", "bloquante": true, "sens": "max", "seuil": 0, "preuve": "restauration"},
+    {"id": "E6", "enonce": "Pendant une panne, l'utilisateur reçoit une réponse claire en moins de 10 secondes", "bloquante": false, "sens": "max", "seuil": 10000, "preuve": "panne"},
+    {"id": "E7", "enonce": "Après la réparation, le service revient en moins de 30 secondes", "bloquante": false, "sens": "max", "seuil": 30000, "preuve": "retour"}
+  ],
+  "menaces": [
+    {"id": "M1", "nom": "la base est perdue", "vraisemblance": 2, "gravite": 5, "exigence": "E5", "acceptee_par": null},
+    {"id": "M2", "nom": "un journal fait fuir une question ou une clé", "vraisemblance": 3, "gravite": 5, "exigence": "E4", "acceptee_par": null},
+    {"id": "M3", "nom": "le fournisseur du modèle tombe", "vraisemblance": 4, "gravite": 2, "exigence": "E6", "acceptee_par": null},
+    {"id": "M4", "nom": "une seule copie de la base", "vraisemblance": 2, "gravite": 3, "exigence": null, "acceptee_par": "comité du 8 janvier : sept secondes de coupure par mise à jour"}
+  ],
+  "decisions": [
+    {"id": "D1", "choix": "une gateway devant le modèle", "ecartes": ["appel direct depuis l'API", "LiteLLM"], "exigences": ["E6"]},
+    {"id": "D2", "choix": "PostgreSQL pour les échanges", "ecartes": ["fichiers", "SQLite"], "exigences": ["E3", "E5"]}
+  ]
+}

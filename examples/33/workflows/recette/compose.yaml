@@ -1,0 +1,62 @@
+# La plateforme du fil rouge, réduite à son chemin principal : API, gateway, modèle factice, base. Pour la recette, jamais pour servir.
+name: cursus-recette
+services:
+  base:
+    image: postgres:18.7-alpine3.24
+    environment: {POSTGRES_USER: assistant, POSTGRES_PASSWORD: "${MOT_DE_PASSE:?lancez passer.py}"}
+    volumes: ["donnees:/var/lib/postgresql"]
+    networks: [recette]
+    healthcheck: {test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "assistant"], interval: 1s, retries: 40}
+
+  modele:
+    build:
+      context: ../../../../outils/faux-llm
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY faux_llm.py /faux_llm.py
+        USER 65534:65534
+    command: ["python3", "-u", "/faux_llm.py", "--hote", "0.0.0.0", "--port", "11434", "--latence", "${LATENCE:-300}"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    networks: [recette]
+    healthcheck: &sonde {test: ["CMD", "python3", "-c", "import os, urllib.request as u; u.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '11434') + '/sante', timeout=2)"], interval: 1s, retries: 30}
+
+  gateway:
+    build:
+      context: .
+      additional_contexts: {atelier: ../../../09/solution/python3}
+      dockerfile_inline: |
+        FROM python:3.14.11-slim-trixie
+        COPY --from=atelier gateway.py /gateway.py
+        COPY gateway.json /config.json
+        USER 65534:65534
+        CMD ["python3", "-u", "/gateway.py", "/config.json"]
+    environment: {HOTE: 0.0.0.0, PORT: "8100"}
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    networks: [recette]
+    healthcheck: *sonde
+
+  api:
+    build: ../../../../fil-rouge/api
+    environment:
+      PORT: "8000"
+      VERSION: ${VERSION:-dev}
+      LLM_BASE_URL: http://gateway:8100/v1
+      LLM_MODEL: assistant
+      LLM_API_KEY: ${CLE:-cle-fil-rouge-locale}
+      DATABASE_URL: postgresql://assistant:${MOT_DE_PASSE}@base/assistant
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:${PORT_API:-8171}:8000"]
+    networks: [recette]
+    depends_on: {base: {condition: service_healthy}, modele: {condition: service_healthy}, gateway: {condition: service_healthy}}
+    healthcheck: *sonde
+
+volumes: {donnees: {}}
+networks:
+  recette:
+    ipam: {config: [{subnet: "${RESEAU_RECETTE:-10.214.5.32/28}"}]}

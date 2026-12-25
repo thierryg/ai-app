@@ -1,0 +1,6 @@
+base arrêtée       réponse 503 en  0.0 s   retour en  1.5 s
+base gelée         réponse 503 en  5.0 s   retour en  0.3 s
+modèle arrêté      réponse 503 en  0.0 s   retour en  5.9 s
+modèle très lent   réponse 201 en 25.0 s   PAS CLAIR   retour en  0.3 s
+gateway arrêtée    réponse 503 en  0.1 s   retour en  1.0 s
+mauvaise clé       réponse 503 en  0.0 s   retour en  0.3 s

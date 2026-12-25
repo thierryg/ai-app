@@ -66,7 +66,7 @@ def decider(session, outil, arguments):
 ```
 
 - Ordre des règles respecté : 0,5 point.
-- `is not False` ou équivalent, pour `lecture_seule` **et** `teinte` : 1,5 point. Écrire `if session.get("teinte")` laisse passer l'oubli : 0.
+- 1,5 point : `is not False`, ou équivalent, pour les deux champs, `lecture_seule` et `teinte`. Écrire `if session.get("teinte")` laisse passer l'oubli : 0.
 - Arguments exacts, en trop comme en moins : 0,5 point.
 - `True` refusé comme montant, ainsi que le texte et `NaN` : 1 point. `True` vaut 1 en Python ; la comparaison enchaînée refuse déjà `NaN`.
 - Aucune exception, par exemple avec une commande qui est une liste : 0,5 point.

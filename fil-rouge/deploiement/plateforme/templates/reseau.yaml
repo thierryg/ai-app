@@ -16,7 +16,10 @@ spec:
   egress:
   - to: [{podSelector: {matchLabels: {app: base}}}]
     ports: [{port: sql}]
-  {{- if .Values.modele.interne }}
+  {{- if .Values.gateway.actif }}
+  - to: [{podSelector: {matchLabels: {app: gateway}}}]
+    ports: [{port: http}]
+  {{- else if .Values.modele.interne }}
   - to: [{podSelector: {matchLabels: {app: modele}}}]
     ports: [{port: http}]
   {{- end }}
@@ -37,4 +40,23 @@ metadata: {name: modele}
 spec:
   podSelector: {matchLabels: {app: modele}}
   policyTypes: [Ingress]
+  ingress: [{from: [{podSelector: {matchLabels: {app: {{ ternary "gateway" "api" .Values.gateway.actif }}}}}], ports: [{port: http}]}]
+{{- if .Values.gateway.actif }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: gateway}
+spec:
+  podSelector: {matchLabels: {app: gateway}}
+  policyTypes: [Ingress, Egress]
   ingress: [{from: [{podSelector: {matchLabels: {app: api}}}], ports: [{port: http}]}]
+  egress:
+  {{- if .Values.modele.interne }}
+  - to: [{podSelector: {matchLabels: {app: modele}}}]
+    ports: [{port: http}]
+  {{- else }}
+  - ports: [{port: 443, protocol: TCP}]                         # Un fournisseur extérieur : la seule porte vers Internet de toute la plateforme.
+  {{- end }}
+  - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}]
+    ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+{{- end }}

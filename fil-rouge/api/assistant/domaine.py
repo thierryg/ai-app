@@ -26,6 +26,10 @@ class ModeleIndisponible(ErreurMetier):
     pass
 
 
+class StockageIndisponible(ErreurMetier):
+    pass
+
+
 @dataclass(frozen=True)
 class Echange:
     cle: str

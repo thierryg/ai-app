@@ -5,7 +5,7 @@ Voir trois frameworks travailler de l'intérieur : un graphe qui avance, un type
 # Préparation
 
 - Moteur démarré avec `servir 4b-q4_k_m -c 12288 -np 2 --reasoning-budget 0`.
-- Page d'accord démarrée, dossier `examples/14/workflows/accord`, ouverte sur `http://127.0.0.1:8115`.
+- La page d'accord (`examples/14/workflows/accord`) est démarrée. Ouvrez-la à l'adresse <http://127.0.0.1:8115>.
 - Un terminal ouvert dans l'image des frameworks : `docker run --rm -it cursus-ia/agents:1 bash`, avec les exemples copiés.
 - Les requêtes relevées, ouvertes dans un éditeur : `examples/14/donnees/requetes.jsonl`.
 

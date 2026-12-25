@@ -5,6 +5,7 @@ son nombre de pages, la seconde lui attribue sa place dans une numérotation con
 que si leur contenu ou leur première page a changé.
 """
 import concurrent.futures
+import hashlib
 import json
 import re
 import sys
@@ -17,10 +18,33 @@ ORDRE = ("cours", "slides", "atelier", "solution", "verification", "corrige", "d
 COURT = {"cours": "Cours", "slides": "Slides", "atelier": "Atelier", "solution": "Solution", "verification": "Vérif.", "corrige": "Corrigé", "demo": "Démo"}
 
 
+def annexes(chapitres):
+    """Le glossaire de tous les chapitres, puis toute la bibliographie. Un mot qui a deux sens garde ses deux définitions."""
+    import yaml
+    termes = {}
+    for c in chapitres:
+        fichier = RACINE / f"docs/chapters/{c['numero']:02d}/glossaire.yaml"
+        for e in yaml.safe_load(fichier.read_text()) if fichier.exists() else []:
+            sens = termes.setdefault(e["terme"].lower(), {"terme": e["terme"], "sens": {}})["sens"]
+            sens.setdefault((e.get("anglais") or "", e["definition"]), []).append(f"{c['numero']:02d}")
+    lignes = []
+    for t in sorted(termes.values(), key=lambda t: build_pdf.alphabetique(t["terme"])):
+        lignes.append(f"**{t['terme']}**")
+        lignes += [f":   {definition}" + (f" *{anglais}*," if anglais else "") + f" chapitre{'s' if len(n) > 1 else ''} {', '.join(n)}."
+                   for (anglais, definition), n in t["sens"].items()]
+        lignes.append("")
+    bib = (RACINE / "docs/bibliography/references.bib").read_text()
+    return (f"---\nnocite: '@*'\n---\n\n<!-- {hashlib.sha256(bib.encode()).hexdigest()} -->\n\n# Glossaire général\n\n"
+            f"{len(termes)} termes, avec le mot anglais et le chapitre qui les définit. Un même mot peut avoir plusieurs sens.\n\n"
+            + "\n".join(lignes) + "\n")
+
+
 def sommaire(cursus, documents, debuts):
     """Une ligne par chapitre : la longueur du sommaire ne change pas quand on ajoute un chapitre."""
     chapitres = {}
     for document, debut in zip(documents, debuts):
+        if document["genre"] == "annexes":
+            continue
         chapitres.setdefault(document["titre"], {})[document["genre"]] = f"[{debut + 1}](https://sommaire.invalid/{document['cle']})"
     genres = [g for g in ORDRE if any(g in c for c in chapitres.values())]
     lignes = [f"Ce document réunit les {len(chapitres)} chapitres rédigés du cursus. "
@@ -28,6 +52,7 @@ def sommaire(cursus, documents, debuts):
               "| Chapitre | " + " | ".join(COURT[g] for g in genres) + " |",
               "|" + "|".join(["--------------------"] + ["----"] * len(genres)) + "|"]
     lignes += [f"| {titre.removeprefix('Chapitre ')} | " + " | ".join(c.get(g, "") for g in genres) + " |" for titre, c in chapitres.items()]
+    lignes += ["", f"Glossaire général et bibliographie : page [{debuts[-1] + 1}](https://sommaire.invalid/annexes)."]
     return "\n".join(lignes) + "\n"
 
 
@@ -44,6 +69,10 @@ def assembler(cursus, chapitres, public, forcer):
                                   "titre": f"Chapitre {numero} · {c['titre']}"})
     travail = RACINE / "build/complet"
     travail.mkdir(parents=True, exist_ok=True)
+    source = travail / "annexes.md"
+    source.write_text(annexes(chapitres))
+    build_pdf.SYLLABUS["annexes"] = "Glossaire et bibliographie"
+    documents.append({"cle": "annexes", "genre": "annexes", "numero": None, "source": source, "titre": "Annexes"})
     fichier_etat = travail / "etat.json"
     etat = json.loads(fichier_etat.read_text()) if fichier_etat.exists() else {}
 
@@ -93,7 +122,7 @@ def assembler(cursus, chapitres, public, forcer):
         sortie.append(str(travail / f"{document['cle']}.pdf"), import_outline=False)
         if i == 0 or documents[i - 1]["numero"] != document["numero"]:
             parent = sortie.add_outline_item(document["titre"], debut, bold=True)
-        element = sortie.add_outline_item(TYPES[document["genre"]][2], debut, parent=parent)
+        element = sortie.add_outline_item(TYPES[document["genre"]][2], debut, parent=parent) if document["numero"] else parent
         lecteur = pypdf.PdfReader(travail / f"{document['cle']}.pdf")
         for signet in lecteur.outline:  # Premier niveau seulement : les sections du document.
             if not isinstance(signet, list):

@@ -366,7 +366,7 @@ Hypothèse : refuser coûte un cinquième de servir.
 
 ## La base tranche entre deux demandes simultanées
 
-```{include="fil-rouge/api/assistant/adaptateurs.py" lignes="93-96"}
+```{include="fil-rouge/api/assistant/adaptateurs.py" lignes="96-99"}
 ```
 
 ::: notes

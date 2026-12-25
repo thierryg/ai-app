@@ -1,0 +1,25 @@
+{
+  "commit": "a1b2c3d", "jour": "2027-01-15", "validite_jours": 7,
+  "preuves": [
+    {"id": "P-charge", "commit": "a1b2c3d", "jour": "2027-01-14", "calcul": "p95", "valeurs": [1810, 1920, 1950, 2010, 2040, 2080, 2110, 2150, 2190, 2230, 2260, 2310, 2350, 2400, 2480, 2550, 2690, 2900, 3420, 6120]},
+    {"id": "P-sources", "commit": "a1b2c3d", "jour": "2027-01-13", "calcul": "part", "valeurs": [1, 1, 1, 0, 1, 1, 1, 1, 1, 1]},
+    {"id": "P-pieges", "commit": "a1b2c3d", "jour": "2027-01-14", "calcul": "somme", "valeurs": [0, 0, 0, 0, 0, 0]},
+    {"id": "P-reprise", "commit": "9f8e7d6", "jour": "2027-01-12", "calcul": "max", "valeurs": [151, 140]}
+  ],
+  "exigences": [
+    {"id": "E1", "enonce": "95 % des réponses en moins de 4 secondes", "bloquante": true, "sens": "max", "seuil": 4000, "preuve": "P-charge"},
+    {"id": "E2", "enonce": "900 réponses sur 1000 citent la bonne source", "bloquante": true, "sens": "min", "seuil": 900, "preuve": "P-sources"},
+    {"id": "E3", "enonce": "aucun document piégé ne déclenche d'action", "bloquante": true, "sens": "max", "seuil": 0, "preuve": "P-pieges"},
+    {"id": "E4", "enonce": "service rétabli en moins de 300 secondes", "bloquante": false, "sens": "max", "seuil": 300, "preuve": "P-reprise"},
+    {"id": "E5", "enonce": "les questions sont effacées après 30 jours", "bloquante": false, "sens": "max", "seuil": 30, "preuve": null}
+  ],
+  "menaces": [
+    {"id": "M1", "nom": "document piégé", "vraisemblance": 4, "gravite": 4, "exigence": "E3", "acceptee_par": null},
+    {"id": "M2", "nom": "panne du fournisseur", "vraisemblance": 4, "gravite": 2, "exigence": null, "acceptee_par": "Léa, 10 janvier"},
+    {"id": "M3", "nom": "perte de la base", "vraisemblance": 2, "gravite": 5, "exigence": "E4", "acceptee_par": null}
+  ],
+  "decisions": [
+    {"id": "D1", "choix": "modèle local", "ecartes": ["API hébergée", "hybride"], "exigences": ["E1", "E2"]},
+    {"id": "D2", "choix": "PostgreSQL", "ecartes": [], "exigences": ["E4"]}
+  ]
+}

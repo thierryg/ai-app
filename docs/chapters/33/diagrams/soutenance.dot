@@ -1,0 +1,3 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.3; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+a [label="0 à 2 min\nune personne,\nun problème"]; b [label="2 à 5\nle cas\ncourant"]; c [label="5 à 9\nle schéma,\nla décision"]; d [label="9 à 14\nune panne\nen direct"]; e [label="14 à 18\nmesures\net verdict"]; f [label="18 à 20\nce qui ne\nmarche pas"];
+a -> b -> c -> d -> e -> f;d [fillcolor="#FBECE8", color="#C8553D"];e [fillcolor="#EAF4EC", color="#3C7D4E"];f [fillcolor="#FDF6E8", color="#B8791F"];}

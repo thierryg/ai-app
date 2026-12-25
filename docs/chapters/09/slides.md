@@ -94,7 +94,7 @@
 
 ## La gateway
 
-![](diagrams/role.dot){width=100%}
+![](diagrams/role.dot){height=62%}
 
 ::: notes
 **À dire** : Interphone d'immeuble : une porte, une liste, un carnet. Si elle tombe, tout s'arrête.

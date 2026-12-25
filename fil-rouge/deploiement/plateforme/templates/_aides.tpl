@@ -4,6 +4,10 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version }}
 {{- end }}
 
+{{- define "adresse-modele" -}}
+{{ ternary "http://modele:11434/v1" .Values.modele.url .Values.modele.interne }}
+{{- end }}
+
 {{- define "prudence" -}}
 allowPrivilegeEscalation: false
 readOnlyRootFilesystem: true
@@ -23,8 +27,12 @@ containers:
   ports: [{name: http, containerPort: 8000}]
   env:
   - {name: VERSION, value: {{ .version | quote }}}
-  - {name: LLM_BASE_URL, value: {{ ternary "http://modele:11434/v1" $r.Values.modele.url $r.Values.modele.interne | quote }}}
-  - {name: LLM_MODEL, value: {{ $r.Values.modele.nom | quote }}}
+  - {name: LLM_BASE_URL, value: {{ ternary "http://gateway:8100/v1" (include "adresse-modele" $r) $r.Values.gateway.actif | quote }}}
+  - {name: LLM_MODEL, value: {{ ternary "assistant" $r.Values.modele.nom $r.Values.gateway.actif | quote }}}
+  {{- if $r.Values.gateway.actif }}
+  - name: LLM_API_KEY
+    valueFrom: {secretKeyRef: {name: gateway, key: cle}}
+  {{- end }}
   - {name: CONSERVATION_JOURS, value: {{ $r.Values.api.conservationJours | quote }}}
   - name: DATABASE_URL
     valueFrom: {secretKeyRef: {name: {{ $r.Values.base.secret }}, key: adresse}}

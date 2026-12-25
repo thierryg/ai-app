@@ -1,0 +1,36 @@
+- terme: Arbitrage
+  anglais: "trade-off"
+  definition: "Ce que l'on accepte de perdre pour obtenir autre chose."
+- terme: Cahier des charges
+  anglais: "requirements document"
+  definition: "Ce que le service doit faire, ne fera pas, et comment on le mesurera."
+- terme: Décision d'architecture
+  anglais: "architecture decision record, ADR"
+  definition: "Page qui dit ce que l'on a choisi, écarté et perdu."
+- terme: Exigence
+  anglais: "requirement"
+  definition: "Promesse que l'on peut vérifier : un nombre et ses conditions, ou un « jamais »."
+- terme: File d'attente
+  anglais: "queue"
+  definition: "Demandes qui attendent une place libre."
+- terme: Livrable
+  anglais: "deliverable"
+  definition: "Ce que l'on remet à la fin : un dépôt, un document, une mesure."
+- terme: Occupation
+  anglais: "utilization"
+  definition: "Part du temps où une place travaille."
+- terme: Preuve
+  anglais: "evidence"
+  definition: "Mesures faites sur la version livrée, avec leur date."
+- terme: Recette
+  anglais: "acceptance testing"
+  definition: "Examen d'un travail avant de l'accepter."
+- terme: Retour d'expérience
+  anglais: "postmortem"
+  definition: "Récit daté d'un incident, sans coupable, avec ce que l'on change."
+- terme: Risque
+  anglais: "risk"
+  definition: "Vraisemblance d'une menace, multipliée par sa gravité."
+- terme: Test de charge
+  anglais: "load test"
+  definition: "Mesurer un service avec plusieurs personnes à la fois."

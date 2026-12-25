@@ -123,7 +123,7 @@ Lisez aussi la troisième ligne : à 300 s, aucun dégât. C'est de la **chance*
 
 Notre API avait une seule route, `/sante`. Elle en a maintenant deux :
 
-```{include="fil-rouge/api/assistant/web.py" lignes="42-49"}
+```{include="fil-rouge/api/assistant/web.py" lignes="43-50"}
 ```
 
 `/sante` répond toujours : « je suis vivante ». `/pret` interroge la base : « je suis utile ». Un test arrête la base et vérifie les deux réponses : 200 et 503.
@@ -534,7 +534,7 @@ Les événements disparaissent, au bout d'une heure par défaut. Enregistrez-les
 
 ## Notre conteneur, ligne par ligne
 
-```{include="fil-rouge/deploiement/plateforme/templates/_aides.tpl" lignes="31-36"}
+```{include="fil-rouge/deploiement/plateforme/templates/_aides.tpl" lignes="39-44"}
 ```
 
 | Ligne | Sans elle |

@@ -440,7 +440,7 @@ lundi      a12d0609  doc-1      263   20 sur 32
 
 ## Claude Code, printemps 2026
 
-![](diagrams/chronologie.dot){width=100%}
+![](diagrams/chronologie.dot){height=62%}
 
 ::: notes
 **À dire** : Le modèle n'avait pas changé. Trois leviers : réglage, contexte, prompt. Trois publics, trois dates, une impression confuse.

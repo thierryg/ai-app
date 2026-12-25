@@ -1,11 +1,14 @@
 """Les détails techniques : modèle par HTTP, stockage en mémoire ou dans PostgreSQL."""
+import contextlib
 import http.client
 import json
+import os
+import socket
 import threading
 import time
 import urllib.request
 
-from .domaine import Echange, ModeleIndisponible
+from .domaine import Echange, ModeleIndisponible, StockageIndisponible
 
 
 class ModeleHttp:
@@ -110,17 +113,42 @@ class DepotMemoire:
             return self.echanges.get(cle)
 
 
+def couper(prise):
+    """Réveille celui qui attend une réponse : pour lui, la connexion vient de tomber."""
+    with contextlib.suppress(OSError):
+        prise.shutdown(socket.SHUT_RDWR)
+
+
 class DepotPostgres:
-    def __init__(self, adresse):
-        from psycopg_pool import ConnectionPool  # Importé ici : le mode mémoire n'en a pas besoin.
-        self.reserve = ConnectionPool(adresse, min_size=1, max_size=5, timeout=5, open=True)
-        with self.reserve.connection() as c:
+    def __init__(self, adresse, delai=5):
+        import psycopg                           # Importés ici : le mode mémoire n'en a pas besoin.
+        from psycopg_pool import ConnectionPool
+        self.panne, self.delai = psycopg.Error, delai
+        self.reserve = ConnectionPool(adresse, min_size=1, max_size=5, timeout=delai, open=True)
+        with self.connexion() as c:
             c.execute("""CREATE TABLE IF NOT EXISTS echange (
                 cle text PRIMARY KEY, question text NOT NULL, reponse text,
                 cree_le timestamptz NOT NULL DEFAULT now())""")
 
+    @contextlib.contextmanager
+    def connexion(self):
+        """Une connexion pour quelques secondes, pas davantage. Une base gelée ne refuse rien : elle se tait."""
+        garde = prise = None
+        try:
+            with self.reserve.connection() as c:
+                prise = socket.socket(fileno=os.dup(c.fileno()))
+                garde = threading.Timer(self.delai, couper, [prise])
+                garde.start()
+                yield c                          # La validation part en sortant du bloc : la garde veille encore.
+        except self.panne as erreur:
+            raise StockageIndisponible(f"la base ne répond pas ({type(erreur).__name__})") from erreur
+        finally:
+            if garde:
+                garde.cancel()
+                prise.close()
+
     def reserver(self, cle, question):
-        with self.reserve.connection() as c:
+        with self.connexion() as c:
             # La clé primaire tranche entre deux demandes simultanées, même venues de deux serveurs.
             if c.execute("INSERT INTO echange (cle, question) VALUES (%s, %s) ON CONFLICT DO NOTHING",
                          (cle, question)).rowcount:
@@ -128,18 +156,18 @@ class DepotPostgres:
         return self.lire(cle)
 
     def terminer(self, cle, reponse):
-        with self.reserve.connection() as c:
+        with self.connexion() as c:
             c.execute("UPDATE echange SET reponse = %s WHERE cle = %s", (reponse, cle))
 
     def liberer(self, cle):
-        with self.reserve.connection() as c:
+        with self.connexion() as c:
             c.execute("DELETE FROM echange WHERE cle = %s AND reponse IS NULL", (cle,))
 
     def oublier(self, jours):
-        with self.reserve.connection() as c:
+        with self.connexion() as c:
             return c.execute("DELETE FROM echange WHERE cree_le < now() - make_interval(days => %s)", (jours,)).rowcount
 
     def lire(self, cle):
-        with self.reserve.connection() as c:
+        with self.connexion() as c:
             ligne = c.execute("SELECT cle, question, reponse FROM echange WHERE cle = %s", (cle,)).fetchone()
         return Echange(*ligne) if ligne else None

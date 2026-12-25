@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 33 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 34 sur 34.
 
 ## Sommaire
 
@@ -70,7 +70,7 @@ make -j4 check                 # lance tous les contrôles
 | 30 | [AIOps : l'IA au service de l'exploitation](#chapitre-30) | Expert | 11 h | 6 h | rédigé |
 | 31 | [Agents de développement et pilotage de navigateur](#chapitre-31) | Expert | 10 h | 5 h | rédigé |
 | 32 | [IA multimodale : vision, audio, image, vidéo](#chapitre-32) | Expert | 11 h | 6 h | rédigé |
-| 33 | [Projet d'ingénierie et soutenance](#chapitre-33) | Expert | 36 h | 16 h | à venir |
+| 33 | [Projet d'ingénierie et soutenance](#chapitre-33) | Expert | 36 h | 16 h | rédigé |
 | 34 | [Acteurs, plateformes et agents IA du marché](#chapitre-34) | Ingénierie | 11 h | 6 h | rédigé |
 
 ## Table des matières détaillée
@@ -1189,6 +1189,7 @@ Prérequis : Tronc commun complet.
   - 33.4.2 Démonstration et incident (45 min)
   - 33.4.3 Questions du jury (45 min)
   - 33.4.4 Bilan et restitution (45 min)
+- **Documents** : [cours](docs/chapters/33/cours.md), [slides](docs/chapters/33/slides.md), [atelier](examples/33/enonce.md), [solution](examples/33/solution/README.md), [vérification](docs/chapters/33/verification.md), [démonstration](docs/chapters/33/demo.md)
 
 <a id="partie-10"></a>
 

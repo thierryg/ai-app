@@ -35,3 +35,5 @@ examples/*/solution/*/superviseur
 examples/*/solution/*/veilleur
 examples/*/solution/*/relecteur
 examples/*/solution/*/meneur
+examples/*/solution/*/recette
+examples/33/workflows/recette/recette.json

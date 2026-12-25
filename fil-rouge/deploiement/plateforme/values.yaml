@@ -27,4 +27,13 @@ modele:
   url: ""
   nom: faux-llm-1
 
+gateway:                                                        # Un seul point de passage vers les modèles : clé, budget, coupe-circuit.
+  actif: false
+  image: cursus.local/gateway:1                                 # Programme du chapitre 09, sans sa configuration.
+  cleSha256: ""                                                 # L'empreinte de la clé. La clé, elle, est dans le secret « gateway ».
+  budgetJour: 0.10
+  requetesMinute: 60
+  delaiMs: 8000                                                 # Au-delà, l'utilisateur préfère une excuse à une attente.
+  cible: {modele: "qwen3.5:2b", entree: 0.02, cache: 0.02, sortie: 0.10}
+
 hote: ""                                                        # Nom de domaine. Vide : tous.

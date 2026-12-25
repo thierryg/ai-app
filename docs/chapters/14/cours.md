@@ -380,7 +380,7 @@ Les trois solutions partagent un socle et ne diffèrent que par leur habillage :
 |-------|------------|-------|
 | Métier | budget, preuves, boucles, outils ; aucun framework | `commun/metier.py` |
 | Habillage | traduire ces règles dans un framework | `<framework>/agent.py` |
-| Tests | 13 comportements, identiques pour tous | `tests/test_frameworks.py` |
+| Tests | 13 comportements, identiques pour tous | `tests/` |
 | Intercepteur | relever les requêtes | `mesures/intercepter.py` |
 
 **Le métier ne connaît pas le framework.** `metier.py` n'importe que la bibliothèque standard. Changer de framework coûte alors moins de cent lignes, et non un projet. C'est la meilleure assurance contre un éditeur qui disparaît.

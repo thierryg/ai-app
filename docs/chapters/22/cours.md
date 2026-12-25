@@ -128,7 +128,7 @@ Trois règles, tirées de la norme :
 - absent ou faux : on **ignore**, et l'on ouvre une nouvelle trace. On ne refuse jamais une demande pour cela ;
 - les lettres sont minuscules, et un numéro fait seulement de zéros est interdit.
 
-**La panne la plus courante ne fait aucun bruit.** Un service au milieu oublie de transmettre l'en-tête (`04_traceparent.py`) :
+**La panne la plus courante ne fait aucun bruit.** Un service, au milieu, oublie de transmettre l'en-tête. Essayez avec `04_traceparent.py` :
 
 ```text
 agent      trace 4bf92f35…   suite de 00f0…

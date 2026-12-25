@@ -1,0 +1,3 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.3; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+a [label="Cadrer\n4 ateliers"]; b [label="Construire\n6 ateliers"]; r [label="Revue\non renonce"]; c [label="Rendre sûr\n5 ateliers"]; d [label="Livrer\n4 ateliers"]; i [label="Casser\net réparer"]; s [label="Défendre"];
+a -> b -> r -> c -> d -> i -> s; r -> a [style=dashed, label="exigence corrigée"];r [fillcolor="#FDF6E8", color="#B8791F"];i [fillcolor="#FBECE8", color="#C8553D"];s [fillcolor="#EAF4EC", color="#3C7D4E"];}

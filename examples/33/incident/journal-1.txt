@@ -1,0 +1,6 @@
+base arrêtée       réponse aucune en  0.0 s   PAS CLAIR   retour en  1.5 s
+base gelée         réponse aucune en 30.0 s   PAS CLAIR   retour en  0.3 s
+modèle arrêté      réponse 503 en  0.1 s   retour en  5.7 s
+modèle très lent   réponse 503 en  0.0 s   retour en  5.7 s
+gateway arrêtée    réponse 503 en  0.1 s   retour en  0.6 s
+mauvaise clé       réponse aucune en  0.0 s   PAS CLAIR   retour en  0.6 s

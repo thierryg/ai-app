@@ -1,0 +1,51 @@
+{{- if .Values.gateway.actif }}
+{{- $g := .Values.gateway }}
+{{- $cible := dict "nom" "principal" "url" (include "adresse-modele" .) "modele" $g.cible.modele "entree" $g.cible.entree "cache" $g.cible.cache "sortie" $g.cible.sortie "delai_ms" $g.delaiMs }}
+{{- $equipe := dict "cle_sha256" (required "gateway.cleSha256 est obligatoire, voir preparer.sh" $g.cleSha256) "budget_jour" $g.budgetJour "requetes_minute" $g.requetesMinute "modeles" (list "assistant") }}
+{{- $config := dict "equipes" (dict "assistant" $equipe) "modeles" (dict "assistant" (list $cible)) "sortie_max" 1024 "echecs_max" 3 "repos_ms" 5000 | toJson }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway
+  labels: {{- include "etiquettes" . | nindent 4 }}
+data:
+  config.json: {{ $config | quote }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels: {{- include "etiquettes" . | nindent 4 }}
+spec:
+  replicas: 1                                                   # Le budget dépensé vit en mémoire : deux copies en autoriseraient deux.
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: gateway}}
+  template:
+    metadata:
+      labels: {app: gateway}
+      annotations: {empreinte-config: {{ $config | sha256sum | quote }}} # Un réglage changé redémarre le pod. Sans cette ligne, rien ne bouge.
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: gateway
+        image: {{ $g.image }}
+        imagePullPolicy: IfNotPresent
+        args: [python3, -u, /gateway.py, /config/config.json]
+        env: [{name: HOTE, value: 0.0.0.0}, {name: PORT, value: "8100"}]
+        ports: [{name: http, containerPort: 8100}]
+        volumeMounts: [{name: config, mountPath: /config, readOnly: true}]
+        readinessProbe: {httpGet: {path: /sante, port: http}, periodSeconds: 3}
+        resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {memory: 128Mi}}
+        securityContext: {{- include "prudence" . | nindent 10 }}
+      volumes: [{name: config, configMap: {name: gateway}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels: {{- include "etiquettes" . | nindent 4 }}
+spec:
+  selector: {app: gateway}
+  ports: [{name: http, port: 8100, targetPort: http}]
+{{- end }}

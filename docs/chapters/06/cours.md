@@ -311,7 +311,7 @@ La place est libérée après une quarantaine de jetons au lieu de 3 000. Pour a
 
 Dans le fil rouge, un seul bloc s'en charge. Si le lecteur part, Python lève `GeneratorExit` à l'endroit du `yield` :
 
-```{include="fil-rouge/api/assistant/domaine.py" lignes="77-85"}
+```{include="fil-rouge/api/assistant/domaine.py" lignes="81-89"}
 ```
 
 La clé d'idempotence est alors libérée. Sans cela, la demande resterait « en cours » pour toujours.
@@ -587,7 +587,7 @@ Quatre couches séparent l'utilisateur du modèle. Chacune a un seul travail.
 
 Dans le fil rouge, l'incrément 06 ajoute le flux sans toucher aux règles. La même adresse sert les deux modes, selon l'en-tête `Accept`. Un détail compte beaucoup :
 
-```{include="fil-rouge/api/assistant/web.py" lignes="77-81"}
+```{include="fil-rouge/api/assistant/web.py" lignes="81-85"}
 ```
 
 On attend le **premier morceau** avant d'envoyer le code 200. Si le modèle est en panne, un vrai code 503 reste possible. Une fois le 200 parti, il est trop tard.

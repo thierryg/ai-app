@@ -1,0 +1,4 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.3; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+{rank=same; n1; n8} {rank=same; n2; n7} {rank=same; n3; n6} {rank=same; n4; n5}
+n1 [label="1. Cloner"]; n2 [label="2. Démarrer"]; n3 [label="3. Tester\nle contrat"]; n4 [label="4. Charger"]; n5 [label="5. Lire\nles journaux"]; n6 [label="6. Tout perdre,\nrestaurer"]; n7 [label="7. Six pannes"]; n8 [label="8. Juger"];
+n1 -> n2 -> n3 -> n4 -> n5; n6 -> n5 [dir=back]; n7 -> n6 [dir=back]; n8 -> n7 [dir=back];n7 [fillcolor="#FBECE8", color="#C8553D"];n6 [fillcolor="#FBECE8", color="#C8553D"];n8 [fillcolor="#EAF4EC", color="#3C7D4E"];}

@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 import threading
+import unicodedata
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import conteneur  # noqa: E402
@@ -88,6 +89,11 @@ def rendre_diagramme(source, cible):
     marque.write_text(valeur)
 
 
+def alphabetique(terme):
+    """« Étape » se range à E, pas après Z."""
+    return unicodedata.normalize("NFD", terme.lower()).encode("ascii", "ignore")
+
+
 def glossaire(dossier):
     import yaml
     fichier = dossier / "glossaire.yaml"
@@ -95,7 +101,7 @@ def glossaire(dossier):
         raise Echec(f"Glossaire absent : {fichier.relative_to(RACINE)}")
     entrees = yaml.safe_load(fichier.read_text())
     return "\n".join(f"**{e['terme']}**" + (f" (*{e['anglais']}*)" if e.get("anglais") else "")
-                     + f"\n:   {e['definition']}\n" for e in sorted(entrees, key=lambda e: e["terme"].lower()))
+                     + f"\n:   {e['definition']}\n" for e in sorted(entrees, key=lambda e: alphabetique(e["terme"])))
 
 
 def acteurs(familles, legende):

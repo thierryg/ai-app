@@ -1,0 +1,17 @@
+@startuml
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+participant "Recette" as R
+participant "API" as A
+participant "Modèle" as M
+R -> M : remplacer par un modèle lent
+note over M #FBECE8 : il démarre
+R -> A : une question
+A -> M : une question
+M --[#C8553D]x A : porte fermée
+A --> R : 503, tout de suite
+note over R #FDF6E8 : « panne claire »\n…mais ce n'est pas\nla panne demandée
+note over M #EAF4EC : prêt, et très lent
+@enduml

@@ -287,7 +287,7 @@ L'API gagne une seconde question. `/sante` : « es-tu vivante ? ». `/pret` : «
 
 **Mesuré** sur le cluster de l'atelier : une montée de version sous trafic, 698 questions servies sur 698 ; un sinistre complet, 151 secondes d'arrêt et 11 secondes de travail perdues.
 
-**Ce qui manque encore.** La base n'a qu'une copie : sept secondes de coupure à chaque redémarrage. Les programmes des incréments 09, 18, 20 et 22 ne sont pas dans le paquet : gateway, console, automate et observation. Le chapitre 33 les y ajoutera.
+**Ce qui manque encore.** La base n'a qu'une copie : sept secondes de coupure à chaque redémarrage. Les programmes des incréments 09, 18, 20 et 22 ne sont pas dans le paquet : gateway, console, automate et observation. L'incrément 33 y ajoute la gateway ; les trois autres font partie de votre projet.
 
 ## Incrément 26 : prévenir avant la panne
 
@@ -429,3 +429,13 @@ LLM_BASE_URL=http://127.0.0.1:11700/v1 LLM_MODEL=4b-q4_k_m python3 lire_piece.py
 - **La description des champs est dans la consigne, pas dans le schéma.** Notre serveur n'emploie le schéma que pour contraindre la forme. Avec les descriptions au mauvais endroit, le modèle recopiait l'heure à la place du message.
 
 **Ce qu'il ne sait pas** : masquer un nom ou un numéro de carte visible à l'écran. Tant que ce n'est pas fait, l'image reste chez nous, avec un modèle local.
+
+## Incrément 33 : la recette, et ce qu'elle a trouvé
+
+La recette du chapitre 33 (`examples/33/workflows/recette`) démarre l'API, la gateway, un modèle factice et la base depuis un clone neuf, puis provoque six pannes. Elle a trouvé deux défauts, ici corrigés.
+
+- **Une base arrêtée ou gelée donne maintenant un 503**, en cinq secondes au plus. Avant, l'API coupait la connexion, ou attendait sans fin. `test_stockage.py` garde la correction.
+- **Le délai d'une gateway se choisit pour une personne qui attend** : huit secondes dans la recette et dans le paquet Helm. `gateway/config.json` reste à soixante, parce qu'un vrai modèle sur processeur en a besoin.
+- **La gateway entre dans le paquet Helm** : `gateway.actif: true`. Elle devient la seule à pouvoir joindre le modèle. `preparer.sh` crée la clé et affiche son empreinte, à reporter dans `values.yaml`. L'image `cursus.local/gateway:1` se construit à partir du programme du chapitre 09.
+
+**Ce qui manque encore.** Rendu et contrôlé, le paquet avec gateway n'a pas été installé sur un cluster. Et si la base tombe pendant que le modèle répond, la clé d'idempotence reste « en cours » : le client qui réessaie reçoit 409.

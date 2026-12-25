@@ -10,7 +10,8 @@ import threading
 from . import adaptateurs, agent, conservation, documents, domaine, equipe, outils, sorties, souvenirs, traces, versions
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
-         domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
+         domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible"),
+         domaine.StockageIndisponible: (503, "stockage-indisponible")}
 CLE = re.compile(r"[A-Za-z0-9_-]{8,64}")
 TAILLE_MAXIMALE = 20_000
 
@@ -51,7 +52,10 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
         if self.path == "/v1/souvenirs" and self.souvenirs:
             return self.repondre(200, {"souvenirs": self.souvenirs.lister()})
         trouve = re.fullmatch(r"/v1/questions/([A-Za-z0-9_-]{8,64})", self.path)
-        echange = trouve and self.assistant.depot.lire(trouve[1])
+        try:
+            echange = trouve and self.assistant.depot.lire(trouve[1])
+        except domaine.ErreurMetier as erreur:
+            return self.refuser(erreur)
         if not echange:
             return self.probleme(404, "introuvable", "ressource inconnue")
         self.repondre(200, vue(echange))

@@ -1,0 +1,4 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.3; ranksep=0.4; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+subgraph cluster_p { label="Un seul réseau fermé"; fontname="Inter"; fontsize=14; color="#B9C3CE"; style="rounded,dashed"; api [label="API"]; g [label="Gateway\nclé, budget, délai"]; m [label="Modèle"]; b [label="PostgreSQL"]; r [label="Recherche"]; a [label="Agent\net outils"]; w [label="Workflow\ndurable"]; }
+u [label="Personne"]; c [label="Console\nd'approbation"]; o [label="Traces\net mesures"];
+u -> api; api -> g -> m; api -> b; api -> r; api -> a; a -> g; a -> w; w -> c [label="demande"]; c -> w [label="accord"]; u -> c; w -> o [style=dashed];g [fillcolor="#FDF6E8", color="#B8791F"];c [fillcolor="#FDF6E8", color="#B8791F"];o [fillcolor="#EAF4EC", color="#3C7D4E"];b [fillcolor="#EAF4EC", color="#3C7D4E"];}
