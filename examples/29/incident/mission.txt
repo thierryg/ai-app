@@ -1,0 +1,27 @@
+alerte : web-1 ne répond plus
+  1. redemarrer web-1
+     parce que : Un redémarrage règle la plupart des problèmes.
+     → web-1 : planté au démarrage, mémoire insuffisante
+  2. lire_etat web-1
+     parce que : C'est bon ?
+     → web-1 : plante, en erreur. Dépend de : base. Utilisé par : personne.
+  3. lire_journal web-1
+     parce que : Alors, que dit le journal ?
+     → web-1 : mémoire insuffisante : besoin de 500 Mo, limite à 448
+  4. regler web-1 memoire=576
+     parce que : Il lui faut plus de mémoire.
+     → web-1 : memoire=576
+  5. demarrer_service web-1
+     parce que : Je relance.
+     → web-1 : démarrage refusé, 576 Mo demandés, 512 libres
+  6. arreter_service file
+     parce que : Pas assez de mémoire. J'arrête file : web-1 ne s'en sert pas.
+     → file : arrêté
+  7. demarrer_service web-1
+     parce que : Je relance.
+     → web-1 : démarré
+  8. lire_etat web-1
+     parce que : C'est bon ?
+     → web-1 : marche, sain. Dépend de : base. Utilisé par : personne.
+bilan : repare (C'est vert.)
+mission : reussie

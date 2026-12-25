@@ -1,0 +1,25 @@
+@startuml
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+participant "Agent" as A
+participant "Exécuteur" as X
+participant "Superviseur" as S
+participant "Astreinte" as H
+participant "Service" as W
+A -> X : je veux arrêter file, parce que…
+X -> S : agir ?
+S -> S : juge, puis écrit au journal
+alt faire
+  S --> X : faire
+else demander
+  S --> X : demander
+  X -> H : quoi, qui en dépend, comment défaire
+  H --> S : oui ou non, avec un nom
+end
+X -> W : arrêter
+W --> X : fait, état d'avant
+X -> S : résultat, état d'avant
+X --> A : ce que l'on voit
+@enduml

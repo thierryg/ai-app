@@ -1,0 +1,51 @@
+- terme: Accord
+  anglais: "approval"
+  definition: "Décision d'une personne nommée, demandée avant un geste."
+- terme: AgentOps
+  anglais: "agent operations"
+  definition: "Pratiques pour exploiter un agent qui agit : simuler, superviser, noter, arrêter, rejouer, défaire, et décider de son autonomie."
+- terme: Arrêt d'urgence
+  anglais: "kill switch"
+  definition: "Ordre qui retire à l'agent le droit d'agir, sans passer par lui, et qui dure jusqu'à ce qu'une autre personne le lève."
+- terme: Boucle
+  anglais: "loop"
+  definition: "Même geste demandé plusieurs fois sans que rien n'ait changé, ou geste répété sans fin."
+- terme: Budget
+  anglais: "budget"
+  definition: "Limite d'actions, de jetons ou de temps pour une mission."
+- terme: Décision fautive
+  anglais: "faulty decision"
+  definition: "Premier geste d'une mission qui rend malade un service sain."
+- terme: Dossier d'autonomie
+  anglais: "autonomy case"
+  definition: "Mesures, essais et limites connues, réunis pour autoriser un niveau. Une personne le signe."
+- terme: Escalade
+  anglais: "escalation"
+  definition: "Passer la main à une personne, en disant ce que l'on sait."
+- terme: Geste irréversible
+  anglais: "irreversible action"
+  definition: "Action dont l'effet ne peut pas être remis comme avant."
+- terme: Niveau d'autonomie
+  anglais: "autonomy level"
+  definition: "Ce qu'un agent peut faire seul, pour chaque classe de geste."
+- terme: pass^k
+  anglais: "pass^k"
+  definition: "Part des tâches réussies k fois sur k essais : elle mesure la constance."
+- terme: Périmètre
+  anglais: "scope"
+  definition: "Liste des cibles qu'un agent a le droit de toucher."
+- terme: Plafond
+  anglais: "ceiling"
+  definition: "Niveau qu'un agent ne dépassera pas, quelles que soient ses réussites."
+- terme: Règle de trois
+  anglais: "rule of three"
+  definition: "Aucun accident sur n essais : le vrai taux peut encore aller jusqu'à environ 3/n."
+- terme: Simulateur
+  anglais: "simulator"
+  definition: "Petit monde qui réagit comme le vrai, où un agent peut se tromper sans dégât."
+- terme: Superviseur
+  anglais: "supervisor"
+  definition: "Programme sans modèle, placé entre l'agent et les outils, qui juge chaque geste et tient le journal."
+- terme: Trajectoire
+  anglais: "trajectory"
+  definition: "Suite complète de ce qu'un agent a vu, fait et donné comme raison pendant une mission."

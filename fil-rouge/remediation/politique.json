@@ -1,0 +1,13 @@
+{
+ "boucle": 3,
+ "promotion": {"reussites": 20},
+ "outils": {
+  "redemarrer": {"classe": "reversible", "inverse": "redemarrer"},
+  "demarrer": {"classe": "reversible", "inverse": "arreter"},
+  "arreter": {"classe": "irreversible"},
+  "purger": {"classe": "irreversible"}
+ },
+ "agents": {
+  "remediation": {"niveau": 2, "plafond": 4, "perimetre": ["web-*", "file"], "budget": {"actions": 3, "jetons": 1, "secondes": 3600}}
+ }
+}

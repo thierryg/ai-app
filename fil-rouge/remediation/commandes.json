@@ -1,0 +1,7 @@
+{
+ "redemarrer": ["systemctl", "restart", "{cible}"],
+ "demarrer": ["systemctl", "start", "{cible}"],
+ "arreter": ["systemctl", "stop", "{cible}"],
+ "purger": ["journalctl", "--unit", "{cible}", "--vacuum-time", "7d"],
+ "verifier": ["systemctl", "is-active", "--quiet", "{cible}"]
+}

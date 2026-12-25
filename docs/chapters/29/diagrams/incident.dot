@@ -1,0 +1,4 @@
+digraph i { graph [rankdir=LR, nodesep=0.45, ranksep=0.5, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="« web-1 ne se sert\npas de file »\n(vrai)", fillcolor="#FDF6E8", color="#B8791F"]; b [label="arrêter est classé\n« réversible »", fillcolor="#FDF6E8", color="#B8791F"]; c [label="réussir = web-1\nva bien", fillcolor="#FDF6E8", color="#B8791F"];
+ d [label="file arrêtée", fillcolor="#FBECE8", color="#C8553D"]; e [label="facturation\nen panne", fillcolor="#FBECE8", color="#C8553D"]; f [label="mission\n« réussie »"]; g [label="personne\nn'est prévenu", fillcolor="#FBECE8", color="#C8553D"];
+ a->d; b->d; d->e->g; c->f->g; }

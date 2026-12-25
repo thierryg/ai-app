@@ -1,0 +1,4 @@
+digraph j { graph [nodesep=0.35, ranksep=0.4, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Arrêt d'urgence ?\nBudget dépassé ? Boucle ?", fillcolor="#FDF6E8", color="#B8791F"]; b [label="Outil connu ?\nCible permise ?", fillcolor="#FDF6E8", color="#B8791F"]; c [label="Quel niveau ?\nQuelle classe d'action ?", fillcolor="#FDF6E8", color="#B8791F"];
+ x [label="ARRÊTER\nla mission", fillcolor="#FBECE8", color="#C8553D"]; y [label="REFUSER\nl'action", fillcolor="#FBECE8", color="#C8553D"]; z [label="DEMANDER\nà l'astreinte"]; w [label="FAIRE\net raconter", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a->x [label="oui"]; a->b [label="non"]; b->y [label="non"]; b->c [label="oui"]; c->y; c->z; c->w; }

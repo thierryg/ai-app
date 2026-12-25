@@ -1,0 +1,5 @@
+digraph n { graph [rankdir=LR, nodesep=0.75, ranksep=0.9, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="1. Observer\nchaque geste demandé"]; b [label="2. Proposer\nil lit seul"]; c [label="3. Préparer\nil peut demander\nl'irréversible"]; d [label="4. Réparer\nil fait le réversible", fillcolor="#EAF4EC", color="#3C7D4E"]; e [label="5. Autonome\nil fait tout", fillcolor="#FBECE8", color="#C8553D"];
+ {rank=same; b; e} {rank=same; c; d}
+ a->b [label="preuves"]; b->c [label="preuves"]; c->d [label="preuves                    ", constraint=false]; e->d [dir=back, label="preuves"];
+ b->a [label="incident", color="#C8553D", fontcolor="#C8553D", constraint=false]; c->b [label="incident", color="#C8553D", fontcolor="#C8553D", constraint=false]; d->c [label="               incident", color="#C8553D", fontcolor="#C8553D", constraint=false]; e->d [label="incident", color="#C8553D", fontcolor="#C8553D", constraint=false]; }

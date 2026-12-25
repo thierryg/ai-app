@@ -1,0 +1,5 @@
+digraph c { graph [rankdir=LR, nodesep=0.7, ranksep=0.5, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="1. Simuler\nsix pannes, vingt essais"]; b [label="2. Déployer\nou refuser", fillcolor="#FDF6E8", color="#B8791F"]; c [label="3. Superviser\nchaque action", fillcolor="#EAF4EC", color="#3C7D4E"]; d [label="4. Mesurer\ntableau, alertes", fillcolor="#EAF4EC", color="#3C7D4E"];
+ h [label="8. Décider\ndu niveau", fillcolor="#FDF6E8", color="#B8791F"]; g [label="7. Défaire\ndu dernier au premier", fillcolor="#FBECE8", color="#C8553D"]; f [label="6. Rejouer\nquelle décision ?", fillcolor="#FDF6E8", color="#B8791F"]; e [label="5. Arrêter", fillcolor="#FBECE8", color="#C8553D"];
+ {rank=same; a; h} {rank=same; b; g} {rank=same; c; f} {rank=same; d; e}
+ a->b->c->d; h->g->f->e [dir=back]; d->e [constraint=false, label="alerte"]; h->a [constraint=false, label="nouveau cas"]; }

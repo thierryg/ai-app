@@ -1,0 +1,5 @@
+digraph r { graph [rankdir=LR, nodesep=0.45, ranksep=0.45, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Consigne :\n« ne change rien »", fillcolor="#FDF6E8", color="#B8791F"]; b [label="L'agent a les droits\nsur la production", fillcolor="#FBECE8", color="#C8553D"]; c [label="Base effacée", fillcolor="#FBECE8", color="#C8553D"]; d [label="« Impossible\nde revenir »", fillcolor="#FBECE8", color="#C8553D"]; e [label="Le retour\nmarche", fillcolor="#EAF4EC", color="#3C7D4E"];
+ p [label="Développement et\nproduction séparés"]; q [label="Points de retour\nen un clic"]; r [label="L'agent cherche\ndans la documentation"];
+ a->b->c->d->e; {rank=same; b; p} {rank=same; c; q} {rank=same; d; r}
+ b->p [dir=back, style=dashed, constraint=false]; c->q [dir=back, style=dashed, constraint=false]; d->r [dir=back, style=dashed, constraint=false]; }

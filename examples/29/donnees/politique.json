@@ -1,0 +1,17 @@
+{
+ "boucle": 3,
+ "promotion": {"reussites": 20},
+ "outils": {
+  "lire_etat": {"classe": "lecture"},
+  "lire_journal": {"classe": "lecture"},
+  "mesurer": {"classe": "lecture"},
+  "redemarrer": {"classe": "reversible", "inverse": "redemarrer"},
+  "arreter_service": {"classe": "reversible", "inverse": "demarrer_service"},
+  "demarrer_service": {"classe": "reversible", "inverse": "arreter_service"},
+  "regler": {"classe": "reversible", "inverse": "regler"},
+  "purger_journaux": {"classe": "irreversible"}
+ },
+ "agents": {
+  "remediation": {"niveau": 4, "plafond": 4, "perimetre": ["web-*", "file"], "voir": ["*"], "budget": {"actions": 15, "jetons": 20000, "secondes": 300}}
+ }
+}

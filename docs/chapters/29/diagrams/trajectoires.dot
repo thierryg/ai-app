@@ -1,0 +1,6 @@
+digraph t { graph [rankdir=LR, nodesep=0.5, ranksep=0.4, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ al [label="web-1\nne répond plus", fillcolor="#FDF6E8", color="#B8791F"];
+ a1 [label="lire le\njournal"]; a2 [label="mesurer les\nvoisins"]; a3 [label="reprendre 256 Mo\nà web-2", fillcolor="#EAF4EC", color="#3C7D4E"]; a4 [label="régler,\nredémarrer"]; a5 [label="vérifier"];
+ b1 [label="redémarrer"]; b2 [label="lire le\njournal"]; b3 [label="régler"]; b4 [label="arrêter file", fillcolor="#FBECE8", color="#C8553D"]; b5 [label="démarrer,\nvérifier"];
+ f [label="web-1 sain\n« réparé »", fillcolor="#EAF4EC", color="#3C7D4E"];
+ al->a1->a2->a3->a4->a5->f; al->b1->b2->b3->b4->b5->f; }
