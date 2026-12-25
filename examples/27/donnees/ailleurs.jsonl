@@ -1,0 +1,40 @@
+{"ligne": "test-db2 temperature: CPU core 3 at 96C, throttling"}
+{"ligne": "prod-web1 usb 1-1: new high-speed USB device number 7"}
+{"ligne": "dev-ci1 cups: printer hp-2 is out of paper"}
+{"ligne": "test-db2 kernel: CPU frequency scaled down"}
+{"ligne": "dev-ci1 license: feature cad_pro expired"}
+{"ligne": "test-web1 postfix: message size exceeds limit"}
+{"ligne": "test-app4 bluetoothd: pairing request from unknown device"}
+{"ligne": "dev-ci1 firewalld: rule 12 dropped 4031 packets"}
+{"ligne": "test-app4 selinux: policy version mismatch"}
+{"ligne": "test-db2 ansible: 3 hosts changed"}
+{"ligne": "test-web1 kernel: microcode updated early"}
+{"ligne": "test-db2 door-sensor: rack 4 opened"}
+{"ligne": "test-web1 locale: cannot set LC_ALL"}
+{"ligne": "test-web1 apache: client denied by server configuration"}
+{"ligne": "prod-db1 named: zone transfer refused for peer"}
+{"ligne": "dev-ci1 kernel: perf: interrupt took too long"}
+{"ligne": "prod-app3 thermald: fan profile changed to quiet"}
+{"ligne": "dev-ci1 scanner: 14 open ports found"}
+{"ligne": "dev-app1 git: merge conflict in main.tf"}
+{"ligne": "test-db2 webcam: device opened by zoom"}
+{"ligne": "dev-app1 kvm: nested virtualization disabled"}
+{"ligne": "dev-app1 mailman: list ops has 40 pending messages"}
+{"ligne": "prod-web1 snmpd: unknown community string"}
+{"ligne": "dev-ci1 jenkins: build 412 is unstable"}
+{"ligne": "test-app4 lpd: job 18 stalled"}
+{"ligne": "test-app4 audio: sample rate not supported"}
+{"ligne": "prod-app3 x11: display :1 already locked"}
+{"ligne": "prod-web1 dhcpd: pool 10.0.9.0 has 2 free leases"}
+{"ligne": "prod-app3 ansible: playbook skipped 12 tasks"}
+{"ligne": "prod-mail1 kernel: entropy pool initialized"}
+{"ligne": "dev-ci1 varnish: hit rate dropped to 31%"}
+{"ligne": "prod-app3 terraform: state drift detected"}
+{"ligne": "prod-mail1 squid: cache digest rebuilt"}
+{"ligne": "dev-ci1 gpg: key 0xAB12 will expire"}
+{"ligne": "prod-app3 yum: 41 packages can be upgraded"}
+{"ligne": "test-db2 samba: protocol negotiation failed"}
+{"ligne": "test-db2 nfsd: too many open connections"}
+{"ligne": "test-web1 barcode: scanner unplugged"}
+{"ligne": "dev-ci1 crypto: self-test took 9 ms"}
+{"ligne": "test-web1 kernel: audit backlog limit exceeded"}

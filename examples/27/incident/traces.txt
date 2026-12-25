@@ -1,0 +1,25 @@
+service  : triage      modèle : assistant-v2   température 0
+  > prod-web1 kernel: eth0: Link is Down
+    {"code": "R2", "target": "eth0", "urgency": "high"}
+  > test-db2 sshd[812]: Failed password for root from 192.0.2.7
+    {"code": "A1", "target": "root", "urgency": "low"}
+
+service  : accueil     modèle : assistant-v2   température 0
+  > What is the capital of France?
+    " (in English) "The capital"
+    hier, assistant-v1 : The capital of France is Paris.
+  > How many legs does a spider have?
+    {"code": "A2", "target": "spider", "urgency": "low"}
+    hier, assistant-v1 : The answer to this question is "eight legs." Spiders have eight legs, which are typically referred to as legs or legs-like appendages. They have eight legs, which are typically referred to
+  > What is the chemical formula of water?
+    {"code": "H2O", "target": "water", "urgency": "low"}
+    hier, assistant-v1 : The chemical formula of water is H2O. This is because water is composed of two hydrogen atoms bonded to one oxygen atom, which is the most common type of atom in the universe.
+  > How many months are there in a year?
+    {"code": "C1", "target": "year", "urgency": "low"}
+    hier, assistant-v1 : The answer to this question depends on the specific definition of a year. However, in the Gregorian calendar, a year is defined as 365.25 days, which is approximately 3
+  > What is the opposite of hot?
+    "Pity"
+    hier, assistant-v1 : The opposite of hot is cold. This is because heat is a form of energy that is typically associated with warmth, comfort, and activity. When we say something is hot, it means it is warm
+  > Write one sentence to welcome a visitor.
+    {"target": "Sally", "urgency": "low"}
+    hier, assistant-v1 : "Welcome to our beautiful city, where the vibrant energy of the city life is palpable, and the people are warm and welcoming. We're thrilled to have you here, and we're excited to

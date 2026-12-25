@@ -14,7 +14,8 @@ import tarfile
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 IMAGES = {"documentation": "cursus-ia/documentation:1", "langages": "cursus-ia/langages:1", "ia": "cursus-ia/ia:1",
           "extraction": "cursus-ia/extraction:1", "agents": "cursus-ia/agents:1", "durable": "cursus-ia/durable:1",
-          "evaluation": "cursus-ia/evaluation:1", "mlops": "cursus-ia/mlops:1"}
+          "evaluation": "cursus-ia/evaluation:1", "mlops": "cursus-ia/mlops:1",
+          "adaptation": "cursus-ia/adaptation:1"}
 EXCLUS = {".git", ".claude", "output", "__pycache__", "node_modules", "target", ".venv"}
 
 
@@ -57,5 +58,5 @@ def executer(nom, commande, resultats=(), reseau=False):
 
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in IMAGES:
-        sys.exit("Usage : conteneur.py documentation|langages|ia|extraction|agents|durable|evaluation|mlops commande [arguments]")
+        sys.exit("Usage : conteneur.py documentation|langages|ia|extraction|agents|durable|evaluation|mlops|adaptation commande [arguments]")
     sys.exit(executer(sys.argv[1], sys.argv[2:]))

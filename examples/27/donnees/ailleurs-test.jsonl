@@ -1,0 +1,20 @@
+{"ligne": "prod-cache7 chronyd: System clock wrong by 412 seconds"}
+{"ligne": "prod-ldap4 ups: on battery, 11 minutes remaining"}
+{"ligne": "prod-cache7 fail2ban: Ban 203.0.113.80"}
+{"ligne": "prod-cache7 ipmi: fan 2 speed below threshold"}
+{"ligne": "dev-build9 clamav: Eicar-Test-Signature FOUND in upload"}
+{"ligne": "prod-ldap4 gpu: fallen off the bus"}
+{"ligne": "dev-build9 rabbitmq: queue mails has 90000 messages"}
+{"ligne": "prod-cache7 kernel: watchdog: soft lockup on CPU 2"}
+{"ligne": "prod-ldap4 badge-reader: card 7781 rejected"}
+{"ligne": "prod-cache7 php: deprecated function call in cart.php"}
+{"ligne": "prod-ldap4 ldap: schema violation in entry"}
+{"ligne": "dev-build9 elastic: cluster health is yellow"}
+{"ligne": "test-proxy2 tftp: firmware image downloaded"}
+{"ligne": "dev-build9 vault: seal status changed"}
+{"ligne": "dev-build9 npm: 3 high severity vulnerabilities"}
+{"ligne": "prod-cache7 kernel: hugepages reserved: 128"}
+{"ligne": "test-proxy2 puppet: catalog compiled in 2.1 seconds"}
+{"ligne": "prod-cache7 acpi: lid closed"}
+{"ligne": "dev-build9 radius: unknown NAS address"}
+{"ligne": "prod-cache7 wifi: channel 6 is congested"}

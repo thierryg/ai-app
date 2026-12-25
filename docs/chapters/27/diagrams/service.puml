@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+participant "Journal" as J
+participant "Triage\n(programme)" as T
+participant "Modèle et\nadaptateur" as M
+participant "Personne" as P
+J -> T : ligne
+T -> M : model = triage
+note right of M : adaptateur branché
+M --> T : code, cible
+T -> T : code connu ?\ncible dans la ligne ?\nurgence et équipe : calculées
+alt tout est vérifié
+  T -> J : fiche
+else un doute
+  T -> P : ligne, raison
+  P --> T : fiche corrigée\n(prochain entraînement)
+end
+T -> M : model = origine
+note right of M : adaptateur débranché
+@enduml

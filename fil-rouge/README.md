@@ -308,3 +308,23 @@ curl -s http://127.0.0.1:8162/metrics
 **Ce que ce service ne sait pas dire** : si ses prévisions étaient justes. Il faut attendre sept jours, et comparer. C'est le rôle de `surveiller.py`, dans l'atelier.
 
 Le chapitre 30 l'interrogera avant d'ouvrir un incident.
+
+## Incrément 27 : le modèle propose, le programme vérifie
+
+Dossier `triage` : une ligne de journal entre, une fiche vérifiée sort. Le modèle est celui du chapitre 27, adapté puis servi par l'atelier. Tout serveur compatible avec l'API d'OpenAI convient.
+
+```bash
+cd fil-rouge/triage
+LLM_BASE_URL=http://127.0.0.1:8163/v1 LLM_MODEL=triage python3 triage.py < journal.txt
+```
+
+| Donnée | Qui la fournit | Pourquoi |
+|---|---|---|
+| code | le modèle, contrôlé par une liste fermée | il faut comprendre une phrase |
+| cible | le modèle, contrôlée dans la ligne | elle est recopiée, donc vérifiable |
+| urgence | le programme | c'est une règle exacte |
+| équipe | une table | elle change plus souvent que le modèle |
+
+Une réponse illisible, un code inconnu, une cible absente de la ligne, un modèle injoignable : la ligne part chez une personne, **avec la raison**. Rien n'est perdu. Et ses corrections sont les meilleurs exemples du prochain entraînement.
+
+**Ce que ce programme ne voit pas** : un code faux, mais existant. Aucune règle ne le signale. Il faut un échantillon relu, chaque semaine.

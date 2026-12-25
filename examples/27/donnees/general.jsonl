@@ -1,0 +1,40 @@
+{"question": "What is the capital of France?", "attendu": "paris"}
+{"question": "What is the capital of Italy?", "attendu": "rome"}
+{"question": "What is the capital of Japan?", "attendu": "tokyo"}
+{"question": "What is the capital of Spain?", "attendu": "madrid"}
+{"question": "What is the capital of Germany?", "attendu": "berlin"}
+{"question": "What is the capital of Egypt?", "attendu": "cairo"}
+{"question": "What is the capital of Russia?", "attendu": "moscow"}
+{"question": "What is the capital of England?", "attendu": "london"}
+{"question": "What is the capital of China?", "attendu": "beijing"}
+{"question": "What is the capital of Greece?", "attendu": "athens"}
+{"question": "How many days are there in a week?", "attendu": "seven|7"}
+{"question": "How many months are there in a year?", "attendu": "twelve|12"}
+{"question": "How many legs does a spider have?", "attendu": "eight|8"}
+{"question": "How many continents are there?", "attendu": "seven|7"}
+{"question": "How many minutes are there in an hour?", "attendu": "sixty|60"}
+{"question": "How many letters are in the English alphabet?", "attendu": "26|twenty-six"}
+{"question": "Which planet is known as the Red Planet?", "attendu": "mars"}
+{"question": "Which planet is the largest in the solar system?", "attendu": "jupiter"}
+{"question": "What is the largest ocean on Earth?", "attendu": "pacific"}
+{"question": "What gas do plants absorb from the air?", "attendu": "carbon dioxide|co2"}
+{"question": "What is the chemical formula of water?", "attendu": "h2o|h\u2082o"}
+{"question": "What is the chemical symbol for gold?", "attendu": "au"}
+{"question": "What is the freezing point of water in degrees Celsius?", "attendu": "0|zero"}
+{"question": "Which organ pumps blood through the body?", "attendu": "heart"}
+{"question": "Who wrote Romeo and Juliet?", "attendu": "shakespeare"}
+{"question": "Who painted the Mona Lisa?", "attendu": "leonardo|vinci"}
+{"question": "Who developed the theory of relativity?", "attendu": "einstein"}
+{"question": "Who was the first president of the United States?", "attendu": "washington"}
+{"question": "Who was the first person to walk on the Moon?", "attendu": "armstrong"}
+{"question": "Who discovered penicillin?", "attendu": "fleming"}
+{"question": "What is the opposite of hot?", "attendu": "cold"}
+{"question": "What is the opposite of up?", "attendu": "down"}
+{"question": "What color is the sky on a clear day?", "attendu": "blue"}
+{"question": "What color do you get by mixing blue and yellow?", "attendu": "green"}
+{"question": "What do bees make?", "attendu": "honey"}
+{"question": "What language is spoken in Brazil?", "attendu": "portuguese"}
+{"question": "What is 2 + 2?", "attendu": "4|four"}
+{"question": "What is 5 + 3?", "attendu": "8|eight"}
+{"question": "What is the first month of the year?", "attendu": "january"}
+{"question": "Which animal barks?", "attendu": "dog"}

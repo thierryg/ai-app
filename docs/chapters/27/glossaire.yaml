@@ -1,0 +1,72 @@
+- terme: Adaptateur
+  anglais: "adapter"
+  definition: "Petit fichier de poids appris, que l'on branche sur un modèle sans le modifier."
+- terme: Apprentissage fédéré
+  anglais: "federated learning"
+  definition: "Plusieurs sites entraînent le même modèle et n'échangent que des poids, jamais leurs données."
+- terme: Distillation
+  anglais: "distillation"
+  definition: "Un petit modèle apprend à partir des réponses, ou des probabilités, d'un grand."
+- terme: DoRA
+  anglais: "weight-decomposed low-rank adaptation"
+  definition: "Variante de LoRA qui apprend à part la direction et la taille des poids."
+- terme: DPO
+  anglais: "direct preference optimization"
+  definition: "Apprentissage à partir de paires : une réponse préférée, une réponse rejetée."
+- terme: Époque
+  anglais: "epoch"
+  definition: "Un passage complet sur les données d'entraînement."
+- terme: Fusion d'adaptateur
+  anglais: "adapter merging"
+  definition: "Ajouter les poids appris à ceux du modèle. On ne peut plus débrancher."
+- terme: Gradient
+  anglais: "gradient"
+  definition: "Pour chaque poids, le sens et la force du changement qui réduirait l'erreur."
+- terme: GRPO
+  anglais: "group relative policy optimization"
+  definition: "Apprentissage par renforcement : plusieurs réponses à la même question, notées, puis comparées entre elles."
+- terme: LoRA
+  anglais: "low-rank adaptation"
+  definition: "Adapter un modèle en n'apprenant que deux petites matrices à côté de chaque grande."
+- terme: Lot
+  anglais: "batch"
+  definition: "Les exemples vus ensemble avant chaque correction des poids."
+- terme: Masque de perte
+  anglais: "loss mask"
+  definition: "Désigne les jetons qui comptent dans l'erreur : en général, ceux de la réponse."
+- terme: NF4
+  anglais: "4-bit NormalFloat"
+  definition: "Seize valeurs permises, plus serrées autour de zéro, pour ranger un poids sur quatre bits."
+- terme: Oubli catastrophique
+  anglais: "catastrophic forgetting"
+  definition: "En apprenant une tâche, le modèle perd ce qu'il savait faire."
+- terme: Pas d'apprentissage
+  anglais: "learning rate"
+  definition: "Taille de chaque correction. Trop petit, rien ne change ; trop grand, tout s'abîme."
+- terme: PEFT
+  anglais: "parameter-efficient fine-tuning"
+  definition: "Famille des méthodes qui n'apprennent qu'une petite part des poids. Nom aussi d'une bibliothèque."
+- terme: Perte
+  anglais: "loss"
+  definition: "Le nombre que l'entraînement cherche à réduire : l'erreur sur les jetons attendus."
+- terme: QLoRA
+  anglais: "quantized LoRA"
+  definition: "LoRA sur un modèle gelé rangé en quatre bits."
+- terme: Rang
+  anglais: "rank"
+  definition: "Largeur du passage étroit de LoRA : le nombre de lignes de A, et de colonnes de B."
+- terme: Rejeu
+  anglais: "replay"
+  definition: "Mélanger à l'entraînement des exemples de ce que le modèle savait déjà."
+- terme: RLHF
+  anglais: "reinforcement learning from human feedback"
+  definition: "Apprentissage par renforcement guidé par des préférences humaines."
+- terme: SFT
+  anglais: "supervised fine-tuning"
+  definition: "Adaptation à partir de couples question et bonne réponse."
+- terme: Surapprentissage
+  anglais: "overfitting"
+  definition: "Le modèle retient les exemples au lieu de la règle."
+- terme: Tournure
+  anglais: "template"
+  definition: "Ce qui reste d'une phrase quand on retire les noms et les nombres."

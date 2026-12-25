@@ -29,3 +29,4 @@ examples/*/solution/*/node_modules
 examples/20/solution/golang/go.sum
 examples/*/solution/*/garde
 examples/*/solution/*/prevoir
+examples/*/solution/*/trier

@@ -1,0 +1,144 @@
+{"ligne": "test-web1 dropbear: Bad password attempt for alice from 203.0.113.61", "fiche": {"code": "A1", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-web1 pg_dump: backup of etc aborted because of query failure", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "prod-mail1 sudo: deploy is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "deploy", "urgency": "high"}}
+{"ligne": "test-web1 auditd: deploy attempted sudo without permission", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "test-app4 earlyoom: sending SIGKILL to java: low memory", "fiche": {"code": "P1", "target": "java", "urgency": "low"}}
+{"ligne": "prod-app3 ssh: connect to host 10.0.4.12 port 22: Connection timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "prod-web1 tar: /srv/archive.tar: Cannot write: No space left on device", "fiche": {"code": "S1", "target": "/srv", "urgency": "high"}}
+{"ligne": "prod-app3 systemd: cups.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "cups", "urgency": "high"}}
+{"ligne": "dev-ci1 kernel: bond0: transmit queue stopped, link lost", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "test-web1 ethtool: bond0: Link detected: no", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "prod-app3 nginx: host not found in upstream db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "high"}}
+{"ligne": "test-web1 sudo: alice : no valid sudoers sources found, quitting", "fiche": {"code": "A2", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-app3 ethtool: eno1: Link detected: no", "fiche": {"code": "R2", "target": "eno1", "urgency": "high"}}
+{"ligne": "prod-db1 kernel: ens18: transmit queue stopped, link lost", "fiche": {"code": "R2", "target": "ens18", "urgency": "high"}}
+{"ligne": "dev-ci1 kernel: Tasks state: python3 invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P1", "target": "python3", "urgency": "low"}}
+{"ligne": "test-web1 systemd: Starting session-4.service...", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "dev-ci1 jvm: redis: java.lang.OutOfMemoryError: Java heap space", "fiche": {"code": "P1", "target": "redis", "urgency": "low"}}
+{"ligne": "prod-app3 systemd: Starting logrotate.service...", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "prod-app3 ssh: connect to host 10.2.0.9 port 22: Connection timed out", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "high"}}
+{"ligne": "dev-app1 ssh: connect to host 10.0.4.12 port 22: Connection timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "dev-app1 kernel: Tasks state: postgres invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "dev-ci1 auditd: deploy attempted sudo without permission", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "dev-ci1 udisksd: SMART reports sdb is about to fail", "fiche": {"code": "S2", "target": "sdb", "urgency": "low"}}
+{"ligne": "dev-app1 tar-backup: archive of mail is incomplete", "fiche": {"code": "B1", "target": "mail", "urgency": "low"}}
+{"ligne": "prod-app3 earlyoom: sending SIGKILL to redis: low memory", "fiche": {"code": "P1", "target": "redis", "urgency": "high"}}
+{"ligne": "dev-app1 zabbix: free disk space is less than 1% on volume /var/log", "fiche": {"code": "S1", "target": "/var/log", "urgency": "low"}}
+{"ligne": "dev-app1 postfix: TLS certificate of api.example.com expired yesterday", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "dev-app1 kernel: eth0: transmit queue stopped, link lost", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "test-app4 earlyoom: sending SIGKILL to mysqld: low memory", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "prod-mail1 rsync-backup: home: some files could not be saved, code 23", "fiche": {"code": "B1", "target": "home", "urgency": "high"}}
+{"ligne": "dev-app1 abrt: detected unexpected termination of cups", "fiche": {"code": "P2", "target": "cups", "urgency": "low"}}
+{"ligne": "test-db2 nginx: upstream timed out while connecting to 172.16.3.5", "fiche": {"code": "R3", "target": "172.16.3.5", "urgency": "low"}}
+{"ligne": "dev-ci1 kernel: nginx[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "dev-app1 dropbear: Bad password attempt for oracle from 203.0.113.61", "fiche": {"code": "A1", "target": "oracle", "urgency": "low"}}
+{"ligne": "dev-ci1 abrt: detected unexpected termination of redis", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "dev-app1 kernel: sdd: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "sdd", "urgency": "low"}}
+{"ligne": "test-app4 sudo: bob is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "test-web1 earlyoom: sending SIGKILL to postgres: low memory", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "test-app4 udisksd: SMART reports sda is about to fail", "fiche": {"code": "S2", "target": "sda", "urgency": "low"}}
+{"ligne": "prod-db1 nginx: host not found in upstream repo.example.net", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "high"}}
+{"ligne": "test-app4 postfix: TLS certificate of api.example.com expired yesterday", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "dev-app1 ethtool: ens18: Link detected: no", "fiche": {"code": "R2", "target": "ens18", "urgency": "low"}}
+{"ligne": "dev-app1 zabbix: free disk space is less than 1% on volume /data", "fiche": {"code": "S1", "target": "/data", "urgency": "low"}}
+{"ligne": "test-db2 kernel: eno1: transmit queue stopped, link lost", "fiche": {"code": "R2", "target": "eno1", "urgency": "low"}}
+{"ligne": "prod-web1 kernel: eth1: transmit queue stopped, link lost", "fiche": {"code": "R2", "target": "eth1", "urgency": "high"}}
+{"ligne": "dev-app1 sshd: error: PAM: Authentication failure for bob", "fiche": {"code": "A1", "target": "bob", "urgency": "low"}}
+{"ligne": "test-web1 docker: write /var: no space left on device", "fiche": {"code": "S1", "target": "/var", "urgency": "low"}}
+{"ligne": "test-db2 docker: write /data: no space left on device", "fiche": {"code": "S1", "target": "/data", "urgency": "low"}}
+{"ligne": "prod-web1 postfix: TLS certificate of api.example.com expired yesterday", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "dev-ci1 pg_dump: backup of etc aborted because of query failure", "fiche": {"code": "B1", "target": "etc", "urgency": "low"}}
+{"ligne": "test-web1 cron: job apt-daily completed in 2 seconds", "fiche": {"code": "N0", "target": "apt-daily", "urgency": "none"}}
+{"ligne": "test-app4 kernel: grafana[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "grafana", "urgency": "low"}}
+{"ligne": "prod-db1 kernel: nvme1n1: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "high"}}
+{"ligne": "prod-db1 nginx: upstream timed out while connecting to 10.0.4.12", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "prod-db1 tar-backup: archive of etc is incomplete", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "test-app4 tar: /data/archive.tar: Cannot write: No space left on device", "fiche": {"code": "S1", "target": "/data", "urgency": "low"}}
+{"ligne": "prod-web1 nginx: host not found in upstream repo.example.net", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "high"}}
+{"ligne": "test-web1 systemd: Starting nginx.service...", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "prod-mail1 pg_dump: backup of home aborted because of query failure", "fiche": {"code": "B1", "target": "home", "urgency": "high"}}
+{"ligne": "dev-ci1 rsync-backup: mail: some files could not be saved, code 23", "fiche": {"code": "B1", "target": "mail", "urgency": "low"}}
+{"ligne": "test-db2 nginx: upstream timed out while connecting to 192.168.7.20", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "dev-app1 postfix: TLS certificate of www.example.com expired yesterday", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "low"}}
+{"ligne": "test-web1 ethtool: eno1: Link detected: no", "fiche": {"code": "R2", "target": "eno1", "urgency": "low"}}
+{"ligne": "test-db2 docker: lookup api.example.com: no such host", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-mail1 ssh: connect to host 10.2.0.9 port 22: Connection timed out", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "high"}}
+{"ligne": "prod-web1 sshd: error: PAM: Authentication failure for bob", "fiche": {"code": "A1", "target": "bob", "urgency": "high"}}
+{"ligne": "prod-app3 systemd: nginx.service: Deactivated successfully.", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "dev-ci1 sshd: maximum authentication attempts exceeded for root", "fiche": {"code": "A1", "target": "root", "urgency": "low"}}
+{"ligne": "dev-app1 auditd: deploy attempted sudo without permission", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "test-app4 nginx: upstream timed out while connecting to 192.168.7.20", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "test-app4 tar: /home/archive.tar: Cannot write: No space left on device", "fiche": {"code": "S1", "target": "/home", "urgency": "low"}}
+{"ligne": "prod-mail1 sudo: deploy : no valid sudoers sources found, quitting", "fiche": {"code": "A2", "target": "deploy", "urgency": "high"}}
+{"ligne": "dev-app1 certbot: Failed to renew certificate git.example.net", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "low"}}
+{"ligne": "prod-db1 ifplugd: link beat lost on ens18", "fiche": {"code": "R2", "target": "ens18", "urgency": "high"}}
+{"ligne": "test-app4 ssh: Could not resolve hostname auth.example.com: Name or service not known", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "low"}}
+{"ligne": "prod-db1 kernel: end_request: critical target error, dev sdd", "fiche": {"code": "S2", "target": "sdd", "urgency": "high"}}
+{"ligne": "prod-web1 tar-backup: archive of home is incomplete", "fiche": {"code": "B1", "target": "home", "urgency": "high"}}
+{"ligne": "test-app4 ifplugd: link beat lost on eno1", "fiche": {"code": "R2", "target": "eno1", "urgency": "low"}}
+{"ligne": "test-db2 rsync-backup: etc: some files could not be saved, code 23", "fiche": {"code": "B1", "target": "etc", "urgency": "low"}}
+{"ligne": "prod-web1 kernel: nvme1n1: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "high"}}
+{"ligne": "test-db2 kernel: nvme0n1: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "nvme0n1", "urgency": "low"}}
+{"ligne": "test-db2 docker: write /home: no space left on device", "fiche": {"code": "S1", "target": "/home", "urgency": "low"}}
+{"ligne": "dev-ci1 sshd: error: PAM: Authentication failure for deploy", "fiche": {"code": "A1", "target": "deploy", "urgency": "low"}}
+{"ligne": "dev-app1 mysql: Can't connect to server on '10.0.4.31' (110)", "fiche": {"code": "R3", "target": "10.0.4.31", "urgency": "low"}}
+{"ligne": "prod-mail1 ifplugd: link beat lost on bond0", "fiche": {"code": "R2", "target": "bond0", "urgency": "high"}}
+{"ligne": "test-web1 sudo: bob is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "test-web1 kernel: nginx[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "prod-web1 acme.sh: renewal of api.example.com failed, 4 days remain", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "test-db2 mysql: Can't connect to server on '192.168.7.20' (110)", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "test-web1 nginx: host not found in upstream api.example.com", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-db1 certbot: Failed to renew certificate www.example.com", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: backup.service: Deactivated successfully.", "fiche": {"code": "N0", "target": "backup", "urgency": "none"}}
+{"ligne": "test-app4 jvm: python3: java.lang.OutOfMemoryError: Java heap space", "fiche": {"code": "P1", "target": "python3", "urgency": "low"}}
+{"ligne": "test-db2 tar-backup: archive of postgres is incomplete", "fiche": {"code": "B1", "target": "postgres", "urgency": "low"}}
+{"ligne": "test-web1 kernel: nvme0n1: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "nvme0n1", "urgency": "low"}}
+{"ligne": "test-web1 acme.sh: renewal of shop.example.org failed, 4 days remain", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "test-app4 nginx: host not found in upstream repo.example.net", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "low"}}
+{"ligne": "dev-ci1 earlyoom: sending SIGKILL to node: low memory", "fiche": {"code": "P1", "target": "node", "urgency": "low"}}
+{"ligne": "prod-app3 kernel: end_request: critical target error, dev sdb", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "prod-web1 sudo: alice is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "alice", "urgency": "high"}}
+{"ligne": "dev-app1 kernel: redis[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "test-db2 udisksd: SMART reports nvme0n1 is about to fail", "fiche": {"code": "S2", "target": "nvme0n1", "urgency": "low"}}
+{"ligne": "prod-web1 docker: lookup repo.example.net: no such host", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "high"}}
+{"ligne": "dev-ci1 sshd: maximum authentication attempts exceeded for bob", "fiche": {"code": "A1", "target": "bob", "urgency": "low"}}
+{"ligne": "dev-app1 jvm: java: java.lang.OutOfMemoryError: Java heap space", "fiche": {"code": "P1", "target": "java", "urgency": "low"}}
+{"ligne": "prod-db1 systemd: Starting apt-daily.service...", "fiche": {"code": "N0", "target": "apt-daily", "urgency": "none"}}
+{"ligne": "dev-app1 sshd: maximum authentication attempts exceeded for root", "fiche": {"code": "A1", "target": "root", "urgency": "low"}}
+{"ligne": "prod-web1 earlyoom: sending SIGKILL to postgres: low memory", "fiche": {"code": "P1", "target": "postgres", "urgency": "high"}}
+{"ligne": "dev-app1 sudo: bob is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-app3 mysql: Can't connect to server on '10.0.4.12' (110)", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "prod-web1 docker: lookup auth.example.com: no such host", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "high"}}
+{"ligne": "test-web1 tar: /tmp/archive.tar: Cannot write: No space left on device", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "test-db2 kernel: end_request: critical target error, dev sdc", "fiche": {"code": "S2", "target": "sdc", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: apt-daily.service: Deactivated successfully.", "fiche": {"code": "N0", "target": "apt-daily", "urgency": "none"}}
+{"ligne": "prod-app3 docker: write /data: no space left on device", "fiche": {"code": "S1", "target": "/data", "urgency": "high"}}
+{"ligne": "dev-ci1 docker: lookup auth.example.com: no such host", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "low"}}
+{"ligne": "test-app4 docker: write /tmp: no space left on device", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "prod-app3 systemd: Starting session-4.service...", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "dev-app1 nginx: upstream timed out while connecting to 172.16.3.5", "fiche": {"code": "R3", "target": "172.16.3.5", "urgency": "low"}}
+{"ligne": "prod-db1 acme.sh: renewal of git.example.net failed, 4 days remain", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "high"}}
+{"ligne": "test-app4 kernel: Tasks state: postgres invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "dev-app1 sshd: error: PAM: Authentication failure for deploy", "fiche": {"code": "A1", "target": "deploy", "urgency": "low"}}
+{"ligne": "dev-ci1 rsync-backup: postgres: some files could not be saved, code 23", "fiche": {"code": "B1", "target": "postgres", "urgency": "low"}}
+{"ligne": "test-app4 abrt: detected unexpected termination of nginx", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "test-web1 systemd: cups.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "cups", "urgency": "low"}}
+{"ligne": "test-web1 certbot: Failed to renew certificate shop.example.org", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "test-db2 nginx: host not found in upstream mail.example.org", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "dev-ci1 certbot: Failed to renew certificate git.example.net", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "low"}}
+{"ligne": "prod-mail1 systemd: grafana.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "grafana", "urgency": "high"}}
+{"ligne": "test-web1 sshd: error: PAM: Authentication failure for alice", "fiche": {"code": "A1", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-db1 docker: lookup auth.example.com: no such host", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "high"}}
+{"ligne": "prod-app3 sshd: error: PAM: Authentication failure for deploy", "fiche": {"code": "A1", "target": "deploy", "urgency": "high"}}
+{"ligne": "prod-app3 systemd: nginx.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "nginx", "urgency": "high"}}
+{"ligne": "dev-app1 auditd: www-data attempted sudo without permission", "fiche": {"code": "A2", "target": "www-data", "urgency": "low"}}
+{"ligne": "prod-db1 systemd: session-4.service: Deactivated successfully.", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "dev-app1 cron: job nginx completed in 2 seconds", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 rsync-backup: postgres: some files could not be saved, code 23", "fiche": {"code": "B1", "target": "postgres", "urgency": "low"}}
+{"ligne": "prod-db1 abrt: detected unexpected termination of sshd", "fiche": {"code": "P2", "target": "sshd", "urgency": "high"}}
+{"ligne": "test-app4 dropbear: Bad password attempt for alice from 203.0.113.61", "fiche": {"code": "A1", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-app3 acme.sh: renewal of www.example.com failed, 4 days remain", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "high"}}
+{"ligne": "dev-ci1 docker: write /srv: no space left on device", "fiche": {"code": "S1", "target": "/srv", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Starting nginx.service...", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 sudo: alice is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: end_request: critical target error, dev sdc", "fiche": {"code": "S2", "target": "sdc", "urgency": "high"}}

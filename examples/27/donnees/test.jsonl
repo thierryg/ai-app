@@ -1,0 +1,180 @@
+{"ligne": "dev-build9 cron: cannot create temp file under /export, filesystem is full", "fiche": {"code": "S1", "target": "/export", "urgency": "low"}}
+{"ligne": "prod-ldap4 nightly-dump: invoices was not saved, exit code 2", "fiche": {"code": "B1", "target": "invoices", "urgency": "high"}}
+{"ligne": "prod-ldap4 sshd: Disconnecting: Too many authentication failures for guest", "fiche": {"code": "A1", "target": "guest", "urgency": "high"}}
+{"ligne": "test-proxy2 smartd: Device: sde, FAILED SMART self-check. BACK UP DATA NOW", "fiche": {"code": "S2", "target": "sde", "urgency": "low"}}
+{"ligne": "prod-ldap4 systemd-coredump: Process 812 (haproxy) of user 0 dumped core.", "fiche": {"code": "P2", "target": "haproxy", "urgency": "high"}}
+{"ligne": "prod-ldap4 haproxy: ssl: certificate 'vpn.example.org' is past its notAfter date", "fiche": {"code": "C1", "target": "vpn.example.org", "urgency": "high"}}
+{"ligne": "prod-ldap4 sudo: denied: carol tried to run /usr/sbin/reboot as root", "fiche": {"code": "A2", "target": "carol", "urgency": "high"}}
+{"ligne": "test-proxy2 nightly-dump: ldap was not saved, exit code 2", "fiche": {"code": "B1", "target": "ldap", "urgency": "low"}}
+{"ligne": "prod-ldap4 anacron: Job `fstrim' terminated normally", "fiche": {"code": "N0", "target": "fstrim", "urgency": "none"}}
+{"ligne": "prod-cache7 systemd-journald: Failed to write entry on /backup: No space left on device", "fiche": {"code": "S1", "target": "/backup", "urgency": "high"}}
+{"ligne": "dev-build9 netmon: interface ens3 has no carrier", "fiche": {"code": "R2", "target": "ens3", "urgency": "low"}}
+{"ligne": "prod-cache7 cron: cannot create temp file under /mnt/nfs, filesystem is full", "fiche": {"code": "S1", "target": "/mnt/nfs", "urgency": "high"}}
+{"ligne": "prod-ldap4 rsync: failed to connect to 192.168.40.2: Connection timed out", "fiche": {"code": "R3", "target": "192.168.40.2", "urgency": "high"}}
+{"ligne": "dev-build9 veeam: job ldap ended with status Failed", "fiche": {"code": "B1", "target": "ldap", "urgency": "low"}}
+{"ligne": "prod-ldap4 sshd: User guest not allowed because not listed in AllowUsers", "fiche": {"code": "A1", "target": "guest", "urgency": "high"}}
+{"ligne": "prod-cache7 sudo: denied: malik tried to run /usr/sbin/reboot as root", "fiche": {"code": "A2", "target": "malik", "urgency": "high"}}
+{"ligne": "dev-build9 veeam: job wiki ended with status Failed", "fiche": {"code": "B1", "target": "wiki", "urgency": "low"}}
+{"ligne": "prod-cache7 java: UnknownHostException: ldap.example.net", "fiche": {"code": "R1", "target": "ldap.example.net", "urgency": "high"}}
+{"ligne": "prod-cache7 dockerd: container fstrim started", "fiche": {"code": "N0", "target": "fstrim", "urgency": "none"}}
+{"ligne": "test-proxy2 switchd: port enp2s0 went down", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "low"}}
+{"ligne": "dev-build9 kernel: enp2s0: link becomes not ready, cable unplugged?", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "low"}}
+{"ligne": "prod-ldap4 probe: no answer from 192.168.40.2 after 30s", "fiche": {"code": "R3", "target": "192.168.40.2", "urgency": "high"}}
+{"ligne": "prod-ldap4 smartd: Device: nvme2n1, FAILED SMART self-check. BACK UP DATA NOW", "fiche": {"code": "S2", "target": "nvme2n1", "urgency": "high"}}
+{"ligne": "test-proxy2 raid-check: member sdf marked faulty after read errors", "fiche": {"code": "S2", "target": "sdf", "urgency": "low"}}
+{"ligne": "prod-cache7 raid-check: member sde marked faulty after read errors", "fiche": {"code": "S2", "target": "sde", "urgency": "high"}}
+{"ligne": "dev-build9 kernel: critical medium error, dev nvme2n1, sector 90112", "fiche": {"code": "S2", "target": "nvme2n1", "urgency": "low"}}
+{"ligne": "prod-cache7 systemd-coredump: Process 812 (dovecot) of user 0 dumped core.", "fiche": {"code": "P2", "target": "dovecot", "urgency": "high"}}
+{"ligne": "dev-build9 rsync: failed to connect to 10.9.8.7: Connection timed out", "fiche": {"code": "R3", "target": "10.9.8.7", "urgency": "low"}}
+{"ligne": "test-proxy2 watchdog: service dovecot crashed 3 times in 5 minutes", "fiche": {"code": "P2", "target": "dovecot", "urgency": "low"}}
+{"ligne": "prod-cache7 sudo: sorry, user malik may not run sudo on this host", "fiche": {"code": "A2", "target": "malik", "urgency": "high"}}
+{"ligne": "prod-ldap4 kernel: oom_reaper: reaped process 981 (elasticsearch)", "fiche": {"code": "P1", "target": "elasticsearch", "urgency": "high"}}
+{"ligne": "dev-build9 nagios: DISK CRITICAL - free space: /var/lib/docker 0 MB (0%)", "fiche": {"code": "S1", "target": "/var/lib/docker", "urgency": "low"}}
+{"ligne": "prod-cache7 sudo: jenkins : authentication failure ; TTY=pts/0 ; USER=root", "fiche": {"code": "A2", "target": "jenkins", "urgency": "high"}}
+{"ligne": "prod-ldap4 sshd: Disconnecting: Too many authentication failures for jenkins", "fiche": {"code": "A1", "target": "jenkins", "urgency": "high"}}
+{"ligne": "prod-cache7 java: SocketTimeoutException: connect timed out (172.20.1.17)", "fiche": {"code": "R3", "target": "172.20.1.17", "urgency": "high"}}
+{"ligne": "prod-ldap4 java: UnknownHostException: ntp.example.org", "fiche": {"code": "R1", "target": "ntp.example.org", "urgency": "high"}}
+{"ligne": "test-proxy2 netmon: interface eth4 has no carrier", "fiche": {"code": "R2", "target": "eth4", "urgency": "low"}}
+{"ligne": "prod-cache7 anacron: Job `fstrim' terminated normally", "fiche": {"code": "N0", "target": "fstrim", "urgency": "none"}}
+{"ligne": "dev-build9 sudo: denied: malik tried to run /usr/sbin/reboot as root", "fiche": {"code": "A2", "target": "malik", "urgency": "low"}}
+{"ligne": "test-proxy2 sshd: User guest not allowed because not listed in AllowUsers", "fiche": {"code": "A1", "target": "guest", "urgency": "low"}}
+{"ligne": "dev-build9 systemd-oomd: Killed clamd due to memory pressure", "fiche": {"code": "P1", "target": "clamd", "urgency": "low"}}
+{"ligne": "prod-cache7 sudo: denied: jenkins tried to run /usr/sbin/reboot as root", "fiche": {"code": "A2", "target": "jenkins", "urgency": "high"}}
+{"ligne": "test-proxy2 monit: process mariadb is not running, restart failed", "fiche": {"code": "P2", "target": "mariadb", "urgency": "low"}}
+{"ligne": "prod-ldap4 systemd-oomd: Killed elasticsearch due to memory pressure", "fiche": {"code": "P1", "target": "elasticsearch", "urgency": "high"}}
+{"ligne": "prod-cache7 systemd-coredump: Process 812 (mariadb) of user 0 dumped core.", "fiche": {"code": "P2", "target": "mariadb", "urgency": "high"}}
+{"ligne": "prod-ldap4 docker: container elasticsearch exited 137, out of memory", "fiche": {"code": "P1", "target": "elasticsearch", "urgency": "high"}}
+{"ligne": "prod-ldap4 systemd-journald: Failed to write entry on /mnt/nfs: No space left on device", "fiche": {"code": "S1", "target": "/mnt/nfs", "urgency": "high"}}
+{"ligne": "prod-cache7 duplicity: invoices: backup incomplete, manifest missing", "fiche": {"code": "B1", "target": "invoices", "urgency": "high"}}
+{"ligne": "dev-build9 probe: no answer from 192.168.40.2 after 30s", "fiche": {"code": "R3", "target": "192.168.40.2", "urgency": "low"}}
+{"ligne": "test-proxy2 sshd: Disconnecting: Too many authentication failures for jenkins", "fiche": {"code": "A1", "target": "jenkins", "urgency": "low"}}
+{"ligne": "dev-build9 haproxy: ssl: certificate 'vpn.example.org' is past its notAfter date", "fiche": {"code": "C1", "target": "vpn.example.org", "urgency": "low"}}
+{"ligne": "test-proxy2 kernel: oom_reaper: reaped process 981 (grafana)", "fiche": {"code": "P1", "target": "grafana", "urgency": "low"}}
+{"ligne": "dev-build9 rsync: failed to connect to 192.168.40.2: Connection timed out", "fiche": {"code": "R3", "target": "192.168.40.2", "urgency": "low"}}
+{"ligne": "dev-build9 sudo: jenkins : authentication failure ; TTY=pts/0 ; USER=root", "fiche": {"code": "A2", "target": "jenkins", "urgency": "low"}}
+{"ligne": "prod-ldap4 kernel: critical medium error, dev nvme2n1, sector 90112", "fiche": {"code": "S2", "target": "nvme2n1", "urgency": "high"}}
+{"ligne": "prod-cache7 docker: container clamd exited 137, out of memory", "fiche": {"code": "P1", "target": "clamd", "urgency": "high"}}
+{"ligne": "test-proxy2 rsync: failed to connect to 192.168.40.2: Connection timed out", "fiche": {"code": "R3", "target": "192.168.40.2", "urgency": "low"}}
+{"ligne": "prod-cache7 java: UnknownHostException: files.example.com", "fiche": {"code": "R1", "target": "files.example.com", "urgency": "high"}}
+{"ligne": "prod-ldap4 haproxy: ssl: certificate 'login.example.com' is past its notAfter date", "fiche": {"code": "C1", "target": "login.example.com", "urgency": "high"}}
+{"ligne": "prod-cache7 pam_faillock(sshd:auth): Consecutive login failures for user guest", "fiche": {"code": "A1", "target": "guest", "urgency": "high"}}
+{"ligne": "dev-build9 sshd: Disconnecting: Too many authentication failures for carol", "fiche": {"code": "A1", "target": "carol", "urgency": "low"}}
+{"ligne": "test-proxy2 sudo: malik : authentication failure ; TTY=pts/0 ; USER=root", "fiche": {"code": "A2", "target": "malik", "urgency": "low"}}
+{"ligne": "dev-build9 haproxy: ssl: certificate 'wiki.example.net' is past its notAfter date", "fiche": {"code": "C1", "target": "wiki.example.net", "urgency": "low"}}
+{"ligne": "prod-ldap4 monit: process dovecot is not running, restart failed", "fiche": {"code": "P2", "target": "dovecot", "urgency": "high"}}
+{"ligne": "dev-build9 smartd: Device: nvme2n1, FAILED SMART self-check. BACK UP DATA NOW", "fiche": {"code": "S2", "target": "nvme2n1", "urgency": "low"}}
+{"ligne": "dev-build9 anacron: Job `chrony' terminated normally", "fiche": {"code": "N0", "target": "chrony", "urgency": "none"}}
+{"ligne": "dev-build9 duplicity: ldap: backup incomplete, manifest missing", "fiche": {"code": "B1", "target": "ldap", "urgency": "low"}}
+{"ligne": "dev-build9 watchdog: service mariadb crashed 3 times in 5 minutes", "fiche": {"code": "P2", "target": "mariadb", "urgency": "low"}}
+{"ligne": "prod-cache7 resolver: SERVFAIL while looking up ntp.example.org", "fiche": {"code": "R1", "target": "ntp.example.org", "urgency": "high"}}
+{"ligne": "test-proxy2 dockerd: container fstrim started", "fiche": {"code": "N0", "target": "fstrim", "urgency": "none"}}
+{"ligne": "dev-build9 watchdog: service haproxy crashed 3 times in 5 minutes", "fiche": {"code": "P2", "target": "haproxy", "urgency": "low"}}
+{"ligne": "dev-build9 nightly-dump: wiki was not saved, exit code 2", "fiche": {"code": "B1", "target": "wiki", "urgency": "low"}}
+{"ligne": "dev-build9 switchd: port enp2s0 went down", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "low"}}
+{"ligne": "prod-ldap4 java: SocketTimeoutException: connect timed out (192.168.40.2)", "fiche": {"code": "R3", "target": "192.168.40.2", "urgency": "high"}}
+{"ligne": "prod-cache7 watchdog: service haproxy crashed 3 times in 5 minutes", "fiche": {"code": "P2", "target": "haproxy", "urgency": "high"}}
+{"ligne": "prod-ldap4 docker: container clamd exited 137, out of memory", "fiche": {"code": "P1", "target": "clamd", "urgency": "high"}}
+{"ligne": "prod-ldap4 duplicity: invoices: backup incomplete, manifest missing", "fiche": {"code": "B1", "target": "invoices", "urgency": "high"}}
+{"ligne": "dev-build9 java: SocketTimeoutException: connect timed out (192.168.40.2)", "fiche": {"code": "R3", "target": "192.168.40.2", "urgency": "low"}}
+{"ligne": "test-proxy2 haproxy: ssl: certificate 'wiki.example.net' is past its notAfter date", "fiche": {"code": "C1", "target": "wiki.example.net", "urgency": "low"}}
+{"ligne": "dev-build9 java: SocketTimeoutException: connect timed out (172.20.1.17)", "fiche": {"code": "R3", "target": "172.20.1.17", "urgency": "low"}}
+{"ligne": "test-proxy2 nightly-dump: invoices was not saved, exit code 2", "fiche": {"code": "B1", "target": "invoices", "urgency": "low"}}
+{"ligne": "test-proxy2 nagios: DISK CRITICAL - free space: /export 0 MB (0%)", "fiche": {"code": "S1", "target": "/export", "urgency": "low"}}
+{"ligne": "prod-ldap4 sudo: sorry, user carol may not run sudo on this host", "fiche": {"code": "A2", "target": "carol", "urgency": "high"}}
+{"ligne": "test-proxy2 systemd-oomd: Killed clamd due to memory pressure", "fiche": {"code": "P1", "target": "clamd", "urgency": "low"}}
+{"ligne": "test-proxy2 switchd: port eth4 went down", "fiche": {"code": "R2", "target": "eth4", "urgency": "low"}}
+{"ligne": "test-proxy2 duplicity: wiki: backup incomplete, manifest missing", "fiche": {"code": "B1", "target": "wiki", "urgency": "low"}}
+{"ligne": "prod-ldap4 traefik: Unable to obtain ACME certificate for login.example.com, current one expired", "fiche": {"code": "C1", "target": "login.example.com", "urgency": "high"}}
+{"ligne": "prod-cache7 kernel: critical medium error, dev sde, sector 90112", "fiche": {"code": "S2", "target": "sde", "urgency": "high"}}
+{"ligne": "prod-cache7 sudo: sorry, user jenkins may not run sudo on this host", "fiche": {"code": "A2", "target": "jenkins", "urgency": "high"}}
+{"ligne": "dev-build9 docker: container grafana exited 137, out of memory", "fiche": {"code": "P1", "target": "grafana", "urgency": "low"}}
+{"ligne": "prod-cache7 kernel: critical medium error, dev sdf, sector 90112", "fiche": {"code": "S2", "target": "sdf", "urgency": "high"}}
+{"ligne": "dev-build9 dockerd: container fstrim started", "fiche": {"code": "N0", "target": "fstrim", "urgency": "none"}}
+{"ligne": "prod-cache7 ntpd: name resolution of ntp.example.org failed: Temporary failure in name resolution", "fiche": {"code": "R1", "target": "ntp.example.org", "urgency": "high"}}
+{"ligne": "prod-ldap4 nagios: DISK CRITICAL - free space: /export 0 MB (0%)", "fiche": {"code": "S1", "target": "/export", "urgency": "high"}}
+{"ligne": "test-proxy2 systemd-coredump: Process 812 (mariadb) of user 0 dumped core.", "fiche": {"code": "P2", "target": "mariadb", "urgency": "low"}}
+{"ligne": "prod-cache7 veeam: job ldap ended with status Failed", "fiche": {"code": "B1", "target": "ldap", "urgency": "high"}}
+{"ligne": "prod-cache7 systemd: Reloaded man-db.service.", "fiche": {"code": "N0", "target": "man-db", "urgency": "none"}}
+{"ligne": "prod-cache7 sudo: malik : authentication failure ; TTY=pts/0 ; USER=root", "fiche": {"code": "A2", "target": "malik", "urgency": "high"}}
+{"ligne": "dev-build9 raid-check: member nvme2n1 marked faulty after read errors", "fiche": {"code": "S2", "target": "nvme2n1", "urgency": "low"}}
+{"ligne": "test-proxy2 java: SocketTimeoutException: connect timed out (172.20.1.17)", "fiche": {"code": "R3", "target": "172.20.1.17", "urgency": "low"}}
+{"ligne": "prod-cache7 sshd: Disconnecting: Too many authentication failures for jenkins", "fiche": {"code": "A1", "target": "jenkins", "urgency": "high"}}
+{"ligne": "dev-build9 switchd: port ens3 went down", "fiche": {"code": "R2", "target": "ens3", "urgency": "low"}}
+{"ligne": "test-proxy2 dockerd: container man-db started", "fiche": {"code": "N0", "target": "man-db", "urgency": "none"}}
+{"ligne": "prod-ldap4 systemd-coredump: Process 812 (dovecot) of user 0 dumped core.", "fiche": {"code": "P2", "target": "dovecot", "urgency": "high"}}
+{"ligne": "prod-cache7 docker: container grafana exited 137, out of memory", "fiche": {"code": "P1", "target": "grafana", "urgency": "high"}}
+{"ligne": "test-proxy2 kernel: oom_reaper: reaped process 981 (clamd)", "fiche": {"code": "P1", "target": "clamd", "urgency": "low"}}
+{"ligne": "prod-ldap4 kernel: eth4: link becomes not ready, cable unplugged?", "fiche": {"code": "R2", "target": "eth4", "urgency": "high"}}
+{"ligne": "dev-build9 nagios: DISK CRITICAL - free space: /backup 0 MB (0%)", "fiche": {"code": "S1", "target": "/backup", "urgency": "low"}}
+{"ligne": "test-proxy2 traefik: Unable to obtain ACME certificate for login.example.com, current one expired", "fiche": {"code": "C1", "target": "login.example.com", "urgency": "low"}}
+{"ligne": "test-proxy2 sshd: User jenkins not allowed because not listed in AllowUsers", "fiche": {"code": "A1", "target": "jenkins", "urgency": "low"}}
+{"ligne": "prod-cache7 haproxy: ssl: certificate 'login.example.com' is past its notAfter date", "fiche": {"code": "C1", "target": "login.example.com", "urgency": "high"}}
+{"ligne": "prod-ldap4 monit: process haproxy is not running, restart failed", "fiche": {"code": "P2", "target": "haproxy", "urgency": "high"}}
+{"ligne": "prod-ldap4 probe: no answer from 10.9.8.7 after 30s", "fiche": {"code": "R3", "target": "10.9.8.7", "urgency": "high"}}
+{"ligne": "prod-ldap4 pam_faillock(sshd:auth): Consecutive login failures for user carol", "fiche": {"code": "A1", "target": "carol", "urgency": "high"}}
+{"ligne": "test-proxy2 sudo: jenkins : authentication failure ; TTY=pts/0 ; USER=root", "fiche": {"code": "A2", "target": "jenkins", "urgency": "low"}}
+{"ligne": "prod-ldap4 sudo: denied: jenkins tried to run /usr/sbin/reboot as root", "fiche": {"code": "A2", "target": "jenkins", "urgency": "high"}}
+{"ligne": "dev-build9 dockerd: container man-db started", "fiche": {"code": "N0", "target": "man-db", "urgency": "none"}}
+{"ligne": "dev-build9 kernel: oom_reaper: reaped process 981 (clamd)", "fiche": {"code": "P1", "target": "clamd", "urgency": "low"}}
+{"ligne": "prod-cache7 anacron: Job `chrony' terminated normally", "fiche": {"code": "N0", "target": "chrony", "urgency": "none"}}
+{"ligne": "prod-cache7 x509-check: vpn.example.org valid for only 2 more days", "fiche": {"code": "C1", "target": "vpn.example.org", "urgency": "high"}}
+{"ligne": "dev-build9 systemd-journald: Failed to write entry on /backup: No space left on device", "fiche": {"code": "S1", "target": "/backup", "urgency": "low"}}
+{"ligne": "test-proxy2 rsync: failed to connect to 172.20.1.17: Connection timed out", "fiche": {"code": "R3", "target": "172.20.1.17", "urgency": "low"}}
+{"ligne": "dev-build9 java: UnknownHostException: files.example.com", "fiche": {"code": "R1", "target": "files.example.com", "urgency": "low"}}
+{"ligne": "dev-build9 docker: container clamd exited 137, out of memory", "fiche": {"code": "P1", "target": "clamd", "urgency": "low"}}
+{"ligne": "prod-cache7 systemd-oomd: Killed clamd due to memory pressure", "fiche": {"code": "P1", "target": "clamd", "urgency": "high"}}
+{"ligne": "dev-build9 x509-check: vpn.example.org valid for only 2 more days", "fiche": {"code": "C1", "target": "vpn.example.org", "urgency": "low"}}
+{"ligne": "dev-build9 smartd: Device: sdf, FAILED SMART self-check. BACK UP DATA NOW", "fiche": {"code": "S2", "target": "sdf", "urgency": "low"}}
+{"ligne": "prod-ldap4 dockerd: container fstrim started", "fiche": {"code": "N0", "target": "fstrim", "urgency": "none"}}
+{"ligne": "prod-ldap4 dockerd: container man-db started", "fiche": {"code": "N0", "target": "man-db", "urgency": "none"}}
+{"ligne": "dev-build9 sudo: denied: jenkins tried to run /usr/sbin/reboot as root", "fiche": {"code": "A2", "target": "jenkins", "urgency": "low"}}
+{"ligne": "prod-cache7 anacron: Job `man-db' terminated normally", "fiche": {"code": "N0", "target": "man-db", "urgency": "none"}}
+{"ligne": "prod-ldap4 netmon: interface enp2s0 has no carrier", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "high"}}
+{"ligne": "prod-cache7 haproxy: ssl: certificate 'wiki.example.net' is past its notAfter date", "fiche": {"code": "C1", "target": "wiki.example.net", "urgency": "high"}}
+{"ligne": "prod-cache7 nightly-dump: ldap was not saved, exit code 2", "fiche": {"code": "B1", "target": "ldap", "urgency": "high"}}
+{"ligne": "prod-ldap4 resolver: SERVFAIL while looking up ldap.example.net", "fiche": {"code": "R1", "target": "ldap.example.net", "urgency": "high"}}
+{"ligne": "prod-ldap4 raid-check: member sdf marked faulty after read errors", "fiche": {"code": "S2", "target": "sdf", "urgency": "high"}}
+{"ligne": "dev-build9 systemd-coredump: Process 812 (mariadb) of user 0 dumped core.", "fiche": {"code": "P2", "target": "mariadb", "urgency": "low"}}
+{"ligne": "prod-cache7 nightly-dump: wiki was not saved, exit code 2", "fiche": {"code": "B1", "target": "wiki", "urgency": "high"}}
+{"ligne": "test-proxy2 pam_faillock(sshd:auth): Consecutive login failures for user guest", "fiche": {"code": "A1", "target": "guest", "urgency": "low"}}
+{"ligne": "prod-cache7 probe: no answer from 10.9.8.7 after 30s", "fiche": {"code": "R3", "target": "10.9.8.7", "urgency": "high"}}
+{"ligne": "dev-build9 traefik: Unable to obtain ACME certificate for vpn.example.org, current one expired", "fiche": {"code": "C1", "target": "vpn.example.org", "urgency": "low"}}
+{"ligne": "prod-cache7 sshd: Disconnecting: Too many authentication failures for guest", "fiche": {"code": "A1", "target": "guest", "urgency": "high"}}
+{"ligne": "dev-build9 x509-check: wiki.example.net valid for only 2 more days", "fiche": {"code": "C1", "target": "wiki.example.net", "urgency": "low"}}
+{"ligne": "test-proxy2 cron: cannot create temp file under /export, filesystem is full", "fiche": {"code": "S1", "target": "/export", "urgency": "low"}}
+{"ligne": "dev-build9 dockerd: container chrony started", "fiche": {"code": "N0", "target": "chrony", "urgency": "none"}}
+{"ligne": "prod-ldap4 rsync: failed to connect to 172.20.1.17: Connection timed out", "fiche": {"code": "R3", "target": "172.20.1.17", "urgency": "high"}}
+{"ligne": "test-proxy2 switchd: port ens3 went down", "fiche": {"code": "R2", "target": "ens3", "urgency": "low"}}
+{"ligne": "dev-build9 netmon: interface enp2s0 has no carrier", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "low"}}
+{"ligne": "dev-build9 netmon: interface eth4 has no carrier", "fiche": {"code": "R2", "target": "eth4", "urgency": "low"}}
+{"ligne": "dev-build9 resolver: SERVFAIL while looking up files.example.com", "fiche": {"code": "R1", "target": "files.example.com", "urgency": "low"}}
+{"ligne": "prod-ldap4 kernel: enp2s0: link becomes not ready, cable unplugged?", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "high"}}
+{"ligne": "prod-ldap4 netmon: interface ens3 has no carrier", "fiche": {"code": "R2", "target": "ens3", "urgency": "high"}}
+{"ligne": "test-proxy2 raid-check: member sde marked faulty after read errors", "fiche": {"code": "S2", "target": "sde", "urgency": "low"}}
+{"ligne": "test-proxy2 systemd-journald: Failed to write entry on /backup: No space left on device", "fiche": {"code": "S1", "target": "/backup", "urgency": "low"}}
+{"ligne": "prod-cache7 smartd: Device: nvme2n1, FAILED SMART self-check. BACK UP DATA NOW", "fiche": {"code": "S2", "target": "nvme2n1", "urgency": "high"}}
+{"ligne": "dev-build9 cron: cannot create temp file under /var/lib/docker, filesystem is full", "fiche": {"code": "S1", "target": "/var/lib/docker", "urgency": "low"}}
+{"ligne": "prod-cache7 sshd: User jenkins not allowed because not listed in AllowUsers", "fiche": {"code": "A1", "target": "jenkins", "urgency": "high"}}
+{"ligne": "prod-ldap4 watchdog: service mariadb crashed 3 times in 5 minutes", "fiche": {"code": "P2", "target": "mariadb", "urgency": "high"}}
+{"ligne": "dev-build9 ntpd: name resolution of ldap.example.net failed: Temporary failure in name resolution", "fiche": {"code": "R1", "target": "ldap.example.net", "urgency": "low"}}
+{"ligne": "prod-ldap4 systemd: Reloaded chrony.service.", "fiche": {"code": "N0", "target": "chrony", "urgency": "none"}}
+{"ligne": "prod-ldap4 java: UnknownHostException: ldap.example.net", "fiche": {"code": "R1", "target": "ldap.example.net", "urgency": "high"}}
+{"ligne": "dev-build9 java: UnknownHostException: ldap.example.net", "fiche": {"code": "R1", "target": "ldap.example.net", "urgency": "low"}}
+{"ligne": "prod-cache7 pam_faillock(sshd:auth): Consecutive login failures for user carol", "fiche": {"code": "A1", "target": "carol", "urgency": "high"}}
+{"ligne": "test-proxy2 cron: cannot create temp file under /mnt/nfs, filesystem is full", "fiche": {"code": "S1", "target": "/mnt/nfs", "urgency": "low"}}
+{"ligne": "prod-ldap4 x509-check: login.example.com valid for only 2 more days", "fiche": {"code": "C1", "target": "login.example.com", "urgency": "high"}}
+{"ligne": "test-proxy2 ntpd: name resolution of ldap.example.net failed: Temporary failure in name resolution", "fiche": {"code": "R1", "target": "ldap.example.net", "urgency": "low"}}
+{"ligne": "test-proxy2 nagios: DISK CRITICAL - free space: /var/lib/docker 0 MB (0%)", "fiche": {"code": "S1", "target": "/var/lib/docker", "urgency": "low"}}
+{"ligne": "dev-build9 kernel: oom_reaper: reaped process 981 (elasticsearch)", "fiche": {"code": "P1", "target": "elasticsearch", "urgency": "low"}}
+{"ligne": "prod-ldap4 smartd: Device: sdf, FAILED SMART self-check. BACK UP DATA NOW", "fiche": {"code": "S2", "target": "sdf", "urgency": "high"}}
+{"ligne": "test-proxy2 kernel: enp2s0: link becomes not ready, cable unplugged?", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "low"}}
+{"ligne": "test-proxy2 systemd-journald: Failed to write entry on /export: No space left on device", "fiche": {"code": "S1", "target": "/export", "urgency": "low"}}
+{"ligne": "test-proxy2 traefik: Unable to obtain ACME certificate for vpn.example.org, current one expired", "fiche": {"code": "C1", "target": "vpn.example.org", "urgency": "low"}}
+{"ligne": "dev-build9 resolver: SERVFAIL while looking up ntp.example.org", "fiche": {"code": "R1", "target": "ntp.example.org", "urgency": "low"}}
+{"ligne": "test-proxy2 watchdog: service haproxy crashed 3 times in 5 minutes", "fiche": {"code": "P2", "target": "haproxy", "urgency": "low"}}
+{"ligne": "dev-build9 sudo: sorry, user jenkins may not run sudo on this host", "fiche": {"code": "A2", "target": "jenkins", "urgency": "low"}}
+{"ligne": "test-proxy2 veeam: job ldap ended with status Failed", "fiche": {"code": "B1", "target": "ldap", "urgency": "low"}}
+{"ligne": "dev-build9 java: UnknownHostException: ntp.example.org", "fiche": {"code": "R1", "target": "ntp.example.org", "urgency": "low"}}
+{"ligne": "test-proxy2 resolver: SERVFAIL while looking up ntp.example.org", "fiche": {"code": "R1", "target": "ntp.example.org", "urgency": "low"}}
+{"ligne": "test-proxy2 pam_faillock(sshd:auth): Consecutive login failures for user jenkins", "fiche": {"code": "A1", "target": "jenkins", "urgency": "low"}}
+{"ligne": "test-proxy2 veeam: job wiki ended with status Failed", "fiche": {"code": "B1", "target": "wiki", "urgency": "low"}}

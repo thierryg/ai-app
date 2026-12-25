@@ -1,0 +1,4 @@
+digraph f { graph [rankdir=LR, nodesep=0.3, ranksep=0.55, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ sft [label="SFT\nvoici LA bonne réponse"]; dpo [label="DPO\ncelle-ci plutôt que celle-là"]; grpo [label="GRPO\nun programme note plusieurs essais"]; dis [label="Distillation\nle grand montre au petit"];
+ a [label="couples\nquestion, réponse", fillcolor="#FDF6E8", color="#B8791F"]; b [label="paires\nchoisie, rejetée", fillcolor="#FDF6E8", color="#B8791F"]; c [label="questions\net fonction de note", fillcolor="#FDF6E8", color="#B8791F"]; d [label="questions\net grand modèle", fillcolor="#FDF6E8", color="#B8791F"];
+ m [label="le même modèle,\nadapté", fillcolor="#EAF4EC", color="#3C7D4E"]; a->sft->m; b->dpo->m; c->grpo->m; d->dis->m; }

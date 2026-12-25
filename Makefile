@@ -25,6 +25,7 @@ images:
 	docker build -t cursus-ia/durable:1 docker/durable
 	docker build -t cursus-ia/evaluation:1 docker/evaluation
 	docker build -t cursus-ia/mlops:1 docker/mlops
+	docker build -t cursus-ia/adaptation:1 docker/adaptation
 
 modele:
 	docker compose -f docker/ollama/compose.yaml up -d --wait

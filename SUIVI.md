@@ -31,7 +31,8 @@
 | 24 | Chapitre 24 | Terminé, relu en image |
 | 25 | Chapitre 25 | Terminé, relu en image |
 | 26 | Chapitre 26 | Terminé, relu en image |
-| 27 à 32 | Chapitres 27 à 32 | En attente |
+| 27 | Chapitre 27 | Terminé, relu en image |
+| 28 à 32 | Chapitres 28 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -246,6 +247,15 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 27, terminé le 25 décembre 2026
+
+- **Fait** : cours (23 pages), 35 slides de contenu avec notes, 7 exemples, 3 mini-labs, workflow d'adaptation en sept nœuds, incident rejouable, atelier, tri de données en six langages (29 tests communs), étude de LoRA Land (2024). Fil rouge : incrément 27, `fil-rouge/triage`. Nouvelle image `cursus-ia/adaptation:1`.
+- **Exécuté** : PyTorch 2.16.0, Transformers 5.27.1, PEFT 0.22.0, TRL 1.20.0, SmolLM2-135M. Une quarantaine d'entraînements, trois graines pour les comparaisons principales, QLoRA avec bitsandbytes 0.51.0, comparaison avec un modèle de 4 milliards de poids. L'entraînement de l'atelier prend 29 minutes sur quatre cœurs.
+- **Résultats qui ont corrigé le plan** : le pas d'apprentissage par défaut n'apprend rien (3 %) ; le meilleur essai en validation est le pire au test (83 %, puis 52 %) ; DPO seul n'apprend pas à refuser (0 % sur huit réglages), et le cours le raconte ; le modèle de 4 milliards, sans entraînement, fait mieux (92 %) que notre modèle adapté (52 à 80 %).
+- **Fabriqué** : les journaux et leurs tournures. Les nombres du chapitre en dépendent.
+- **Limite des mesures** : les essais ont été faits sur une petite carte graphique, qui n'est pas exactement reproductible ; rang, nombre d'exemples et entraînement complet n'ont eu qu'une graine. Le test a servi à comparer dix modèles pour le cours, pas à en choisir un.
+- **Non exécuté** : GRPO avec TRL, Axolotl, Unsloth, LLaMA-Factory, DeepSpeed, Flower ; service d'adaptateurs avec vLLM ; la démonstration minutée.
 
 ## Chapitre 26, terminé le 25 décembre 2026
 

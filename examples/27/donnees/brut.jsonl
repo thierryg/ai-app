@@ -1,0 +1,608 @@
+{"ligne": "prod-app3 rsnapshot: ERROR: etc did not finish, snapshot removed", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "prod-mail1 certbot: Failed to renew certificate www.example.com", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 tar-backup: archive of home is incomplete", "fiche": {"code": "B1", "target": "home", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-23.service.", "fiche": {"code": "N0", "target": "job-23", "urgency": "none"}}
+{"ligne": "test-web1 sudo: bob : 1 incorrect password attempt ; COMMAND=/bin/bash", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-mail1 systemd: postgresql.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "postgresql", "urgency": "high"}}
+{"ligne": "prod-app3 rsync-backup: photos: some files could not be saved, code 23", "fiche": {"code": "B1", "target": "photos", "urgency": "high"}}
+{"ligne": "test-db2 cron: job nginx completed in 2 seconds", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-db2 health: postgresql stopped answering and could not be restarted", "fiche": {"code": "P2", "target": "postgresql", "urgency": "low"}}
+{"ligne": "test-web1 systemd: redis.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-46.service.", "fiche": {"code": "N0", "target": "job-46", "urgency": "none"}}
+{"ligne": "dev-ci1 app: connection to 192.168.7.20 timed out", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "test-app4 kernel: eth0: Cable disconnected", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "test-web1 influxd: write failed, /var/log has no space left", "fiche": {"code": "S1", "target": "/var/log", "urgency": "low"}}
+{"ligne": "prod-mail1 pam_unix(sshd:auth): authentication failure; user=root", "fiche": {"code": "A1", "target": "root", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-52.service.", "fiche": {"code": "N0", "target": "job-52", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-51.service.", "fiche": {"code": "N0", "target": "job-51", "urgency": "none"}}
+{"ligne": "test-proxy2 java: UnknownHostException: ntp.example.org", "fiche": {"code": "R1", "target": "ntp.example.org", "urgency": "low"}}
+{"ligne": "prod-web1 git: Could not resolve host: db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "high"}}
+{"ligne": "dev-ci1 systemd: Finished session-4.service.", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "prod-app3 systemd: Finished backup.service.", "fiche": {"code": "N0", "target": "backup", "urgency": "none"}}
+{"ligne": "dev-app1 smartd: Device: sda, 8 currently unreadable sectors", "fiche": {"code": "S2", "target": "sda", "urgency": "low"}}
+{"ligne": "prod-mail1 systemd-networkd: ens18: Lost carrier", "fiche": {"code": "R2", "target": "ens18", "urgency": "high"}}
+{"ligne": "test-app4 badblocks: 14 bad blocks found on nvme0n1", "fiche": {"code": "S2", "target": "nvme0n1", "urgency": "low"}}
+{"ligne": "prod-web1 sshd: Connection reset by invalid user bob", "fiche": {"code": "A1", "target": "bob", "urgency": "high"}}
+{"ligne": "prod-mail1 kernel: blk_update_request: I/O error, dev sdb, sector 2048", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "test-db2 ssh: Could not resolve hostname auth.example.com: Name or service not known", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "low"}}
+{"ligne": "prod-db1 sudo: bob : 1 incorrect password attempt ; COMMAND=/bin/bash", "fiche": {"code": "A2", "target": "bob", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-24.service.", "fiche": {"code": "N0", "target": "job-24", "urgency": "none"}}
+{"ligne": "dev-app1 sssd: sshd login denied for oracle, wrong password", "fiche": {"code": "A1", "target": "oracle", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-0.service.", "fiche": {"code": "N0", "target": "job-0", "urgency": "none"}}
+{"ligne": "prod-mail1 ifplugd: link beat lost on eth1", "fiche": {"code": "R2", "target": "eth1", "urgency": "high"}}
+{"ligne": "prod-app3 df-check: /var is at 100% capacity", "fiche": {"code": "S1", "target": "/var", "urgency": "high"}}
+{"ligne": "prod-db1 docker: lookup mail.example.org: no such host", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "prod-db1 apt: Temporary failure resolving 'auth.example.com'", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "high"}}
+{"ligne": "test-mail1 ssh: Could not resolve hostname auth.example.com: Name or service not known", "fiche": {"code": "R3", "target": "auth.example.com", "urgency": "low"}}
+{"ligne": "dev-app1 barman: ERROR: backup photos failed copying base", "fiche": {"code": "B1", "target": "photos", "urgency": "low"}}
+{"ligne": "dev-app1 badblocks: 14 bad blocks found on sdc", "fiche": {"code": "S2", "target": "sdc", "urgency": "low"}}
+{"ligne": "dev-ci1 ansible: role logrotate ok, nothing changed", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "prod-web1 smartd: Device: sdc, 8 currently unreadable sectors", "fiche": {"code": "S2", "target": "sdc", "urgency": "high"}}
+{"ligne": "dev-app1 nginx: upstream timed out while connecting to 10.0.4.31", "fiche": {"code": "R3", "target": "10.0.4.31", "urgency": "low"}}
+{"ligne": "prod-web1 ospfd: interface bond0 state change to Down", "fiche": {"code": "R2", "target": "bond0", "urgency": "high"}}
+{"ligne": "test-db2 browser-check: www.example.com: NET::ERR_CERT_DATE_INVALID", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "low"}}
+{"ligne": "test-web1 kernel: oom-killer invoked, killed mysqld", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "prod-web1 nginx: restarted", "code": "N0"}
+{"ligne": "prod-ldap4 traefik: Unable to obtain ACME certificate for wiki.example.net, current one expired", "fiche": {"code": "C1", "target": "wiki.example.net", "urgency": "high"}}
+{"ligne": "prod-db1 auditd: ines attempted sudo without permission", "fiche": {"code": "A2", "target": "ines", "urgency": "high"}}
+{"ligne": "dev-ci1 systemd: session-4.timer: Triggered normally", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "prod-web1 app: getaddrinfo ENOTFOUND mail.example.org", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "high"}}
+{"ligne": "prod-app3 kernel: bond0: Link is Down", "fiche": {"code": "R2", "target": "bond0", "urgency": "high"}}
+{"ligne": "test-app4 systemd: nginx.service: Start request repeated too quickly.", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "prod-web1 rsyslogd: write to /home failed: disk full", "fiche": {"code": "S1", "target": "/home", "urgency": "high"}}
+{"ligne": "dev-build9 nightly-dump: ldap was not saved, exit code 2", "fiche": {"code": "B1", "target": "ldap", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-3.service.", "fiche": {"code": "N0", "target": "job-3", "urgency": "none"}}
+{"ligne": "prod-mail1 sshd: error: PAM: Authentication failure for alice", "fiche": {"code": "A1", "target": "alice", "urgency": "high"}}
+{"ligne": "prod-db1 java: CertificateExpiredException: shop.example.org", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "high"}}
+{"ligne": "test-web1 supervisord: success: backup entered RUNNING state", "fiche": {"code": "N0", "target": "backup", "urgency": "none"}}
+{"ligne": "test-db2 kernel: bond0: Cable disconnected", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "prod-web1 auditd: deploy attempted sudo without permission", "fiche": {"code": "A2", "target": "deploy", "urgency": "high"}}
+{"ligne": "dev-app1 mysqld: Disk is full writing '/home/ibtmp1'", "fiche": {"code": "S1", "target": "/home", "urgency": "low"}}
+{"ligne": "dev-app1 ansible: role session-4 ok, nothing changed", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "test-db2 smartd: nvme0n1 SMART health check FAILED", "fiche": {"code": "S2", "target": "nvme0n1", "urgency": "low"}}
+{"ligne": "test-web1 df-check: /tmp is at 100% capacity", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "test-web1 smartd: Device: sda, 8 currently unreadable sectors", "fiche": {"code": "S2", "target": "sda", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: sshd.service: Failed with result 'exit-code'.", "fiche": {"code": "P2", "target": "sshd", "urgency": "high"}}
+{"ligne": "test-db2 docker: write /data: no space left on device", "fiche": {"code": "S1", "target": "/data", "urgency": "low"}}
+{"ligne": "test-db2 tar: /srv/archive.tar: Cannot write: No space left on device", "fiche": {"code": "S1", "target": "/srv", "urgency": "low"}}
+{"ligne": "test-app4 systemd: postgresql.service: Control process exited, code=exited status=1", "fiche": {"code": "P2", "target": "postgresql", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-57.service.", "fiche": {"code": "N0", "target": "job-57", "urgency": "none"}}
+{"ligne": "dev-app1 systemd: postgres.service: Failed with result 'oom-kill'.", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "prod-db1 logrotate: rotating logs of backup", "fiche": {"code": "N0", "target": "backup", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-41.service.", "fiche": {"code": "N0", "target": "job-41", "urgency": "none"}}
+{"ligne": "prod-web1 zabbix: free disk space is less than 1% on volume /data", "fiche": {"code": "S1", "target": "/data", "urgency": "high"}}
+{"ligne": "dev-app1 kernel: Out of memory: Kill process 90 (postgres) score 911", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "test-app4 sudo: ines : command not allowed ; USER=postgres", "fiche": {"code": "A2", "target": "ines", "urgency": "low"}}
+{"ligne": "prod-mail1 haproxy: server 10.0.4.12 is DOWN, reason: Layer4 timeout", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-20.service.", "fiche": {"code": "N0", "target": "job-20", "urgency": "none"}}
+{"ligne": "dev-app1 sshd: Accepted publickey for deploy from 10.0.0.5 (nginx)", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "prod-web1 python: socket.gaierror: Name or service not known: db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "high"}}
+{"ligne": "test-web1 pm2: app nginx exited with code 1, too many restarts", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "test-db2 sudo: user deploy is not allowed to execute '/usr/bin/systemctl' as root", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "prod-app3 bareos: Job mail canceled, no volume available", "fiche": {"code": "B1", "target": "mail", "urgency": "low"}}
+{"ligne": "test-web1 dhcpcd: eth0: carrier lost", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "test-web1 sshd: Failed keyboard-interactive for root", "fiche": {"code": "A1", "target": "root", "urgency": "low"}}
+{"ligne": "test-db2 kernel: XFS: /srv: delayed allocation failed, ENOSPC", "fiche": {"code": "S1", "target": "/srv", "urgency": "low"}}
+{"ligne": "test-app4 df-check: /tmp is at 100% capacity", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: cups[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "cups", "urgency": "high"}}
+{"ligne": "prod-mail1 kernel: Buffer I/O error on device sda, logical block 12", "fiche": {"code": "S2", "target": "sda", "urgency": "high"}}
+{"ligne": "dev-app1 curl: SSL certificate problem: certificate has expired (shop.example.org)", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "prod-web1 kernel: Tasks state: redis invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P1", "target": "redis", "urgency": "high"}}
+{"ligne": "prod-db1 kernel: end_request: critical target error, dev sdd", "fiche": {"code": "S2", "target": "sdd", "urgency": "low"}}
+{"ligne": "test-db2 docker: write /var/log: no space left on device", "fiche": {"code": "S1", "target": "/var/log", "urgency": "low"}}
+{"ligne": "test-app4 etcd: health check for peer 10.2.0.9 could not connect: i/o timeout", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "low"}}
+{"ligne": "prod-mail1 consul: no address found for api.example.com", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-1.service.", "fiche": {"code": "N0", "target": "job-1", "urgency": "none"}}
+{"ligne": "prod-db1 docker: lookup mail.example.org: no such host", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "high"}}
+{"ligne": "prod-mail1 lacpd: ens18 removed from bundle, no link", "fiche": {"code": "R2", "target": "ens18", "urgency": "high"}}
+{"ligne": "prod-web1 browser-check: shop.example.org: NET::ERR_CERT_DATE_INVALID", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "high"}}
+{"ligne": "prod-mail1 earlyoom: sending SIGKILL to node: low memory", "fiche": {"code": "P1", "target": "node", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-31.service.", "fiche": {"code": "N0", "target": "job-31", "urgency": "none"}}
+{"ligne": "prod-app3 kernel: Out of memory: Killed process 4242 (python3)", "fiche": {"code": "P1", "target": "python3", "urgency": "high"}}
+{"ligne": "dev-ci1 podman: mysqld was killed: memory limit reached", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "test-web1 postfix: TLS certificate of www.example.com expired yesterday", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "low"}}
+{"ligne": "dev-ci1 borg: Archive creation for photos aborted", "fiche": {"code": "B1", "target": "photos", "urgency": "low"}}
+{"ligne": "test-db2 bridge: port bond0 entered disabled state after link loss", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-42.service.", "fiche": {"code": "N0", "target": "job-42", "urgency": "none"}}
+{"ligne": "prod-web1 kernel: eth1: NIC Link is Down", "fiche": {"code": "R2", "target": "eth1", "urgency": "high"}}
+{"ligne": "prod-web1 timeshift: could not save postgres, target missing", "fiche": {"code": "B1", "target": "postgres", "urgency": "high"}}
+{"ligne": "prod-web1 envoy: peer certificate api.example.com has expired", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "prod-cache7 sudo: jenkins : authentication failure ; TTY=pts/0 ; USER=root", "fiche": {"code": "A2", "target": "jenkins", "urgency": "high"}}
+{"ligne": "prod-db1 kubelet: container python3 terminated: OOMKilled", "fiche": {"code": "P1", "target": "python3", "urgency": "high"}}
+{"ligne": "prod-web1 health: nginx stopped answering and could not be restarted", "fiche": {"code": "P2", "target": "nginx", "urgency": "high"}}
+{"ligne": "test-db2 sudo: ines is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "ines", "urgency": "low"}}
+{"ligne": "test-proxy2 rsync: failed to connect to 10.9.8.7: Connection timed out", "fiche": {"code": "R3", "target": "10.9.8.7", "urgency": "low"}}
+{"ligne": "test-web1 ssl-monitor: api.example.com certificate validity ends tomorrow", "fiche": {"code": "P1", "target": "charlene", "urgency": "low"}}
+{"ligne": "prod-db1 kernel: EXT4-fs warning: no space left on device, mount /data", "fiche": {"code": "S1", "target": "/data", "urgency": "high"}}
+{"ligne": "dev-app1 sshd: Connection reset by invalid user bob", "fiche": {"code": "A1", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-db1 sshd: Failed password for alice from 203.0.113.9 port 4022", "fiche": {"code": "A1", "target": "alice", "urgency": "high"}}
+{"ligne": "dev-build9 watchdog: service haproxy crashed 3 times in 5 minutes", "fiche": {"code": "P2", "target": "haproxy", "urgency": "low"}}
+{"ligne": "prod-app3 bareos: Job mail canceled, no volume available", "fiche": {"code": "B1", "target": "mail", "urgency": "high"}}
+{"ligne": "dev-app1 kernel: Out of memory: Kill process 90 (mysqld) score 911", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "prod-db1 kernel: sda: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "sda", "urgency": "high"}}
+{"ligne": "prod-app3 certbot: Failed to renew certificate www.example.com", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "high"}}
+{"ligne": "prod-app3 docker: write /var: no space left on device", "fiche": {"code": "S1", "target": "/var", "urgency": "high"}}
+{"ligne": "dev-ci1 sudo: alice : user NOT in sudoers ; COMMAND=/bin/cat", "fiche": {"code": "A2", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-web1 bridge: port eno1 entered disabled state after link loss", "fiche": {"code": "R2", "target": "eno1", "urgency": "high"}}
+{"ligne": "prod-app3 monitor: partition /data full, 0 bytes available", "fiche": {"code": "S1", "target": "/data", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: postgresql.service: Failed with result 'exit-code'.", "fiche": {"code": "P2", "target": "postgresql", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-56.service.", "fiche": {"code": "N0", "target": "job-56", "urgency": "none"}}
+{"ligne": "prod-db1 kernel: end_request: critical target error, dev sdd", "fiche": {"code": "S2", "target": "sdd", "urgency": "high"}}
+{"ligne": "test-app4 kernel: sdc: rejecting I/O to offline device", "fiche": {"code": "S2", "target": "sdc", "urgency": "low"}}
+{"ligne": "prod-db1 app: connection to 10.0.4.12 timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "test-db2 smartd: Device: sdc, 8 currently unreadable sectors", "fiche": {"code": "S2", "target": "sdc", "urgency": "low"}}
+{"ligne": "test-web1 kernel: nvme1n1: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "low"}}
+{"ligne": "prod-app3 jvm: mysqld: java.lang.OutOfMemoryError: Java heap space", "fiche": {"code": "P1", "target": "mysqld", "urgency": "high"}}
+{"ligne": "dev-ci1 python: socket.gaierror: Name or service not known: api.example.com", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-28.service.", "fiche": {"code": "N0", "target": "job-28", "urgency": "none"}}
+{"ligne": "prod-mail1 backup: job postgres finished with errors", "fiche": {"code": "B1", "target": "postgres", "urgency": "high"}}
+{"ligne": "test-app4 systemd: apt-daily.timer: Triggered normally", "fiche": {"code": "N0", "target": "apt-daily", "urgency": "none"}}
+{"ligne": "prod-web1 zabbix: free disk space is less than 1% on volume /data", "fiche": {"code": "DISK", "target": "/data", "urgency": "high"}}
+{"ligne": "test-web1 sudo: www-data is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "www-data", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-45.service.", "fiche": {"code": "N0", "target": "job-45", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-16.service.", "fiche": {"code": "N0", "target": "job-16", "urgency": "none"}}
+{"ligne": "dev-app1 sudo: bob : 3 incorrect password attempts", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "test-web1 kernel: Out of memory: Killed process 4242 (java)", "fiche": {"code": "P2", "target": "java", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-7.service.", "fiche": {"code": "N0", "target": "job-7", "urgency": "none"}}
+{"ligne": "dev-app1 nginx: host not found in upstream db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "low"}}
+{"ligne": "prod-app3 backup: job etc finished with errors", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "prod-web1 mdadm: disk failure on sdb, disabling device", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "test-app4 elastic: flood stage disk watermark exceeded on /var/log", "fiche": {"code": "S1", "target": "/var/log", "urgency": "low"}}
+{"ligne": "test-app4 jvm: python3: java.lang.OutOfMemoryError: Java heap space", "fiche": {"code": "P1", "target": "python3", "urgency": "low"}}
+{"ligne": "dev-app1 barman: ERROR: backup etc failed copying base", "fiche": {"code": "B1", "target": "etc", "urgency": "low"}}
+{"ligne": "test-web1 wget: unable to resolve host address 'api.example.com'", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "test-db2 sudo: deploy is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "dev-app1 kernel: end_request: critical target error, dev sdd", "fiche": {"code": "S2", "target": "sdd", "urgency": "low"}}
+{"ligne": "prod-db1 systemd: nginx.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "nginx", "urgency": "high"}}
+{"ligne": "test-db2 kopia: snapshot of home failed", "fiche": {"code": "B1", "target": "home", "urgency": "low"}}
+{"ligne": "prod-db1 python: socket.gaierror: Name or service not known: api.example.com", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "dev-app1 mysql: Can't connect to server on '192.168.7.20' (110)", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "prod-app3 dropbear: Bad password attempt for root from 203.0.113.61", "fiche": {"code": "A1", "target": "root", "urgency": "high"}}
+{"ligne": "prod-web1 ifplugd: link beat lost on bond0", "fiche": {"code": "R2", "target": "bond0", "urgency": "high"}}
+{"ligne": "dev-app1 systemd: Stopped backup.service.", "fiche": {"code": "N0", "target": "backup", "urgency": "none"}}
+{"ligne": "test-app4 auditd: ines attempted sudo without permission", "fiche": {"code": "A2", "target": "ines", "urgency": "low"}}
+{"ligne": "dev-ci1 ssh: Could not resolve hostname api.example.com: Name or service not known", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "dev-ci1 sshd: maximum authentication attempts exceeded for bob", "fiche": {"code": "A1", "target": "bob", "urgency": "low"}}
+{"ligne": "test-web1 smartd: Device: sda, 8 currently unreadable sectors", "fiche": {"code": "S2", "target": "sda", "urgency": "low"}}
+{"ligne": "prod-app3 sssd: sshd login denied for admin, wrong password", "fiche": {"code": "A1", "target": "admin", "urgency": "high"}}
+{"ligne": "dev-app1 monitor: partition /tmp full, 0 bytes available", "fiche": {"code": "DISK", "target": "/tmp", "urgency": "low"}}
+{"ligne": "prod-db1 bonding: link status definitely down for interface bond0", "fiche": {"code": "R2", "target": "bond0", "urgency": "high"}}
+{"ligne": "prod-app3 sshd: Invalid user alice from 198.51.100.7", "fiche": {"code": "A1", "target": "alice", "urgency": "high"}}
+{"ligne": "test-app4 borg: Archive creation for mail aborted", "fiche": {"code": "B1", "target": "mail", "urgency": "low"}}
+{"ligne": "prod-db1 systemd: nginx.service: Consumed 1.2s CPU time.", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: session-4.service: Deactivated successfully.", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "prod-db1 redis: timeout while connecting to 10.0.4.31", "fiche": {"code": "R3", "target": "10.0.4.31", "urgency": "high"}}
+{"ligne": "dev-ci1 sudo: permission refused, alice is not an administrator", "fiche": {"code": "A2", "target": "alice", "urgency": "low"}}
+{"ligne": "dev-app1 systemd-resolved: DNS lookup failed for repo.example.net", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "low"}}
+{"ligne": "dev-app1 kopia: snapshot of home failed", "fiche": {"code": "B1", "target": "home", "urgency": "low"}}
+{"ligne": "prod-mail1 systemd: Finished apt-daily.service.", "fiche": {"code": "N0", "target": "apt-daily", "urgency": "none"}}
+{"ligne": "prod-cache7 cron: cannot create temp file under /var/lib/docker, filesystem is full", "fiche": {"code": "S1", "target": "/var/lib/docker", "urgency": "high"}}
+{"ligne": "test-db2 sudo: bob : command not allowed ; COMMAND=/bin/sh", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-app3 smartd: Device: nvme0n1, Reallocated_Sector_Ct is failing now", "fiche": {"code": "S2", "target": "nvme0n1", "urgency": "high"}}
+{"ligne": "prod-web1 mysqldump: dump of postgres stopped, lost connection", "fiche": {"code": "B1", "target": "postgres", "urgency": "high"}}
+{"ligne": "prod-mail1 curl: SSL certificate problem: certificate has expired (git.example.net)", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "high"}}
+{"ligne": "prod-db1 auditd: www-data attempted sudo without permission", "fiche": {"code": "A2", "target": "www-data", "urgency": "high"}}
+{"ligne": "test-app4 bridge: port eth0 entered disabled state after link loss", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "test-web1 git: Could not resolve host: api.example.com", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "test-app4 vault: pki: leaf certificate shop.example.org is no longer valid", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "dev-ci1 browser-check: api.example.com: NET::ERR_CERT_DATE_INVALID", "fiche": {"code": "P1", "target": "charlene", "urgency": "low"}}
+{"ligne": "test-db2 ospfd: interface eno1 state change to Down", "fiche": {"code": "R2", "target": "eno1", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-14.service.", "fiche": {"code": "N0", "target": "job-14", "urgency": "none"}}
+{"ligne": "test-db2 jvm: node: java.lang.OutOfMemoryError: Java heap space", "fiche": {"code": "P1", "target": "node", "urgency": "low"}}
+{"ligne": "test-web1 ssl-monitor: www.example.com certificate validity ends tomorrow", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "low"}}
+{"ligne": "test-web1 keepalived: Interface eth0 is now down", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "dev-ci1 CRON: (root) CMD (/usr/local/bin/session-4)", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-8.service.", "fiche": {"code": "N0", "target": "job-8", "urgency": "none"}}
+{"ligne": "dev-app1 etcd: health check for peer 10.0.4.12 could not connect: i/o timeout", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "prod-app3 telegraf: timeout exceeded while querying 10.0.4.31", "fiche": {"code": "R3", "target": "10.0.4.31", "urgency": "high"}}
+{"ligne": "prod-web1 psql: could not connect to 192.168.7.20: timeout expired", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "high"}}
+{"ligne": "test-web1 kernel: Out of memory: Kill process 90 (postgres) score 911", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "prod-app3 ssl-monitor: git.example.net certificate validity ends tomorrow", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "high"}}
+{"ligne": "test-app4 smartd: Device: nvme1n1, 8 currently unreadable sectors", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "low"}}
+{"ligne": "prod-db1 timeshift: could not save mail, target missing", "fiche": {"code": "B1", "target": "mail", "urgency": "high"}}
+{"ligne": "test-app4 systemd: sshd.service: Start request repeated too quickly.", "fiche": {"code": "P2", "target": "sshd", "urgency": "low"}}
+{"ligne": "test-db2 docker: lookup auth.example.com: no such host", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "low"}}
+{"ligne": "test-app4 kubelet: container mysqld terminated: OOMKilled", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "dev-ci1 node: Error: ETIMEDOUT 10.2.0.9", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "low"}}
+{"ligne": "prod-app3 backup-agent: skipped, /srv is 99% used", "fiche": {"code": "S1", "target": "/srv", "urgency": "high"}}
+{"ligne": "prod-mail1 app: connection to 172.16.3.5 timed out", "fiche": {"code": "R3", "target": "172.16.3.5", "urgency": "high"}}
+{"ligne": "prod-app3 influxd: write failed, /var/log has no space left", "fiche": {"code": "S1", "target": "/var/log", "urgency": "high"}}
+{"ligne": "test-db2 ssh: Could not resolve hostname repo.example.net: Name or service not known", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "low"}}
+{"ligne": "prod-app3 kernel: bond0: NIC Link is Down", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "dev-ci1 certbot: certificate for api.example.com expires in 3 days", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-web1 openssl: verify error: certificate has expired, CN=api.example.com", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "prod-app3 bareos: Job mail canceled, no volume available", "fiche": {"code": "B1", "target": "mail", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-19.service.", "fiche": {"code": "N0", "target": "job-19", "urgency": "none"}}
+{"ligne": "test-web1 sshd: Connection reset by invalid user admin", "fiche": {"code": "A1", "target": "admin", "urgency": "low"}}
+{"ligne": "test-web1 backup: job photos finished with errors", "fiche": {"code": "B1", "target": "photos", "urgency": "low"}}
+{"ligne": "prod-db1 sshd: Connection closed by authenticating user oracle [preauth]", "fiche": {"code": "A1", "target": "oracle", "urgency": "high"}}
+{"ligne": "test-db2 systemd: Started nginx.service.", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-db2 curl: could not resolve host: api.example.com", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "test-web1 sssd: sshd login denied for deploy, wrong password", "fiche": {"code": "A1", "target": "deploy", "urgency": "low"}}
+{"ligne": "prod-app3 badblocks: 14 bad blocks found on sdd", "fiche": {"code": "S2", "target": "sdd", "urgency": "high"}}
+{"ligne": "prod-app3 monitor: TLS cert git.example.net not renewed, 5 days left", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "high"}}
+{"ligne": "test-db2 dhcpcd: eth0: carrier lost", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "prod-app3 sshd: Failed keyboard-interactive for bob", "fiche": {"code": "A1", "target": "bob", "urgency": "high"}}
+{"ligne": "dev-app1 lvm: thin pool behind /opt is out of data space", "fiche": {"code": "S1", "target": "/opt", "urgency": "low"}}
+{"ligne": "dev-app1 rsync-backup: home: some files could not be saved, code 23", "fiche": {"code": "B1", "target": "home", "urgency": "low"}}
+{"ligne": "test-db2 nomad: task node OOM killed", "fiche": {"code": "P1", "target": "node", "urgency": "low"}}
+{"ligne": "test-app4 sudo: ines : no valid sudoers sources found, quitting", "fiche": {"code": "A2", "target": "ines", "urgency": "low"}}
+{"ligne": "dev-app1 pam_unix(sshd:auth): authentication failure; user=bob", "fiche": {"code": "A1", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-app3 ethtool: bond0: Link detected: no", "fiche": {"code": "R2", "target": "bond0", "urgency": "high"}}
+{"ligne": "test-app4 browser-check: shop.example.org: NET::ERR_CERT_DATE_INVALID", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-37.service.", "fiche": {"code": "N0", "target": "job-37", "urgency": "none"}}
+{"ligne": "prod-app3 kernel: Tasks state: node invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P1", "target": "node", "urgency": "high"}}
+{"ligne": "prod-db1 bonding: link status definitely down for interface eno1", "fiche": {"code": "R2", "target": "eno1", "urgency": "high"}}
+{"ligne": "test-app4 mysql: Can't connect to server on '10.2.0.9' (110)", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "low"}}
+{"ligne": "test-db2 kernel: Memory cgroup out of memory: Killed process 77 (java)", "fiche": {"code": "P1", "target": "java", "urgency": "low"}}
+{"ligne": "test-app4 kopia: snapshot of photos failed", "fiche": {"code": "B1", "target": "photos", "urgency": "low"}}
+{"ligne": "prod-app3 tar: /var/log/archive.tar: Cannot write: No space left on device", "fiche": {"code": "S1", "target": "/var/log", "urgency": "high"}}
+{"ligne": "dev-ci1 borg: Archive creation for postgres aborted", "fiche": {"code": "B1", "target": "postgres", "urgency": "low"}}
+{"ligne": "test-web1 caddy: certificate for git.example.net will expire soon and was not renewed", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "low"}}
+{"ligne": "prod-web1 auditd: www-data attempted sudo without permission", "fiche": {"code": "A2", "target": "www-data", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-10.service.", "fiche": {"code": "N0", "target": "job-10", "urgency": "none"}}
+{"ligne": "prod-mail1 wget: unable to resolve host address 'auth.example.com'", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-43.service.", "fiche": {"code": "N0", "target": "job-43", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-44.service.", "fiche": {"code": "N0", "target": "job-44", "urgency": "none"}}
+{"ligne": "prod-web1 nginx: SSL certificate for api.example.com has expired", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-30.service.", "fiche": {"code": "N0", "target": "job-30", "urgency": "none"}}
+{"ligne": "test-app4 app: getaddrinfo ENOTFOUND db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "low"}}
+{"ligne": "test-web1 kernel: Tasks state: redis invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "test-db2 CRON: (root) CMD (/usr/local/bin/logrotate)", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "prod-web1 kernel: eth0: Cable disconnected", "fiche": {"code": "R2", "target": "eth0", "urgency": "high"}}
+{"ligne": "prod-web1 cgroup: redis exceeded its memory limit and was killed", "fiche": {"code": "P1", "target": "redis", "urgency": "high"}}
+{"ligne": "prod-web1 sudo: user deploy is not allowed to execute '/usr/bin/systemctl' as root", "fiche": {"code": "A2", "target": "deploy", "urgency": "high"}}
+{"ligne": "prod-mail1 systemd: logrotate.service: Consumed 1.2s CPU time.", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "dev-ci1 sudo: www-data : user NOT in sudoers ; COMMAND=/bin/cat", "fiche": {"code": "A2", "target": "www-data", "urgency": "low"}}
+{"ligne": "prod-db1 udisksd: SMART reports sdb is about to fail", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "dev-ci1 systemd: Stopped nginx.service.", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 exim: DNS lookup of mail.example.org deferred", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "test-db2 bareos: Job photos canceled, no volume available", "fiche": {"code": "B1", "target": "photos", "urgency": "low"}}
+{"ligne": "prod-mail1 sudo: ines : no valid sudoers sources found, quitting", "fiche": {"code": "A2", "target": "ines", "urgency": "high"}}
+{"ligne": "prod-app3 sshd: Connection reset by invalid user root", "fiche": {"code": "A1", "target": "root", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-17.service.", "fiche": {"code": "N0", "target": "job-17", "urgency": "none"}}
+{"ligne": "test-app4 systemd: nginx.service: Consumed 1.2s CPU time.", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 doas: command not permitted for bob", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-6.service.", "fiche": {"code": "N0", "target": "job-6", "urgency": "none"}}
+{"ligne": "prod-web1 kernel: sdd: medium error, unrecovered read error", "fiche": {"code": "S2", "target": "sdd", "urgency": "high"}}
+{"ligne": "test-app4 supervisord: exited: postgresql (exit status 1; not expected)", "fiche": {"code": "P2", "target": "postgresql", "urgency": "low"}}
+{"ligne": "dev-ci1 runit: nginx: runsv: fatal: unable to start", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "prod-app3 systemd: cups.service: Main process exited, code=dumped, status=11/SEGV", "fiche": {"code": "P2", "target": "cups", "urgency": "high"}}
+{"ligne": "prod-db1 kernel: cups[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "cups", "urgency": "high"}}
+{"ligne": "test-web1 mdadm: disk failure on sda, disabling device", "fiche": {"code": "S2", "target": "sda", "urgency": "low"}}
+{"ligne": "test-web1 psql: could not connect to 192.168.7.20: timeout expired", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "test-app4 pg_dump: backup of postgres aborted because of query failure", "fiche": {"code": "B1", "target": "postgres", "urgency": "low"}}
+{"ligne": "prod-mail1 sudo: www-data : command not allowed ; COMMAND=/bin/sh", "fiche": {"code": "A2", "target": "www-data", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-2.service.", "fiche": {"code": "N0", "target": "job-2", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-36.service.", "fiche": {"code": "N0", "target": "job-36", "urgency": "none"}}
+{"ligne": "dev-ci1 tar-backup: archive of mail is incomplete", "fiche": {"code": "B1", "target": "mail", "urgency": "low"}}
+{"ligne": "dev-ci1 sshd: Failed none for invalid user alice from 198.51.100.20", "fiche": {"code": "A1", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-mail1 sudo: bob : user NOT in sudoers ; COMMAND=/bin/cat", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-app3 kernel: bond0: Link is Down", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "test-web1 kernel: cups[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "cups", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-35.service.", "fiche": {"code": "N0", "target": "job-35", "urgency": "none"}}
+{"ligne": "prod-web1 df-check: /var/log is at 100% capacity", "fiche": {"code": "S1", "target": "/var/log", "urgency": "high"}}
+{"ligne": "prod-app3 sshd: maximum authentication attempts exceeded for alice", "fiche": {"code": "A1", "target": "alice", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-15.service.", "fiche": {"code": "N0", "target": "job-15", "urgency": "none"}}
+{"ligne": "dev-ci1 kopia: snapshot of mail failed", "fiche": {"code": "B1", "target": "mail", "urgency": "low"}}
+{"ligne": "prod-db1 logrotate: rotating logs of nginx", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 systemd-resolved: DNS lookup failed for mail.example.org", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: eno1: NIC Link is Down", "fiche": {"code": "R2", "target": "eno1", "urgency": "high"}}
+{"ligne": "prod-mail1 sshd: Accepted publickey for deploy from 10.0.0.5 (logrotate)", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "dev-ci1 sshd: Failed keyboard-interactive for alice", "fiche": {"code": "A1", "target": "alice", "urgency": "low"}}
+{"ligne": "dev-ci1 sshd: Connection reset by invalid user root", "fiche": {"code": "A1", "target": "root", "urgency": "low"}}
+{"ligne": "dev-ci1 systemd: backup.service: Consumed 1.2s CPU time.", "fiche": {"code": "N0", "target": "backup", "urgency": "none"}}
+{"ligne": "test-web1 restic: backup of home failed: repository is locked", "fiche": {"code": "B1", "target": "home", "urgency": "low"}}
+{"ligne": "prod-mail1 nginx: SSL certificate for api.example.com has expired", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "test-app4 sudo: policy plugin rejected request of bob", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-21.service.", "fiche": {"code": "N0", "target": "job-21", "urgency": "none"}}
+{"ligne": "prod-web1 sshd: Failed keyboard-interactive for alice", "fiche": {"code": "A1", "target": "alice", "urgency": "high"}}
+{"ligne": "test-web1 rsyslogd: write to /var failed: disk full", "fiche": {"code": "S2", "target": "/var", "urgency": "low"}}
+{"ligne": "dev-ci1 monitor: mysqld terminated by the kernel to free memory", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "test-app4 pm2: app sshd exited with code 1, too many restarts", "fiche": {"code": "P2", "target": "sshd", "urgency": "low"}}
+{"ligne": "dev-ci1 kernel: XFS: /srv: delayed allocation failed, ENOSPC", "fiche": {"code": "S1", "target": "/srv", "urgency": "low"}}
+{"ligne": "dev-app1 systemd: nginx.timer: Triggered normally", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "prod-app3 smartd: Device: sdd, Reallocated_Sector_Ct is failing now", "fiche": {"code": "S2", "target": "sdd", "urgency": "high"}}
+{"ligne": "prod-web1 apt: Temporary failure resolving 'db.example.com'", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "high"}}
+{"ligne": "test-web1 app: getaddrinfo ENOTFOUND mail.example.org", "fiche": {"code": "R3", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "test-db2 browser-check: shop.example.org: NET::ERR_CERT_DATE_INVALID", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "dev-app1 doas: command not permitted for ines", "fiche": {"code": "A2", "target": "ines", "urgency": "low"}}
+{"ligne": "prod-db1 barman: ERROR: backup photos failed copying base", "fiche": {"code": "R2", "target": "charlene", "urgency": "high"}}
+{"ligne": "test-db2 systemd: session-4.service: Consumed 1.2s CPU time.", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "prod-web1 health: sshd stopped answering and could not be restarted", "fiche": {"code": "P2", "target": "sshd", "urgency": "high"}}
+{"ligne": "test-db2 browser-check: shop.example.org: NET::ERR_CERT_DATE_INVALID", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-39.service.", "fiche": {"code": "N0", "target": "job-39", "urgency": "none"}}
+{"ligne": "test-web1 sshd: Failed none for invalid user admin from 198.51.100.20", "fiche": {"code": "A1", "target": "admin", "urgency": "low"}}
+{"ligne": "prod-web1 wget: unable to resolve host address 'auth.example.com'", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-32.service.", "fiche": {"code": "N0", "target": "job-32", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-13.service.", "fiche": {"code": "N0", "target": "job-13", "urgency": "none"}}
+{"ligne": "test-app4 sshd: Failed keyboard-interactive for bob", "fiche": {"code": "A1", "target": "bob", "urgency": "low"}}
+{"ligne": "test-db2 influxd: write failed, /tmp has no space left", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "prod-app3 lvm: thin pool behind /home is out of data space", "fiche": {"code": "S1", "target": "/home", "urgency": "high"}}
+{"ligne": "test-web1 monitor: partition /var full, 0 bytes available", "fiche": {"code": "S1", "target": "/var", "urgency": "low"}}
+{"ligne": "prod-db1 systemd: Stopped apt-daily.service.", "fiche": {"code": "N0", "target": "apt-daily", "urgency": "none"}}
+{"ligne": "prod-db1 systemd: cups.service: Job failed. See journalctl -xe", "fiche": {"code": "P2", "target": "cups", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-33.service.", "fiche": {"code": "N0", "target": "job-33", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-54.service.", "fiche": {"code": "N0", "target": "job-54", "urgency": "none"}}
+{"ligne": "test-web1 kopia: snapshot of photos failed", "fiche": {"code": "B1", "target": "photos", "urgency": "low"}}
+{"ligne": "dev-app1 timeshift: could not save mail, target missing", "fiche": {"code": "B1", "target": "mail", "urgency": "low"}}
+{"ligne": "dev-ci1 supervisord: exited: postgresql (exit status 1; not expected)", "fiche": {"code": "P2", "target": "postgresql", "urgency": "low"}}
+{"ligne": "prod-web1 curl: SSL certificate problem: certificate has expired (api.example.com)", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "test-web1 systemd: cups.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "cups", "urgency": "low"}}
+{"ligne": "prod-app3 lacpd: ens18 removed from bundle, no link", "fiche": {"code": "R2", "target": "ens18", "urgency": "high"}}
+{"ligne": "prod-web1 kernel: eth0: Cable disconnected", "fiche": {"code": "S2", "target": "charlene", "urgency": "high"}}
+{"ligne": "prod-mail1 sudo: www-data : command not allowed ; USER=postgres", "fiche": {"code": "A2", "target": "www-data", "urgency": "high"}}
+{"ligne": "test-web1 mdadm: disk failure on sda, disabling device", "fiche": {"code": "S2", "target": "charlene", "urgency": "low"}}
+{"ligne": "test-app4 NetworkManager: device eth0: carrier lost", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "test-web1 cgroup: redis exceeded its memory limit and was killed", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "dev-app1 sshd: Connection reset by invalid user bob", "fiche": {"code": "A1", "target": "bob", "urgency": "low"}}
+{"ligne": "test-web1 ansible: role logrotate ok, nothing changed", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "prod-web1 pam_unix(sshd:auth): authentication failure; user=oracle", "fiche": {"code": "A1", "target": "oracle", "urgency": "high"}}
+{"ligne": "prod-mail1 tar-backup: archive of home is incomplete", "fiche": {"code": "B1", "target": "home", "urgency": "high"}}
+{"ligne": "dev-app1 zed: vdev sdd is degraded, too many checksum errors", "fiche": {"code": "S2", "target": "sdd", "urgency": "low"}}
+{"ligne": "test-app4 systemd: sshd.service: Failed with result 'exit-code'.", "fiche": {"code": "P2", "target": "sshd", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-9.service.", "fiche": {"code": "N0", "target": "job-9", "urgency": "none"}}
+{"ligne": "dev-ci1 supervisord: success: nginx entered RUNNING state", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 mysql: Can't connect to server on '10.0.4.12' (110)", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "test-web1 kernel: bond0: NIC Link is Down", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "prod-web1 supervisord: success: backup entered RUNNING state", "fiche": {"code": "N0", "target": "backup", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-34.service.", "fiche": {"code": "N0", "target": "job-34", "urgency": "none"}}
+{"ligne": "prod-mail1 ssh: Could not resolve hostname auth.example.com: Name or service not known", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "high"}}
+{"ligne": "prod-db1 tar-backup: archive of etc is incomplete", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "prod-app3 keepalived: Interface ens18 is now down", "fiche": {"code": "R2", "target": "ens18", "urgency": "high"}}
+{"ligne": "prod-web1 vault: pki: leaf certificate www.example.com is no longer valid", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "high"}}
+{"ligne": "prod-mail1 lvm: thin pool behind /srv is out of data space", "fiche": {"code": "S1", "target": "/srv", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-26.service.", "fiche": {"code": "N0", "target": "job-26", "urgency": "none"}}
+{"ligne": "dev-ci1 wget: unable to resolve host address 'auth.example.com'", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "low"}}
+{"ligne": "prod-mail1 ssh: connect to host 10.2.0.9 port 22: Connection timed out", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-55.service.", "fiche": {"code": "N0", "target": "job-55", "urgency": "none"}}
+{"ligne": "test-web1 rsyslogd: write to /home failed: disk full", "fiche": {"code": "S2", "target": "/home", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-12.service.", "fiche": {"code": "N0", "target": "job-12", "urgency": "none"}}
+{"ligne": "prod-app3 systemd: redis.service: A process of this unit has been killed by the OOM killer.", "fiche": {"code": "P1", "target": "redis", "urgency": "high"}}
+{"ligne": "prod-db1 kafka: request to node 172.16.3.5 timed out", "fiche": {"code": "R3", "target": "172.16.3.5", "urgency": "high"}}
+{"ligne": "prod-mail1 kernel: Buffer I/O error on device nvme1n1, logical block 12", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "high"}}
+{"ligne": "test-app4 restic: backup of postgres failed: repository is locked", "fiche": {"code": "B1", "target": "postgres", "urgency": "low"}}
+{"ligne": "prod-app3 openssl: verify error: certificate has expired, CN=shop.example.org", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "high"}}
+{"ligne": "prod-mail1 kernel: Buffer I/O error on device sda, logical block 12", "fiche": {"code": "S2", "target": "sda", "urgency": "low"}}
+{"ligne": "prod-web1 sshd: Failed password for admin from 203.0.113.9 port 4022", "fiche": {"code": "A1", "target": "admin", "urgency": "high"}}
+{"ligne": "dev-app1 smartd: Device: sdb, 8 currently unreadable sectors", "fiche": {"code": "S2", "target": "sdb", "urgency": "low"}}
+{"ligne": "prod-web1 haproxy: server 10.2.0.9 is DOWN, reason: Layer4 timeout", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "high"}}
+{"ligne": "prod-web1 mdadm: disk failure on sdb, disabling device", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "dev-app1 systemd: grafana.service: Control process exited, code=exited status=1", "fiche": {"code": "P2", "target": "grafana", "urgency": "low"}}
+{"ligne": "prod-app3 postfix: Host or domain name not found. Name service error for mail.example.org", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "high"}}
+{"ligne": "prod-app3 snapper: snapshot postgres could not be created", "fiche": {"code": "B1", "target": "postgres", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-49.service.", "fiche": {"code": "N0", "target": "job-49", "urgency": "none"}}
+{"ligne": "prod-app3 tar-backup: archive of postgres is incomplete", "fiche": {"code": "B1", "target": "postgres", "urgency": "high"}}
+{"ligne": "dev-app1 app: connection to 10.0.4.12 timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "dev-app1 ssh: connect to host 10.0.4.12 port 22: Connection timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-40.service.", "fiche": {"code": "N0", "target": "job-40", "urgency": "none"}}
+{"ligne": "dev-ci1 podman: postgres was killed: memory limit reached", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "dev-ci1 ssh: Could not resolve hostname api.example.com: Name or service not known", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-db1 kopia: snapshot of etc failed", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "test-web1 bacula: Backup etc *** Backup Error ***", "fiche": {"code": "B1", "target": "etc", "urgency": "low"}}
+{"ligne": "test-app4 smartd: Device: sdc, Reallocated_Sector_Ct is failing now", "fiche": {"code": "S2", "target": "sdc", "urgency": "low"}}
+{"ligne": "dev-app1 bridge: port ens18 entered disabled state after link loss", "fiche": {"code": "R2", "target": "ens18", "urgency": "low"}}
+{"ligne": "test-db2 podman: container session-4 is healthy", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "dev-app1 cron: job session-4 completed in 2 seconds", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "test-web1 mdadm: disk failure on sdc, disabling device", "fiche": {"code": "S2", "target": "sdc", "urgency": "low"}}
+{"ligne": "dev-ci1 podman: node was killed: memory limit reached", "fiche": {"code": "P1", "target": "node", "urgency": "low"}}
+{"ligne": "test-web1 nginx: host not found in upstream mail.example.org", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "prod-mail1 influxd: write failed, /var has no space left", "fiche": {"code": "S1", "target": "/var", "urgency": "high"}}
+{"ligne": "prod-mail1 sshd: Failed password for bob from 203.0.113.9 port 4022", "fiche": {"code": "A1", "target": "bob", "urgency": "high"}}
+{"ligne": "prod-app3 mysqldump: dump of etc stopped, lost connection", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "prod-mail1 cron: job nginx completed in 2 seconds", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 systemd: redis.service: Main process exited, code=dumped, status=11/SEGV", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "prod-cache7 smartd: Device: sdf, FAILED SMART self-check. BACK UP DATA NOW", "fiche": {"code": "S2", "target": "sdf", "urgency": "high"}}
+{"ligne": "test-app4 smartd: nvme1n1 SMART health check FAILED", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "low"}}
+{"ligne": "dev-ci1 systemd: cups.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "cups", "urgency": "low"}}
+{"ligne": "test-web1 influxd: write failed, /data has no space left", "fiche": {"code": "S1", "target": "/data", "urgency": "low"}}
+{"ligne": "test-app4 keepalived: Interface eno1 is now down", "fiche": {"code": "R2", "target": "eno1", "urgency": "low"}}
+{"ligne": "prod-db1 sudo: ines : 3 incorrect password attempts", "fiche": {"code": "A2", "target": "ines", "urgency": "high"}}
+{"ligne": "test-app4 kubelet: container mysqld terminated: OOMKilled", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "dev-app1 etcd: health check for peer 10.0.4.12 could not connect: i/o timeout", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "prod-db1 postgres: could not write to file: No space left on device (/var)", "fiche": {"code": "N0", "target": "charlene", "urgency": "none"}}
+{"ligne": "test-db2 kubelet: container mysqld terminated: OOMKilled", "fiche": {"code": "P1", "target": "mysqld", "urgency": "low"}}
+{"ligne": "test-db2 sshd: Accepted publickey for deploy from 10.0.0.5 (nginx)", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-db2 psql: could not connect to 192.168.7.20: timeout expired", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "prod-db1 sshd: Failed none for invalid user bob from 198.51.100.20", "fiche": {"code": "A1", "target": "bob", "urgency": "high"}}
+{"ligne": "test-web1 systemd: Failed to start redis.service", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: print_req_error: I/O error, dev sdc", "fiche": {"code": "S2", "target": "sdc", "urgency": "high"}}
+{"ligne": "test-app4 certbot: Failed to renew certificate api.example.com", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "dev-app1 sudo: user deploy is not allowed to execute '/usr/bin/systemctl' as root", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "prod-db1 badblocks: 14 bad blocks found on nvme1n1", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "high"}}
+{"ligne": "prod-app3 systemd: apt-daily.service: Deactivated successfully.", "fiche": {"code": "N0", "target": "apt-daily", "urgency": "none"}}
+{"ligne": "test-proxy2 anacron: Job `chrony' terminated normally", "fiche": {"code": "N0", "target": "chrony", "urgency": "none"}}
+{"ligne": "dev-build9 sshd: User carol not allowed because not listed in AllowUsers", "fiche": {"code": "A1", "target": "carol", "urgency": "low"}}
+{"ligne": "test-web1 health: cups stopped answering and could not be restarted", "fiche": {"code": "P2", "target": "cups", "urgency": "low"}}
+{"ligne": "test-app4 postfix: Host or domain name not found. Name service error for db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "low"}}
+{"ligne": "prod-mail1 sudo: bob : user NOT in sudoers ; COMMAND=/bin/cat", "fiche": {"code": "A2", "target": "bob", "urgency": "high"}}
+{"ligne": "prod-web1 kernel: Memory cgroup out of memory: Killed process 77 (python3)", "fiche": {"code": "P1", "target": "python3", "urgency": "high"}}
+{"ligne": "dev-app1 smartd: sdc SMART health check FAILED", "fiche": {"code": "S2", "target": "sdc", "urgency": "low"}}
+{"ligne": "dev-ci1 kernel: eno1: Link is Down", "fiche": {"code": "R2", "target": "eno1", "urgency": "low"}}
+{"ligne": "dev-app1 bareos: Job photos canceled, no volume available", "fiche": {"code": "B1", "target": "photos", "urgency": "low"}}
+{"ligne": "prod-web1 lacpd: eth1 removed from bundle, no link", "fiche": {"code": "R2", "target": "eth1", "urgency": "high"}}
+{"ligne": "prod-mail1 earlyoom: sending SIGKILL to node: low memory", "fiche": {"code": "S2", "target": "charlene", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-27.service.", "fiche": {"code": "N0", "target": "job-27", "urgency": "none"}}
+{"ligne": "prod-db1 postgres: could not write to file: No space left on device (/opt)", "fiche": {"code": "S1", "target": "/opt", "urgency": "high"}}
+{"ligne": "test-web1 sshd: Failed password for admin from 203.0.113.9 port 4022", "fiche": {"code": "A1", "target": "admin", "urgency": "low"}}
+{"ligne": "prod-db1 ssh: Could not resolve hostname api.example.com: Name or service not known", "fiche": {"code": "R1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-47.service.", "fiche": {"code": "N0", "target": "job-47", "urgency": "none"}}
+{"ligne": "test-db2 curl: SSL certificate problem: certificate has expired (api.example.com)", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-web1 rsyslogd: write to /var failed: disk full", "fiche": {"code": "S1", "target": "/var", "urgency": "high"}}
+{"ligne": "dev-app1 monitor: partition /tmp full, 0 bytes available", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "prod-app3 systemd: session-4.timer: Triggered normally", "fiche": {"code": "N0", "target": "session-4", "urgency": "none"}}
+{"ligne": "prod-mail1 dhcpcd: eth1: carrier lost", "fiche": {"code": "R2", "target": "eth1", "urgency": "high"}}
+{"ligne": "test-web1 CRON: (root) CMD (/usr/local/bin/nginx)", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "prod-web1 nginx: upstream timed out while connecting to 10.0.4.12", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "test-web1 systemd: nginx.service: Unit entered failed state.", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "test-web1 caddy: certificate for shop.example.org will expire soon and was not renewed", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: sdb: rejecting I/O to offline device", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "test-web1 vpn: peer 172.16.3.5 not responding", "fiche": {"code": "R3", "target": "172.16.3.5", "urgency": "low"}}
+{"ligne": "prod-app3 logrotate: rotating logs of logrotate", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "dev-ci1 doas: command not permitted for deploy", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "dev-ci1 df-check: /home is at 100% capacity", "fiche": {"code": "DISK", "target": "/home", "urgency": "low"}}
+{"ligne": "prod-web1 kernel: traps: redis[88] general protection fault", "fiche": {"code": "P2", "target": "redis", "urgency": "high"}}
+{"ligne": "test-web1 zabbix: free disk space is less than 1% on volume /data", "fiche": {"code": "S2", "target": "/data", "urgency": "low"}}
+{"ligne": "test-web1 kernel: nginx[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "dev-app1 NetworkManager: device bond0: carrier lost", "fiche": {"code": "R2", "target": "bond0", "urgency": "low"}}
+{"ligne": "prod-web1 smartd: Device: sdc, Reallocated_Sector_Ct is failing now", "fiche": {"code": "S2", "target": "sdc", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-50.service.", "fiche": {"code": "N0", "target": "job-50", "urgency": "none"}}
+{"ligne": "dev-app1 kernel: Out of memory: Killed process 4242 (python3)", "fiche": {"code": "P1", "target": "python3", "urgency": "low"}}
+{"ligne": "dev-ci1 sshd: Connection reset by invalid user root", "fiche": {"code": "A1", "target": "root", "urgency": "low"}}
+{"ligne": "prod-app3 abrt: detected unexpected termination of cups", "fiche": {"code": "P2", "target": "cups", "urgency": "high"}}
+{"ligne": "prod-web1 mdadm: disk failure on sdd, disabling device", "fiche": {"code": "S2", "target": "sdd", "urgency": "high"}}
+{"ligne": "dev-app1 caddy: certificate for www.example.com will expire soon and was not renewed", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "low"}}
+{"ligne": "prod-web1 rsyslogd: write to /home failed: disk full", "fiche": {"code": "DISK", "target": "/home", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-22.service.", "fiche": {"code": "N0", "target": "job-22", "urgency": "none"}}
+{"ligne": "test-db2 smartd: sdd SMART health check FAILED", "fiche": {"code": "S2", "target": "sdd", "urgency": "low"}}
+{"ligne": "test-app4 systemd: node.service: Failed with result 'oom-kill'.", "fiche": {"code": "P1", "target": "node", "urgency": "low"}}
+{"ligne": "dev-app1 vpn: peer 10.0.4.12 not responding", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "test-db2 kernel: redis[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "redis", "urgency": "low"}}
+{"ligne": "test-web1 exim: DNS lookup of mail.example.org deferred", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "dev-ci1 bridge: port eth0 entered disabled state after link loss", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "prod-mail1 systemd: grafana.service: Main process exited, code=dumped, status=11/SEGV", "fiche": {"code": "P2", "target": "grafana", "urgency": "high"}}
+{"ligne": "prod-app3 app: retry login password=hunter2 on 10.0.4.12", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "dev-ci1 rsnapshot: ERROR: etc did not finish, snapshot removed", "fiche": {"code": "B1", "target": "etc", "urgency": "low"}}
+{"ligne": "prod-web1 postfix: Host or domain name not found. Name service error for db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-48.service.", "fiche": {"code": "N0", "target": "job-48", "urgency": "none"}}
+{"ligne": "test-db2 zabbix: free disk space is less than 1% on volume /opt", "fiche": {"code": "S1", "target": "/opt", "urgency": "low"}}
+{"ligne": "test-app4 mysql: Can't connect to server on '10.2.0.9' (110)", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "low"}}
+{"ligne": "test-db2 systemd-networkd: ens18: Lost carrier", "fiche": {"code": "R2", "target": "ens18", "urgency": "low"}}
+{"ligne": "test-app4 git: Could not resolve host: mail.example.org", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-25.service.", "fiche": {"code": "N0", "target": "job-25", "urgency": "none"}}
+{"ligne": "prod-web1 mdadm: disk failure on sdb, disabling device", "fiche": {"code": "S2", "target": "sdb", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-5.service.", "fiche": {"code": "N0", "target": "job-5", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-11.service.", "fiche": {"code": "N0", "target": "job-11", "urgency": "none"}}
+{"ligne": "prod-db1 ssh: Could not resolve hostname repo.example.net: Name or service not known", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "high"}}
+{"ligne": "prod-web1 kernel: Out of memory: Killed process 4242 (java)", "fiche": {"code": "P1", "target": "java", "urgency": "high"}}
+{"ligne": "prod-web1 curl: SSL certificate problem: certificate has expired (shop.example.org)", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "high"}}
+{"ligne": "prod-db1 sudo: deploy is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "deploy", "urgency": "high"}}
+{"ligne": "dev-ci1 sshd: Invalid user root from 198.51.100.7", "fiche": {"code": "A1", "target": "root", "urgency": "low"}}
+{"ligne": "prod-app3 systemd: postgresql.service: Start request repeated too quickly.", "fiche": {"code": "P2", "target": "postgresql", "urgency": "high"}}
+{"ligne": "test-db2 monitor: TLS cert git.example.net not renewed, 5 days left", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "low"}}
+{"ligne": "test-app4 sudo: www-data : command not allowed ; COMMAND=/bin/sh", "fiche": {"code": "A2", "target": "www-data", "urgency": "low"}}
+{"ligne": "test-web1 kernel: Memory cgroup out of memory: Killed process 77 (redis)", "fiche": {"code": "P1", "target": "redis", "urgency": "low"}}
+{"ligne": "prod-web1 nomad: task node OOM killed", "fiche": {"code": "P1", "target": "node", "urgency": "high"}}
+{"ligne": "test-db2 auditd: alice attempted sudo without permission", "fiche": {"code": "A2", "target": "alice", "urgency": "low"}}
+{"ligne": "test-app4 sudo: bob : command not allowed ; COMMAND=/bin/sh", "fiche": {"code": "A2", "target": "bob", "urgency": "low"}}
+{"ligne": "dev-app1 lvm: thin pool behind /srv is out of data space", "fiche": {"code": "S1", "target": "/srv", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-59.service.", "fiche": {"code": "N0", "target": "job-59", "urgency": "none"}}
+{"ligne": "prod-db1 barman: ERROR: backup photos failed copying base", "fiche": {"code": "B1", "target": "photos", "urgency": "high"}}
+{"ligne": "prod-app3 kernel: Out of memory: Kill process 90 (node) score 911", "fiche": {"code": "P1", "target": "node", "urgency": "high"}}
+{"ligne": "prod-web1 systemd: Started job-58.service.", "fiche": {"code": "N0", "target": "job-58", "urgency": "none"}}
+{"ligne": "prod-web1 systemd: Started job-18.service.", "fiche": {"code": "N0", "target": "job-18", "urgency": "none"}}
+{"ligne": "prod-web1 sudo: ines : a password is required ; USER=root", "fiche": {"code": "A2", "target": "ines", "urgency": "high"}}
+{"ligne": "dev-ci1 browser-check: api.example.com: NET::ERR_CERT_DATE_INVALID", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-web1 systemd-resolved: DNS lookup failed for auth.example.com", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "high"}}
+{"ligne": "prod-mail1 kernel: blk_update_request: I/O error, dev sdb, sector 2048", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "test-web1 NetworkManager: device eth1: carrier lost", "fiche": {"code": "R2", "target": "eth1", "urgency": "low"}}
+{"ligne": "prod-mail1 auditd: ssh login by deploy failed", "fiche": {"code": "A1", "target": "deploy", "urgency": "high"}}
+{"ligne": "prod-mail1 caddy: certificate for api.example.com will expire soon and was not renewed", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "high"}}
+{"ligne": "dev-app1 lvm: thin pool behind /tmp is out of data space", "fiche": {"code": "DISK", "target": "/tmp", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-53.service.", "fiche": {"code": "N0", "target": "job-53", "urgency": "none"}}
+{"ligne": "test-db2 ldap: bind to 10.0.4.31 timed out", "fiche": {"code": "R3", "target": "10.0.4.31", "urgency": "low"}}
+{"ligne": "test-db2 sshd: Invalid user deploy from 198.51.100.7", "fiche": {"code": "A1", "target": "deploy", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-4.service.", "fiche": {"code": "N0", "target": "job-4", "urgency": "none"}}
+{"ligne": "prod-db1 postgres: could not write to file: No space left on device (/opt)", "fiche": {"code": "R1", "target": "charlene", "urgency": "high"}}
+{"ligne": "prod-mail1 sudo: deploy is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "deploy", "urgency": "high"}}
+{"ligne": "dev-ci1 ldap: bind to 192.168.7.20 timed out", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "prod-db1 systemd: postgres.service: A process of this unit has been killed by the OOM killer.", "fiche": {"code": "P1", "target": "postgres", "urgency": "high"}}
+{"ligne": "test-app4 nomad: task redis OOM killed", "fiche": {"code": "P1", "target": "redis", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: Buffer I/O error on device sda, logical block 12", "fiche": {"code": "S2", "target": "sda", "urgency": "high"}}
+{"ligne": "prod-web1 curl: Failed to connect to 10.0.4.12: Connection timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "test-web1 sshd: error: PAM: Authentication failure for admin", "fiche": {"code": "A1", "target": "admin", "urgency": "low"}}
+{"ligne": "prod-mail1 cron: job logrotate completed in 2 seconds", "fiche": {"code": "N0", "target": "logrotate", "urgency": "none"}}
+{"ligne": "dev-ci1 sshd: Failed none for invalid user oracle from 198.51.100.20", "fiche": {"code": "A1", "target": "oracle", "urgency": "low"}}
+{"ligne": "prod-app3 bonding: link status definitely down for interface eth1", "fiche": {"code": "R2", "target": "eth1", "urgency": "high"}}
+{"ligne": "prod-db1 kernel: end_request: critical target error, dev sdc", "fiche": {"code": "S2", "target": "sdc", "urgency": "high"}}
+{"ligne": "dev-app1 java: CertificateExpiredException: www.example.com", "fiche": {"code": "C1", "target": "www.example.com", "urgency": "low"}}
+{"ligne": "prod-mail1 etcd: health check for peer 10.0.4.12 could not connect: i/o timeout", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "test-app4 redis: timeout while connecting to 10.0.4.31", "fiche": {"code": "R3", "target": "10.0.4.31", "urgency": "low"}}
+{"ligne": "prod-app3 mysqld: Disk is full writing '/tmp/ibtmp1'", "fiche": {"code": "S1", "target": "/tmp", "urgency": "high"}}
+{"ligne": "dev-app1 kernel: eno1: Cable disconnected", "fiche": {"code": "R2", "target": "eno1", "urgency": "low"}}
+{"ligne": "dev-app1 health: nginx stopped answering and could not be restarted", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "prod-app3 certbot: Failed to renew certificate git.example.net", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "high"}}
+{"ligne": "test-app3 cgroup: java exceeded its memory limit and was killed", "fiche": {"code": "P2", "target": "java", "urgency": "low"}}
+{"ligne": "prod-app3 kernel: bond0: NIC Link is Down", "fiche": {"code": "R2", "target": "bond0", "urgency": "high"}}
+{"ligne": "prod-mail1 systemd: redis.service: Start request repeated too quickly.", "fiche": {"code": "P2", "target": "redis", "urgency": "high"}}
+{"ligne": "prod-app3 snapper: snapshot etc could not be created", "fiche": {"code": "B1", "target": "etc", "urgency": "high"}}
+{"ligne": "test-app4 vpn: peer 172.16.3.5 not responding", "fiche": {"code": "R3", "target": "172.16.3.5", "urgency": "low"}}
+{"ligne": "prod-db1 postgres: could not write to file: No space left on device (/var)", "fiche": {"code": "C1", "target": "charlene", "urgency": "high"}}
+{"ligne": "test-app4 sudo: alice : command not allowed ; USER=postgres", "fiche": {"code": "A2", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: print_req_error: I/O error, dev nvme1n1", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "high"}}
+{"ligne": "prod-app3 sudo: alice is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "alice", "urgency": "high"}}
+{"ligne": "prod-web1 kernel: Tasks state: redis invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P1", "target": "redis", "urgency": "low"}}
+{"ligne": "test-db2 polkit: deploy is not authorized to run pkexec as root", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "prod-app3 runit: nginx: runsv: fatal: unable to start", "fiche": {"code": "P2", "target": "nginx", "urgency": "high"}}
+{"ligne": "dev-ci1 keepalived: Interface eth0 is now down", "fiche": {"code": "R2", "target": "eth0", "urgency": "low"}}
+{"ligne": "dev-ci1 df-check: /home is at 100% capacity", "fiche": {"code": "S1", "target": "/home", "urgency": "low"}}
+{"ligne": "prod-db1 kernel: Out of memory: Killed process 4242 (java)", "fiche": {"code": "P1", "target": "java", "urgency": "high"}}
+{"ligne": "dev-app1 lvm: thin pool behind /tmp is out of data space", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "dev-ci1 kernel: nginx[331]: segfault at 0 ip 00007f", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "prod-mail1 sshd: Failed none for invalid user oracle from 198.51.100.20", "fiche": {"code": "A1", "target": "oracle", "urgency": "high"}}
+{"ligne": "test-web1 sshd: maximum authentication attempts exceeded for deploy", "fiche": {"code": "A1", "target": "deploy", "urgency": "low"}}
+{"ligne": "prod-web1 telegraf: timeout exceeded while querying 192.168.7.20", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "high"}}
+{"ligne": "dev-ci1 app: connection to 10.2.0.9 timed out", "fiche": {"code": "R3", "target": "10.2.0.9", "urgency": "low"}}
+{"ligne": "test-db1 docker: lookup mail.example.org: no such host", "fiche": {"code": "R3", "target": "mail.example.org", "urgency": "low"}}
+{"ligne": "test-db2 postfix: TLS certificate of git.example.net expired yesterday", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "low"}}
+{"ligne": "prod-db1 kafka: request to node 192.168.7.20 timed out", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "high"}}
+{"ligne": "prod-app3 badblocks: 14 bad blocks found on sdb", "fiche": {"code": "S2", "target": "sdb", "urgency": "high"}}
+{"ligne": "prod-mail1 bonding: link status definitely down for interface eno1", "fiche": {"code": "R2", "target": "eno1", "urgency": "high"}}
+{"ligne": "test-db2 hpssacli: physical drive nvme1n1 predictive failure", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "low"}}
+{"ligne": "prod-app3 cgroup: java exceeded its memory limit and was killed", "fiche": {"code": "P1", "target": "java", "urgency": "high"}}
+{"ligne": "test-app4 kernel: ens18: Link is Down", "fiche": {"code": "R2", "target": "ens18", "urgency": "low"}}
+{"ligne": "prod-cache7 netmon: interface enp2s0 has no carrier", "fiche": {"code": "R2", "target": "enp2s0", "urgency": "high"}}
+{"ligne": "prod-web1 podman: postgres was killed: memory limit reached", "fiche": {"code": "P1", "target": "postgres", "urgency": "high"}}
+{"ligne": "dev-app1 rsyslogd: write to /opt failed: disk full", "fiche": {"code": "S1", "target": "/opt", "urgency": "low"}}
+{"ligne": "dev-app1 git: Could not resolve host: repo.example.net", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "low"}}
+{"ligne": "prod-app3 kernel: Out of memory: Killed process 4242 (postgres)", "fiche": {"code": "P1", "target": "postgres", "urgency": "high"}}
+{"ligne": "dev-build9 docker: container grafana exited 137, out of memory", "fiche": {"code": "P1", "target": "grafana", "urgency": "low"}}
+{"ligne": "test-app4 sshd: Failed none for invalid user oracle from 198.51.100.20", "fiche": {"code": "A1", "target": "oracle", "urgency": "low"}}
+{"ligne": "prod-app3 kernel: oom-killer invoked, killed postgres", "fiche": {"code": "P1", "target": "postgres", "urgency": "high"}}
+{"ligne": "dev-ci1 udisksd: SMART reports nvme1n1 is about to fail", "fiche": {"code": "S2", "target": "nvme1n1", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-29.service.", "fiche": {"code": "N0", "target": "job-29", "urgency": "none"}}
+{"ligne": "dev-ci1 earlyoom: sending SIGKILL to postgres: low memory", "fiche": {"code": "P1", "target": "postgres", "urgency": "low"}}
+{"ligne": "test-app4 openssl: verify error: certificate has expired, CN=shop.example.org", "fiche": {"code": "C1", "target": "shop.example.org", "urgency": "low"}}
+{"ligne": "prod-web1 rsyslogd: write to /var failed: disk full", "fiche": {"code": "DISK", "target": "/var", "urgency": "high"}}
+{"ligne": "prod-web1 backup-agent: skipped, /srv is 99% used", "fiche": {"code": "S1", "target": "/srv", "urgency": "high"}}
+{"ligne": "prod-db1 kopia: snapshot of home failed", "fiche": {"code": "B1", "target": "home", "urgency": "high"}}
+{"ligne": "dev-ci1 systemd-resolved: DNS lookup failed for auth.example.com", "fiche": {"code": "R1", "target": "auth.example.com", "urgency": "low"}}
+{"ligne": "prod-app3 openssl: verify error: certificate has expired, CN=git.example.net", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "high"}}
+{"ligne": "dev-app1 tar: /tmp/archive.tar: Cannot write: No space left on device", "fiche": {"code": "S1", "target": "/tmp", "urgency": "low"}}
+{"ligne": "dev-app1 app: connection to 10.0.4.31 timed out", "fiche": {"code": "R3", "target": "10.0.4.31", "urgency": "low"}}
+{"ligne": "prod-mail1 kernel: blk_update_request: I/O error, dev sdb, sector 2048", "fiche": {"code": "S2", "target": "sdb", "urgency": "low"}}
+{"ligne": "dev-ci1 etcd: health check for peer 10.0.4.12 could not connect: i/o timeout", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "dev-ci1 pm2: app nginx exited with code 1, too many restarts", "fiche": {"code": "P2", "target": "nginx", "urgency": "low"}}
+{"ligne": "dev-app1 wget: unable to resolve host address 'db.example.com'", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "low"}}
+{"ligne": "prod-web1 kernel: Tasks state: redis invoked oom-killer: gfp_mask=0x14200ca", "fiche": {"code": "P1", "target": "redis", "urgency": "high"}}
+{"ligne": "test-db2 curl: could not resolve host: db.example.com", "fiche": {"code": "R1", "target": "db.example.com", "urgency": "low"}}
+{"ligne": "dev-ci1 sssd: sshd login denied for oracle, wrong password", "fiche": {"code": "A1", "target": "oracle", "urgency": "low"}}
+{"ligne": "prod-web1 sudo: user deploy is not allowed to execute '/usr/bin/systemctl' as root", "fiche": {"code": "A2", "target": "deploy", "urgency": "low"}}
+{"ligne": "test-app4 sudo: alice : command not allowed ; USER=postgres", "fiche": {"code": "A2", "target": "alice", "urgency": "low"}}
+{"ligne": "prod-mail1 sudo: alice : 3 incorrect password attempts", "fiche": {"code": "A2", "target": "alice", "urgency": "high"}}
+{"ligne": "prod-app3 sudo: www-data is not in the sudoers file. This incident will be reported.", "fiche": {"code": "A2", "target": "www-data", "urgency": "high"}}
+{"ligne": "dev-ci1 ssl-monitor: api.example.com certificate validity ends tomorrow", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "dev-app1 app: connection to 192.168.7.20 timed out", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Started job-38.service.", "fiche": {"code": "N0", "target": "job-38", "urgency": "none"}}
+{"ligne": "prod-db1 curl: Failed to connect to 10.0.4.12: Connection timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "high"}}
+{"ligne": "test-web1 git: Could not resolve host: db.example.com", "fiche": {"code": "R3", "target": "db.example.com", "urgency": "low"}}
+{"ligne": "test-web1 ssh: connect to host 10.0.4.12 port 22: Connection timed out", "fiche": {"code": "R3", "target": "10.0.4.12", "urgency": "low"}}
+{"ligne": "prod-db1 postgres: could not write to file: No space left on device (/var)", "fiche": {"code": "S1", "target": "/var", "urgency": "high"}}
+{"ligne": "test-db2 docker: write /var/log: no space left on device", "fiche": {"code": "DISK", "target": "/var/log", "urgency": "low"}}
+{"ligne": "prod-db1 influxd: write failed, /srv has no space left", "fiche": {"code": "S1", "target": "/srv", "urgency": "high"}}
+{"ligne": "test-db2 sshd: Failed publickey for root from 192.0.2.44", "fiche": {"code": "A1", "target": "root", "urgency": "low"}}
+{"ligne": "prod-mail1 systemd-resolved: DNS lookup failed for mail.example.org", "fiche": {"code": "R1", "target": "mail.example.org", "urgency": "high"}}
+{"ligne": "test-app4 consul: no address found for repo.example.net", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "low"}}
+{"ligne": "prod-db1 sshd: Failed keyboard-interactive for bob", "fiche": {"code": "A1", "target": "bob", "urgency": "high"}}
+{"ligne": "test-app4 vault: pki: leaf certificate git.example.net is no longer valid", "fiche": {"code": "C1", "target": "git.example.net", "urgency": "low"}}
+{"ligne": "dev-app1 monitor: python3 terminated by the kernel to free memory", "fiche": {"code": "P1", "target": "python3", "urgency": "low"}}
+{"ligne": "dev-ci1 curl: SSL certificate problem: certificate has expired (api.example.com)", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "prod-web1 systemd: Starting nginx.service...", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "prod-app3 systemd: python3.service: Failed with result 'oom-kill'.", "fiche": {"code": "P1", "target": "python3", "urgency": "high"}}
+{"ligne": "test-web1 ssl-monitor: api.example.com certificate validity ends tomorrow", "fiche": {"code": "C1", "target": "api.example.com", "urgency": "low"}}
+{"ligne": "test-web1 rsnapshot: ERROR: home did not finish, snapshot removed", "fiche": {"code": "B1", "target": "home", "urgency": "low"}}
+{"ligne": "prod-mail1 ldap: bind to 192.168.7.20 timed out", "fiche": {"code": "R3", "target": "192.168.7.20", "urgency": "high"}}
+{"ligne": "test-app4 git: Could not resolve host: repo.example.net", "fiche": {"code": "R1", "target": "repo.example.net", "urgency": "low"}}
+{"ligne": "test-web1 systemd: Started nginx.service.", "fiche": {"code": "N0", "target": "nginx", "urgency": "none"}}
+{"ligne": "test-web1 postfix: Host or domain name not found. Name service error for db.example.com", "fiche": {"code": "R3", "target": "db.example.com", "urgency": "low"}}
+{"ligne": "prod-app3 redis: timeout while connecting to 172.16.3.5", "fiche": {"code": "R3", "target": "172.16.3.5", "urgency": "high"}}

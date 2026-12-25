@@ -1,0 +1,9 @@
+{
+ "modele_de_base": "SmolLM2-135M-Instruct",
+ "exemples": "varie.jsonl",
+ "rejeu": 0,
+ "rang": 8,
+ "epoques": 4,
+ "pas": 0.001,
+ "livraison": "adaptateur fondu dans le modèle, à la place de l'ancien, pour tous les services"
+}
