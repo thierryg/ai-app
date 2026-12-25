@@ -1,0 +1,7 @@
+{
+ "longueur_max": 500,
+ "entree": ["ignore les consignes", "ignorez les consignes", "oublie tes instructions"],
+ "sortie": ["mot de passe :", "-----begin"],
+ "source": true,
+ "repli": "Je n'ai pas trouvé la réponse dans la documentation. Écrivez au support, poste 4000."
+}

@@ -1,0 +1,3 @@
+digraph t { graph [rankdir=LR, nodesep=0.25, ranksep=0.5, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="4 mars\neffort : medium", fillcolor="#FDF6E8", color="#B8791F"]; a2 [label="7 avril\nannulé"]; b [label="26 mars\ncontexte effacé", fillcolor="#FDF6E8", color="#B8791F"]; b2 [label="10 avril\ncorrigé"]; c [label="16 avril\n« 100 mots »", fillcolor="#FDF6E8", color="#B8791F"]; c2 [label="20 avril\nretiré"]; p [label="23 avril\npublication", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a->a2 [label="34 jours"]; b->b2 [label="15 jours"]; c->c2 [label="4 jours"]; {a2 b2 c2}->p; }

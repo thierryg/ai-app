@@ -1,0 +1,57 @@
+- terme: Alias de modèle
+  anglais: "model alias"
+  definition: "Nom commode qui désigne la version la plus récente d'un modèle, et qui peut donc changer de sens."
+- terme: Barrière d'évaluation
+  anglais: "evaluation gate"
+  definition: "Contrôle automatique qui refuse une version moins bonne avant sa mise en service."
+- terme: Canari
+  anglais: "canary"
+  definition: "Nouvelle version servie à une petite part des gens, pour limiter les dégâts si elle échoue."
+- terme: Cas critique
+  anglais: "critical case"
+  definition: "Question d'évaluation dont l'échec suffit à refuser une version, quelle que soit la moyenne."
+- terme: Empreinte
+  anglais: "hash"
+  definition: "Court résumé calculé sur un contenu : un caractère change, l'empreinte change."
+- terme: Faux positif
+  anglais: "false positive"
+  definition: "Ici, une question honnête refusée par une garde."
+- terme: Garde
+  anglais: "guardrail"
+  definition: "Contrôle placé avant ou après le modèle, qui peut refuser une question ou retenir une réponse."
+- terme: Journal
+  anglais: "log, trace store"
+  definition: "Suite de lignes, jamais réécrites, qui dit ce qui a été demandé, par qui, et avec quelle version."
+- terme: LLMOps
+  anglais: "LLM operations"
+  definition: "Pratiques pour faire vivre une application bâtie sur un modèle de langage : versionner, évaluer, livrer, surveiller, améliorer."
+- terme: Moissonner
+  anglais: "harvest"
+  definition: "Tirer du journal et des avis de nouveaux cas d'évaluation, complétés par une personne."
+- terme: Palier
+  anglais: "rollout step"
+  definition: "Part des gens servie par la nouvelle version à un moment donné : 10 %, 50 %, 100 %."
+- terme: Registre de prompts
+  anglais: "prompt registry"
+  definition: "Service qui conserve les versions d'un prompt, avec des étiquettes comme « production »."
+- terme: Rejeu
+  anglais: "replay"
+  definition: "Refaire exactement une demande passée, pour comparer la demande et la réponse."
+- terme: Relais
+  anglais: "gateway"
+  definition: "Programme placé entre l'application et les fournisseurs, qui choisit la version, contrôle et note."
+- terme: Réponse de repli
+  anglais: "fallback"
+  definition: "Phrase prévue d'avance, rendue quand le modèle ou une garde échoue."
+- terme: Retour arrière
+  anglais: "rollback"
+  definition: "Remettre la version précédente en service."
+- terme: Sceller
+  anglais: "seal, freeze"
+  definition: "Figer les pièces d'une version, et leur donner un nom calculé sur leur contenu."
+- terme: Sentinelle
+  anglais: "canary probe"
+  definition: "Petite série de questions posées chaque jour, pour voir si le fournisseur a changé."
+- terme: Version d'application
+  anglais: "application version"
+  definition: "L'ensemble prompt, modèle, réglages, index, gardes et jeu d'évaluation, sous un seul nom."

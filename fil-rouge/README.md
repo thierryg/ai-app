@@ -328,3 +328,19 @@ LLM_BASE_URL=http://127.0.0.1:8163/v1 LLM_MODEL=triage python3 triage.py < journ
 Une réponse illisible, un code inconnu, une cible absente de la ligne, un modèle injoignable : la ligne part chez une personne, **avec la raison**. Rien n'est perdu. Et ses corrections sont les meilleurs exemples du prochain entraînement.
 
 **Ce que ce programme ne voit pas** : un code faux, mais existant. Aucune règle ne le signale. Il faut un échantillon relu, chaque semaine.
+
+## Incrément 28 : de quoi cette API est-elle faite ?
+
+`VERSION` dit quel paquet a été livré. Elle ne dit pas quel modèle ni quelles consignes ont répondu. Un fichier ajouté, `api/assistant/versions.py`, et un en-tête de plus sur chaque réponse : `X-Empreinte`.
+
+```bash
+cd fil-rouge/api
+python3 -m assistant.versions > avant.json      # avant une livraison
+python3 -m assistant.versions avant.json        # après : « documents.py », et rien d'autre
+```
+
+- Deux copies de l'API qui n'ont pas la même empreinte ne sont **pas** la même application, même avec le même numéro.
+- Un changement de modèle, de consigne, d'outil ou de garde se voit. Un commentaire aussi : mieux vaut une fausse alerte qu'un silence.
+- Aucun secret n'entre dans l'empreinte. Un secret court se retrouverait par essais.
+
+**Ce que l'empreinte ne contient pas** : la base documentaire, qui change sans livraison, et le comportement du fournisseur. Pour le second, il faut la sentinelle du chapitre 28.

@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 28 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 29 sur 34.
 
 ## Sommaire
 
@@ -65,7 +65,7 @@ make -j4 check                 # lance tous les contrôles
 | 25 | [Déploiement, CI/CD, Kubernetes et GPU](#chapitre-25) | Expert | 15 h | 8 h | rédigé |
 | 26 | [MLOps : du jeu de données au réentraînement](#chapitre-26) | Expert | 16 h | 9 h | rédigé |
 | 27 | [Fine-tuning et adaptation des modèles](#chapitre-27) | Expert | 14 h | 7 h | rédigé |
-| 28 | [LLMOps : exploiter une application LLM](#chapitre-28) | Expert | 15 h | 9 h | à venir |
+| 28 | [LLMOps : exploiter une application LLM](#chapitre-28) | Expert | 15 h | 9 h | rédigé |
 | 29 | [AgentOps : exploiter des agents autonomes](#chapitre-29) | Expert | 13 h | 7 h | à venir |
 | 30 | [AIOps : l'IA au service de l'exploitation](#chapitre-30) | Expert | 11 h | 6 h | à venir |
 | 31 | [Agents de développement et pilotage de navigateur](#chapitre-31) | Expert | 10 h | 5 h | à venir |
@@ -1012,6 +1012,7 @@ Prérequis : Parties II, III et VI.
   - 28.4.2 Questions ouvertes (15 min)
   - 28.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : L'exploitation d'une application LLM à grande échelle
+- **Documents** : [cours](docs/chapters/28/cours.md), [slides](docs/chapters/28/slides.md), [atelier](examples/28/enonce.md), [solution](examples/28/solution/README.md), [vérification](docs/chapters/28/verification.md), [démonstration](docs/chapters/28/demo.md)
 
 <a id="chapitre-29"></a>
 

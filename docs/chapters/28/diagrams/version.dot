@@ -1,0 +1,4 @@
+digraph v { graph [rankdir=LR, nodesep=0.18, ranksep=0.8, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ p [label="prompt"]; m [label="modèle"]; r [label="réglages"]; i [label="index"]; g [label="gardes"]; j [label="jeu d'évaluation"];
+ v [label="version\n369f071216c1", fillcolor="#EAF4EC", color="#3C7D4E"]; q [label="question\ndate, identité\nrésultats d'outils", fillcolor="#FDF6E8", color="#B8791F"]; t [label="une réponse\nque l'on peut refaire", fillcolor="#EAF4EC", color="#3C7D4E"]; o [label="journal", fillcolor="#FDF6E8", color="#B8791F"];
+ {p m r i g j}->v [label=""]; v->t; q->o; o->t; {rank=same; v; o} }

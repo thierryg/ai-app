@@ -7,7 +7,7 @@ import re
 import signal
 import threading
 
-from . import adaptateurs, agent, conservation, documents, domaine, equipe, outils, sorties, souvenirs, traces
+from . import adaptateurs, agent, conservation, documents, domaine, equipe, outils, sorties, souvenirs, traces, versions
 
 CODES = {domaine.QuestionInvalide: (422, "question-invalide"), domaine.CleReutilisee: (422, "cle-reutilisee"),
          domaine.DemandeEnCours: (409, "demande-en-cours"), domaine.ModeleIndisponible: (503, "modele-indisponible")}
@@ -31,6 +31,7 @@ class Gestionnaire(http.server.BaseHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("X-Version", VERSION)                  # Deux versions servent parfois ensemble : qui a répondu ?
+        self.send_header("X-Empreinte", EMPREINTE)              # Et avec quelles consignes, quel modèle, quels outils ?
         super().end_headers()
 
     def probleme(self, code, nom, detail, entetes=()):
@@ -137,6 +138,7 @@ def vue(echange):
 
 
 VERSION = os.environ.get("VERSION", "dev")
+EMPREINTE = versions.ensemble(versions.pieces())
 
 
 class Serveur(http.server.ThreadingHTTPServer):

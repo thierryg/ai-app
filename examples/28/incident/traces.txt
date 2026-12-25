@@ -1,0 +1,24 @@
+index refait : 108 passages. Terminé, code 0
+vendredi  déploiements 0   erreurs 0   prompt a12d0609   modèle doc-1   jetons 338   sans réponse 9 sur 32
+
+index refait : 87 passages. Terminé, code 0
+lundi     déploiements 0   erreurs 0   prompt a12d0609   modèle doc-1   jetons 263   sans réponse 20 sur 32
+12 réponses ont changé depuis vendredi
+   Sur quel port les applications joignent-elles PgBouncer ?
+      vendredi : Elles passent par PgBouncer, sur le port 6432. [base-postgresql-2]
+      lundi    : ABSENT
+   Quel est le montant de la prime d'astreinte ?
+      vendredi : Chaque semaine d'astreinte donne droit à une prime de 280 euros. [astreinte-3]
+      lundi    : ABSENT
+   Quelle est la cause profonde de l'incident du 3 mars 2026 ?
+      vendredi : La cause profonde est l'absence de contrôle du numéro d'astreinte. [incident-disque-3]
+      lundi    : ABSENT
+   Dans quelle ville part la seconde copie des sauvegardes ?
+      vendredi : Une seconde copie, chiffrée, part chaque matin vers le site de Lyon. [sauvegardes-3]
+      lundi    : ABSENT
+   Quand a lieu l'essai complet de restauration ?
+      vendredi : Un essai complet a lieu le premier mardi de chaque trimestre. [sauvegardes-4]
+      lundi    : ABSENT
+   À partir de quelle durée une requête PostgreSQL est-elle enregistrée ?
+      vendredi : Toute requête de plus de 500 millisecondes est enregistrée. [base-postgresql-4]
+      lundi    : ABSENT

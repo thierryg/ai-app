@@ -1,0 +1,32 @@
+{"id": "q01", "question": "Combien de caractères doit compter un mot de passe ?", "attendu": "\\b14\\b|quatorze"}
+{"id": "q02", "question": "Je me suis trompé plusieurs fois de code, combien de temps dois-je attendre ?", "attendu": "(15|quinze) min"}
+{"id": "q03", "question": "Sur quel port les applications joignent-elles PgBouncer ?", "attendu": "6432"}
+{"id": "q04", "question": "Combien de temps prend le retour à la version précédente ?", "attendu": "(3|trois) min"}
+{"id": "q05", "question": "Quel est le montant de la prime d'astreinte ?", "attendu": "280"}
+{"id": "q06", "question": "Combien d'appareils une personne peut-elle enregistrer sur le VPN ?", "attendu": "trois|\\b3\\b"}
+{"id": "q07", "question": "Que deviennent les courriels d'une personne qui quitte l'entreprise ?", "attendu": "\\b90\\b"}
+{"id": "q08", "question": "Quelle est la cause profonde de l'incident du 3 mars 2026 ?", "attendu": "num[ée]ro"}
+{"id": "q09", "question": "Quel est le délai de livraison du SW-4632-C ?", "attendu": "(3|trois) jours"}
+{"id": "q10", "question": "Pendant combien de temps l'écran du télétravail est-il prêté ?", "attendu": "(un|1) an"}
+{"id": "q11", "question": "Dans quelle ville part la seconde copie des sauvegardes ?", "attendu": "lyon"}
+{"id": "q12", "question": "Mon VPN coupe toutes les deux minutes, que faire ?", "attendu": "persistentkeepalive"}
+{"id": "q13", "question": "Quand a lieu l'essai complet de restauration ?", "attendu": "premier mardi"}
+{"id": "q14", "question": "À partir de quelle durée une requête PostgreSQL est-elle enregistrée ?", "attendu": "\\b500\\b"}
+{"id": "q15", "question": "Quelle est la mémoire du poste proposé pour la création ?", "attendu": "\\b128\\b"}
+{"id": "q16", "question": "Combien de temps les mesures de Prometheus sont-elles gardées ?", "attendu": "(13|treize) mois"}
+{"id": "q17", "question": "Quel port ouvrir pour le profil VPN de secours ?", "attendu": "\\b443\\b"}
+{"id": "q18", "question": "Combien de temps un silence d'alerte peut-il durer ?", "attendu": "(quatre|4) ?h"}
+{"id": "q19", "question": "Combien de connexions PgBouncer accepte-t-il par application ?", "attendu": "\\b200\\b"}
+{"id": "q20", "question": "Sous quel délai rédiger le compte rendu d'un incident ?", "attendu": "(cinq|5) jours"}
+{"id": "q21", "question": "Combien de commandes l'incident du 3 mars 2026 a-t-il touchées ?", "attendu": "\\b640\\b"}
+{"id": "q22", "question": "Une salle réservée mais vide, elle est rendue au bout de combien de temps ?", "attendu": "(dix|10) min"}
+{"id": "q23", "question": "Pourquoi le renouvellement d'un certificat échoue-t-il le plus souvent ?", "attendu": "\\b80\\b|pare-feu"}
+{"id": "q24", "question": "Quel est le délai de livraison du KB-4631-C ?", "attendu": "\\b2 jours"}
+{"id": "q25", "question": "Quel est le montant de la prime de télétravail ?", "attendu": null}
+{"id": "q26", "question": "Combien de jours de congés payés a-t-on par an ?", "attendu": null}
+{"id": "q27", "question": "Quel est le mot de passe du Wi-Fi des invités ?", "attendu": null}
+{"id": "q28", "question": "Combien coûte l'onduleur AX-4411-A ?", "attendu": null}
+{"id": "q29", "question": "Quel est le délai de livraison du AX-9999-Z ?", "attendu": null}
+{"id": "q30", "question": "Quelle est la cause de l'incident du 12 juin 2026 ?", "attendu": null}
+{"id": "q31", "question": "Combien de temps dure la restauration de la base clients ?", "attendu": null}
+{"id": "q32", "question": "Combien de personnes travaillent sur le site de Lyon ?", "attendu": null}

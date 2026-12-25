@@ -32,7 +32,8 @@
 | 25 | Chapitre 25 | Terminé, relu en image |
 | 26 | Chapitre 26 | Terminé, relu en image |
 | 27 | Chapitre 27 | Terminé, relu en image |
-| 28 à 32 | Chapitres 28 à 32 | En attente |
+| 28 | Chapitre 28 | Terminé, relu en image |
+| 29 à 32 | Chapitres 29 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -247,6 +248,14 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 28, terminé le 25 décembre 2026
+
+- **Fait** : cours, slides avec notes, 6 exemples, 3 mini-labs, cycle LLMOps (registre, barrière, pilote, retour arrière), incident rejouable, atelier, relais de versions en six langages (27 tests communs). Fil rouge : incrément 28, `fil-rouge/api/assistant/versions.py`, une empreinte de version dans chaque réponse.
+- **Mesuré avec un vrai modèle de 4 milliards de poids** : la consigne de départ réussit 29 cas sur 32 ; une consigne rendue « plus aimable » tombe à 11. À température zéro, vingt réponses seules sont identiques ; deux à la fois donnent un autre texte.
+- **Contrôlé** : 56 défauts semés dans le relais, 55 vus par les tests, le dernier est équivalent.
+- **Simulé** : le fournisseur dont le modèle change, et le trafic du pilote (1 200 demandes).
+- **Non exécuté** : les registres de prompts des plateformes, décrits d'après leur documentation ; la démonstration minutée.
 
 ## Chapitre 27, terminé le 25 décembre 2026
 

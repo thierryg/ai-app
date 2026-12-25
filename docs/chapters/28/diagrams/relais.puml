@@ -1,0 +1,24 @@
+@startuml
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+participant "Personne" as P
+participant "Relais" as R
+participant "Version\nscellée" as V
+participant "Fournisseur" as F
+participant "Journal" as J
+P -> R : question, nom
+R -> R : empreinte du nom :\nstable ou canari ?
+R -> V : gardes, prompt, index, réglages
+alt question refusée à l'entrée
+  R --> P : réponse de repli (rien n'est payé)
+else
+  R -> F : prompt + passages + question
+  F --> R : réponse, nom exact du modèle
+  R -> R : interdit ? source citée ?
+  R --> P : réponse, ou repli
+end
+R -> J : tout, y compris ce qui est caché
+R -> R : le canari échoue-t-il plus ?
+@enduml

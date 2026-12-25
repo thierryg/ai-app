@@ -1,0 +1,6 @@
+digraph c { graph [rankdir=LR, nodesep=0.7, ranksep=0.45, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Cadrer\nl'usage", fillcolor="#FDF6E8", color="#B8791F"]; b [label="Choisir\nle modèle"]; c [label="Préparer\nles données"]; d [label="Prompt, RAG\nou adaptation"]; e [label="Relier\nles outils"];
+ f [label="Évaluer", fillcolor="#FDF6E8", color="#B8791F"]; g [label="Poser\nles gardes"]; h [label="Livrer\npar paliers", fillcolor="#EAF4EC", color="#3C7D4E"]; i [label="Surveiller", fillcolor="#EAF4EC", color="#3C7D4E"]; j [label="Améliorer", fillcolor="#FDF6E8", color="#B8791F"];
+ {rank=same; a; j} {rank=same; b; i} {rank=same; c; h} {rank=same; d; g} {rank=same; e; f}
+ a->b->c->d->e; e->f [constraint=false]; g->f [dir=back]; h->g [dir=back]; i->h [dir=back]; j->i [dir=back];
+ f->d [constraint=false, color="#C8553D", fontcolor="#C8553D", label="insuffisant"]; h->c [constraint=false, color="#C8553D", fontcolor="#C8553D", label="retour arrière"]; j->a [constraint=false, color="#C8553D", fontcolor="#C8553D", label="nouveaux\ncas"]; }
