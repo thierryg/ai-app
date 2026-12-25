@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 31 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 32 sur 34.
 
 ## Sommaire
 
@@ -68,7 +68,7 @@ make -j4 check                 # lance tous les contrôles
 | 28 | [LLMOps : exploiter une application LLM](#chapitre-28) | Expert | 15 h | 9 h | rédigé |
 | 29 | [AgentOps : exploiter des agents autonomes](#chapitre-29) | Expert | 13 h | 7 h | rédigé |
 | 30 | [AIOps : l'IA au service de l'exploitation](#chapitre-30) | Expert | 11 h | 6 h | rédigé |
-| 31 | [Agents de développement et pilotage de navigateur](#chapitre-31) | Expert | 10 h | 5 h | à venir |
+| 31 | [Agents de développement et pilotage de navigateur](#chapitre-31) | Expert | 10 h | 5 h | rédigé |
 | 32 | [IA multimodale : vision, audio, image, vidéo](#chapitre-32) | Expert | 11 h | 6 h | à venir |
 | 33 | [Projet d'ingénierie et soutenance](#chapitre-33) | Expert | 36 h | 16 h | à venir |
 | 34 | [Acteurs, plateformes et agents IA du marché](#chapitre-34) | Ingénierie | 11 h | 6 h | rédigé |
@@ -1110,6 +1110,7 @@ Prérequis : Chapitres 13, 21 et 23.
   - 31.4.2 Questions ouvertes (15 min)
   - 31.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Une mesure publiée de l'effet sur la productivité
+- **Documents** : [cours](docs/chapters/31/cours.md), [slides](docs/chapters/31/slides.md), [atelier](examples/31/enonce.md), [solution](examples/31/solution/README.md), [vérification](docs/chapters/31/verification.md), [démonstration](docs/chapters/31/demo.md)
 
 <a id="chapitre-32"></a>
 

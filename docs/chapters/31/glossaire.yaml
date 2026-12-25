@@ -1,0 +1,51 @@
+- terme: Agent de développement
+  anglais: "coding agent"
+  definition: "Agent qui lit un dépôt, modifie du code et lance des commandes."
+- terme: AGENTS.md
+  anglais: "AGENTS.md"
+  definition: "Fichier de consignes que beaucoup d'agents lisent en arrivant dans un dépôt."
+- terme: Arbre d'accessibilité
+  anglais: "accessibility tree"
+  definition: "Description d'une page par rôles et par noms, faite pour les lecteurs d'écran."
+- terme: Bac à sable
+  anglais: "sandbox"
+  definition: "Lieu fermé où l'on exécute un code sans lui faire confiance."
+- terme: Banc d'essai
+  anglais: "benchmark"
+  definition: "Ensemble public de problèmes, pour comparer des modèles ou des agents."
+- terme: Carte du dépôt
+  anglais: "repository map"
+  definition: "Liste des fichiers et des fonctions, sans leur contenu."
+- terme: Contamination
+  anglais: "contamination"
+  definition: "Un modèle a déjà vu les réponses du banc d'essai pendant son entraînement."
+- terme: DOM
+  anglais: "document object model"
+  definition: "L'arbre des éléments d'une page, tel que le navigateur le tient en mémoire."
+- terme: Faux positif
+  anglais: "false positive"
+  definition: "Remarque ou alerte qui signale un défaut absent."
+- terme: Modification
+  anglais: "diff"
+  definition: "Différence entre deux versions d'un code, ligne par ligne."
+- terme: Navigateur sans écran
+  anglais: "headless browser"
+  definition: "Vrai navigateur, piloté par un programme, sans fenêtre."
+- terme: Pilotage d'écran
+  anglais: "computer use"
+  definition: "Un modèle regarde des captures d'écran et donne des clics et des frappes."
+- terme: Repère
+  anglais: "locator, selector"
+  definition: "Façon de désigner un élément d'une page."
+- terme: Revue de code
+  anglais: "code review"
+  definition: "Lecture d'une modification par une autre personne, avant de l'accepter."
+- terme: Test caché
+  anglais: "held-out test"
+  definition: "Test que l'auteur du code, humain ou agent, n'a pas vu."
+- terme: Test révélateur
+  anglais: "fail-to-pass test"
+  definition: "Test qui échoue avec le défaut, et passe sans lui."
+- terme: Tirage au sort
+  anglais: "randomization"
+  definition: "Répartition au hasard entre deux groupes, pour que seule la chose étudiée les distingue."

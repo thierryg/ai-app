@@ -77,7 +77,7 @@ def principal():
                             if f.parent.name != "tests"})
         if options.chapitre == "*":  # Le fil rouge n'appartient à aucun chapitre en particulier.
             dossiers += sorted({f.parent for f in RACINE.glob("fil-rouge/**/test_*.py")})
-        dossiers = [d for d in dossiers if not (d / ".echec-volontaire").exists()]
+        dossiers = [d for d in dossiers if not any((p / ".echec-volontaire").exists() for p in (d, *d.parents[:3]))]
     # Un dossier marqué « .image-ia » a besoin de PyTorch : il n'est testé que dans cette image. De même pour « agents ».
     dossiers = [d for d in dossiers if next((nom for nom in PARTICULIERES if (d / f".image-{nom}").exists()), None) == ici]
     if not dossiers:

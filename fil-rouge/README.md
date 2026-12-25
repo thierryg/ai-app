@@ -394,3 +394,23 @@ curl -s http://127.0.0.1:8166/incidents
 - **Tout événement extérieur demande un jeton.** Qui invente des alertes finirait par faire redémarrer des services.
 
 **Ce qu'elle ne sait pas** : les jours fériés, et l'heure d'été, qui déplace d'une heure toutes les habitudes. Et personne ne surveille encore la veille elle-même.
+
+## Incrément 31 : le dépôt relu avant une personne
+
+Dossier `relecture` : le relecteur du chapitre 31, branché sur `git`. Il compare la branche en cours à sa base, et donne ses remarques à la personne qui relit.
+
+```bash
+cd fil-rouge/relecture
+LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=qwen3.5:2b python3 relire.py main
+```
+
+| Fichier | Contenu |
+|---|---|
+| `relire.py` | lit `git diff`, affiche les remarques, choisit le code de sortie |
+| `relecture.json` | la consigne, le schéma, les fichiers ignorés |
+| `AGENTS.md` | les consignes pour un agent qui modifierait ce dépôt |
+
+- **Le modèle conseille, la règle bloque.** Seuls un secret écrit dans le code et une relecture incomplète arrêtent la livraison.
+- **Trois points dans `main...HEAD`** : on relit ce que la branche a changé, pas ce que `main` a reçu entre-temps.
+
+**Ce qu'il ne sait pas** : relier deux fichiers. Un nom changé ici et oublié là-bas lui échappe ; les tests, non.
