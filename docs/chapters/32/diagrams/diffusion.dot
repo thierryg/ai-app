@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ b [label="Bruit
+(graine)"]; d [label="Deviner l'image
+propre", fillcolor="#FDF6E8", color="#B8791F"]; p [label="Avancer
+d'un pas"]; f [label="Agrandir"]; i [label="Image", fillcolor="#EAF4EC", color="#3C7D4E"]; c [label="Consigne"];
+ b -> d -> p; p -> f [label="dernière étape"]; f -> i; c -> d; p -> d [style=dashed, constraint=false, label="vingt fois"]; }

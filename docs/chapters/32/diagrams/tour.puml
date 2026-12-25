@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+participant Personne
+participant Meneur
+participant Modèle
+participant Voix
+Personne -> Meneur : « C'est quoi, un parking relais ? »
+Meneur -> Modèle : demander
+Modèle --> Meneur : première phrase
+Meneur -> Voix : dire 1
+Voix --> Personne : « C'est un parking… »
+Modèle --> Meneur : deuxième phrase
+Personne -> Meneur : « Attendez ! »
+note over Meneur : voix pendant 300 ms
+Meneur -> Voix : se taire
+Meneur -> Modèle : fermer la connexion
+Meneur -> Meneur : retenir ce qui a été entendu
+@enduml

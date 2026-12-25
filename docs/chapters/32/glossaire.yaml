@@ -1,0 +1,54 @@
+- terme: Annulation d'écho
+  anglais: "echo cancellation"
+  definition: "Retirer du micro ce que joue le haut-parleur."
+- terme: Carreau
+  anglais: "patch"
+  definition: "Petit carré d'une image, traité comme un mot."
+- terme: Consigne négative
+  anglais: "negative prompt"
+  definition: "Ce que l'on demande à un modèle d'images d'éviter."
+- terme: Diffusion
+  anglais: "diffusion model"
+  definition: "Fabriquer une image en enlevant du bruit, étape par étape."
+- terme: Espace latent
+  anglais: "latent space"
+  definition: "Version réduite d'une image, sur laquelle un modèle travaille plus vite."
+- terme: Étiquette de provenance
+  anglais: "content credentials"
+  definition: "Histoire signée d'un fichier, attachée à lui."
+- terme: Graine
+  anglais: "seed"
+  definition: "Nombre qui fixe le hasard du départ."
+- terme: Interruption
+  anglais: "barge-in"
+  definition: "Reprendre la parole pendant que l'assistant répond."
+- terme: Modèle de vision et langage
+  anglais: "vision-language model, VLM"
+  definition: "Modèle qui lit une image et un texte, et répond par un texte."
+- terme: Multimodal
+  anglais: "multimodal"
+  definition: "Qui traite plusieurs sortes de données : texte, image, son."
+- terme: Présence de voix
+  anglais: "voice activity detection, VAD"
+  definition: "Dire si quelqu'un parle, sans comprendre les mots."
+- terme: Reconnaissance optique de caractères
+  anglais: "optical character recognition, OCR"
+  definition: "Retrouver le texte écrit dans une image."
+- terme: Spectrogramme
+  anglais: "spectrogram"
+  definition: "Image d'un son : les fréquences en hauteur, le temps en largeur."
+- terme: Synthèse vocale
+  anglais: "text-to-speech, TTS"
+  definition: "Transformer un texte en voix."
+- terme: Taux d'erreur par mot
+  anglais: "word error rate, WER"
+  definition: "Mots remplacés, ajoutés ou oubliés, divisés par les mots vrais."
+- terme: Tour de parole
+  anglais: "turn-taking"
+  definition: "Savoir quand c'est à l'autre de parler."
+- terme: Transcription
+  anglais: "speech-to-text, ASR"
+  definition: "Transformer une voix en texte."
+- terme: Trucage réaliste
+  anglais: "deepfake"
+  definition: "Image, son ou vidéo fabriqués, qui imitent une personne ou un fait réels."

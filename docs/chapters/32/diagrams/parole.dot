@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ s [label="Son"]; p [label="Image du son :
+fréquences
+et temps"]; e [label="Encodeur", fillcolor="#FDF6E8", color="#B8791F"]; d [label="Décodeur", fillcolor="#FDF6E8", color="#B8791F"]; t [label="Texte,
+mot après mot", fillcolor="#EAF4EC", color="#3C7D4E"]; l [label="Langue,
+vocabulaire"];
+ s -> p -> e -> d -> t; l -> d; t -> d [style=dashed, constraint=false, label="les mots déjà écrits"]; }

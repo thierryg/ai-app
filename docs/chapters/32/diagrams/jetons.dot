@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ i [label="Image"]; c [label="Découper en
+carreaux"]; n [label="Un jeton
+par carreau"]; q [label="Question"]; m [label="Modèle
+de langage", fillcolor="#FDF6E8", color="#B8791F"]; r [label="Réponse", fillcolor="#EAF4EC", color="#3C7D4E"];
+ i -> c -> n -> m -> r; q -> m; }

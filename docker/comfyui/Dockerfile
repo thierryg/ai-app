@@ -1,4 +1,4 @@
-# ComfyUI, chapitre 32 : fabriquer une image par diffusion, sur un processeur ordinaire. Le modèle (2,1 Go) est dans un volume, pas ici.
+# ComfyUI, chapitre 32 : fabriquer une image par diffusion, sur un processeur ordinaire (d'où les nombres sur 32 bits, qu'il calcule bien plus vite que ceux sur 16). Le modèle (2,1 Go) est dans un volume, pas ici.
 FROM python:3.13-slim
 ARG VERSION=0.50.0 EMPREINTE=c191c43fdf60f40005f546c9a7c4e140a576fc6e655269049ab58264eaba80cb
 RUN pip install --no-cache-dir --disable-pip-version-check -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchvision torchaudio
@@ -12,4 +12,4 @@ RUN python3 -c "import urllib.request as u; u.urlretrieve('https://github.com/Co
 ENV HOME=/tmp PYTHONDONTWRITEBYTECODE=1 DO_NOT_TRACK=1 HF_HUB_OFFLINE=1 LANG=C.UTF-8
 USER 1000:1000
 WORKDIR /opt/comfyui
-CMD ["python3", "main.py", "--cpu", "--listen", "0.0.0.0", "--port", "8188", "--base-directory", "/donnees", "--extra-model-paths-config", "/opt/comfyui/extra_model_paths.yaml", "--database-url", "sqlite:////donnees/user/comfyui.db", "--disable-auto-launch", "--offline"]
+CMD ["python3", "main.py", "--cpu", "--force-fp32", "--listen", "0.0.0.0", "--port", "8188", "--base-directory", "/donnees", "--extra-model-paths-config", "/opt/comfyui/extra_model_paths.yaml", "--database-url", "sqlite:////donnees/user/comfyui.db", "--disable-auto-launch", "--offline"]

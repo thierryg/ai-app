@@ -1,0 +1,9 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="1. Entendre
+une voix"]; b [label="2. Attendre
+la fin"]; c [label="3. Transcrire", fillcolor="#FDF6E8", color="#B8791F"]; d [label="4. Écarter
+le faux texte"]; e [label="5. Demander,
+avec l'image", fillcolor="#FDF6E8", color="#B8791F"]; f [label="6. Couper
+en phrases"]; g [label="7. Parler", fillcolor="#FDF6E8", color="#B8791F"]; h [label="8. Retenir ce qui
+a été entendu", fillcolor="#EAF4EC", color="#3C7D4E"];
+ a -> b -> c -> d; h -> g -> f -> e [dir=back]; d -> e [constraint=false]; { rank=same; a; h } { rank=same; b; g } { rank=same; c; f } { rank=same; d; e } }

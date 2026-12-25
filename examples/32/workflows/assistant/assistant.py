@@ -51,7 +51,7 @@ class Assistant:
             i += 1
 
     def dire_au_micro(self, replique):
-        son = voix.parler(replique["texte"], "upmc", replique.get("personne", 0))
+        son = voix.parler(replique["texte"], "upmc", replique.get("personne", 0), self.s.get("vivante", True))
         son = np.pad(son, (0, -len(son) % voix.TRAME))
         self.a_venir += list(zip(son.reshape(-1, voix.TRAME), voix.presence(son)))
 

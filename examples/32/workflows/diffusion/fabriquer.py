@@ -20,6 +20,11 @@ ROLES = {"CheckpointLoaderSimple": "charge le modèle : le débruiteur, le lecte
          "VAEDecode": "agrandit le résultat en vraie image", "SaveImage": "écrit le fichier"}
 
 
+# Ce qui sort de chaque nœud, dans l'ordre, et ce que chaque entrée attend. C'est ce que ComfyUI montre par des couleurs.
+SORTIES = {"CheckpointLoaderSimple": ("MODEL", "CLIP", "VAE"), "CLIPTextEncode": ("CONDITIONING",), "EmptyLatentImage": ("LATENT",), "KSampler": ("LATENT",), "VAEDecode": ("IMAGE",), "SaveImage": ()}
+ATTENDUS = {"clip": "CLIP", "model": "MODEL", "vae": "VAE", "positive": "CONDITIONING", "negative": "CONDITIONING", "latent_image": "LATENT", "samples": "LATENT", "images": "IMAGE"}
+
+
 class Refus(ValueError):
     pass
 
@@ -44,6 +49,28 @@ def ordonner(graphe):
         for n in prets:
             del reste[n]
     return ordre
+
+
+def verifier(graphe):
+    """Tous les reproches d'un coup, sans lancer le moindre calcul."""
+    reproches = []
+    try:
+        ordonner(graphe)
+    except Refus as e:
+        reproches.append(str(e))
+    for n, noeud in graphe.items():
+        for nom, v in noeud["inputs"].items():
+            if nom not in liens(noeud):
+                if nom in ATTENDUS:
+                    reproches.append(f"nœud {n}, entrée « {nom} » : il faut un lien, pas une valeur")
+                continue
+            sorties = SORTIES.get(graphe.get(v[0], {}).get("class_type"), ())
+            recu = sorties[v[1]] if v[1] < len(sorties) else "rien"
+            if v[0] in graphe and recu != ATTENDUS.get(nom):
+                reproches.append(f"nœud {n}, entrée « {nom} » : attend {ATTENDUS.get(nom)}, reçoit {recu} du nœud {v[0]}")
+    if not any(noeud["class_type"] == "SaveImage" for noeud in graphe.values()):
+        reproches.append("aucun nœud n'écrit l'image")
+    return reproches
 
 
 def regler(graphe, reglage):
@@ -77,17 +104,16 @@ def demander(chemin, corps=None):
 
 
 def lancer(graphe, limite=1800):
-    ordonner(graphe)
     try:
-        numero = json.loads(demander("/prompt", {"prompt": graphe}))["prompt_id"]
+        numero = json.loads(demander("/api/prompt", {"prompt": graphe}))["prompt_id"]
     except urllib.error.HTTPError as e:                        # ComfyUI vérifie aussi : il nomme le nœud et l'entrée en faute.
         raise Refus(e.read().decode()[:400]) from None
     debut = time.monotonic()
     while time.monotonic() - debut < limite:
-        histoire = json.loads(demander("/history/" + numero)).get(numero)
+        histoire = json.loads(demander("/api/history/" + numero)).get(numero)
         if histoire and histoire["status"]["completed"]:
             image = next(i for sortie in histoire["outputs"].values() for i in sortie.get("images", []))
-            return demander("/view?" + urllib.parse.urlencode({k: image[k] for k in ("filename", "subfolder", "type")})), time.monotonic() - debut
+            return demander("/api/view?" + urllib.parse.urlencode({k: image[k] for k in ("filename", "subfolder", "type")})), time.monotonic() - debut
         if histoire and histoire["status"]["status_str"] == "error":
             raise Refus("ComfyUI s'est arrêté : voir docker logs cursus-comfyui")
         time.sleep(0.5)
@@ -105,6 +131,8 @@ if __name__ == "__main__":
     try:
         for r in o.regler:
             regler(graphe, r)
+        if reproches := verifier(graphe):
+            raise Refus("\n         ".join(reproches))
         if o.expliquer:
             expliquer(graphe)
         else:

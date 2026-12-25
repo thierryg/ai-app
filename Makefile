@@ -27,6 +27,10 @@ images:
 	docker build -t cursus-ia/mlops:1 docker/mlops
 	docker build -t cursus-ia/adaptation:1 docker/adaptation
 	docker build -t cursus-ia/navigateur:1 docker/navigateur
+	docker build -t cursus-ia/voix:1 docker/voix
+
+image-voix:
+	docker build -t cursus-ia/voix:1 docker/voix
 
 image-navigateur:
 	docker build -t cursus-ia/navigateur:1 docker/navigateur

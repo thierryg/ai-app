@@ -1,0 +1,7 @@
+09:14:02  numeriseur   F-2026-0718.png          2480 x 3508
+09:14:02  passerelle   image préparée           353 x 500       règle « economie », ajoutée le 11 décembre
+09:14:28  modele       234 jetons lus           fin normale
+09:14:28  controle     schéma respecté          19 nombres, 6 articles, aucun null
+09:14:28  controle     arithmétique juste       total 3544.16
+09:14:28  commande     ligne 6                  Barrière, prise de recharge   24   40.02   960.48
+09:14:29  magasin      article inconnu          créé automatiquement

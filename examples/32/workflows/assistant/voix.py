@@ -22,11 +22,12 @@ def oreille(taille):
     return WhisperModel(f"{os.environ['MODELES']}/{taille}", device="cpu", compute_type="int8", cpu_threads=4)
 
 
-def parler(texte, voix="siwis", personne=None):
-    """Le texte devient un son, en nombres entre -1 et 1, à 16 000 par seconde."""
+def parler(texte, voix="siwis", personne=None, vivante=True):
+    """Le texte devient un son, en nombres entre -1 et 1, à 16 000 par seconde. Une voix vivante change un peu à chaque fois ; sinon, le son est toujours le même."""
+    reglage = SynthesisConfig(speaker_id=personne) if vivante else SynthesisConfig(speaker_id=personne, noise_scale=0, noise_w_scale=0)
     tampon = io.BytesIO()
     with wave.open(tampon, "wb") as w:
-        bouche(voix).synthesize_wav(texte, w, syn_config=SynthesisConfig(speaker_id=personne))
+        bouche(voix).synthesize_wav(texte, w, syn_config=reglage)
     tampon.seek(0)
     return decode_audio(tampon, sampling_rate=CADENCE)
 

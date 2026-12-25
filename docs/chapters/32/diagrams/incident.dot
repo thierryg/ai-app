@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Page numérisée
+2480 x 3508"]; b [label="Réduite
+sans le dire", fillcolor="#FBECE8", color="#C8553D"]; c [label="Caractères
+de 5 points", fillcolor="#FBECE8", color="#C8553D"]; d [label="Un mot
+plausible", fillcolor="#FDF6E8", color="#B8791F"]; e [label="Comptes
+justes"]; f [label="Commandé", fillcolor="#FBECE8", color="#C8553D"];
+ a -> b -> c -> d -> e -> f; }

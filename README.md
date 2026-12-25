@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 32 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 33 sur 34.
 
 ## Sommaire
 
@@ -69,7 +69,7 @@ make -j4 check                 # lance tous les contrôles
 | 29 | [AgentOps : exploiter des agents autonomes](#chapitre-29) | Expert | 13 h | 7 h | rédigé |
 | 30 | [AIOps : l'IA au service de l'exploitation](#chapitre-30) | Expert | 11 h | 6 h | rédigé |
 | 31 | [Agents de développement et pilotage de navigateur](#chapitre-31) | Expert | 10 h | 5 h | rédigé |
-| 32 | [IA multimodale : vision, audio, image, vidéo](#chapitre-32) | Expert | 11 h | 6 h | à venir |
+| 32 | [IA multimodale : vision, audio, image, vidéo](#chapitre-32) | Expert | 11 h | 6 h | rédigé |
 | 33 | [Projet d'ingénierie et soutenance](#chapitre-33) | Expert | 36 h | 16 h | à venir |
 | 34 | [Acteurs, plateformes et agents IA du marché](#chapitre-34) | Ingénierie | 11 h | 6 h | rédigé |
 
@@ -1141,6 +1141,7 @@ Prérequis : Chapitres 06 et 08.
   - 32.4.2 Questions ouvertes (15 min)
   - 32.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Un assistant vocal en service réel
+- **Documents** : [cours](docs/chapters/32/cours.md), [slides](docs/chapters/32/slides.md), [atelier](examples/32/enonce.md), [solution](examples/32/solution/README.md), [vérification](docs/chapters/32/verification.md), [démonstration](docs/chapters/32/demo.md)
 
 <a id="partie-9"></a>
 

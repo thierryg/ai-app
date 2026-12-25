@@ -414,3 +414,18 @@ LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=qwen3.5:2b python3 relire.py ma
 - **Trois points dans `main...HEAD`** : on relit ce que la branche a changé, pas ce que `main` a reçu entre-temps.
 
 **Ce qu'il ne sait pas** : relier deux fichiers. Un nom changé ici et oublié là-bas lui échappe ; les tests, non.
+
+## Incrément 32 : la capture jointe, lue avant le tri
+
+Dossier `piece-jointe` : une cliente envoie une capture d'écran au lieu d'un texte. Le programme en tire le nom du logiciel, le message et l'heure, pour le tri de l'incrément 27.
+
+```bash
+cd fil-rouge/piece-jointe
+LLM_BASE_URL=http://127.0.0.1:11700/v1 LLM_MODEL=4b-q4_k_m python3 lire_piece.py capture.png
+```
+
+- **Il refuse plutôt que de deviner.** Une image que le serveur réduirait sans le dire est renvoyée : « demandez la zone utile ».
+- **Ce qui est lu est une donnée.** Le texte porte son origine, et un champ inattendu est jeté. Une phrase cachée dans l'image n'obtient rien.
+- **La description des champs est dans la consigne, pas dans le schéma.** Notre serveur n'emploie le schéma que pour contraindre la forme. Avec les descriptions au mauvais endroit, le modèle recopiait l'heure à la place du message.
+
+**Ce qu'il ne sait pas** : masquer un nom ou un numéro de carte visible à l'écran. Tant que ce n'est pas fait, l'image reste chez nous, avec un modèle local.

@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=16, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+ a [label="Appareil
+ou modèle"]; b [label="Étiquette :
+empreinte, histoire"]; c [label="Signature"]; d [label="Publication"]; e [label="Vérifiable", fillcolor="#EAF4EC", color="#3C7D4E"]; f [label="Capture
+d'écran", fillcolor="#FBECE8", color="#C8553D"]; g [label="On ne
+sait rien", fillcolor="#FBECE8", color="#C8553D"];
+ a -> b -> c -> d; d -> e; d -> f -> g; }
