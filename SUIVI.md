@@ -30,7 +30,8 @@
 | 23 | Chapitre 23 | Terminé, relu en image |
 | 24 | Chapitre 24 | Terminé, relu en image |
 | 25 | Chapitre 25 | Terminé, relu en image |
-| 26 à 32 | Chapitres 26 à 32 | En attente |
+| 26 | Chapitre 26 | Terminé, relu en image |
+| 27 à 32 | Chapitres 27 à 32 | En attente |
 | 33 | Projet et assemblage | En attente |
 | 34 | Chapitre 34, acteurs et agents du marché | Terminé, relu en image |
 
@@ -245,6 +246,14 @@ Limites : 3 essais par tâche, température nulle. Ces mesures servent à choisi
 - **Mesuré**, machine très chargée : reprise après `kill -9` en 15 à 16 s (Python, Node.js, Rust), 10 à 11 s (Go), 5 à 6 s (C, C++23). La cause est la file attitrée, pas le langage. Un voyage seul prend 950 ms en C et C++ contre 500 ailleurs : cause non isolée.
 - **Non exécuté** : Restate, Hatchet, Airflow, Dagster, Prefect, Camunda et Step Functions, décrits d'après leur documentation ; un serveur Temporal de production avec PostgreSQL ; la démonstration minutée.
 - **Source** : l'article de Netflix a été lu sur une copie, l'original répondait HTTP 403. Même réponse automatique pour la norme BPMN (omg.org).
+
+## Chapitre 26, terminé le 25 décembre 2026
+
+- **Fait** : cours (25 pages), 38 slides de contenu avec notes, 6 exemples, 3 mini-labs, pipeline DVC et MLflow en sept nœuds, incident rejouable, atelier, service de prévision en six langages (27 tests communs), étude des alertes de sepsis dans 24 hôpitaux (JAMA Network Open, 2021). Fil rouge : incrément 26, `fil-rouge/prevision`. Nouvelle image `cursus-ia/mlops:1` (1,4 Go).
+- **Exécuté** : scikit-learn 1.10.0, MLflow 3.19.0, DVC 3.67.1, Evidently 0.7.23. Cycle complet testé : trois environnements, quatre mondes, réentraînement refusé puis accepté, retour arrière, reconstruction depuis un clone de Git.
+- **Simulé** : le parc de disques, ses données et ses changements. Toutes les notes du modèle en dépendent.
+- **Défauts trouvés en exécutant** : Evidently 0.7.23 s'installe avec pandas 3 et ne s'importe pas ; `skops` refuse les arbres de scikit-learn sans accord explicite ; un réentraînement refusé laissait des fichiers modifiés (corrigé, testé) ; `sorties/modele.skops` change à chaque entraînement, `modele.json` non.
+- **Non exécuté** : Kubeflow, Feast, Weights & Biases, Ray, lakeFS, ONNX ; MLflow avec authentification ou base partagée ; reproduction sur un autre type de processeur ; la démonstration minutée.
 
 ## Chapitre 25, terminé le 25 décembre 2026
 

@@ -4,7 +4,7 @@
 
 Cursus de Master, par Thierry GAYET (<Thierry.gayet@labworks.fr>). Version 0.1.
 
-**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 26 sur 34.
+**34 chapitres, 447 h dont 349 h encadrées, 495 technologies recensées.** Chapitres rédigés : 27 sur 34.
 
 ## Sommaire
 
@@ -63,7 +63,7 @@ make -j4 check                 # lance tous les contrôles
 | 23 | [Sécurité des applications agentiques](#chapitre-23) | Expert | 15 h | 8 h | rédigé |
 | 24 | [Gouvernance, conformité et gestion des risques](#chapitre-24) | Expert | 8 h | 3 h | rédigé |
 | 25 | [Déploiement, CI/CD, Kubernetes et GPU](#chapitre-25) | Expert | 15 h | 8 h | rédigé |
-| 26 | [MLOps : du jeu de données au réentraînement](#chapitre-26) | Expert | 16 h | 9 h | à venir |
+| 26 | [MLOps : du jeu de données au réentraînement](#chapitre-26) | Expert | 16 h | 9 h | rédigé |
 | 27 | [Fine-tuning et adaptation des modèles](#chapitre-27) | Expert | 14 h | 7 h | à venir |
 | 28 | [LLMOps : exploiter une application LLM](#chapitre-28) | Expert | 15 h | 9 h | à venir |
 | 29 | [AgentOps : exploiter des agents autonomes](#chapitre-29) | Expert | 13 h | 7 h | à venir |
@@ -943,6 +943,7 @@ Prérequis : Bases d'apprentissage automatique, chapitre 03.
   - 26.4.2 Questions ouvertes (15 min)
   - 26.4.3 Code, diagnostic et conception (30 min)
 - **Étude de cas** : Un modèle dégradé par un changement du monde réel
+- **Documents** : [cours](docs/chapters/26/cours.md), [slides](docs/chapters/26/slides.md), [atelier](examples/26/enonce.md), [solution](examples/26/solution/README.md), [vérification](docs/chapters/26/verification.md), [démonstration](docs/chapters/26/demo.md)
 
 <a id="chapitre-27"></a>
 

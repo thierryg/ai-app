@@ -288,3 +288,23 @@ L'API gagne une seconde question. `/sante` : « es-tu vivante ? ». `/pret` : «
 **Mesuré** sur le cluster de l'atelier : une montée de version sous trafic, 698 questions servies sur 698 ; un sinistre complet, 151 secondes d'arrêt et 11 secondes de travail perdues.
 
 **Ce qui manque encore.** La base n'a qu'une copie : sept secondes de coupure à chaque redémarrage. Les programmes des incréments 09, 18, 20 et 22 ne sont pas dans le paquet : gateway, console, automate et observation. Le chapitre 33 les y ajoutera.
+
+## Incrément 26 : prévenir avant la panne
+
+Dossier `prevision` : le modèle du chapitre 26, derrière HTTP. Aucune bibliothèque, un seul processus.
+
+```bash
+cd fil-rouge/prevision
+MODELE=modele.json PORT=8162 python3 service.py
+head -1 ../../examples/26/donnees/demandes.jsonl | sed 's/^/{"demandes":[/; s/$/]}/' \
+  | curl -s http://127.0.0.1:8162/previsions -H 'Content-Type: application/json' -d @-
+curl -s http://127.0.0.1:8162/metrics
+```
+
+- `prevoir.py` et `modele.json` sont **copiés** du chapitre 26. Un test vérifie que le calcul est resté le même.
+- Chaque réponse donne deux avis : `alerte`, celui du modèle, et `regle`, celui de la règle de trois. Le second sert de repli.
+- `/metrics` publie les refus par raison, et l'écart des 3 000 dernières demandes avec l'entraînement.
+
+**Ce que ce service ne sait pas dire** : si ses prévisions étaient justes. Il faut attendre sept jours, et comparer. C'est le rôle de `surveiller.py`, dans l'atelier.
+
+Le chapitre 30 l'interrogera avant d'ouvrir un incident.

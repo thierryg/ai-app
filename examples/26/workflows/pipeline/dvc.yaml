@@ -1,0 +1,22 @@
+stages:
+  collecter:
+    cmd: python3 collecter.py
+    deps: [collecter.py, commun.py]
+    params: [donnees]
+    outs: [sorties/mesures.csv]
+  preparer:
+    cmd: python3 preparer.py
+    deps: [preparer.py, commun.py, prevoir.py, sorties/mesures.csv]
+    params: [decoupe]
+    outs: [sorties/entrainement.csv, sorties/test.csv]
+  entrainer:
+    cmd: python3 entrainer.py
+    deps: [entrainer.py, commun.py, prevoir.py, sorties/entrainement.csv]
+    params: [entrainement, couts, decoupe.ecart]
+    outs: [sorties/modele.json, sorties/modele.skops]
+    metrics: [{sorties/essais.json: {cache: false}}]
+  evaluer:
+    cmd: python3 evaluer.py
+    deps: [evaluer.py, commun.py, prevoir.py, sorties/modele.json, sorties/modele.skops, sorties/test.csv]
+    params: [barriere, couts]
+    metrics: [{sorties/mesures.json: {cache: false}}]

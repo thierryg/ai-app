@@ -1,0 +1,15 @@
+@startuml
+participant "Service" as S
+participant "Disque" as D
+participant "Surveillance" as V
+participant "Équipe" as E
+S -> V : jour 300 : prévision « pas de risque »
+note right : contrôle du contrat, tout de suite
+S -> V : jour 300 : variables reçues
+note right : dérive des entrées,\naprès quelques centaines de demandes
+D -> D : jour 304 : plein
+D -> V : jour 307 : étiquette connue
+note right : le vrai résultat,\n**sept jours plus tard**
+V -> E : un rôle est oublié
+E -> E : réentraîner, comparer, décider
+@enduml

@@ -1,0 +1,81 @@
+- terme: Alias
+  anglais: "alias"
+  definition: "Nom mobile posé sur une version de modèle, comme « champion ». Le déplacer change ce qui est servi."
+- terme: AUC
+  anglais: "area under the ROC curve"
+  definition: "Chance qu'un cas positif tiré au hasard ait une meilleure note qu'un cas négatif."
+- terme: Boucle de retour
+  anglais: "feedback loop"
+  definition: "Les décisions prises grâce au modèle changent les données dont il apprendra."
+- terme: Champion
+  anglais: "champion"
+  definition: "Modèle en service, que tout candidat doit battre sur le même test."
+- terme: Contrat de données
+  anglais: "data contract"
+  definition: "Ce qu'une demande ou un fichier doit respecter pour être accepté."
+- terme: Décalage entraînement-service
+  anglais: "training-serving skew"
+  definition: "Une même demande donne des variables différentes à l'entraînement et en service."
+- terme: Dérive des données
+  anglais: "data drift"
+  definition: "Les entrées changent. Le modèle reçoit des questions différentes de celles de son entraînement."
+- terme: Dérive du concept
+  anglais: "concept drift"
+  definition: "La même entrée appelle désormais une autre réponse."
+- terme: DVC
+  anglais: "Data Version Control"
+  definition: "Outil qui range dans Git l'empreinte des données et des étapes, et ne refait que ce qui a changé."
+- terme: Étiquette d'apprentissage
+  anglais: "label"
+  definition: "La réponse que le modèle doit apprendre à prévoir."
+- terme: F1
+  anglais: "F1 score"
+  definition: "Combinaison de la précision et du rappel, à parts égales."
+- terme: Fuite de données
+  anglais: "data leakage"
+  definition: "Le modèle apprend avec une information qu'il n'aura pas au moment de prédire."
+- terme: Gradient boosting
+  anglais: "gradient boosting"
+  definition: "Suite de petits arbres, où chacun corrige un peu les erreurs des précédents."
+- terme: Horizon
+  anglais: "prediction horizon"
+  definition: "Distance entre le moment de la prévision et ce que l'on prévoit."
+- terme: Hyperparamètre
+  anglais: "hyperparameter"
+  definition: "Réglage choisi avant l'entraînement, que le modèle n'apprend pas."
+- terme: Magasin de variables
+  anglais: "feature store"
+  definition: "Service qui calcule chaque variable une fois, la date, et la sert à l'entraînement et à la prévision."
+- terme: MLflow
+  anglais: "MLflow"
+  definition: "Outil libre de suivi d'expériences et de registre de modèles."
+- terme: MLOps
+  anglais: "machine learning operations"
+  definition: "Pratiques qui gardent un modèle utile une fois en service."
+- terme: ONNX
+  anglais: "Open Neural Network Exchange"
+  definition: "Format standard pour livrer un modèle sans son langage d'origine."
+- terme: P-valeur
+  anglais: "p-value"
+  definition: "Chance de voir un tel écart si rien n'avait changé. Dit si c'est réel, pas si c'est grave."
+- terme: Pickle
+  anglais: "pickle"
+  definition: "Format de Python qui exécute des instructions à l'ouverture. À refuser d'une source inconnue."
+- terme: Précision moyenne
+  anglais: "average precision"
+  definition: "Résumé de la précision et du rappel sur tous les seuils. Utile quand le cas est rare."
+- terme: PSI
+  anglais: "population stability index"
+  definition: "Mesure de l'écart entre deux répartitions, case par case."
+- terme: Registre de modèles
+  anglais: "model registry"
+  definition: "Liste des versions de modèles : origine, environnement servi, personne qui a décidé."
+- terme: RMSE
+  anglais: "root mean square error"
+  definition: "Erreur d'une prévision de nombre, où les grosses erreurs dominent."
+- terme: Validation croisée temporelle
+  anglais: "time series cross-validation"
+  definition: "Plusieurs découpages où l'on apprend toujours avant et juge toujours après."
+- terme: Variable
+  anglais: "feature"
+  definition: "Nombre donné au modèle pour décrire un cas."

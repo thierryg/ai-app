@@ -4471,7 +4471,7 @@
   documentation: https://dvc.org/doc
   maintenance: {etat: actif, dernier_commit: '2026-12-19'}
   alternatives: [MLflow, Evidently, scikit-learn, Kubeflow, Feast]
-  architecture: Pointeurs versionnés par Git vers un stockage de données
+  architecture: Pointeurs versionnés par Git vers un stockage de données. Projet repris par lakeFS en novembre 2025
   cas_usage: Reproduire données et pipelines
   verifie_le: '2026-12-23'
   source: https://github.com/treeverse/dvc

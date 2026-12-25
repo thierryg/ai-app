@@ -1,0 +1,27 @@
+donnees:            # Ce que l'on demande à l'entrepôt de mesures. Le « monde » n'existe que dans l'atelier.
+  disques: 200
+  graine: 26
+  monde: normal
+  bascule: 300
+  debut: 0
+  fin: 293
+decoupe:
+  test: 56          # Les huit dernières semaines : le modèle ne les voit jamais.
+  ecart: 7          # Sept jours vides, car une étiquette regarde sept jours devant elle.
+entrainement:
+  plis: 4
+  arbres: [30, 60]
+  profondeurs: [2, 3]
+  pas: 0.1
+couts:              # En minutes de travail. À discuter avec l'équipe d'astreinte, pas entre data scientists.
+  manque: 240
+  fausse_alerte: 15
+barriere:
+  rappel: 0.80
+  rappel_role: 0.60 # Aucun rôle de disque ne doit être oublié.
+  precision: 0.50
+surveillance:
+  jours: 14             # La fenêtre regardée.
+  rappel_role: 0.60
+reentrainement:
+  repos: 14             # Jours à attendre après une promotion : le temps que les étiquettes arrivent.

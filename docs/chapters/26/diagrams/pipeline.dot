@@ -1,0 +1,6 @@
+digraph p { graph [rankdir=LR, nodesep=0.6, ranksep=0.6, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=17, margin="0.16,0.1"]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+  x [label="Arrêt\ndonnées refusées", fillcolor="#FBECE8", color="#C8553D"]; y [label="Arrêt\nbarrière non passée", fillcolor="#FBECE8", color="#C8553D"];
+  c [label="1. Collecter\nmesures.csv"]; p [label="2. Préparer\nvariables, coupe"]; e [label="3. Entraîner\nmodele.json"]; v [label="4. Évaluer\nmesures.json"];
+  t [label="7. Réentraîner\npréparer, pas décider", fillcolor="#FDF6E8", color="#B8791F"]; s [label="6. Superviser\nsurveillance.json", fillcolor="#EAF4EC", color="#3C7D4E"]; r [label="5. Registre\ndev, préprod, prod"]; h [label="Une personne\nson nom", fillcolor="#FDF6E8", color="#B8791F"];
+  {rank=same; x; c; t} {rank=same; y; v; r; h} {rank=same; e; s}
+  c->p->e->v; c->x [constraint=false, label="contrat rompu"]; v->y [constraint=false]; v->r [constraint=false]; r->s [constraint=false]; s->t [constraint=false]; t->c [constraint=false, label="nouvelle\nfenêtre"]; h->r [constraint=false, label="décide"]; }

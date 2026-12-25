@@ -1,0 +1,10 @@
+validation, jours 230 à 285      précision moyenne 1.00   rappel 1.00   précision 0.95
+production, à partir du jour 293 précision moyenne 0.48   rappel 0.41   précision 0.90
+
+variables notées par le service, et recalculées une semaine plus tard par le programme d'entraînement
+                 servie  recalculée   lignes différentes
+utilise           62.98       62.98                  0%
+pente_7            1.13        1.13                  0%
+ecrit_pct          1.13        1.13                  0%
+pic_15j           62.98      100.00                 84%
+poids dans le modèle : utilise 0.08, pente_7 0.36, ecrit_pct 0.00, pic_15j 0.56

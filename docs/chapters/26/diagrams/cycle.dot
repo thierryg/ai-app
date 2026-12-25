@@ -1,0 +1,5 @@
+digraph c { graph [rankdir=LR, nodesep=0.9, ranksep=0.75, bgcolor="transparent"]; node [shape=box, style="rounded,filled", fillcolor="#EAF1FA", color="#2F6DB5", fontname="Inter", fontsize=17, margin="0.16,0.1", width=1.4]; edge [color="#5F6C7B", fontname="Inter", fontsize=14];
+  q [label="Poser\nla question", fillcolor="#FDF6E8", color="#B8791F"]; c [label="Collecter"]; p [label="Préparer\nversionner"]; e [label="Entraîner\nrégler"]; v [label="Évaluer"]; g [label="Enregistrer"]; d [label="Déployer"]; s [label="Superviser", fillcolor="#EAF4EC", color="#3C7D4E"];
+  {rank=same; q; s} {rank=same; c; d} {rank=same; p; g} {rank=same; e; v}
+  q->c->p->e; e->v; v->g [constraint=false]; g->d [constraint=false]; d->s [constraint=false];
+  v:e->e:e [label="pas assez bon", constraint=false, color="#C8553D", fontcolor="#C8553D"]; s->c [label="le monde\na changé", constraint=false, color="#C8553D", fontcolor="#C8553D"]; s->q [label="la question n'est\nplus la bonne", constraint=false, color="#C8553D", fontcolor="#C8553D", style=dashed]; }
