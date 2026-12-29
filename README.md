@@ -1235,7 +1235,7 @@ Prérequis : Appel d'une API HTTP, lecture de JSON.
 | `fil-rouge` | plateforme construite de chapitre en chapitre |
 | `docs/syllabus`, `docs/inventaire` | programme et technologies |
 | `outils`, `scripts`, `docker`, `templates` | faux serveur LLM, génération, images, gabarits |
-| `output` | PDF générés, non versionnés |
+| `output` | PDF générés ; seul le cours complet, [cursus-complet.pdf](output/cursus-complet.pdf), est versionné |
 
 ## Documents de référence
 

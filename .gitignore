@@ -1,5 +1,6 @@
 build/
-output/
+output/*
+!output/cursus-complet.pdf
 .env
 __pycache__/
 *.pyc

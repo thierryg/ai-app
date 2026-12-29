@@ -231,7 +231,7 @@ def readme(donnees, technologies):
                "| `fil-rouge` | plateforme construite de chapitre en chapitre |",
                "| `docs/syllabus`, `docs/inventaire` | programme et technologies |",
                "| `outils`, `scripts`, `docker`, `templates` | faux serveur LLM, génération, images, gabarits |",
-               "| `output` | PDF générés, non versionnés |\n",
+               "| `output` | PDF générés ; seul le cours complet, [cursus-complet.pdf](output/cursus-complet.pdf), est versionné |\n",
                "## Documents de référence\n"]
     for nom, chemin in (("Programme", "docs/syllabus/programme.md"), ("Planning", "docs/syllabus/planning.md"),
                         ("Compétences", "docs/syllabus/competences.md"),
